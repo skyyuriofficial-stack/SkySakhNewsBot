@@ -1,49 +1,49 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-11-29T08:39:07+00:00",
-  "checked_at_sakhalin": "2026-11-29T19:39:03+11:00",
+  "checked_at_utc": "2026-11-29T08:45:49+00:00",
+  "checked_at_sakhalin": "2026-11-29T19:45:45+11:00",
   "status": "error",
   "mutations_enabled": true,
   "issues": [
     {
-      "type": "publisher_stale",
-      "age_hours": 7.12,
-      "limit_hours": 4.5
-    },
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-11-29T16:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-11-29T12:32:02+11:00"
+      "type": "mobilization_digest_missing",
+      "slot": "evening",
+      "expected_by_sakhalin": "2026-11-29T19:45:00+11:00",
+      "last_attempt": {
+        "status": "ok",
+        "mode": "morning",
+        "at_utc": "2026-11-29T00:33:20+00:00",
+        "at_sakhalin": "2026-11-29T11:33:20+11:00"
+      }
     }
   ],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-11-29T12:32:02+11:00",
-    "age_hours": 7.12,
-    "published": 0
+    "finished_sakhalin": "2026-11-29T19:45:16+11:00",
+    "age_hours": 0.01,
+    "published": 1
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-11-29T01:32:02+00:00",
+    "checked_at_utc": "2026-11-29T08:45:17+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 0,
+    "published": 1,
     "director_approved": 2,
-    "ai_calls": 3,
-    "ai_api_fail": 2,
-    "ai_budget_exhausted": 0,
+    "ai_calls": 4,
+    "ai_api_fail": 3,
+    "ai_budget_exhausted": 1,
     "telegram_fail": 0,
     "publication_contract_blocked": 0
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
     "day_sakhalin": "2026-11-29",
-    "status": "healthy",
+    "status": "error",
     "morning": {
       "due": true,
       "published": true,
@@ -68,7 +68,7 @@
       }
     },
     "evening": {
-      "due": false,
+      "due": true,
       "published": false,
       "record": {}
     },
@@ -78,11 +78,23 @@
       "at_utc": "2026-11-29T00:33:20+00:00",
       "at_sakhalin": "2026-11-29T11:33:20+11:00"
     },
-    "missing": []
+    "missing": [
+      {
+        "type": "mobilization_digest_missing",
+        "slot": "evening",
+        "expected_by_sakhalin": "2026-11-29T19:45:00+11:00",
+        "last_attempt": {
+          "status": "ok",
+          "mode": "morning",
+          "at_utc": "2026-11-29T00:33:20+00:00",
+          "at_sakhalin": "2026-11-29T11:33:20+11:00"
+        }
+      }
+    ]
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-11-29T08:39:06+00:00",
+    "checked_at": "2026-11-29T08:45:48+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -95,19 +107,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 675,
-      "title": "Поступление налогов в бюджет России выросло на 10–11%",
-      "category_key": "ru_eco",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "ru_eco",
-      "title_issues": []
-    },
     {
       "message_id": 677,
       "title": "Госдума приняла закон, который устанавливает минимальный размер оплаты труда (МРОТ) с 1 января 2027 года на уровне 28 935 руб. в месяц. Это на 6,8% больше, чем в текущем году, когд",
@@ -354,6 +353,19 @@
       "review_reason": "approved",
       "corrected_category": "ru_eco",
       "title_issues": []
+    },
+    {
+      "message_id": 706,
+      "title": "Отголоски камчатского землетрясения дошли до Северных Курил",
+      "category_key": "sakh_quake",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "sakh_quake",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -375,9 +387,9 @@
       "it": 5.0
     },
     "counts": {
-      "local": 7,
+      "local": 8,
       "ru_pol": 3,
-      "ru_eco": 4,
+      "ru_eco": 3,
       "ru_safety": 0,
       "world": 3,
       "it": 3
@@ -391,24 +403,24 @@
       "it": 1.0
     },
     "deficits": {
-      "local": -1.0,
+      "local": -2.0,
       "ru_pol": 1.0,
-      "ru_eco": 0.0,
+      "ru_eco": 1.0,
       "ru_safety": 3.0,
       "world": -1.0,
       "it": -2.0
     },
-    "distribution_error": 8.0,
+    "distribution_error": 10.0,
     "subtype_counts": {
-      "macro_economy": 7,
       "political_decision": 4,
       "major_infrastructure": 1,
       "geopolitical_event": 3,
       "major_it": 3,
-      "major_emergency": 2
+      "major_emergency": 2,
+      "macro_economy": 6,
+      "earthquake": 1
     },
     "sequence": [
-      "ru_eco",
       "ru_pol",
       "local",
       "local",
@@ -427,10 +439,10 @@
       "ru_eco",
       "ru_eco",
       "local",
-      "ru_eco"
+      "ru_eco",
+      "local"
     ],
     "category_sequence": [
-      "ru_eco",
       "ru_pol",
       "sakh",
       "sakh",
@@ -449,10 +461,10 @@
       "ru_eco",
       "ru_eco",
       "sakh",
-      "ru_eco"
+      "ru_eco",
+      "sakh_quake"
     ],
     "source_sequence": [
-      "sakhalinmedia.ru",
       "rbc news rbc news",
       "sakh.online",
       "sakhalinmedia.ru",
@@ -471,14 +483,15 @@
       "sakhalinmedia.ru",
       "sakhalinmedia.ru",
       "sakh.online",
-      "sakhalinmedia.ru"
+      "sakhalinmedia.ru",
+      "sakh.online"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-11-29T08:39:00+00:00",
+    "checked_at_utc": "2026-11-29T08:45:43+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -508,12 +521,12 @@
   "warnings": [
     {
       "type": "thematic_mix_drift",
-      "distribution_error": 8.0,
+      "distribution_error": 10.0,
       "limit": 8.0,
       "counts": {
-        "local": 7,
+        "local": 8,
         "ru_pol": 3,
-        "ru_eco": 4,
+        "ru_eco": 3,
         "ru_safety": 0,
         "world": 3,
         "it": 3
@@ -527,9 +540,9 @@
         "it": 1
       },
       "deficits": {
-        "local": -1.0,
+        "local": -2.0,
         "ru_pol": 1.0,
-        "ru_eco": 0.0,
+        "ru_eco": 1.0,
         "ru_safety": 3.0,
         "world": -1.0,
         "it": -2.0
