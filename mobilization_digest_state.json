@@ -1,13 +1,13 @@
 {
   "version": "mobilization-digest-v1.3",
-  "last_run_utc": "2026-11-30T10:32:59+00:00",
-  "last_run_sakhalin": "2026-11-30T21:32:59+11:00",
+  "last_run_utc": "2026-11-30T21:15:18+00:00",
+  "last_run_sakhalin": "2026-12-01T08:15:18+11:00",
   "mode": "evening",
   "status": "ok",
   "dry_run": false,
-  "telegram_message_id": 714,
-  "evidence_count": 13,
-  "evidence_hash": "e34df08780a061fde68165800e4ab4653f9f5924067dc215e6796260abfeb59a",
+  "telegram_message_id": 719,
+  "evidence_count": 14,
+  "evidence_hash": "042c1d46fc0d283cffbea032bcf2f9d91e8ba27467092132e30056a129ae1b02",
   "headline": "Юридический статус и повестки: что подтверждено, а что нет",
   "source_ids": [
     4,
@@ -15,31 +15,12 @@
     3,
     7,
     8,
+    9,
     2,
     5,
     6
   ],
   "slots": {
-    "2026-11-07": {
-      "evening": {
-        "status": "ok",
-        "published_at_utc": "2026-11-07T08:42:09+00:00",
-        "published_at_sakhalin": "2026-11-07T19:42:09+11:00",
-        "telegram_message_id": 564,
-        "headline": "Юридический статус и повестки: что подтверждено, а что нет",
-        "evidence_count": 7,
-        "evidence_hash": "88b12500c5011e53150c9add8d3790c02012a9532afd7a6e912095ad156bf96a",
-        "source_ids": [
-          3,
-          1,
-          2,
-          6,
-          7,
-          4,
-          5
-        ]
-      }
-    },
     "2026-11-08": {
       "morning": {
         "status": "ok",
@@ -774,13 +755,35 @@
           6
         ]
       }
+    },
+    "2026-12-01": {
+      "evening": {
+        "status": "ok",
+        "published_at_utc": "2026-11-30T21:15:18+00:00",
+        "published_at_sakhalin": "2026-12-01T08:15:18+11:00",
+        "telegram_message_id": 719,
+        "headline": "Юридический статус и повестки: что подтверждено, а что нет",
+        "evidence_count": 14,
+        "evidence_hash": "042c1d46fc0d283cffbea032bcf2f9d91e8ba27467092132e30056a129ae1b02",
+        "source_ids": [
+          4,
+          1,
+          3,
+          7,
+          8,
+          9,
+          2,
+          5,
+          6
+        ]
+      }
     }
   },
   "last_attempt": {
     "status": "ok",
     "mode": "evening",
-    "at_utc": "2026-11-30T10:32:59+00:00",
-    "at_sakhalin": "2026-11-30T21:32:59+11:00"
+    "at_utc": "2026-11-30T21:15:18+00:00",
+    "at_sakhalin": "2026-12-01T08:15:18+11:00"
   },
   "telegram_health": {
     "checked_at_utc": "2026-11-14T01:21:35+00:00",
@@ -794,7 +797,7 @@
     "permissions": {}
   },
   "last_civil_report": {
-    "url": "https://t.me/iditelesom_help/8368",
-    "text_hash": "524495174a18a12444cb48a8b23e440e4500418940a8c1f207c97cbcc43a13c2"
+    "url": "https://t.me/iditelesom_help/8371",
+    "text_hash": "9f1ff98c681155eeebb3facb407a06efa8cad2380dd46f9c23aff79d71dc157c"
   }
 }
