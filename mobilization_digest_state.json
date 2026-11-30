@@ -1,13 +1,13 @@
 {
   "version": "mobilization-digest-v1.3",
-  "last_run_utc": "2026-11-29T23:09:11+00:00",
-  "last_run_sakhalin": "2026-11-30T10:09:11+11:00",
-  "mode": "morning",
+  "last_run_utc": "2026-11-30T10:32:59+00:00",
+  "last_run_sakhalin": "2026-11-30T21:32:59+11:00",
+  "mode": "evening",
   "status": "ok",
   "dry_run": false,
-  "telegram_message_id": 709,
+  "telegram_message_id": 714,
   "evidence_count": 13,
-  "evidence_hash": "e460709df4dd87189cfa1ae209d1a09099d6d4d11151edd3375b61d456e29ce2",
+  "evidence_hash": "e34df08780a061fde68165800e4ab4653f9f5924067dc215e6796260abfeb59a",
   "headline": "Юридический статус и повестки: что подтверждено, а что нет",
   "source_ids": [
     4,
@@ -754,14 +754,33 @@
           5,
           6
         ]
+      },
+      "evening": {
+        "status": "ok",
+        "published_at_utc": "2026-11-30T10:32:59+00:00",
+        "published_at_sakhalin": "2026-11-30T21:32:59+11:00",
+        "telegram_message_id": 714,
+        "headline": "Юридический статус и повестки: что подтверждено, а что нет",
+        "evidence_count": 13,
+        "evidence_hash": "e34df08780a061fde68165800e4ab4653f9f5924067dc215e6796260abfeb59a",
+        "source_ids": [
+          4,
+          1,
+          3,
+          7,
+          8,
+          2,
+          5,
+          6
+        ]
       }
     }
   },
   "last_attempt": {
     "status": "ok",
-    "mode": "morning",
-    "at_utc": "2026-11-29T23:09:11+00:00",
-    "at_sakhalin": "2026-11-30T10:09:11+11:00"
+    "mode": "evening",
+    "at_utc": "2026-11-30T10:32:59+00:00",
+    "at_sakhalin": "2026-11-30T21:32:59+11:00"
   },
   "telegram_health": {
     "checked_at_utc": "2026-11-14T01:21:35+00:00",
