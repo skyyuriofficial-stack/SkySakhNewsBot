@@ -50,3 +50,15 @@ Quotas never override these thresholds.
 ## Verification
 
 Production workflow compiles the full chain, runs exact screenshot/feed regressions, publishes through `publisher_v12.py`, runs `post_publish_audit_v12.py`, verifies quality/media/proportion invariants and commits state only after completion.
+
+## Mobilization Digest — analytical editorial contract (2026-11-30)
+
+Owner-approved standard: `mobilization-depth-v2-analytical`, implemented by commit [d6cefe8](https://github.com/skyyuriofficial-stack/SkySakhNewsBot/commit/d6cefe849b37f44ed9eab9986f7274dd65a81035) in `src/mobilization_depth.py`.
+
+- Put the conclusion for civilians in the reserve first, followed by evidence, causal interpretation, alternative explanations and practical consequences.
+- Prioritize contract recruitment, actual attrition and manpower demand; compare comparable periods and methods only. Cover Russia, the Far East and Sakhalin where source evidence permits. Separate reserve mobilization from conscription, training and voluntary contracts.
+- Explain legal mechanisms and their conditional consequences; do not treat a proposal or historical reading as a currently effective law. Do not repeat old cases as new events.
+- Consider conditional 7/30/90/180-day scenarios, direct and indirect warning signals, and factors that raise or reduce pressure. Do not invent numerical probability or imply that missing data means no risk.
+- Preserve named, direct source links, distinguish facts from inference, and enforce the Telegram length and factual safeguards.
+
+Handoff to editorial/repair/monitoring and mobilization-report chats: read this contract and current main before changing the digest. Do not revert to the old dry legal-only layout, duplicate published slots or restart disabled ChatGPT automations. Verify the actual next Telegram digest and its state, not just a successful CI status. [Validation run 46370364201](https://github.com/skyyuriofficial-stack/SkySakhNewsBot/actions/runs/46370364201): compilation and 19 depth tests passed, fixture render succeeded; live generation skipped because the morning slot was already published. The first actual v2 publication remains to be verified. Existing morning/evening production schedule remains unchanged.
