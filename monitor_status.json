@@ -1,38 +1,30 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-11-29T23:59:59+00:00",
-  "checked_at_sakhalin": "2026-11-30T10:59:52+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-11-30T00:05:08+00:00",
+  "checked_at_sakhalin": "2026-11-30T11:05:02+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_blocked",
-      "slot_sakhalin": "2026-11-30T10:00+11:00",
-      "required_slot_sakhalin": "2026-11-30T10:00+11:00",
-      "reason": "generation_provider_unavailable",
-      "attempted_at_utc": "2026-11-29T23:10:47+00:00"
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-11-30T10:10:47+11:00",
-    "age_hours": 0.82,
-    "published": 0
+    "finished_sakhalin": "2026-11-30T11:04:33+11:00",
+    "age_hours": 0.01,
+    "published": 2
   },
   "last_production_attempt": {
-    "status": "blocked",
-    "reason": "generation_provider_unavailable",
-    "checked_at_utc": "2026-11-29T23:10:47+00:00",
+    "status": "ok",
+    "reason": null,
+    "checked_at_utc": "2026-11-30T00:04:33+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 0,
-    "director_approved": 5,
-    "ai_calls": 4,
-    "ai_api_fail": 4,
-    "ai_budget_exhausted": 1,
+    "published": 2,
+    "director_approved": 4,
+    "ai_calls": 2,
+    "ai_api_fail": 0,
+    "ai_budget_exhausted": 0,
     "telegram_fail": 0,
     "publication_contract_blocked": 0
   },
@@ -78,7 +70,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-11-29T23:59:57+00:00",
+    "checked_at": "2026-11-30T00:05:06+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -91,32 +83,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 678,
-      "title": "На Итурупе открыли современный торговый центр и флагманский супермаркет «Столичный»",
-      "category_key": "sakh",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "sakh",
-      "title_issues": []
-    },
-    {
-      "message_id": 680,
-      "title": "Путин поручил направлять 50% налогов от Сахалина-2 на развитие ДФО",
-      "category_key": "sakh",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "sakh",
-      "title_issues": []
-    },
     {
       "message_id": 682,
       "title": "Генсек НАТО пообещал защиту от космической угрозы после сообщений о российском ядерном спутнике",
@@ -350,6 +316,32 @@
       "review_reason": "approved",
       "corrected_category": "it",
       "title_issues": []
+    },
+    {
+      "message_id": 710,
+      "title": "Лавров указал на последствия подрыва Европой переговоров по Украине",
+      "category_key": "geo",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "geo",
+      "title_issues": []
+    },
+    {
+      "message_id": 711,
+      "title": "Основатели Anthropic разбогатели на IPO, но до лидеров прошлых технологических волн им далеко",
+      "category_key": "it",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "it",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -371,12 +363,12 @@
       "it": 5.0
     },
     "counts": {
-      "local": 8,
+      "local": 6,
       "ru_pol": 2,
       "ru_eco": 3,
       "ru_safety": 0,
-      "world": 3,
-      "it": 4
+      "world": 4,
+      "it": 5
     },
     "scaled_targets": {
       "local": 6.0,
@@ -387,26 +379,23 @@
       "it": 1.0
     },
     "deficits": {
-      "local": -2.0,
+      "local": 0.0,
       "ru_pol": 2.0,
       "ru_eco": 1.0,
       "ru_safety": 3.0,
-      "world": -1.0,
-      "it": -3.0
+      "world": -2.0,
+      "it": -4.0
     },
     "distribution_error": 12.0,
     "subtype_counts": {
-      "major_infrastructure": 1,
-      "political_decision": 3,
-      "geopolitical_event": 3,
-      "major_it": 4,
+      "geopolitical_event": 4,
+      "major_it": 5,
       "major_emergency": 2,
+      "political_decision": 2,
       "macro_economy": 6,
       "earthquake": 1
     },
     "sequence": [
-      "local",
-      "local",
       "world",
       "it",
       "it",
@@ -424,11 +413,11 @@
       "local",
       "ru_eco",
       "local",
+      "it",
+      "world",
       "it"
     ],
     "category_sequence": [
-      "sakh",
-      "sakh",
       "world_ru",
       "it",
       "it",
@@ -446,11 +435,11 @@
       "sakh",
       "ru_eco",
       "sakh_quake",
+      "it",
+      "geo",
       "it"
     ],
     "source_sequence": [
-      "sakh.online",
-      "sakhalinmedia.ru",
       "bbc world",
       "exploit exploitex",
       "guardian technology",
@@ -468,14 +457,16 @@
       "sakh.online",
       "sakhalinmedia.ru",
       "sakh.online",
-      "techmedia techmedia"
+      "techmedia techmedia",
+      "tass",
+      "guardian technology"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-11-29T23:59:49+00:00",
+    "checked_at_utc": "2026-11-30T00:04:59+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -508,12 +499,12 @@
       "distribution_error": 12.0,
       "limit": 8.0,
       "counts": {
-        "local": 8,
+        "local": 6,
         "ru_pol": 2,
         "ru_eco": 3,
         "ru_safety": 0,
-        "world": 3,
-        "it": 4
+        "world": 4,
+        "it": 5
       },
       "targets": {
         "local": 6,
@@ -524,12 +515,12 @@
         "it": 1
       },
       "deficits": {
-        "local": -2.0,
+        "local": 0.0,
         "ru_pol": 2.0,
         "ru_eco": 1.0,
         "ru_safety": 3.0,
-        "world": -1.0,
-        "it": -3.0
+        "world": -2.0,
+        "it": -4.0
       }
     }
   ]
