@@ -13,7 +13,7 @@ from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 
-VERSION = "mobilization-depth-v1"
+VERSION = "mobilization-depth-v2-analytical"
 LEGAL_PAGES = (
     ("stage_snapshot", "Госдума: карточка проекта", "https://sozd.duma.gov.ru/bill/1322096-8", r"1322096[-–]8"),
     ("bill_text", "ГАРАНТ: текст проекта", "https://base.garant.ru/411685332/", r"Неисполнение решения"),
@@ -346,7 +346,7 @@ def _plain_language_legal(draft, evidence):
             "для граждан — 3–5 тыс. ₽, должностных лиц — 30–50 тыс. ₽ "
             "(либо дисквалификация), организаций — 300 тыс.–1 млн ₽ "
             "(либо приостановление деятельности). "
-            "Штраф по проекту связан с нарушением конкретного решения штаба или главы региона."
+            "Штраф связан с нарушением конкретного решения. Механизм может усилить исполнение региональных распоряжений, но не доказывает подготовку призыва запасников."
         ),
         "current": (
             "27.10.2026 Госдума приняла проект в первом чтении. "
@@ -452,8 +452,9 @@ def format_message(draft, evidence, mode):
     heading = f"🇷🇺 <b>МОБИЛИЗАЦИЯ РФ · {label} · {when}</b>"
     if unconfirmed:
         main = (
-            "В проверенных материалах нет подтверждения нового решения о "
-            "массовой мобилизации."
+            "Новая массовая мобилизация в проверенных материалах не подтверждена. "
+            "Это не означает нулевой риск: отдельно проверяем потребность армии в людях, "
+            "эффективность контрактного набора и действия военкоматов."
         )
     else:
         main = sentence_excerpt(assessment.get("started"), 220) or sentence_excerpt(
@@ -468,9 +469,22 @@ def format_message(draft, evidence, mode):
         if legal is None and clean(draft.get("headline")):
             parts.append("<b>" + esc(draft.get("headline")) + "</b>")
         parts += ["<b>Главное</b>", esc(main)]
+        basis = draft.get("assessment_basis") or {}
+        staffing = basis.get("staffing") or {}
+        if supported_basis(staffing, by_id, "staffing"):
+            staff_text = sentence_excerpt(staffing.get("reasoning"), 420 if not compact else 260)
+            staff_links = [link(by_id[int(i)].get("url"), by_id[int(i)].get("source") or "Источник")
+                           for i in staffing.get("source_ids", [])[:2] if str(i).isdigit() and int(i) in by_id]
+            parts += ["<b>Комплектование армии: хватает ли контрактников?</b>",
+                      esc(staff_text) + " " + " · ".join(v for v in staff_links if v)]
+        else:
+            parts += ["<b>Комплектование армии: хватает ли контрактников?</b>",
+                      "Дефицит нельзя установить без сопоставления набора и выбытия. "
+                      "Если набор устойчиво отстаёт от потребности, кадровое давление растёт; "
+                      "если пополнение достаточно, потребность в массовом призыве может снижаться. Сопоставимых данных в выборке недостаточно."]
         if legal is not None:
             parts += [
-                "<b>⚠️ Что может стать строже — ПОКА ПРОЕКТ</b>",
+                "<b>⚠️ Что может стать строже — содержание проекта</b>",
                 esc(legal["possible"]),
                 "<b>Что действует сейчас</b>",
                 esc(legal["current"]),
@@ -501,9 +515,12 @@ def format_message(draft, evidence, mode):
         if civil:
             parts += [
                 "<b>Повестки: что происходит на практике</b>",
-                ("Этот материал уже разбирали в прошлом выпуске. "
-                 if civil_key == draft.get("previous_civil_report") else "")
-                + esc(_practical_note(civil)),
+                ("Этот материал уже разбирали в прошлом выпуске; нового развития по нему не установлено."
+                 if civil_key == draft.get("previous_civil_report") else
+                 esc(_practical_note(civil)) +
+                 (" Случай срочного призыва сам по себе не свидетельствует о мобилизации запаса."
+                  if re.search(r"срочни|призывник", norm(civil.get("title"))) and
+                  not re.search(r"запасник|резервист", norm(civil.get("title"))) else "")),
             ]
         else:
             import mobilization_sources
@@ -529,6 +546,25 @@ def format_message(draft, evidence, mode):
             if civil and any(r.get("group") == "civil_society" for r in rows):
                 continue
             extras.append((item, rows))
+        # Retain actual staffing observations even when the AI editor falls back.
+        used_urls = {r.get("url") for _, rows in extras for r in rows}
+        for row in evidence:
+            if row.get("group") in {"law", "civil_society"} or row.get("url") in used_urls:
+                continue
+            if not re.search(r"контракт|набор|потер|комплектован|кадров|recruit|manpower|losses|force generation|сахалин", norm(str(row.get("title") or "") + " " + str(row.get("summary") or ""))):
+                continue
+            try:
+                stamp = datetime.fromisoformat(str(row.get("published_utc") or "").replace("Z", "+00:00"))
+                age = (datetime.now(timezone.utc) - stamp).total_seconds()
+                if not (-7200 <= age <= 8*86400):
+                    continue
+            except (ValueError, TypeError):
+                continue
+            if int(row.get("trust") or 0) < 85:
+                continue
+            extras.append(({"text": f"{row.get('source') or 'Источник'}, {stamp.strftime('%d.%m.%Y')}: {sentence_excerpt(row.get('title'), 150)}. "
+                                    "Отдельный сигнал; не доказательство новой волны."}, [row]))
+            used_urls.add(row.get("url"))
         for item, rows in extras[:extra_stories]:
             # A non-legal generic evidence record has no safe replacement
             # synopsis: preserve the actual primary story in full.
@@ -537,7 +573,8 @@ def format_message(draft, evidence, mode):
                 else sentence_excerpt(item.get("text"), 165 if compact else 230)
             )
             if title:
-                parts += ["<b>Ещё одно подтверждённое сообщение</b>", esc(title)]
+                story_links = [link(row.get("url"), row.get("source") or "Источник") for row in rows[:1] if row.get("url")]
+                parts += ["<b>Другие значимые сигналы</b>", esc(title) + " " + " · ".join(v for v in story_links if v)]
 
         near = norm(assessment.get("near_term"))
         near_unknown = not near or "недостаточно данных" in near or "не оцен" in near
@@ -552,6 +589,11 @@ def format_message(draft, evidence, mode):
         parts += [
             "<b>Оценка риска</b>",
             esc(risk),
+            "<b>Сценарии и признаки раннего предупреждения</b>",
+            "На 7–30 дней: фактические вызовы запасников и задания регионам; "
+            "на 90–180 дней — баланс набора и выбытия. "
+            "Сильный сигнал: подтверждённые мобилизационные повестки запасникам в нескольких регионах либо официальное решение. "
+            "Расширение сборов и контрактного набора — отдельные механизмы; сам законопроект — косвенный сигнал.",
         ]
         if isw:
             parts.append(
@@ -600,7 +642,7 @@ def format_message(draft, evidence, mode):
 
         return "\n\n".join(v for v in parts if v).strip()
 
-    for compact, extra_stories in ((False, 1), (True, 1), (True, 0)):
+    for compact, extra_stories in ((False, 3), (True, 2), (True, 1), (True, 0)):
         message = render(compact=compact, extra_stories=extra_stories)
         if visible_units(message) <= 4000 and len(message) <= 4000:
             return message
@@ -614,6 +656,18 @@ def install(digest, final, sources, runner):
         return
     final._depth_installed = True
     digest.QUERIES = dated_queries(digest.QUERIES)
+    digest.QUERIES += [
+        ("official", "site:mil.ru контрактная служба набор военнослужащих план комплектования when:14d", "ru", "RU"),
+        ("official", "site:sakhalin.gov.ru контрактная служба выплаты военные сборы запасники when:14d", "ru", "RU"),
+        ("official", "site:gov.ru выплаты контрактникам набор военная служба регионы when:14d", "ru", "RU"),
+        ("reuters", "site:reuters.com Russia military recruitment contract soldiers losses manpower when:14d", "en", "US"),
+        ("isw", "site:understandingwar.org Russia force generation recruitment losses manpower when:7d", "en", "US"),
+        ("bbc", "site:bbc.com Russian military recruitment losses contract soldiers when:14d", "en", "US"),
+        ("rbc", "site:rbc.ru Россия набор контрактников выплаты военные сборы запасники when:14d", "ru", "RU"),
+        ("kommersant", "site:kommersant.ru Россия комплектование армии контрактники выплаты военные сборы when:14d", "ru", "RU"),
+        ("independent", "site:re-russia.net контрактный набор российская армия потери when:30d", "ru", "RU"),
+    ]
+    digest.TRUST_MARKERS.update({"rbc": 87, "kommersant": 87, "independent": 85})
     old_collect, old_fallback = final.robust_collect, final.safe_fallback_draft
     old_verify, old_validate, old_prompt = digest.verify_draft, digest.validate_draft, digest.draft_prompt
     def collect():
@@ -634,7 +688,15 @@ def install(digest, final, sources, runner):
             "Документы одного законопроекта — один сюжет. Объясни предмет, адресатов, исключения, санкции, стадию, срок вступления в силу (если подтверждён), цель по пояснительной записке и связь с мобилизацией. " \
             "Для каждого уровня риска добавь assessment_basis: ключ оси, source_ids, evidence_excerpt (точный фрагмент текущего сообщения) и reasoning с причинной связью и альтернативным объяснением. Исторический закон не доказывает оперативную готовность или кадровый дефицит. " \
             "При недостатке данных вместо уровня используй НЕДОСТАТОЧНО ДАННЫХ. Не выводи цель повестки по слову 'запасник'. " \
-            "Цитаты только из literal_quote; retrieved_at не является датой принятия акта.\n" + __import__('json').dumps([
+            "Цитаты только из literal_quote; retrieved_at не является датой принятия акта. " \
+            "Редакционный стандарт v2: сначала аналитический вывод для граждан в запасе, затем механизм, последствия, альтернативы и прогноз. " \
+            "Приоритет — набор контрактников и выбытие, динамика за неделю/месяц/год, выплаты, кадровая потребность, региональные действия РФ/ДФО/Сахалина. " \
+            "Не смешивай планы с фактом, валовые контракты с чистым пополнением, потери с безвозвратным выбытием. " \
+            "Сравнения и проценты только при одинаковом периоде и методологии; назови источник, дату и ограничение оценки. " \
+            "В assessment_basis.staffing.reasoning изложи фактические значения с периодами, направление изменения, последствия и альтернативное объяснение; в source_ids и evidence_excerpt укажи проверяемое основание. " \
+            "В items включай новые подтверждённые кадровые и региональные события, их значение и чего они не доказывают. " \
+            "Прогноз на 7/30/90/180 дней условный, не придумывай проценты и рейтинги; отсутствие данных не равно снижению риска. " \
+            "Не повторяй старый законопроект или единичные случаи как новые события.\n" + __import__('json').dumps([
                 {k: r.get(k) for k in ('id', 'legal_role', 'evidence_kind', 'retrieved_at', 'literal_quote', 'current_stage_verified', 'event_family')}
                 for r in evidence
             ], ensure_ascii=False)
