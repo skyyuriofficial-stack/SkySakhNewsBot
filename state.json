@@ -551,7 +551,9 @@
     "https://tass.ru/politika/28367079",
     "https://www.theguardian.com/technology/artificialintelligenceai",
     "https://astv.ru/news/criminal/2026-11-30-novye-kadry-s-mesta-tragicheskogo-dtp-v-tomarinskom-rajone-ot-toyota-highlander-ne-ostalos-zhivogo-mesta",
-    "https://sakhalinmedia.ru/news/2697757/"
+    "https://sakhalinmedia.ru/news/2697757/",
+    "https://sakhalinmedia.ru/news/2697865/",
+    "https://t.me/techmedia/24519"
   ],
   "published_title_hashes": [
     "21a88722913b65f109ff323df10d29555d715a68",
@@ -1106,368 +1108,12 @@
     "c7c915e951e0a96e350c0f70671cb50d57655ecc",
     "f141a6a2656a993b6c840d9a1b52e0248dfac7a9",
     "0097df1d8acad4c2daf85399127574d966fe3c16",
-    "265a474c503a2f4ba01ff3f1f72347f115b2255e"
+    "265a474c503a2f4ba01ff3f1f72347f115b2255e",
+    "5027bcef0dbcc05f0cff3d64591de9d186b9c382",
+    "7c30518fcb57f09b6b58fa7cc3034013fa4d1ced"
   ],
-  "last_run_sakhalin": "2026-11-30T18:04:15+11:00",
+  "last_run_sakhalin": "2026-11-30T21:35:58+11:00",
   "last_posts": [
-    {
-      "time_sakhalin": "2026-11-16T11:01:04+11:00",
-      "source": "ASTV",
-      "category": "📍 Сахалин",
-      "category_key": "sakh_chp",
-      "title": "Жительницу Тымовского задержали по делу об убийстве мужчины",
-      "url": "https://astv.ru/news/criminal/2026-11-16-zhitel-nicu-tymovskogo-zaderzhali-po-delu-ob-ubijstve-muzhchiny",
-      "image_url": "https://astv.ru/content/NewsImage/b0/0c/b00c0083-12f0-4a4c-b4da-d874767ca806_3.jpg",
-      "image_hash": "7e11f87a24bfa245624ca5dbb97373e6783197a1",
-      "topic_cluster": "sakh_chp:жительницу_тымовского_задержали_убийстве_мужчины",
-      "published_at": "2026-11-15T13:00:00+00:00",
-      "with_image": true,
-      "publish_method": "sendPhoto/upload_original_html",
-      "grounded_evidence": true,
-      "news_director": {
-        "version": "director-v2.4",
-        "approved": true,
-        "reason": "approved",
-        "original_category": "sakh_chp",
-        "corrected_category": "sakh_chp",
-        "group": "local",
-        "event_type": "violent_crime",
-        "subtype": "violent_crime",
-        "seriousness": 99,
-        "threshold": 70,
-        "selection_utility": -25.0,
-        "slot": 2,
-        "risks": [],
-        "title_original": "Жительницу Тымовского задержали по делу об убийстве мужчины",
-        "title_corrected": "Жительницу Тымовского задержали по делу об убийстве мужчины",
-        "title_corrections": [],
-        "title_changed": false,
-        "ai_review": null,
-        "final_title_checked": true,
-        "final_category_checked": true,
-        "final_autocorrection": null
-      },
-      "source_text_excerpt": "По версии следствия, сахалинец скончался от удара удара ножом в живот. По версии следствия, сахалинец скончался от удара удара ножом в живот \"В ходе застолья между сожителями возникла ссора, в ходе которой обвиняемая взяла нож и нанесла им удар в область живота мужчине. От полученного телесного повреждения он скончался в больнице\", - отметили в ведомстве. Следователи собирают доказательства. Женщину задержали, решается вопрос об избрании в отношении неё меры пресечения.",
-      "title_original": null,
-      "footer": "ЧП | САХАЛИН",
-      "published_row": {
-        "reject": false,
-        "title_ru": "Жительницу Тымовского задержали по делу об убийстве мужчины",
-        "body": [
-          "По версии следствия, сахалинец скончался от удара удара ножом в живот.",
-          "От полученного телесного повреждения он скончался в больнице\", - отметили в ведомстве."
-        ],
-        "footer": "ЧП | САХАЛИН",
-        "editorial_mode": "extractive_fallback",
-        "editorial_gate": {
-          "approved": true,
-          "title_matches_source": 100,
-          "category_matches_story": 100,
-          "facts_supported": true,
-          "meaning_changed": false,
-          "mode": "deterministic+extractive",
-          "issues": []
-        },
-        "news_director": {
-          "version": "director-v2.4",
-          "approved": true,
-          "reason": "approved",
-          "original_category": "sakh_chp",
-          "corrected_category": "sakh_chp",
-          "group": "local",
-          "event_type": "violent_crime",
-          "subtype": "violent_crime",
-          "seriousness": 99,
-          "threshold": 70,
-          "selection_utility": -25.0,
-          "slot": 2,
-          "risks": [],
-          "title_original": "Жительницу Тымовского задержали по делу об убийстве мужчины",
-          "title_corrected": "Жительницу Тымовского задержали по делу об убийстве мужчины",
-          "title_corrections": [],
-          "title_changed": false,
-          "ai_review": null,
-          "final_title_checked": true,
-          "final_category_checked": true,
-          "final_autocorrection": null
-        },
-        "publication_contract": {
-          "approved": true,
-          "expected_category": "sakh_chp",
-          "final_category": "sakh_chp",
-          "event_type": "violent_crime",
-          "title_score": 100,
-          "title_precision": 100,
-          "title_coverage": 100,
-          "source_is_russian": true,
-          "foreign_evidence_ok": false,
-          "issues": [],
-          "policy_version": "policy-v2.8",
-          "hardening_version": "editorial-hardening-v1.7",
-          "source_warnings": [],
-          "director_review": {
-            "version": "director-v2.4",
-            "approved": true,
-            "reason": "approved",
-            "original_category": "sakh_chp",
-            "corrected_category": "sakh_chp",
-            "group": "local",
-            "event_type": "violent_crime",
-            "subtype": "violent_crime",
-            "seriousness": 94,
-            "threshold": 70,
-            "selection_utility": null,
-            "slot": null,
-            "risks": [],
-            "title_original": "Жительницу Тымовского задержали по делу об убийстве мужчины",
-            "title_corrected": "Жительницу Тымовского задержали по делу об убийстве мужчины",
-            "title_corrections": [],
-            "title_changed": false,
-            "ai_review": null
-          }
-        }
-      },
-      "published_caption": "📍 Сахалин\n\n<b>Жительницу Тымовского задержали по делу об убийстве мужчины</b>\n\nПо версии следствия, сахалинец скончался от удара удара ножом в живот.\n\nОт полученного телесного повреждения он скончался в больнице\", - отметили в ведомстве.\n\nЧП | САХАЛИН · <a href=\"https://astv.ru/news/criminal/2026-11-16-zhitel-nicu-tymovskogo-zaderzhali-po-delu-ob-ubijstve-muzhchiny\">ASTV</a>",
-      "publication_contract": {
-        "approved": true,
-        "expected_category": "sakh_chp",
-        "final_category": "sakh_chp",
-        "event_type": "violent_crime",
-        "title_score": 100,
-        "title_precision": 100,
-        "title_coverage": 100,
-        "source_is_russian": true,
-        "foreign_evidence_ok": false,
-        "issues": [],
-        "policy_version": "policy-v2.8",
-        "hardening_version": "editorial-hardening-v1.7",
-        "source_warnings": [],
-        "director_review": {
-          "version": "director-v2.4",
-          "approved": true,
-          "reason": "approved",
-          "original_category": "sakh_chp",
-          "corrected_category": "sakh_chp",
-          "group": "local",
-          "event_type": "violent_crime",
-          "subtype": "violent_crime",
-          "seriousness": 94,
-          "threshold": 70,
-          "selection_utility": null,
-          "slot": null,
-          "risks": [],
-          "title_original": "Жительницу Тымовского задержали по делу об убийстве мужчины",
-          "title_corrected": "Жительницу Тымовского задержали по делу об убийстве мужчины",
-          "title_corrections": [],
-          "title_changed": false,
-          "ai_review": null
-        }
-      },
-      "publisher_version": "stable-v12.1",
-      "telegram_message_id": 605,
-      "telegram_chat_id": -1003918486965,
-      "media_required": true,
-      "media_type": "photo",
-      "media_origin": "source_article_or_feed",
-      "media_delivery_mode": "upload_original_html",
-      "media_delivery_recovered": false,
-      "media_delivery_attempts": 1,
-      "editorial_gate": {
-        "approved": true,
-        "title_matches_source": 100,
-        "category_matches_story": 100,
-        "facts_supported": true,
-        "meaning_changed": false,
-        "mode": "deterministic+extractive",
-        "issues": []
-      },
-      "post_audit": {
-        "version": "post-audit-v1.1",
-        "approved": true,
-        "checked_at": "2026-11-19T12:52:52+00:00"
-      }
-    },
-    {
-      "time_sakhalin": "2026-11-16T14:07:29+11:00",
-      "source": "SakhalinMedia.ru",
-      "category": "📍 Сахалин",
-      "category_key": "sakh_chp",
-      "title": "На Сахалине ребенок умер после операции под наркозом",
-      "url": "https://sakhalinmedia.ru/news/2682562/",
-      "image_url": "https://sakhalinmedia.ru/f/big/6507/6506343.jpg.webp?v=1794780792",
-      "image_hash": "afff7949b12afdae2b55db4ad9b1e5cf01a8d327",
-      "topic_cluster": "sakh_chp:сахалине_ребенок_после_операции_наркозом_sakhalinmedia",
-      "published_at": "2026-11-15T22:14:00+00:00",
-      "with_image": true,
-      "publish_method": "sendPhoto/upload_original_html",
-      "grounded_evidence": true,
-      "news_director": {
-        "version": "director-v2.4",
-        "approved": true,
-        "reason": "approved",
-        "original_category": "sakh_chp",
-        "corrected_category": "sakh_chp",
-        "group": "local",
-        "event_type": "fatal_incident",
-        "subtype": "fatal_incident",
-        "seriousness": 97,
-        "threshold": 70,
-        "selection_utility": -71.0,
-        "slot": "backup",
-        "risks": [],
-        "title_original": "На Сахалине ребенок умер после операции под наркозом",
-        "title_corrected": "На Сахалине ребенок умер после операции под наркозом",
-        "title_corrections": [],
-        "title_changed": false,
-        "ai_review": null,
-        "final_title_checked": true,
-        "final_category_checked": true,
-        "final_autocorrection": null
-      },
-      "source_text_excerpt": "В Южно-Сахалинске ребенок умер после хирургической операции. Городской следственный отдел СУ СК России по Сахалинской области расследует уголовное дело, возбужденное по признакам преступления по ч. 2 ст. 109 УК РФ (причинение смерти по неосторожности вследствие ненадлежащего исполнения лицом своих профессиональных обязанностей), сообщает пресс-служба ведомства. Возбуждено уголовное дело. По версии следствия, малолетний пациент был госпитализирован в одно из медучреждений для проведения хирургического вмешательства под общим наркозом. Сама операция, длившаяся около получаса, прошла в штатном режиме без видимых осложнений. Однако в момент выхода ребенка из медикаментозного сна у него внезапно произошла остановка сердца и дыхания. Несмотря на проведенные реанимационные мероприятия, спасти жизнь мальчика не удалось. Следователи устанавливают все обстоятельства произошедшего и причинно-следственную связи между действиями медиков и наступившими последствиями. Уже изъята и передана на изучение соответствующая медицинская документация, проводятся допросы лечащих врачей, анестезиологов и иных свидетелей. Ход расследования уголовного дела находятся на личном контроле руководителя СУ СК России по Сахалинской области.",
-      "title_original": null,
-      "footer": "ЧП | САХАЛИН",
-      "published_row": {
-        "reject": false,
-        "title_ru": "На Сахалине ребенок умер после операции под наркозом",
-        "body": [
-          "Городской следственный отдел СУ СК России по Сахалинской области расследует уголовное дело, возбужденное по признакам преступления по ч. 2 ст. 109 УК РФ (причинение смерти по неосторожности вследствие ненадлежащего исполнения лицом своих профессиональных обязанностей), сообщает пресс-служба ведомства.",
-          "По версии следствия, малолетний пациент был госпитализирован в одно из медучреждений для проведения хирургического вмешательства под общим наркозом."
-        ],
-        "footer": "ЧП | САХАЛИН",
-        "editorial_mode": "extractive_fallback",
-        "editorial_gate": {
-          "approved": true,
-          "title_matches_source": 100,
-          "category_matches_story": 100,
-          "facts_supported": true,
-          "meaning_changed": false,
-          "mode": "deterministic+extractive",
-          "issues": [],
-          "reclassified_from": "sakh",
-          "reclassified_to": "sakh_chp"
-        },
-        "news_director": {
-          "version": "director-v2.4",
-          "approved": true,
-          "reason": "approved",
-          "original_category": "sakh_chp",
-          "corrected_category": "sakh_chp",
-          "group": "local",
-          "event_type": "fatal_incident",
-          "subtype": "fatal_incident",
-          "seriousness": 97,
-          "threshold": 70,
-          "selection_utility": -71.0,
-          "slot": "backup",
-          "risks": [],
-          "title_original": "На Сахалине ребенок умер после операции под наркозом",
-          "title_corrected": "На Сахалине ребенок умер после операции под наркозом",
-          "title_corrections": [],
-          "title_changed": false,
-          "ai_review": null,
-          "final_title_checked": true,
-          "final_category_checked": true,
-          "final_autocorrection": null
-        },
-        "publication_contract": {
-          "approved": true,
-          "expected_category": "sakh_chp",
-          "final_category": "sakh_chp",
-          "event_type": "fatal_incident",
-          "title_score": 100,
-          "title_precision": 100,
-          "title_coverage": 100,
-          "source_is_russian": true,
-          "foreign_evidence_ok": false,
-          "issues": [],
-          "policy_version": "policy-v2.8",
-          "hardening_version": "editorial-hardening-v1.7",
-          "source_warnings": [],
-          "director_review": {
-            "version": "director-v2.4",
-            "approved": true,
-            "reason": "approved",
-            "original_category": "sakh_chp",
-            "corrected_category": "sakh_chp",
-            "group": "local",
-            "event_type": "fatal_incident",
-            "subtype": "fatal_incident",
-            "seriousness": 97,
-            "threshold": 70,
-            "selection_utility": null,
-            "slot": null,
-            "risks": [],
-            "title_original": "На Сахалине ребенок умер после операции под наркозом",
-            "title_corrected": "На Сахалине ребенок умер после операции под наркозом",
-            "title_corrections": [],
-            "title_changed": false,
-            "ai_review": null
-          }
-        }
-      },
-      "published_caption": "📍 Сахалин\n\n<b>На Сахалине ребенок умер после операции под наркозом</b>\n\nГородской следственный отдел СУ СК России по Сахалинской области расследует уголовное дело, возбужденное по признакам преступления по ч. 2 ст. 109 УК РФ (причинение смерти по неосторожности вследствие ненадлежащего исполнения лицом своих профессиональных обязанностей), сообщает пресс-служба ведомства.\n\nПо версии следствия, малолетний пациент был госпитализирован в одно из медучреждений для проведения хирургического вмешательства под общим наркозом.\n\nЧП | САХАЛИН · <a href=\"https://sakhalinmedia.ru/news/2682562/\">SakhalinMedia.ru</a>",
-      "publication_contract": {
-        "approved": true,
-        "expected_category": "sakh_chp",
-        "final_category": "sakh_chp",
-        "event_type": "fatal_incident",
-        "title_score": 100,
-        "title_precision": 100,
-        "title_coverage": 100,
-        "source_is_russian": true,
-        "foreign_evidence_ok": false,
-        "issues": [],
-        "policy_version": "policy-v2.8",
-        "hardening_version": "editorial-hardening-v1.7",
-        "source_warnings": [],
-        "director_review": {
-          "version": "director-v2.4",
-          "approved": true,
-          "reason": "approved",
-          "original_category": "sakh_chp",
-          "corrected_category": "sakh_chp",
-          "group": "local",
-          "event_type": "fatal_incident",
-          "subtype": "fatal_incident",
-          "seriousness": 97,
-          "threshold": 70,
-          "selection_utility": null,
-          "slot": null,
-          "risks": [],
-          "title_original": "На Сахалине ребенок умер после операции под наркозом",
-          "title_corrected": "На Сахалине ребенок умер после операции под наркозом",
-          "title_corrections": [],
-          "title_changed": false,
-          "ai_review": null
-        }
-      },
-      "publisher_version": "stable-v12.1",
-      "telegram_message_id": 607,
-      "telegram_chat_id": -1003918486965,
-      "media_required": true,
-      "media_type": "photo",
-      "media_origin": "source_article_or_feed",
-      "media_delivery_mode": "upload_original_html",
-      "media_delivery_recovered": false,
-      "media_delivery_attempts": 1,
-      "editorial_gate": {
-        "approved": true,
-        "title_matches_source": 100,
-        "category_matches_story": 100,
-        "facts_supported": true,
-        "meaning_changed": false,
-        "mode": "deterministic+extractive",
-        "issues": [],
-        "reclassified_from": "sakh",
-        "reclassified_to": "sakh_chp"
-      },
-      "post_audit": {
-        "version": "post-audit-v1.1",
-        "approved": true,
-        "checked_at": "2026-11-19T21:25:12+00:00"
-      }
-    },
     {
       "time_sakhalin": "2026-11-16T16:26:58+11:00",
       "source": "ASTV",
@@ -12281,7 +11927,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-11-30T07:01:05+00:00"
+        "checked_at": "2026-11-30T10:30:49+00:00"
       }
     },
     {
@@ -12463,7 +12109,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-11-30T07:01:05+00:00"
+        "checked_at": "2026-11-30T10:30:49+00:00"
       }
     },
     {
@@ -12641,7 +12287,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-11-30T07:01:05+00:00"
+        "checked_at": "2026-11-30T10:30:49+00:00"
       }
     },
     {
@@ -12823,7 +12469,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-11-30T07:01:05+00:00"
+        "checked_at": "2026-11-30T10:30:50+00:00"
       }
     },
     {
@@ -13005,7 +12651,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-11-30T07:01:05+00:00"
+        "checked_at": "2026-11-30T10:30:50+00:00"
       }
     },
     {
@@ -13183,7 +12829,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-11-30T07:01:05+00:00"
+        "checked_at": "2026-11-30T10:30:50+00:00"
       }
     },
     {
@@ -13365,7 +13011,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-11-30T07:01:05+00:00"
+        "checked_at": "2026-11-30T10:30:50+00:00"
       }
     },
     {
@@ -13552,7 +13198,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-11-30T07:01:06+00:00"
+        "checked_at": "2026-11-30T10:30:50+00:00"
       }
     },
     {
@@ -13734,7 +13380,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-11-30T07:01:06+00:00"
+        "checked_at": "2026-11-30T10:30:50+00:00"
       }
     },
     {
@@ -13916,7 +13562,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-11-30T07:01:06+00:00"
+        "checked_at": "2026-11-30T10:30:50+00:00"
       }
     },
     {
@@ -14098,7 +13744,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-11-30T07:01:06+00:00"
+        "checked_at": "2026-11-30T10:30:51+00:00"
       }
     },
     {
@@ -14280,7 +13926,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-11-30T07:01:06+00:00"
+        "checked_at": "2026-11-30T10:30:51+00:00"
       }
     },
     {
@@ -14458,7 +14104,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-11-30T07:01:06+00:00"
+        "checked_at": "2026-11-30T10:30:51+00:00"
       }
     },
     {
@@ -14640,7 +14286,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-11-30T07:01:06+00:00"
+        "checked_at": "2026-11-30T10:30:51+00:00"
       }
     },
     {
@@ -14823,7 +14469,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-11-30T07:01:06+00:00"
+        "checked_at": "2026-11-30T10:30:51+00:00"
       }
     },
     {
@@ -15001,7 +14647,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-11-30T07:01:06+00:00"
+        "checked_at": "2026-11-30T10:30:51+00:00"
       }
     },
     {
@@ -15188,7 +14834,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-11-30T07:01:07+00:00"
+        "checked_at": "2026-11-30T10:30:51+00:00"
       }
     },
     {
@@ -15375,7 +15021,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-11-30T07:01:07+00:00"
+        "checked_at": "2026-11-30T10:30:52+00:00"
       }
     },
     {
@@ -15553,7 +15199,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-11-30T07:01:07+00:00"
+        "checked_at": "2026-11-30T10:30:52+00:00"
       }
     },
     {
@@ -15731,6 +15377,361 @@
         "issues": [],
         "reclassified_from": "sakh",
         "reclassified_to": "ru_eco"
+      },
+      "post_audit": {
+        "version": "post-audit-v1.1",
+        "approved": true,
+        "checked_at": "2026-11-30T10:30:52+00:00"
+      }
+    },
+    {
+      "time_sakhalin": "2026-11-30T21:35:35+11:00",
+      "source": "SakhalinMedia.ru",
+      "category": "🇷🇺 Россия / экономика",
+      "category_key": "ru_eco",
+      "title": "ВТБ: в декабре сбережения россиян вырастут вдвое быстрее, чем за 11 месяцев",
+      "url": "https://sakhalinmedia.ru/news/2697865/",
+      "image_url": "https://sakhalinmedia.ru/f/big/6533/6532822.jpg.webp?v=1796024117",
+      "image_hash": "6ecff5fdf42a2907cb75852a62463d17b0e76e32",
+      "topic_cluster": "ru_eco:декабре_сбережения_россиян_вырастут_вдвое_быстрее",
+      "published_at": "2026-11-30T07:30:00+00:00",
+      "with_image": true,
+      "publish_method": "sendPhoto/upload_original_html",
+      "grounded_evidence": true,
+      "news_director": {
+        "version": "director-v2.4",
+        "approved": true,
+        "reason": "approved",
+        "original_category": "ru_eco",
+        "corrected_category": "ru_eco",
+        "group": "ru_eco",
+        "event_type": "macro_economy",
+        "subtype": "macro_economy",
+        "seriousness": 91,
+        "threshold": 80,
+        "selection_utility": 84.0,
+        "slot": 1,
+        "risks": [],
+        "title_original": "ВТБ: в декабре сбережения россиян вырастут вдвое быстрее, чем за 11 месяцев",
+        "title_corrected": "ВТБ: в декабре сбережения россиян вырастут вдвое быстрее, чем за 11 месяцев",
+        "title_corrections": [],
+        "title_changed": false,
+        "ai_review": null,
+        "final_title_checked": true,
+        "final_category_checked": true,
+        "final_autocorrection": null
+      },
+      "source_title": "ВТБ: в декабре сбережения россиян вырастут вдвое быстрее, чем за 11 месяцев",
+      "source_text_excerpt": "По оценкам ВТБ, в декабре рынок сбережений физических лиц вырастет более чем на 3,4 трлн рублей, тогда как за январь–ноябрь — на 1,6 трлн рублей. Таким образом, за последний месяц года рынок вырастет вдвое быстрее, чем за все предыдущие 11 месяцев. Об этом заявил Георгий Горшков, заместитель президента — председателя правления ВТБ, в преддверии 17-го Инвестиционного форума ВТБ РОССИЯ ЗОВЕТ! (18+), сообщает пресс-служба ВТБ. По итогам 2026 года рынок сбережений физических лиц, по оценке банка, вырастет на 7,6%, его объём приблизится к 71 трлн рублей. Основной прирост придётся на декабрь: ожидается, что только за этот месяц объём средств населения в банках увеличится на 5% по сравнению с ноябрём, тогда как за предыдущие 11 месяцев — на 2,5%. \"Декабрь венчает сезон сбережений, но в этом году он фактически возьмет на себя весь годовой прирост. Основные факторы — это замедление роста рынка в середине года, частичный переход в наличные весной, а также ожидаемые выплаты, которые россияне получают в конце года. Свою роль сыграет и рост ставок, который уже случился в ноябре — банки улучшили условия по наиболее востребованным срокам размещения средств, и сейчас они достигают 14% и более, что выше, чем в среднем за год. Плюс свободные средства клиенты активно направляют на накопительные счета, которые позволяют копить и тратить одновременно, что особенно актуально в преддверии Нового года\", — отметил Георгий Горшков.",
+      "title_original": null,
+      "footer": "РОССИЯ | ЭКОНОМИКА",
+      "published_row": {
+        "reject": false,
+        "title_ru": "ВТБ: в декабре сбережения россиян вырастут вдвое быстрее, чем за 11 месяцев",
+        "body": [
+          "По оценкам ВТБ, в декабре рынок сбережений физических лиц вырастет более чем на 3,4 трлн рублей, тогда как за январь–ноябрь — на 1,6 трлн рублей.",
+          "Таким образом, за последний месяц года рынок вырастет вдвое быстрее, чем за все предыдущие 11 месяцев."
+        ],
+        "footer": "РОССИЯ | ЭКОНОМИКА",
+        "editorial_mode": "extractive_fallback",
+        "editorial_gate": {
+          "approved": true,
+          "title_matches_source": 100,
+          "category_matches_story": 100,
+          "facts_supported": true,
+          "meaning_changed": false,
+          "mode": "deterministic+extractive",
+          "issues": [],
+          "reclassified_from": "sakh",
+          "reclassified_to": "ru_eco"
+        },
+        "news_director": {
+          "version": "director-v2.4",
+          "approved": true,
+          "reason": "approved",
+          "original_category": "ru_eco",
+          "corrected_category": "ru_eco",
+          "group": "ru_eco",
+          "event_type": "macro_economy",
+          "subtype": "macro_economy",
+          "seriousness": 91,
+          "threshold": 80,
+          "selection_utility": 84.0,
+          "slot": 1,
+          "risks": [],
+          "title_original": "ВТБ: в декабре сбережения россиян вырастут вдвое быстрее, чем за 11 месяцев",
+          "title_corrected": "ВТБ: в декабре сбережения россиян вырастут вдвое быстрее, чем за 11 месяцев",
+          "title_corrections": [],
+          "title_changed": false,
+          "ai_review": null,
+          "final_title_checked": true,
+          "final_category_checked": true,
+          "final_autocorrection": null
+        },
+        "publication_contract": {
+          "approved": true,
+          "expected_category": "ru_eco",
+          "final_category": "ru_eco",
+          "event_type": "macro_economy",
+          "title_score": 100,
+          "title_precision": 100,
+          "title_coverage": 100,
+          "source_is_russian": true,
+          "foreign_evidence_ok": false,
+          "issues": [],
+          "policy_version": "policy-v2.8",
+          "hardening_version": "editorial-hardening-v1.7",
+          "source_warnings": [],
+          "director_review": {
+            "version": "director-v2.4",
+            "approved": true,
+            "reason": "approved",
+            "original_category": "ru_eco",
+            "corrected_category": "ru_eco",
+            "group": "ru_eco",
+            "event_type": "macro_economy",
+            "subtype": "macro_economy",
+            "seriousness": 85,
+            "threshold": 80,
+            "selection_utility": null,
+            "slot": null,
+            "risks": [],
+            "title_original": "ВТБ: в декабре сбережения россиян вырастут вдвое быстрее, чем за 11 месяцев",
+            "title_corrected": "ВТБ: в декабре сбережения россиян вырастут вдвое быстрее, чем за 11 месяцев",
+            "title_corrections": [],
+            "title_changed": false,
+            "ai_review": null
+          }
+        }
+      },
+      "published_caption": "🇷🇺 Россия / экономика\n\n<b>ВТБ: в декабре сбережения россиян вырастут вдвое быстрее, чем за 11 месяцев</b>\n\nПо оценкам ВТБ, в декабре рынок сбережений физических лиц вырастет более чем на 3,4 трлн рублей, тогда как за январь–ноябрь — на 1,6 трлн рублей.\n\nТаким образом, за последний месяц года рынок вырастет вдвое быстрее, чем за все предыдущие 11 месяцев.\n\nРОССИЯ | ЭКОНОМИКА · <a href=\"https://sakhalinmedia.ru/news/2697865/\">SakhalinMedia.ru</a>",
+      "publication_contract": {
+        "approved": true,
+        "expected_category": "ru_eco",
+        "final_category": "ru_eco",
+        "event_type": "macro_economy",
+        "title_score": 100,
+        "title_precision": 100,
+        "title_coverage": 100,
+        "source_is_russian": true,
+        "foreign_evidence_ok": false,
+        "issues": [],
+        "policy_version": "policy-v2.8",
+        "hardening_version": "editorial-hardening-v1.7",
+        "source_warnings": [],
+        "director_review": {
+          "version": "director-v2.4",
+          "approved": true,
+          "reason": "approved",
+          "original_category": "ru_eco",
+          "corrected_category": "ru_eco",
+          "group": "ru_eco",
+          "event_type": "macro_economy",
+          "subtype": "macro_economy",
+          "seriousness": 85,
+          "threshold": 80,
+          "selection_utility": null,
+          "slot": null,
+          "risks": [],
+          "title_original": "ВТБ: в декабре сбережения россиян вырастут вдвое быстрее, чем за 11 месяцев",
+          "title_corrected": "ВТБ: в декабре сбережения россиян вырастут вдвое быстрее, чем за 11 месяцев",
+          "title_corrections": [],
+          "title_changed": false,
+          "ai_review": null
+        }
+      },
+      "publisher_version": "stable-v12.1",
+      "telegram_message_id": 715,
+      "telegram_chat_id": -1003918486965,
+      "media_required": true,
+      "media_type": "photo",
+      "media_origin": "source_article_or_feed",
+      "media_delivery_mode": "upload_original_html",
+      "media_delivery_recovered": false,
+      "media_delivery_attempts": 1,
+      "editorial_gate": {
+        "approved": true,
+        "title_matches_source": 100,
+        "category_matches_story": 100,
+        "facts_supported": true,
+        "meaning_changed": false,
+        "mode": "deterministic+extractive",
+        "issues": [],
+        "reclassified_from": "sakh",
+        "reclassified_to": "ru_eco"
+      }
+    },
+    {
+      "time_sakhalin": "2026-11-30T21:35:50+11:00",
+      "source": "TechMedia (@techmedia)",
+      "category": "💻 IT / технологии",
+      "category_key": "it",
+      "title": "Нейросети могли взломать один из главных стандартов шифрования интернета RSA-2048 . Слухи косвенно подкрепил Илон Маск",
+      "url": "https://t.me/techmedia/24519",
+      "image_url": "https://cdn4.telesco.pe/file/h9CYBRhoOYLrxBnaXIEIRam3Jp6CxR1oW-PPUuqPmrhIBsI_4OcLGW2Y9zktBGkQ_-qf315NsHTRubQddW_NeAgmWeYMtxYyFl_irBJrBUyqZGXE7jn9qsekyD10NjWUO10S7-v0L8tw5QC3Igs6SAWiPxCCmTTOqbJ6dIaVFqaPLvMUBlbHurxwvar7xC-iVJ-YD20bCvDBDqAMG2eUj0oTXAYJehL2VOFTd8uzjFQnE_xS5PhIWbw1zu9bWl4xrA9gqhNs8mxrujxmY2cvC8Ncd8JOOefYvL9kDAfx_eVmddCh1IycqowLy_LwGu4w8qTZOduEE7fjI933otWn2Q.jpg",
+      "image_hash": "0a71d212020b218948972043106e1c764bf62012",
+      "topic_cluster": "it:нейросети_могли_взломать_главных_стандартов_шифрования",
+      "published_at": "2026-11-30T07:24:03+00:00",
+      "with_image": true,
+      "publish_method": "sendPhoto/upload_original_html",
+      "grounded_evidence": true,
+      "news_director": {
+        "version": "director-v2.4",
+        "approved": true,
+        "reason": "approved",
+        "original_category": "it",
+        "corrected_category": "it",
+        "group": "it",
+        "event_type": "major_it",
+        "subtype": "major_it",
+        "seriousness": 86,
+        "threshold": 78,
+        "selection_utility": -34.0,
+        "slot": "backup",
+        "risks": [],
+        "title_original": "Нейросети могли взломать один из главных стандартов шифрования интернета RSA-2048 . Слухи косвенно подкрепил Илон Маск.",
+        "title_corrected": "Нейросети могли взломать один из главных стандартов шифрования интернета RSA-2048 . Слухи косвенно подкрепил Илон Маск",
+        "title_corrections": [],
+        "title_changed": true,
+        "ai_review": null,
+        "final_title_checked": true,
+        "final_category_checked": true,
+        "final_autocorrection": null
+      },
+      "source_title": "Нейросети могли взломать один из главных стандартов шифрования интернета RSA-2048 . Слухи косвенно подкрепил Илон Маск",
+      "source_text_excerpt": "Нейросети могли взломать один из главных стандартов шифрования интернета RSA-2048 . Слухи косвенно подкрепил Илон Маск. Миллиардер заявил, что ему об этом рассказали уже несколько человек. Если информация верна, то под угрозой могут оказаться банковские счета и хранилища паролей по всему миру. В таком случае человечеству срочно придется менять все системы шифрования и спасать мир от того самого « цифрового апокалипсиса ». Страшно, вырубай.",
+      "title_original": "Нейросети могли взломать один из главных стандартов шифрования интернета RSA-2048 . Слухи косвенно подкрепил Илон Маск.",
+      "footer": "IT | ТЕХНОЛОГИИ",
+      "published_row": {
+        "reject": false,
+        "title_ru": "Нейросети могли взломать один из главных стандартов шифрования интернета RSA-2048 . Слухи косвенно подкрепил Илон Маск",
+        "body": [
+          "Миллиардер заявил, что ему об этом рассказали уже несколько человек.",
+          "Если информация верна, то под угрозой могут оказаться банковские счета и хранилища паролей по всему миру."
+        ],
+        "footer": "IT | ТЕХНОЛОГИИ",
+        "editorial_mode": "extractive_fallback",
+        "editorial_gate": {
+          "approved": true,
+          "title_matches_source": 100,
+          "category_matches_story": 100,
+          "facts_supported": true,
+          "meaning_changed": false,
+          "mode": "deterministic+extractive",
+          "issues": []
+        },
+        "news_director": {
+          "version": "director-v2.4",
+          "approved": true,
+          "reason": "approved",
+          "original_category": "it",
+          "corrected_category": "it",
+          "group": "it",
+          "event_type": "major_it",
+          "subtype": "major_it",
+          "seriousness": 86,
+          "threshold": 78,
+          "selection_utility": -34.0,
+          "slot": "backup",
+          "risks": [],
+          "title_original": "Нейросети могли взломать один из главных стандартов шифрования интернета RSA-2048 . Слухи косвенно подкрепил Илон Маск.",
+          "title_corrected": "Нейросети могли взломать один из главных стандартов шифрования интернета RSA-2048 . Слухи косвенно подкрепил Илон Маск",
+          "title_corrections": [],
+          "title_changed": true,
+          "ai_review": null,
+          "final_title_checked": true,
+          "final_category_checked": true,
+          "final_autocorrection": null
+        },
+        "publication_contract": {
+          "approved": true,
+          "expected_category": "it",
+          "final_category": "it",
+          "event_type": "major_it",
+          "title_score": 100,
+          "title_precision": 100,
+          "title_coverage": 100,
+          "source_is_russian": true,
+          "foreign_evidence_ok": false,
+          "issues": [],
+          "policy_version": "policy-v2.8",
+          "hardening_version": "editorial-hardening-v1.7",
+          "source_warnings": [],
+          "director_review": {
+            "version": "director-v2.4",
+            "approved": true,
+            "reason": "approved",
+            "original_category": "it",
+            "corrected_category": "it",
+            "group": "it",
+            "event_type": "major_it",
+            "subtype": "major_it",
+            "seriousness": 86,
+            "threshold": 78,
+            "selection_utility": null,
+            "slot": null,
+            "risks": [],
+            "title_original": "Нейросети могли взломать один из главных стандартов шифрования интернета RSA-2048 . Слухи косвенно подкрепил Илон Маск",
+            "title_corrected": "Нейросети могли взломать один из главных стандартов шифрования интернета RSA-2048 . Слухи косвенно подкрепил Илон Маск",
+            "title_corrections": [],
+            "title_changed": false,
+            "ai_review": null
+          }
+        }
+      },
+      "published_caption": "💻 IT / технологии\n\n<b>Нейросети могли взломать один из главных стандартов шифрования интернета RSA-2048 . Слухи косвенно подкрепил Илон Маск</b>\n\nМиллиардер заявил, что ему об этом рассказали уже несколько человек.\n\nЕсли информация верна, то под угрозой могут оказаться банковские счета и хранилища паролей по всему миру.\n\nIT | ТЕХНОЛОГИИ · <a href=\"https://t.me/techmedia/24519\">TechMedia (@techmedia)</a>",
+      "publication_contract": {
+        "approved": true,
+        "expected_category": "it",
+        "final_category": "it",
+        "event_type": "major_it",
+        "title_score": 100,
+        "title_precision": 100,
+        "title_coverage": 100,
+        "source_is_russian": true,
+        "foreign_evidence_ok": false,
+        "issues": [],
+        "policy_version": "policy-v2.8",
+        "hardening_version": "editorial-hardening-v1.7",
+        "source_warnings": [],
+        "director_review": {
+          "version": "director-v2.4",
+          "approved": true,
+          "reason": "approved",
+          "original_category": "it",
+          "corrected_category": "it",
+          "group": "it",
+          "event_type": "major_it",
+          "subtype": "major_it",
+          "seriousness": 86,
+          "threshold": 78,
+          "selection_utility": null,
+          "slot": null,
+          "risks": [],
+          "title_original": "Нейросети могли взломать один из главных стандартов шифрования интернета RSA-2048 . Слухи косвенно подкрепил Илон Маск",
+          "title_corrected": "Нейросети могли взломать один из главных стандартов шифрования интернета RSA-2048 . Слухи косвенно подкрепил Илон Маск",
+          "title_corrections": [],
+          "title_changed": false,
+          "ai_review": null
+        }
+      },
+      "publisher_version": "stable-v12.1",
+      "telegram_message_id": 716,
+      "telegram_chat_id": -1003918486965,
+      "media_required": true,
+      "media_type": "photo",
+      "media_origin": "source_article_or_feed",
+      "media_delivery_mode": "upload_original_html",
+      "media_delivery_recovered": false,
+      "media_delivery_attempts": 1,
+      "editorial_gate": {
+        "approved": true,
+        "title_matches_source": 100,
+        "category_matches_story": 100,
+        "facts_supported": true,
+        "meaning_changed": false,
+        "mode": "deterministic+extractive",
+        "issues": []
       }
     }
   ],
@@ -15959,11 +15960,11 @@
   },
   "last_run": {
     "version": "stable-v12.1",
-    "started_sakhalin": "2026-11-30T18:01:01+11:00",
+    "started_sakhalin": "2026-11-30T21:30:45+11:00",
     "status": "ok",
-    "candidates": 4,
-    "published": 1,
-    "local_candidates": 0,
+    "candidates": 9,
+    "published": 2,
+    "local_candidates": 1,
     "local_stream": {
       "status": "healthy",
       "ok_sources": 4,
@@ -15972,7 +15973,7 @@
           "source": "Sakhalin Google",
           "status": "ok",
           "entries": 20,
-          "recent": 16
+          "recent": 15
         },
         {
           "source": "SakhalinMedia",
@@ -15994,60 +15995,60 @@
         }
       ]
     },
-    "finished_sakhalin": "2026-11-30T18:04:15+11:00",
+    "finished_sakhalin": "2026-11-30T21:35:58+11:00",
     "stats": {
-      "rss_seen": 149,
-      "old_skip": 57,
-      "google_skip": 14,
-      "duplicate_skip": 1,
-      "low_info_skip": 17,
-      "category_skip": 32,
+      "rss_seen": 151,
+      "old_skip": 61,
+      "google_skip": 13,
+      "duplicate_skip": 2,
+      "low_info_skip": 13,
+      "category_skip": 37,
       "no_image_skip": 0,
       "bad_image_skip": 11,
-      "logo_image_skip": 28,
-      "text_card_image_skip": 0,
-      "candidates": 26,
+      "logo_image_skip": 33,
+      "text_card_image_skip": 2,
+      "candidates": 22,
       "rewrite_retry": 0,
       "editorial_skip": 1,
       "telegram_fail": 0,
-      "published": 1,
+      "published": 2,
       "telegram_source_attempt": 4,
       "telegram_source_fail": 0,
-      "telegram_source_seen": 66,
-      "telegram_source_candidates": 15,
+      "telegram_source_seen": 65,
+      "telegram_source_candidates": 23,
       "ai_calls": 1,
       "ai_budget_exhausted": 0,
       "ai_api_fail": 0,
       "evidence_reject": 0,
       "validation_reject": 0,
-      "extractive_fallback": 1,
-      "extractive_first": 1,
+      "extractive_fallback": 3,
+      "extractive_first": 3,
       "editorial_prechecked": 51,
-      "editorial_gate_checked": 2,
-      "editorial_gate_pass": 1,
-      "editorial_gate_reject": 1,
+      "editorial_gate_checked": 4,
+      "editorial_gate_pass": 3,
+      "editorial_gate_reject": 2,
       "editorial_gate_fallback": 0,
       "editorial_gate_ai_calls": 0,
       "editorial_gate_ai_fail": 0,
-      "editorial_title_reject": 1,
-      "editorial_category_reject": 0,
+      "editorial_title_reject": 2,
+      "editorial_category_reject": 1,
       "editorial_meaning_reject": 0,
-      "editorial_reclassified": 14,
+      "editorial_reclassified": 12,
       "editorial_offtopic_reject": 21,
-      "openrouter_empty_content": 2,
-      "openrouter_model_fallback": 2,
-      "openrouter_attempts": 4,
-      "openrouter_retries": 2,
+      "openrouter_empty_content": 1,
+      "openrouter_model_fallback": 1,
+      "openrouter_attempts": 3,
+      "openrouter_retries": 1,
       "openrouter_invalid_json": 0,
       "openrouter_success": 2,
       "openrouter_circuit_open": 0,
       "editorial_grounded_translation_fallback": 0,
-      "media_required_skip": 4,
+      "media_required_skip": 7,
       "media_generic_skip": 0,
-      "media_ready_candidates": 26,
+      "media_ready_candidates": 22,
       "photo_retry": 0,
-      "photo_publish": 1,
-      "photo_upload_original": 1,
+      "photo_publish": 2,
+      "photo_upload_original": 2,
       "photo_upload_reencoded": 0,
       "photo_upload_plain_caption": 0,
       "photo_remote_url": 0,
@@ -16058,215 +16059,31 @@
       "media_queue_recovered": 0,
       "media_queue_expired": 0,
       "text_publish_blocked": 0,
-      "director_seen": 26,
-      "director_approved": 4,
-      "director_rejected": 22,
+      "director_seen": 22,
+      "director_approved": 9,
+      "director_rejected": 13,
       "director_reclassified": 0,
-      "director_title_corrected": 0,
+      "director_title_corrected": 3,
       "director_ai_calls": 1,
       "director_ai_fail": 0,
-      "director_final_checked": 1,
+      "director_final_checked": 3,
       "director_final_autocorrected": 0,
-      "director_final_reject": 0,
+      "director_final_reject": 1,
       "director_pending_retired": 0,
-      "publication_contract_blocked": 0,
+      "publication_contract_blocked": 1,
       "post_audit_checked": 20,
       "post_audit_anomalies": 0,
       "post_audit_corrected": 0,
       "post_audit_deleted": 0,
       "tass_world_scanned": 84,
       "tass_world_screened": 2,
-      "tass_world_candidates": 1
+      "tass_world_candidates": 0
     },
     "news_director": {
       "version": "director-v2.4",
       "policy_version": "policy-v2.8",
       "mix_policy": "rolling_20_target_optimizer",
       "rolling_balance_before": {
-        "window": 20,
-        "targets": {
-          "local": 6,
-          "ru_pol": 4,
-          "ru_eco": 4,
-          "ru_safety": 3,
-          "world": 2,
-          "it": 1
-        },
-        "target_percent": {
-          "local": 30.0,
-          "ru_pol": 20.0,
-          "ru_eco": 20.0,
-          "ru_safety": 15.0,
-          "world": 10.0,
-          "it": 5.0
-        },
-        "counts": {
-          "local": 7,
-          "ru_pol": 2,
-          "ru_eco": 3,
-          "ru_safety": 0,
-          "world": 3,
-          "it": 5
-        },
-        "scaled_targets": {
-          "local": 6.0,
-          "ru_pol": 4.0,
-          "ru_eco": 4.0,
-          "ru_safety": 3.0,
-          "world": 2.0,
-          "it": 1.0
-        },
-        "deficits": {
-          "local": -1.0,
-          "ru_pol": 2.0,
-          "ru_eco": 1.0,
-          "ru_safety": 3.0,
-          "world": -1.0,
-          "it": -4.0
-        },
-        "distribution_error": 12.0,
-        "subtype_counts": {
-          "major_it": 5,
-          "geopolitical_event": 3,
-          "major_emergency": 2,
-          "political_decision": 2,
-          "macro_economy": 6,
-          "earthquake": 1,
-          "fatal_incident": 1
-        },
-        "sequence": [
-          "it",
-          "it",
-          "world",
-          "local",
-          "ru_pol",
-          "world",
-          "local",
-          "local",
-          "it",
-          "ru_pol",
-          "local",
-          "ru_eco",
-          "ru_eco",
-          "local",
-          "ru_eco",
-          "local",
-          "it",
-          "world",
-          "it",
-          "local"
-        ],
-        "category_sequence": [
-          "it",
-          "it",
-          "geo",
-          "sakh_chp",
-          "ru_pol",
-          "geo",
-          "sakh",
-          "sakh",
-          "it",
-          "ru_pol",
-          "sakh_chp",
-          "ru_eco",
-          "ru_eco",
-          "sakh",
-          "ru_eco",
-          "sakh_quake",
-          "it",
-          "geo",
-          "it",
-          "sakh_chp"
-        ],
-        "source_sequence": [
-          "exploit exploitex",
-          "guardian technology",
-          "exploit exploitex",
-          "sakhalinmedia.ru",
-          "sakhalinmedia.ru",
-          "tass",
-          "astv",
-          "sakhalinmedia.ru",
-          "bbc technology",
-          "sakh.online",
-          "astv",
-          "sakhalinmedia.ru",
-          "sakhalinmedia.ru",
-          "sakh.online",
-          "sakhalinmedia.ru",
-          "sakh.online",
-          "techmedia techmedia",
-          "tass",
-          "guardian technology",
-          "astv"
-        ],
-        "retrospective_anomalies": [],
-        "valid_posts_counted": 20
-      },
-      "candidate_count": 26,
-      "approved_count": 4,
-      "rejected_count": 22,
-      "rejected_by_reason": {
-        "importance_below_threshold": 15,
-        "local_mix_over_target": 3,
-        "independent_editor_veto": 1,
-        "minor_or_routine_crime": 1,
-        "ordinary_weather_not_release_worthy": 2
-      },
-      "ai_review_requested": 1,
-      "ai_review_received": 1,
-      "selected_groups": [
-        "ru_eco",
-        "it"
-      ],
-      "projected_distribution_error": 10.0,
-      "projected_counts": {
-        "world": 3,
-        "local": 7,
-        "ru_pol": 2,
-        "it": 4,
-        "ru_eco": 4
-      },
-      "projected_length": 20,
-      "selected_preview": [
-        {
-          "slot": 1,
-          "title": "ВТБ: россияне могут вложить в программу долгосрочных сбережений 1,3 трлн рублей",
-          "category_key": "ru_eco",
-          "group": "ru_eco",
-          "event_type": "macro_economy",
-          "seriousness": 86,
-          "utility": 120.0
-        },
-        {
-          "slot": 2,
-          "title": "Three questions facing Nvidia's Jensen Huang as he appears before Congress",
-          "category_key": "it",
-          "group": "it",
-          "event_type": "major_it",
-          "seriousness": 87,
-          "utility": -73.0
-        },
-        {
-          "slot": "backup",
-          "title": "ВТБ увеличил чистую прибыль почти на 11% за десять месяцев",
-          "category_key": "ru_eco",
-          "group": "ru_eco",
-          "event_type": "macro_economy",
-          "seriousness": 86,
-          "utility": 84.0
-        },
-        {
-          "slot": "backup",
-          "title": "ВТБ увеличил чистую прибыль почти на 11% за десять месяцев",
-          "category_key": "ru_eco",
-          "group": "ru_eco",
-          "event_type": "macro_economy",
-          "seriousness": 86,
-          "utility": 77.0
-        }
-      ],
-      "rolling_balance_after": {
         "window": 20,
         "targets": {
           "local": 6,
@@ -16386,11 +16203,238 @@
         ],
         "retrospective_anomalies": [],
         "valid_posts_counted": 20
+      },
+      "candidate_count": 22,
+      "approved_count": 9,
+      "rejected_count": 13,
+      "rejected_by_reason": {
+        "importance_below_threshold": 11,
+        "minor_or_routine_crime": 1,
+        "independent_editor_veto": 1
+      },
+      "ai_review_requested": 3,
+      "ai_review_received": 3,
+      "selected_groups": [
+        "ru_eco",
+        "local"
+      ],
+      "projected_distribution_error": 10.0,
+      "projected_counts": {
+        "local": 8,
+        "ru_pol": 2,
+        "world": 2,
+        "it": 3,
+        "ru_eco": 5
+      },
+      "projected_length": 20,
+      "selected_preview": [
+        {
+          "slot": 1,
+          "title": "ВТБ: в декабре сбережения россиян вырастут вдвое быстрее, чем за 11 месяцев",
+          "category_key": "ru_eco",
+          "group": "ru_eco",
+          "event_type": "macro_economy",
+          "seriousness": 91,
+          "utility": 84.0
+        },
+        {
+          "slot": 2,
+          "title": "В Южно‑Сахалинске завершили ремонт крыши дома, пострадавшего от пожара",
+          "category_key": "sakh_chp",
+          "group": "local",
+          "event_type": "major_emergency",
+          "seriousness": 96,
+          "utility": 56.0
+        },
+        {
+          "slot": "backup",
+          "title": "ВТБ увеличил чистую прибыль почти на 11% за десять месяцев",
+          "category_key": "ru_eco",
+          "group": "ru_eco",
+          "event_type": "macro_economy",
+          "seriousness": 86,
+          "utility": 56.0
+        },
+        {
+          "slot": "backup",
+          "title": "Безработица в России держится на историческом минимуме в 2,1%. При этом на рынке труда сохраняется структурный дефицит кадров. По прогнозам Минтруда, до 2032 года российской эконом",
+          "category_key": "ru_eco",
+          "group": "ru_eco",
+          "event_type": "macro_economy",
+          "seriousness": 82,
+          "utility": 52.0
+        },
+        {
+          "slot": "backup",
+          "title": "ВТБ увеличил чистую прибыль почти на 11% за десять месяцев",
+          "category_key": "ru_eco",
+          "group": "ru_eco",
+          "event_type": "macro_economy",
+          "seriousness": 86,
+          "utility": 38.0
+        },
+        {
+          "slot": "backup",
+          "title": "ВТБ: вкладчики заработают более 7 трлн рублей по итогам 2026 года",
+          "category_key": "ru_eco",
+          "group": "ru_eco",
+          "event_type": "macro_economy",
+          "seriousness": 91,
+          "utility": 36.0
+        },
+        {
+          "slot": "backup",
+          "title": "Did Nvidia's boss threaten national security? Questions Jensen Huang must answer",
+          "category_key": "it",
+          "group": "it",
+          "event_type": "major_it",
+          "seriousness": 89,
+          "utility": -31.0
+        },
+        {
+          "slot": "backup",
+          "title": "Нейросети могли взломать один из главных стандартов шифрования интернета RSA-2048 . Слухи косвенно подкрепил Илон Маск",
+          "category_key": "it",
+          "group": "it",
+          "event_type": "major_it",
+          "seriousness": 86,
+          "utility": -34.0
+        },
+        {
+          "slot": "backup",
+          "title": "До 90% российских пользователей Claude потеряли доступ к нейросети — доля запросов к моделям из КНР выросла почти втрое за полгода",
+          "category_key": "it",
+          "group": "it",
+          "event_type": "major_it",
+          "seriousness": 82,
+          "utility": -38.0
+        }
+      ],
+      "rolling_balance_after": {
+        "window": 20,
+        "targets": {
+          "local": 6,
+          "ru_pol": 4,
+          "ru_eco": 4,
+          "ru_safety": 3,
+          "world": 2,
+          "it": 1
+        },
+        "target_percent": {
+          "local": 30.0,
+          "ru_pol": 20.0,
+          "ru_eco": 20.0,
+          "ru_safety": 15.0,
+          "world": 10.0,
+          "it": 5.0
+        },
+        "counts": {
+          "local": 7,
+          "ru_pol": 2,
+          "ru_eco": 5,
+          "ru_safety": 0,
+          "world": 2,
+          "it": 4
+        },
+        "scaled_targets": {
+          "local": 6.0,
+          "ru_pol": 4.0,
+          "ru_eco": 4.0,
+          "ru_safety": 3.0,
+          "world": 2.0,
+          "it": 1.0
+        },
+        "deficits": {
+          "local": -1.0,
+          "ru_pol": 2.0,
+          "ru_eco": -1.0,
+          "ru_safety": 3.0,
+          "world": 0.0,
+          "it": -3.0
+        },
+        "distribution_error": 10.0,
+        "subtype_counts": {
+          "major_emergency": 2,
+          "political_decision": 2,
+          "geopolitical_event": 2,
+          "macro_economy": 8,
+          "major_it": 4,
+          "earthquake": 1,
+          "fatal_incident": 1
+        },
+        "sequence": [
+          "local",
+          "ru_pol",
+          "world",
+          "local",
+          "local",
+          "it",
+          "ru_pol",
+          "local",
+          "ru_eco",
+          "ru_eco",
+          "local",
+          "ru_eco",
+          "local",
+          "it",
+          "world",
+          "it",
+          "local",
+          "ru_eco",
+          "ru_eco",
+          "it"
+        ],
+        "category_sequence": [
+          "sakh_chp",
+          "ru_pol",
+          "geo",
+          "sakh",
+          "sakh",
+          "it",
+          "ru_pol",
+          "sakh_chp",
+          "ru_eco",
+          "ru_eco",
+          "sakh",
+          "ru_eco",
+          "sakh_quake",
+          "it",
+          "geo",
+          "it",
+          "sakh_chp",
+          "ru_eco",
+          "ru_eco",
+          "it"
+        ],
+        "source_sequence": [
+          "sakhalinmedia.ru",
+          "sakhalinmedia.ru",
+          "tass",
+          "astv",
+          "sakhalinmedia.ru",
+          "bbc technology",
+          "sakh.online",
+          "astv",
+          "sakhalinmedia.ru",
+          "sakhalinmedia.ru",
+          "sakh.online",
+          "sakhalinmedia.ru",
+          "sakh.online",
+          "techmedia techmedia",
+          "tass",
+          "guardian technology",
+          "astv",
+          "sakhalinmedia.ru",
+          "sakhalinmedia.ru",
+          "techmedia techmedia"
+        ],
+        "retrospective_anomalies": [],
+        "valid_posts_counted": 20
       }
     },
     "post_publication_audit": {
       "version": "post-audit-v1.1",
-      "checked_at": "2026-11-30T07:01:07+00:00",
+      "checked_at": "2026-11-30T10:30:52+00:00",
       "checked": 20,
       "passed": 20,
       "anomalies": [],
@@ -16411,11 +16455,11 @@
       "implemented_publish_mode": "source_photo",
       "text_only_allowed": false,
       "delivery_failure_policy": "retry_transports_then_persistent_queue",
-      "ready_candidates": 26,
-      "missing_media_rejected": 4,
+      "ready_candidates": 22,
+      "missing_media_rejected": 7,
       "generic_media_rejected": 0,
       "photo_retries": 0,
-      "photo_published": 1,
+      "photo_published": 2,
       "deferred_this_run": 0,
       "pending_queue_size": 0,
       "pending_ready": 0,
@@ -16426,15 +16470,15 @@
     },
     "editorial_gate": {
       "prechecked": 51,
-      "checked": 2,
-      "passed": 1,
-      "rejected": 1,
-      "reclassified": 14,
+      "checked": 4,
+      "passed": 3,
+      "rejected": 2,
+      "reclassified": 12,
       "offtopic_reject": 21,
       "fallback": 0,
       "ai_calls": 0,
       "ai_fail": 0,
-      "audited_urls": 2
+      "audited_urls": 5
     }
   },
   "pending_media_delivery": [],
@@ -16481,9 +16525,9 @@
     "counts": {
       "local": 7,
       "ru_pol": 2,
-      "ru_eco": 4,
+      "ru_eco": 5,
       "ru_safety": 0,
-      "world": 3,
+      "world": 2,
       "it": 4
     },
     "scaled_targets": {
@@ -16497,24 +16541,22 @@
     "deficits": {
       "local": -1.0,
       "ru_pol": 2.0,
-      "ru_eco": 0.0,
+      "ru_eco": -1.0,
       "ru_safety": 3.0,
-      "world": -1.0,
+      "world": 0.0,
       "it": -3.0
     },
     "distribution_error": 10.0,
     "subtype_counts": {
-      "major_it": 4,
-      "geopolitical_event": 3,
       "major_emergency": 2,
       "political_decision": 2,
-      "macro_economy": 7,
+      "geopolitical_event": 2,
+      "macro_economy": 8,
+      "major_it": 4,
       "earthquake": 1,
       "fatal_incident": 1
     },
     "sequence": [
-      "it",
-      "world",
       "local",
       "ru_pol",
       "world",
@@ -16532,11 +16574,11 @@
       "world",
       "it",
       "local",
-      "ru_eco"
+      "ru_eco",
+      "ru_eco",
+      "it"
     ],
     "category_sequence": [
-      "it",
-      "geo",
       "sakh_chp",
       "ru_pol",
       "geo",
@@ -16554,11 +16596,11 @@
       "geo",
       "it",
       "sakh_chp",
-      "ru_eco"
+      "ru_eco",
+      "ru_eco",
+      "it"
     ],
     "source_sequence": [
-      "guardian technology",
-      "exploit exploitex",
       "sakhalinmedia.ru",
       "sakhalinmedia.ru",
       "tass",
@@ -16576,7 +16618,9 @@
       "tass",
       "guardian technology",
       "astv",
-      "sakhalinmedia.ru"
+      "sakhalinmedia.ru",
+      "sakhalinmedia.ru",
+      "techmedia techmedia"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
@@ -22454,7 +22498,7 @@
   },
   "post_publication_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-11-30T07:01:07+00:00",
+    "checked_at": "2026-11-30T10:30:52+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -23402,7 +23446,7 @@
     "failed": []
   },
   "telegram_health": {
-    "checked_at_utc": "2026-11-30T07:01:00+00:00",
+    "checked_at_utc": "2026-11-30T10:30:44+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -23425,31 +23469,31 @@
     "repaired": 0,
     "insufficient_source_retired": 0,
     "time_sensitive_retired": 0,
-    "checked_at_utc": "2026-11-30T07:04:15+00:00",
+    "checked_at_utc": "2026-11-30T10:35:58+00:00",
     "version": "pending-hardening-v1.1"
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-11-30T07:04:15+00:00",
+    "checked_at_utc": "2026-11-30T10:35:58+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 1,
-    "director_approved": 4,
+    "published": 2,
+    "director_approved": 9,
     "ai_calls": 1,
     "ai_api_fail": 0,
     "ai_budget_exhausted": 0,
     "telegram_fail": 0,
-    "publication_contract_blocked": 0
+    "publication_contract_blocked": 1
   },
   "service_planes": {
     "version": "split-plane-v1",
-    "checked_at_utc": "2026-11-30T07:04:15+00:00",
+    "checked_at_utc": "2026-11-30T10:35:58+00:00",
     "editorial": {
       "status": "healthy",
-      "finished_sakhalin": "2026-11-30T18:04:15+11:00",
-      "candidates": 4,
+      "finished_sakhalin": "2026-11-30T21:35:58+11:00",
+      "candidates": 9,
       "queued_for_delivery": 0
     },
     "generation": {
