@@ -1,16 +1,28 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-11-30T15:24:12+00:00",
-  "checked_at_sakhalin": "2026-12-01T02:24:08+11:00",
-  "status": "degraded",
+  "checked_at_utc": "2026-11-30T21:15:40+00:00",
+  "checked_at_sakhalin": "2026-12-01T08:15:37+11:00",
+  "status": "error",
   "mutations_enabled": true,
-  "issues": [],
+  "issues": [
+    {
+      "type": "publisher_stale",
+      "age_hours": 8.79,
+      "limit_hours": 4.5
+    },
+    {
+      "type": "publisher_slot_missed",
+      "slot_sakhalin": "2026-12-01T07:00+11:00",
+      "grace_minutes": 45,
+      "last_finished_sakhalin": "2026-11-30T23:28:34+11:00"
+    }
+  ],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
     "finished_sakhalin": "2026-11-30T23:28:34+11:00",
-    "age_hours": 2.93,
+    "age_hours": 8.79,
     "published": 2
   },
   "last_production_attempt": {
@@ -39,20 +51,39 @@
     },
     "evening": {
       "due": false,
-      "published": false,
-      "record": {}
+      "published": true,
+      "record": {
+        "status": "ok",
+        "published_at_utc": "2026-11-30T21:15:18+00:00",
+        "published_at_sakhalin": "2026-12-01T08:15:18+11:00",
+        "telegram_message_id": 719,
+        "headline": "Юридический статус и повестки: что подтверждено, а что нет",
+        "evidence_count": 14,
+        "evidence_hash": "042c1d46fc0d283cffbea032bcf2f9d91e8ba27467092132e30056a129ae1b02",
+        "source_ids": [
+          4,
+          1,
+          3,
+          7,
+          8,
+          9,
+          2,
+          5,
+          6
+        ]
+      }
     },
     "last_attempt": {
       "status": "ok",
       "mode": "evening",
-      "at_utc": "2026-11-30T10:32:59+00:00",
-      "at_sakhalin": "2026-11-30T21:32:59+11:00"
+      "at_utc": "2026-11-30T21:15:18+00:00",
+      "at_sakhalin": "2026-12-01T08:15:18+11:00"
     },
     "missing": []
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-11-30T15:24:11+00:00",
+    "checked_at": "2026-11-30T21:15:39+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -449,7 +480,7 @@
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-11-30T15:24:03+00:00",
+    "checked_at_utc": "2026-11-30T21:15:35+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
