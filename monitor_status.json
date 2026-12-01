@@ -1,8 +1,8 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-11-30T23:37:52+00:00",
-  "checked_at_sakhalin": "2026-12-01T10:37:46+11:00",
+  "checked_at_utc": "2026-12-01T00:03:28+00:00",
+  "checked_at_sakhalin": "2026-12-01T11:03:23+11:00",
   "status": "error",
   "mutations_enabled": true,
   "issues": [
@@ -21,21 +21,21 @@
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-01T08:20:12+11:00",
-    "age_hours": 2.29,
+    "finished_sakhalin": "2026-12-01T11:02:56+11:00",
+    "age_hours": 0.01,
     "published": 1
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-11-30T21:20:12+00:00",
+    "checked_at_utc": "2026-12-01T00:02:56+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
     "published": 1,
-    "director_approved": 3,
-    "ai_calls": 2,
-    "ai_api_fail": 2,
+    "director_approved": 4,
+    "ai_calls": 3,
+    "ai_api_fail": 1,
     "ai_budget_exhausted": 0,
     "telegram_fail": 0,
     "publication_contract_blocked": 1
@@ -95,7 +95,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-11-30T23:37:50+00:00",
+    "checked_at": "2026-12-01T00:03:27+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -108,19 +108,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 692,
-      "title": "Средняя зарплата на Сахалине достигла 158 тысяч рублей, а безработица снизилась до рекордного уровня",
-      "category_key": "sakh",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "sakh",
-      "title_issues": []
-    },
     {
       "message_id": 693,
       "title": "Средства сахалинских предпринимателей в ВТБ выросли на 60%",
@@ -367,6 +354,19 @@
       "review_reason": "approved",
       "corrected_category": "ru_eco",
       "title_issues": []
+    },
+    {
+      "message_id": 721,
+      "title": "Anthropic заявила о прорыве в шифровании и отложила следующую модель",
+      "category_key": "it",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "it",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -388,12 +388,12 @@
       "it": 5.0
     },
     "counts": {
-      "local": 6,
+      "local": 5,
       "ru_pol": 1,
       "ru_eco": 7,
       "ru_safety": 0,
       "world": 1,
-      "it": 5
+      "it": 6
     },
     "scaled_targets": {
       "local": 6.0,
@@ -404,17 +404,17 @@
       "it": 1.0
     },
     "deficits": {
-      "local": 0.0,
+      "local": 1.0,
       "ru_pol": 3.0,
       "ru_eco": -3.0,
       "ru_safety": 3.0,
       "world": 1.0,
-      "it": -4.0
+      "it": -5.0
     },
-    "distribution_error": 14.0,
+    "distribution_error": 16.0,
     "subtype_counts": {
-      "macro_economy": 10,
-      "major_it": 5,
+      "macro_economy": 9,
+      "major_it": 6,
       "political_decision": 1,
       "major_emergency": 1,
       "earthquake": 1,
@@ -422,7 +422,6 @@
       "fatal_incident": 1
     },
     "sequence": [
-      "local",
       "local",
       "it",
       "ru_pol",
@@ -441,10 +440,10 @@
       "it",
       "ru_eco",
       "it",
-      "ru_eco"
+      "ru_eco",
+      "it"
     ],
     "category_sequence": [
-      "sakh",
       "sakh",
       "it",
       "ru_pol",
@@ -463,10 +462,10 @@
       "it",
       "ru_eco",
       "it",
-      "ru_eco"
+      "ru_eco",
+      "it"
     ],
     "source_sequence": [
-      "astv",
       "sakhalinmedia.ru",
       "bbc technology",
       "sakh.online",
@@ -485,14 +484,15 @@
       "techmedia techmedia",
       "sakhalinmedia.ru",
       "exploit exploitex",
-      "sakh.online"
+      "sakh.online",
+      "guardian technology"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-11-30T23:37:43+00:00",
+    "checked_at_utc": "2026-12-01T00:03:20+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -522,15 +522,15 @@
   "warnings": [
     {
       "type": "thematic_mix_drift",
-      "distribution_error": 14.0,
+      "distribution_error": 16.0,
       "limit": 8.0,
       "counts": {
-        "local": 6,
+        "local": 5,
         "ru_pol": 1,
         "ru_eco": 7,
         "ru_safety": 0,
         "world": 1,
-        "it": 5
+        "it": 6
       },
       "targets": {
         "local": 6,
@@ -541,12 +541,12 @@
         "it": 1
       },
       "deficits": {
-        "local": 0.0,
+        "local": 1.0,
         "ru_pol": 3.0,
         "ru_eco": -3.0,
         "ru_safety": 3.0,
         "world": 1.0,
-        "it": -4.0
+        "it": -5.0
       }
     }
   ]
