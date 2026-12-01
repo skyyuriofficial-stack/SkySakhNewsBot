@@ -1,28 +1,28 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-01T00:03:28+00:00",
-  "checked_at_sakhalin": "2026-12-01T11:03:23+11:00",
+  "checked_at_utc": "2026-12-01T05:57:26+00:00",
+  "checked_at_sakhalin": "2026-12-01T16:57:21+11:00",
   "status": "error",
   "mutations_enabled": true,
   "issues": [
     {
-      "type": "mobilization_digest_missing",
-      "slot": "morning",
-      "expected_by_sakhalin": "2026-12-01T08:45:00+11:00",
-      "last_attempt": {
-        "status": "ok",
-        "mode": "evening",
-        "at_utc": "2026-11-30T21:15:18+00:00",
-        "at_sakhalin": "2026-12-01T08:15:18+11:00"
-      }
+      "type": "publisher_stale",
+      "age_hours": 5.91,
+      "limit_hours": 4.5
+    },
+    {
+      "type": "publisher_slot_missed",
+      "slot_sakhalin": "2026-12-01T16:00+11:00",
+      "grace_minutes": 45,
+      "last_finished_sakhalin": "2026-12-01T11:02:56+11:00"
     }
   ],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
     "finished_sakhalin": "2026-12-01T11:02:56+11:00",
-    "age_hours": 0.01,
+    "age_hours": 5.91,
     "published": 1
   },
   "last_production_attempt": {
@@ -43,11 +43,30 @@
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
     "day_sakhalin": "2026-12-01",
-    "status": "error",
+    "status": "healthy",
     "morning": {
       "due": true,
-      "published": false,
-      "record": {}
+      "published": true,
+      "record": {
+        "status": "ok",
+        "published_at_utc": "2026-12-01T00:06:34+00:00",
+        "published_at_sakhalin": "2026-12-01T11:06:34+11:00",
+        "telegram_message_id": 722,
+        "headline": "Юридический статус и повестки: что подтверждено, а что нет",
+        "evidence_count": 15,
+        "evidence_hash": "35f8b2fd8d0b2c983f58ea0a59ac9e664860f2ee2f0bdeffc82f0a80f94da406",
+        "source_ids": [
+          4,
+          1,
+          3,
+          7,
+          8,
+          9,
+          2,
+          5,
+          6
+        ]
+      }
     },
     "evening": {
       "due": false,
@@ -75,27 +94,15 @@
     },
     "last_attempt": {
       "status": "ok",
-      "mode": "evening",
-      "at_utc": "2026-11-30T21:15:18+00:00",
-      "at_sakhalin": "2026-12-01T08:15:18+11:00"
+      "mode": "morning",
+      "at_utc": "2026-12-01T00:06:34+00:00",
+      "at_sakhalin": "2026-12-01T11:06:34+11:00"
     },
-    "missing": [
-      {
-        "type": "mobilization_digest_missing",
-        "slot": "morning",
-        "expected_by_sakhalin": "2026-12-01T08:45:00+11:00",
-        "last_attempt": {
-          "status": "ok",
-          "mode": "evening",
-          "at_utc": "2026-11-30T21:15:18+00:00",
-          "at_sakhalin": "2026-12-01T08:15:18+11:00"
-        }
-      }
-    ]
+    "missing": []
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-01T00:03:27+00:00",
+    "checked_at": "2026-12-01T05:57:24+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -492,7 +499,7 @@
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-01T00:03:20+00:00",
+    "checked_at_utc": "2026-12-01T05:57:19+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
