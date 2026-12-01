@@ -1,39 +1,32 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-01T12:09:42+00:00",
-  "checked_at_sakhalin": "2026-12-01T23:09:36+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-01T12:17:45+00:00",
+  "checked_at_sakhalin": "2026-12-01T23:17:41+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-01T22:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-01T20:41:20+11:00"
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-01T20:41:20+11:00",
-    "age_hours": 2.47,
+    "finished_sakhalin": "2026-12-01T23:17:14+11:00",
+    "age_hours": 0.01,
     "published": 2
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-01T09:41:20+00:00",
+    "checked_at_utc": "2026-12-01T12:17:14+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
     "published": 2,
-    "director_approved": 13,
-    "ai_calls": 1,
-    "ai_api_fail": 0,
+    "director_approved": 8,
+    "ai_calls": 2,
+    "ai_api_fail": 2,
     "ai_budget_exhausted": 0,
     "telegram_fail": 0,
-    "publication_contract_blocked": 1
+    "publication_contract_blocked": 0
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
@@ -97,7 +90,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-01T12:09:40+00:00",
+    "checked_at": "2026-12-01T12:17:44+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -110,19 +103,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 698,
-      "title": "Регионы РФ попросили не начинать строить новые дороги из-за ограничений бюджета",
-      "category_key": "ru_eco",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "ru_eco",
-      "title_issues": []
-    },
     {
       "message_id": 700,
       "title": "Опрос ВТБ: к нейросетям с финансовыми вопросами обращались 65% респондентов",
@@ -369,6 +349,19 @@
       "review_reason": "approved",
       "corrected_category": "sakh",
       "title_issues": []
+    },
+    {
+      "message_id": 728,
+      "title": "Искусственный интеллект все чаще подбирает россиянам инвестиционные портфели",
+      "category_key": "ru_eco",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "ru_eco",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -425,7 +418,6 @@
     },
     "sequence": [
       "ru_eco",
-      "ru_eco",
       "local",
       "ru_eco",
       "local",
@@ -443,10 +435,10 @@
       "ru_pol",
       "local",
       "ru_pol",
-      "local"
+      "local",
+      "ru_eco"
     ],
     "category_sequence": [
-      "ru_eco",
       "ru_eco",
       "sakh",
       "ru_eco",
@@ -465,10 +457,10 @@
       "ru_pol",
       "sakh",
       "ru_pol",
-      "sakh"
+      "sakh",
+      "ru_eco"
     ],
     "source_sequence": [
-      "sakhalinmedia.ru",
       "sakhalinmedia.ru",
       "sakh.online",
       "sakhalinmedia.ru",
@@ -487,14 +479,15 @@
       "sakhalinmedia.ru",
       "astv",
       "astv",
-      "sakh.online"
+      "sakh.online",
+      "sakhalinmedia.ru"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-01T12:09:33+00:00",
+    "checked_at_utc": "2026-12-01T12:17:39+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
