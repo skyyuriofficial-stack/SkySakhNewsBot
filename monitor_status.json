@@ -1,39 +1,32 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-01T09:36:44+00:00",
-  "checked_at_sakhalin": "2026-12-01T20:36:39+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-01T09:41:47+00:00",
+  "checked_at_sakhalin": "2026-12-01T20:41:44+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-01T19:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-01T17:03:51+11:00"
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-01T17:03:51+11:00",
-    "age_hours": 3.55,
+    "finished_sakhalin": "2026-12-01T20:41:20+11:00",
+    "age_hours": 0.01,
     "published": 2
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-01T06:03:51+00:00",
+    "checked_at_utc": "2026-12-01T09:41:20+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
     "published": 2,
-    "director_approved": 8,
-    "ai_calls": 2,
-    "ai_api_fail": 2,
+    "director_approved": 13,
+    "ai_calls": 1,
+    "ai_api_fail": 0,
     "ai_budget_exhausted": 0,
     "telegram_fail": 0,
-    "publication_contract_blocked": 0
+    "publication_contract_blocked": 1
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
@@ -97,7 +90,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-01T09:36:42+00:00",
+    "checked_at": "2026-12-01T09:41:46+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -110,32 +103,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 696,
-      "title": "Госдума ввела особый правовой режим для модернизации портовых объектов",
-      "category_key": "ru_pol",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "ru_pol",
-      "title_issues": []
-    },
-    {
-      "message_id": 697,
-      "title": "Сильные дожди обрушатся на пять районов Сахалина",
-      "category_key": "sakh_chp",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "sakh_chp",
-      "title_issues": []
-    },
     {
       "message_id": 698,
       "title": "Регионы РФ попросили не начинать строить новые дороги из-за ограничений бюджета",
@@ -369,6 +336,32 @@
       "review_reason": "approved",
       "corrected_category": "sakh",
       "title_issues": []
+    },
+    {
+      "message_id": 725,
+      "title": "На Камчатке запретили вейпы и ввели суровые штрафы за их продажу",
+      "category_key": "ru_pol",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "ru_pol",
+      "title_issues": []
+    },
+    {
+      "message_id": 726,
+      "title": "Лимаренко и Карлов обсудили законопроект, который ускорит реконструкцию Корсаковского порта",
+      "category_key": "sakh",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "sakh",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -415,18 +408,15 @@
     },
     "distribution_error": 14.0,
     "subtype_counts": {
-      "political_decision": 2,
-      "major_emergency": 1,
       "macro_economy": 8,
       "earthquake": 1,
       "major_it": 5,
       "geopolitical_event": 1,
       "fatal_incident": 1,
+      "political_decision": 3,
       "public_service_disruption": 1
     },
     "sequence": [
-      "ru_pol",
-      "local",
       "ru_eco",
       "ru_eco",
       "local",
@@ -444,11 +434,11 @@
       "ru_eco",
       "it",
       "ru_pol",
+      "local",
+      "ru_pol",
       "local"
     ],
     "category_sequence": [
-      "ru_pol",
-      "sakh_chp",
       "ru_eco",
       "ru_eco",
       "sakh",
@@ -466,11 +456,11 @@
       "ru_eco",
       "it",
       "ru_pol",
+      "sakh",
+      "ru_pol",
       "sakh"
     ],
     "source_sequence": [
-      "sakh.online",
-      "astv",
       "sakhalinmedia.ru",
       "sakhalinmedia.ru",
       "sakh.online",
@@ -488,14 +478,16 @@
       "sakh.online",
       "guardian technology",
       "sakhalinmedia.ru",
-      "astv"
+      "astv",
+      "astv",
+      "sakh.online"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-01T09:36:36+00:00",
+    "checked_at_utc": "2026-12-01T09:41:41+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
