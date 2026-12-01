@@ -557,7 +557,9 @@
     "https://sakhalinmedia.ru/news/2697918/",
     "https://t.me/exploitex/38220",
     "https://sakh.online/news/18/2026-11-30/vtb-uvelichil-chistuyu-pribyl-pochti-na-11-za-desyat-mesyatsev-532950",
-    "https://www.theguardian.com/technology/2026/nov/30/anthropic-encryption-algorithm-data-security-post-quantum-cryptography-claude-explainer"
+    "https://www.theguardian.com/technology/2026/nov/30/anthropic-encryption-algorithm-data-security-post-quantum-cryptography-claude-explainer",
+    "https://sakhalinmedia.ru/news/2698645/",
+    "https://astv.ru/news/society/2026-12-01-v-yuzhno-sahalinske-2-dekabrya-otklyuchat-vodu-v-18-domah-na-prospekte-pobedy"
   ],
   "published_title_hashes": [
     "21a88722913b65f109ff323df10d29555d715a68",
@@ -1118,364 +1120,12 @@
     "2682f825a25bd9e558fae585948126aea3303806",
     "39643160af1a649f110d096f123f77d385d87039",
     "0f78315d8f3b53c1f3df3cf2d22ad73f076eb179",
-    "38d454ce0b42ebb0580890457a69ed99c519e11e"
+    "38d454ce0b42ebb0580890457a69ed99c519e11e",
+    "135e94115fcdd1c4683be6a813e5b7d7bd762d64",
+    "cc5c4f6112cfb4a633d97d11ef1b47666cfd63e3"
   ],
-  "last_run_sakhalin": "2026-12-01T11:02:56+11:00",
+  "last_run_sakhalin": "2026-12-01T17:03:51+11:00",
   "last_posts": [
-    {
-      "time_sakhalin": "2026-11-17T12:59:37+11:00",
-      "source": "Sakh.online",
-      "category": "📍 Сахалин",
-      "category_key": "sakh_chp",
-      "title": "В Тымовском районе за один вечер произошли два пожара",
-      "url": "https://sakh.online/news/18/2026-11-17/v-tymovskom-rayone-za-odin-vecher-proizoshli-dva-pozhara-531752",
-      "image_url": "https://sakh.online/attachments/b6273becef798e6a29d7cebdb853c685dce40789/store/crop/0/208/653/368/800/0/0/0/30f18957c0b8a217bd893f1c7e1cbdd6ebe35cefaa665b4dbb76025f1b7b/30f18957c0b8a217bd893f1c7e1cbdd6ebe35cefaa665b4dbb76025f1b7b.webp",
-      "image_hash": "9333a9029a4a807b94e758d3b3c599119a653fbe",
-      "topic_cluster": "sakh_chp:тымовском_районе_вечер_произошли_пожара_online",
-      "published_at": "2026-11-16T13:00:00+00:00",
-      "with_image": true,
-      "publish_method": "sendPhoto/upload_original_html",
-      "grounded_evidence": true,
-      "news_director": {
-        "version": "director-v2.4",
-        "approved": true,
-        "reason": "approved",
-        "original_category": "sakh_chp",
-        "corrected_category": "sakh_chp",
-        "group": "local",
-        "event_type": "major_emergency",
-        "subtype": "major_emergency",
-        "seriousness": 98,
-        "threshold": 70,
-        "selection_utility": -16.0,
-        "slot": "backup",
-        "risks": [],
-        "title_original": "В Тымовском районе за один вечер произошли два пожара",
-        "title_corrected": "В Тымовском районе за один вечер произошли два пожара",
-        "title_corrections": [],
-        "title_changed": false,
-        "ai_review": null,
-        "final_title_checked": true,
-        "final_category_checked": true,
-        "final_autocorrection": null
-      },
-      "source_text_excerpt": "Через четыре минуты пожарные прибыли на место и обнаружили густой дым, выходивший из-под фасада жилого дома. Площадь возгорания составила 10 квадратных метров. Локализовать пожар удалось в 17:39, полностью ликвидировать — в 18:20. На месте работали пятеро сотрудников пожарно-спасательной части № 41 и одна единица техники. Второе сообщение о пожаре поступило диспетчеру в 18:51. Возгорание произошло на улице Октябрьской, 11 в селе Арги-Паги. К месту происшествия огнеборцы прибыли через девять минут. На площади 100 квадратных метров горели дровяник, гараж и летняя кухня. Все три постройки находились под одной крышей. Пожар локализовали в 20:40, а полностью потушили в 23:00.",
-      "title_original": null,
-      "footer": "ЧП | САХАЛИН",
-      "published_row": {
-        "reject": false,
-        "title_ru": "В Тымовском районе за один вечер произошли два пожара",
-        "body": [
-          "Через четыре минуты пожарные прибыли на место и обнаружили густой дым, выходивший из-под фасада жилого дома.",
-          "Локализовать пожар удалось в 17:39, полностью ликвидировать — в 18:20."
-        ],
-        "footer": "ЧП | САХАЛИН",
-        "editorial_mode": "extractive_fallback",
-        "editorial_gate": {
-          "approved": true,
-          "title_matches_source": 100,
-          "category_matches_story": 100,
-          "facts_supported": true,
-          "meaning_changed": false,
-          "mode": "deterministic+extractive",
-          "issues": []
-        },
-        "news_director": {
-          "version": "director-v2.4",
-          "approved": true,
-          "reason": "approved",
-          "original_category": "sakh_chp",
-          "corrected_category": "sakh_chp",
-          "group": "local",
-          "event_type": "major_emergency",
-          "subtype": "major_emergency",
-          "seriousness": 98,
-          "threshold": 70,
-          "selection_utility": -16.0,
-          "slot": "backup",
-          "risks": [],
-          "title_original": "В Тымовском районе за один вечер произошли два пожара",
-          "title_corrected": "В Тымовском районе за один вечер произошли два пожара",
-          "title_corrections": [],
-          "title_changed": false,
-          "ai_review": null,
-          "final_title_checked": true,
-          "final_category_checked": true,
-          "final_autocorrection": null
-        },
-        "publication_contract": {
-          "approved": true,
-          "expected_category": "sakh_chp",
-          "final_category": "sakh_chp",
-          "event_type": "major_emergency",
-          "title_score": 100,
-          "title_precision": 100,
-          "title_coverage": 100,
-          "source_is_russian": true,
-          "foreign_evidence_ok": false,
-          "issues": [],
-          "policy_version": "policy-v2.8",
-          "hardening_version": "editorial-hardening-v1.7",
-          "source_warnings": [],
-          "director_review": {
-            "version": "director-v2.4",
-            "approved": true,
-            "reason": "approved",
-            "original_category": "sakh_chp",
-            "corrected_category": "sakh_chp",
-            "group": "local",
-            "event_type": "major_emergency",
-            "subtype": "major_emergency",
-            "seriousness": 93,
-            "threshold": 70,
-            "selection_utility": null,
-            "slot": null,
-            "risks": [],
-            "title_original": "В Тымовском районе за один вечер произошли два пожара",
-            "title_corrected": "В Тымовском районе за один вечер произошли два пожара",
-            "title_corrections": [],
-            "title_changed": false,
-            "ai_review": null
-          }
-        }
-      },
-      "published_caption": "📍 Сахалин\n\n<b>В Тымовском районе за один вечер произошли два пожара</b>\n\nЧерез четыре минуты пожарные прибыли на место и обнаружили густой дым, выходивший из-под фасада жилого дома.\n\nЛокализовать пожар удалось в 17:39, полностью ликвидировать — в 18:20.\n\nЧП | САХАЛИН · <a href=\"https://sakh.online/news/18/2026-11-17/v-tymovskom-rayone-za-odin-vecher-proizoshli-dva-pozhara-531752\">Sakh.online</a>",
-      "publication_contract": {
-        "approved": true,
-        "expected_category": "sakh_chp",
-        "final_category": "sakh_chp",
-        "event_type": "major_emergency",
-        "title_score": 100,
-        "title_precision": 100,
-        "title_coverage": 100,
-        "source_is_russian": true,
-        "foreign_evidence_ok": false,
-        "issues": [],
-        "policy_version": "policy-v2.8",
-        "hardening_version": "editorial-hardening-v1.7",
-        "source_warnings": [],
-        "director_review": {
-          "version": "director-v2.4",
-          "approved": true,
-          "reason": "approved",
-          "original_category": "sakh_chp",
-          "corrected_category": "sakh_chp",
-          "group": "local",
-          "event_type": "major_emergency",
-          "subtype": "major_emergency",
-          "seriousness": 93,
-          "threshold": 70,
-          "selection_utility": null,
-          "slot": null,
-          "risks": [],
-          "title_original": "В Тымовском районе за один вечер произошли два пожара",
-          "title_corrected": "В Тымовском районе за один вечер произошли два пожара",
-          "title_corrections": [],
-          "title_changed": false,
-          "ai_review": null
-        }
-      },
-      "publisher_version": "stable-v12.1",
-      "telegram_message_id": 614,
-      "telegram_chat_id": -1003918486965,
-      "media_required": true,
-      "media_type": "photo",
-      "media_origin": "source_article_or_feed",
-      "media_delivery_mode": "upload_original_html",
-      "media_delivery_recovered": false,
-      "media_delivery_attempts": 1,
-      "editorial_gate": {
-        "approved": true,
-        "title_matches_source": 100,
-        "category_matches_story": 100,
-        "facts_supported": true,
-        "meaning_changed": false,
-        "mode": "deterministic+extractive",
-        "issues": []
-      },
-      "post_audit": {
-        "version": "post-audit-v1.1",
-        "approved": true,
-        "checked_at": "2026-11-20T09:13:24+00:00"
-      }
-    },
-    {
-      "time_sakhalin": "2026-11-17T21:16:34+11:00",
-      "source": "SakhalinMedia.ru",
-      "category": "📍 Сахалин",
-      "category_key": "sakh",
-      "title": "Бюджет Сахалинской области на трехлетку готовится к рассмотрению в региональной Думе",
-      "url": "https://sakhalinmedia.ru/news/2684700/",
-      "image_url": "https://primamedia.ru/f/266x136/6481/6480107.jpeg?29cf3438f483bf86a301f7dcc67ecca1",
-      "image_hash": "ffb74c3b3636dc542238d2a954b0261bf7b9cd76",
-      "topic_cluster": "sakh:бюджет_сахалинской_области_трехлетку_готовится_рассмотрению",
-      "published_at": "2026-11-17T08:13:00+00:00",
-      "with_image": true,
-      "publish_method": "sendPhoto/upload_original_html",
-      "grounded_evidence": true,
-      "news_director": {
-        "version": "director-v2.4",
-        "approved": true,
-        "reason": "approved",
-        "original_category": "sakh",
-        "corrected_category": "sakh",
-        "group": "local",
-        "event_type": "macro_economy",
-        "subtype": "macro_economy",
-        "seriousness": 96,
-        "threshold": 70,
-        "selection_utility": -64.0,
-        "slot": "backup",
-        "risks": [],
-        "title_original": "Бюджет Сахалинской области на трехлетку готовится к рассмотрению в региональной Думе",
-        "title_corrected": "Бюджет Сахалинской области на трехлетку готовится к рассмотрению в региональной Думе",
-        "title_corrections": [],
-        "title_changed": false,
-        "ai_review": null,
-        "final_title_checked": true,
-        "final_category_checked": true,
-        "final_autocorrection": null
-      },
-      "source_text_excerpt": "В региональном правительстве состоялись традиционные общественные обсуждения (16+) проекта бюджета Сахалинской области на 2027 год и плановый период 2028–2029 годов. Мероприятие собрало представителей органов исполнительной власти, депутатского корпуса, федеральных структур, ветеранов специальной военной операции и активных граждан. По итогам голосования участники слушаний поддержали предложенный проект, сообщает пресс-служба правительства области. Проект бюджета прошел общественные слушания Бюджет региона формируется условиях колебания цен на углеводороды и санкционные ограничения. Тем не менее, документ сохранил социальный характер и нацеленность на развитие экономики. Расчетные показатели доходов и расходов выглядят следующим образом: Председатель правительства области Алексей Белик подчеркнул, что в приоритете остаются жители области и их благополучие. \"В следующем году более 100 млрд рублей (свыше половины программных расходов) будет направлено на здравоохранение, образование, культуру, спорт и социальную поддержку. Все существующие меры поддержки сохраняются, а по инициативе губернатора Валерия Лимаренко вводится новая: ежемесячные выплаты для женщин, воспитывающих детей без поддержки партнера\", — отметил Белик. Алексей Белик. Фото: пресс-служба правительства Сахалинской области",
-      "title_original": null,
-      "footer": "САХАЛИН",
-      "published_row": {
-        "reject": false,
-        "title_ru": "Бюджет Сахалинской области на трехлетку готовится к рассмотрению в региональной Думе",
-        "body": [
-          "В региональном правительстве состоялись традиционные общественные обсуждения (16+) проекта бюджета Сахалинской области на 2027 год и плановый период 2028–2029 годов.",
-          "Мероприятие собрало представителей органов исполнительной власти, депутатского корпуса, федеральных структур, ветеранов специальной военной операции и активных граждан."
-        ],
-        "footer": "САХАЛИН",
-        "editorial_mode": "extractive_fallback",
-        "editorial_gate": {
-          "approved": true,
-          "title_matches_source": 100,
-          "category_matches_story": 100,
-          "facts_supported": true,
-          "meaning_changed": false,
-          "mode": "deterministic+extractive",
-          "issues": []
-        },
-        "news_director": {
-          "version": "director-v2.4",
-          "approved": true,
-          "reason": "approved",
-          "original_category": "sakh",
-          "corrected_category": "sakh",
-          "group": "local",
-          "event_type": "macro_economy",
-          "subtype": "macro_economy",
-          "seriousness": 96,
-          "threshold": 70,
-          "selection_utility": -64.0,
-          "slot": "backup",
-          "risks": [],
-          "title_original": "Бюджет Сахалинской области на трехлетку готовится к рассмотрению в региональной Думе",
-          "title_corrected": "Бюджет Сахалинской области на трехлетку готовится к рассмотрению в региональной Думе",
-          "title_corrections": [],
-          "title_changed": false,
-          "ai_review": null,
-          "final_title_checked": true,
-          "final_category_checked": true,
-          "final_autocorrection": null
-        },
-        "publication_contract": {
-          "approved": true,
-          "expected_category": "sakh",
-          "final_category": "sakh",
-          "event_type": "macro_economy",
-          "title_score": 100,
-          "title_precision": 100,
-          "title_coverage": 100,
-          "source_is_russian": true,
-          "foreign_evidence_ok": false,
-          "issues": [],
-          "policy_version": "policy-v2.8",
-          "hardening_version": "editorial-hardening-v1.7",
-          "source_warnings": [],
-          "director_review": {
-            "version": "director-v2.4",
-            "approved": true,
-            "reason": "approved",
-            "original_category": "sakh",
-            "corrected_category": "sakh",
-            "group": "local",
-            "event_type": "macro_economy",
-            "subtype": "macro_economy",
-            "seriousness": 91,
-            "threshold": 70,
-            "selection_utility": null,
-            "slot": null,
-            "risks": [],
-            "title_original": "Бюджет Сахалинской области на трехлетку готовится к рассмотрению в региональной Думе",
-            "title_corrected": "Бюджет Сахалинской области на трехлетку готовится к рассмотрению в региональной Думе",
-            "title_corrections": [],
-            "title_changed": false,
-            "ai_review": null
-          }
-        }
-      },
-      "published_caption": "📍 Сахалин\n\n<b>Бюджет Сахалинской области на трехлетку готовится к рассмотрению в региональной Думе</b>\n\nВ региональном правительстве состоялись традиционные общественные обсуждения (16+) проекта бюджета Сахалинской области на 2027 год и плановый период 2028–2029 годов.\n\nМероприятие собрало представителей органов исполнительной власти, депутатского корпуса, федеральных структур, ветеранов специальной военной операции и активных граждан.\n\nСАХАЛИН · <a href=\"https://sakhalinmedia.ru/news/2684700/\">SakhalinMedia.ru</a>",
-      "publication_contract": {
-        "approved": true,
-        "expected_category": "sakh",
-        "final_category": "sakh",
-        "event_type": "macro_economy",
-        "title_score": 100,
-        "title_precision": 100,
-        "title_coverage": 100,
-        "source_is_russian": true,
-        "foreign_evidence_ok": false,
-        "issues": [],
-        "policy_version": "policy-v2.8",
-        "hardening_version": "editorial-hardening-v1.7",
-        "source_warnings": [],
-        "director_review": {
-          "version": "director-v2.4",
-          "approved": true,
-          "reason": "approved",
-          "original_category": "sakh",
-          "corrected_category": "sakh",
-          "group": "local",
-          "event_type": "macro_economy",
-          "subtype": "macro_economy",
-          "seriousness": 91,
-          "threshold": 70,
-          "selection_utility": null,
-          "slot": null,
-          "risks": [],
-          "title_original": "Бюджет Сахалинской области на трехлетку готовится к рассмотрению в региональной Думе",
-          "title_corrected": "Бюджет Сахалинской области на трехлетку готовится к рассмотрению в региональной Думе",
-          "title_corrections": [],
-          "title_changed": false,
-          "ai_review": null
-        }
-      },
-      "publisher_version": "stable-v12.1",
-      "telegram_message_id": 615,
-      "telegram_chat_id": -1003918486965,
-      "media_required": true,
-      "media_type": "photo",
-      "media_origin": "source_article_or_feed",
-      "media_delivery_mode": "upload_original_html",
-      "media_delivery_recovered": false,
-      "media_delivery_attempts": 1,
-      "editorial_gate": {
-        "approved": true,
-        "title_matches_source": 100,
-        "category_matches_story": 100,
-        "facts_supported": true,
-        "meaning_changed": false,
-        "mode": "deterministic+extractive",
-        "issues": []
-      },
-      "post_audit": {
-        "version": "post-audit-v1.1",
-        "approved": true,
-        "checked_at": "2026-11-20T13:31:06+00:00"
-      }
-    },
     {
       "time_sakhalin": "2026-11-17T22:33:02+11:00",
       "source": "ASTV",
@@ -12284,7 +11934,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-01T00:03:50+00:00"
+        "checked_at": "2026-12-01T05:58:01+00:00"
       }
     },
     {
@@ -12471,7 +12121,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-01T00:03:50+00:00"
+        "checked_at": "2026-12-01T05:58:02+00:00"
       }
     },
     {
@@ -12653,7 +12303,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-01T00:03:50+00:00"
+        "checked_at": "2026-12-01T05:58:02+00:00"
       }
     },
     {
@@ -12835,7 +12485,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-01T00:03:50+00:00"
+        "checked_at": "2026-12-01T05:58:02+00:00"
       }
     },
     {
@@ -13017,7 +12667,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-01T00:03:50+00:00"
+        "checked_at": "2026-12-01T05:58:02+00:00"
       }
     },
     {
@@ -13199,7 +12849,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-01T00:03:50+00:00"
+        "checked_at": "2026-12-01T05:58:02+00:00"
       }
     },
     {
@@ -13377,7 +13027,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-01T00:03:50+00:00"
+        "checked_at": "2026-12-01T05:58:02+00:00"
       }
     },
     {
@@ -13559,7 +13209,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-01T00:03:51+00:00"
+        "checked_at": "2026-12-01T05:58:02+00:00"
       }
     },
     {
@@ -13742,7 +13392,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-01T00:03:51+00:00"
+        "checked_at": "2026-12-01T05:58:02+00:00"
       }
     },
     {
@@ -13920,7 +13570,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-01T00:03:51+00:00"
+        "checked_at": "2026-12-01T05:58:03+00:00"
       }
     },
     {
@@ -14107,7 +13757,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-01T00:03:51+00:00"
+        "checked_at": "2026-12-01T05:58:03+00:00"
       }
     },
     {
@@ -14294,7 +13944,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-01T00:03:51+00:00"
+        "checked_at": "2026-12-01T05:58:03+00:00"
       }
     },
     {
@@ -14472,7 +14122,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-01T00:03:51+00:00"
+        "checked_at": "2026-12-01T05:58:03+00:00"
       }
     },
     {
@@ -14654,7 +14304,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-01T00:03:51+00:00"
+        "checked_at": "2026-12-01T05:58:03+00:00"
       }
     },
     {
@@ -14836,7 +14486,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-01T00:03:51+00:00"
+        "checked_at": "2026-12-01T05:58:03+00:00"
       }
     },
     {
@@ -15014,7 +14664,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-01T00:03:52+00:00"
+        "checked_at": "2026-12-01T05:58:03+00:00"
       }
     },
     {
@@ -15196,7 +14846,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-01T00:03:52+00:00"
+        "checked_at": "2026-12-01T05:58:04+00:00"
       }
     },
     {
@@ -15382,7 +15032,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-01T00:03:52+00:00"
+        "checked_at": "2026-12-01T05:58:04+00:00"
       }
     },
     {
@@ -15564,7 +15214,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-01T00:03:52+00:00"
+        "checked_at": "2026-12-01T05:58:04+00:00"
       }
     },
     {
@@ -15753,7 +15403,357 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-01T00:03:52+00:00"
+        "checked_at": "2026-12-01T05:58:04+00:00"
+      }
+    },
+    {
+      "time_sakhalin": "2026-12-01T17:00:47+11:00",
+      "source": "SakhalinMedia.ru",
+      "category": "🇷🇺 Россия / политика",
+      "category_key": "ru_pol",
+      "title": "Путин подписал закон о федеральном бюджете на 2027–2029 годы",
+      "url": "https://sakhalinmedia.ru/news/2698645/",
+      "image_url": "https://sakhalinmedia.ru/f/big/6534/6533984.jpg.webp?v=1796087246",
+      "image_hash": "67ded13ce2b5feefcd86ffc5cb21fd195c6173e3",
+      "topic_cluster": "ru_pol:путин_подписал_закон_федеральном_бюджете_sakhalinmedia",
+      "published_at": "2026-12-01T01:52:00+00:00",
+      "with_image": true,
+      "publish_method": "sendPhoto/upload_original_html",
+      "grounded_evidence": true,
+      "news_director": {
+        "version": "director-v2.4",
+        "approved": true,
+        "reason": "approved",
+        "original_category": "ru_pol",
+        "corrected_category": "ru_pol",
+        "group": "ru_pol",
+        "event_type": "political_decision",
+        "subtype": "political_decision",
+        "seriousness": 95,
+        "threshold": 75,
+        "selection_utility": 179.0,
+        "slot": 1,
+        "risks": [],
+        "title_original": "Путин подписал закон о федеральном бюджете на 2027–2029 годы",
+        "title_corrected": "Путин подписал закон о федеральном бюджете на 2027–2029 годы",
+        "title_corrections": [],
+        "title_changed": false,
+        "ai_review": null,
+        "final_title_checked": true,
+        "final_category_checked": true,
+        "final_autocorrection": null
+      },
+      "source_title": "Путин подписал закон о федеральном бюджете на 2027–2029 годы",
+      "source_text_excerpt": "Президент России Владимир Путин подписал закон о федеральном бюджете на 2027 год и плановый период 2028–2029 годов. Документ закрепляет выполнение социальных обязательств, поддержку участников специальной военной операции и их семей, обеспечение потребностей обороны и безопасности, а также достижение национальных целей развития в качестве главных приоритетов, сообщают РИА Новости (18+). Расходы бюджета превысят 48 трлн рублей Трехлетний бюджет сформирован с учетом прогноза инфляции на уровне не выше 4% в год. Ожидается рост объема ВВП: с 248,3 трлн рублей в 2027 году до 281,7 трлн рублей к 2029 году. Закон гарантирует значительное повышение доходов населения: Для снижения долговой нагрузки на субъекты РФ закон предусматривает перенос на 2031–2033 годы одной трети задолженности регионов по бюджетным кредитам (по состоянию на 1 марта 2024 года). Кроме того, правительству предоставлено право принимать решения о полном (100%) списании долгов отдельных стран-дебиторов.",
+      "title_original": null,
+      "footer": "РОССИЯ | ПОЛИТИКА",
+      "published_row": {
+        "reject": false,
+        "title_ru": "Путин подписал закон о федеральном бюджете на 2027–2029 годы",
+        "body": [
+          "Документ закрепляет выполнение социальных обязательств, поддержку участников специальной военной операции и их семей, обеспечение потребностей обороны и безопасности, а также достижение национальных целей развития в качестве главных приоритетов, сообщают РИА Новости (18+).",
+          "Расходы бюджета превысят 48 трлн рублей Трехлетний бюджет сформирован с учетом прогноза инфляции на уровне не выше 4% в год. Ожидается рост объема ВВП: с 248,3 трлн рублей в 2027 году до 281,7 трлн рублей к 2029 году."
+        ],
+        "footer": "РОССИЯ | ПОЛИТИКА",
+        "editorial_mode": "extractive_fallback",
+        "editorial_gate": {
+          "approved": true,
+          "title_matches_source": 100,
+          "category_matches_story": 100,
+          "facts_supported": true,
+          "meaning_changed": false,
+          "mode": "deterministic+extractive",
+          "issues": [],
+          "reclassified_from": "sakh",
+          "reclassified_to": "ru_pol"
+        },
+        "news_director": {
+          "version": "director-v2.4",
+          "approved": true,
+          "reason": "approved",
+          "original_category": "ru_pol",
+          "corrected_category": "ru_pol",
+          "group": "ru_pol",
+          "event_type": "political_decision",
+          "subtype": "political_decision",
+          "seriousness": 95,
+          "threshold": 75,
+          "selection_utility": 179.0,
+          "slot": 1,
+          "risks": [],
+          "title_original": "Путин подписал закон о федеральном бюджете на 2027–2029 годы",
+          "title_corrected": "Путин подписал закон о федеральном бюджете на 2027–2029 годы",
+          "title_corrections": [],
+          "title_changed": false,
+          "ai_review": null,
+          "final_title_checked": true,
+          "final_category_checked": true,
+          "final_autocorrection": null
+        },
+        "publication_contract": {
+          "approved": true,
+          "expected_category": "ru_pol",
+          "final_category": "ru_pol",
+          "event_type": "political_decision",
+          "title_score": 100,
+          "title_precision": 100,
+          "title_coverage": 100,
+          "source_is_russian": true,
+          "foreign_evidence_ok": false,
+          "issues": [],
+          "policy_version": "policy-v2.8",
+          "hardening_version": "editorial-hardening-v1.7",
+          "source_warnings": [],
+          "director_review": {
+            "version": "director-v2.4",
+            "approved": true,
+            "reason": "approved",
+            "original_category": "ru_pol",
+            "corrected_category": "ru_pol",
+            "group": "ru_pol",
+            "event_type": "political_decision",
+            "subtype": "political_decision",
+            "seriousness": 90,
+            "threshold": 75,
+            "selection_utility": null,
+            "slot": null,
+            "risks": [],
+            "title_original": "Путин подписал закон о федеральном бюджете на 2027–2029 годы",
+            "title_corrected": "Путин подписал закон о федеральном бюджете на 2027–2029 годы",
+            "title_corrections": [],
+            "title_changed": false,
+            "ai_review": null
+          }
+        }
+      },
+      "published_caption": "🇷🇺 Россия / политика\n\n<b>Путин подписал закон о федеральном бюджете на 2027–2029 годы</b>\n\nДокумент закрепляет выполнение социальных обязательств, поддержку участников специальной военной операции и их семей, обеспечение потребностей обороны и безопасности, а также достижение национальных целей развития в качестве главных приоритетов, сообщают РИА Новости (18+).\n\nРасходы бюджета превысят 48 трлн рублей Трехлетний бюджет сформирован с учетом прогноза инфляции на уровне не выше 4% в год. Ожидается рост объема ВВП: с 248,3 трлн рублей в 2027 году до 281,7 трлн рублей к 2029 году.\n\nРОССИЯ | ПОЛИТИКА · <a href=\"https://sakhalinmedia.ru/news/2698645/\">SakhalinMedia.ru</a>",
+      "publication_contract": {
+        "approved": true,
+        "expected_category": "ru_pol",
+        "final_category": "ru_pol",
+        "event_type": "political_decision",
+        "title_score": 100,
+        "title_precision": 100,
+        "title_coverage": 100,
+        "source_is_russian": true,
+        "foreign_evidence_ok": false,
+        "issues": [],
+        "policy_version": "policy-v2.8",
+        "hardening_version": "editorial-hardening-v1.7",
+        "source_warnings": [],
+        "director_review": {
+          "version": "director-v2.4",
+          "approved": true,
+          "reason": "approved",
+          "original_category": "ru_pol",
+          "corrected_category": "ru_pol",
+          "group": "ru_pol",
+          "event_type": "political_decision",
+          "subtype": "political_decision",
+          "seriousness": 90,
+          "threshold": 75,
+          "selection_utility": null,
+          "slot": null,
+          "risks": [],
+          "title_original": "Путин подписал закон о федеральном бюджете на 2027–2029 годы",
+          "title_corrected": "Путин подписал закон о федеральном бюджете на 2027–2029 годы",
+          "title_corrections": [],
+          "title_changed": false,
+          "ai_review": null
+        }
+      },
+      "publisher_version": "stable-v12.1",
+      "telegram_message_id": 723,
+      "telegram_chat_id": -1003918486965,
+      "media_required": true,
+      "media_type": "photo",
+      "media_origin": "source_article_or_feed",
+      "media_delivery_mode": "upload_original_html",
+      "media_delivery_recovered": false,
+      "media_delivery_attempts": 1,
+      "editorial_gate": {
+        "approved": true,
+        "title_matches_source": 100,
+        "category_matches_story": 100,
+        "facts_supported": true,
+        "meaning_changed": false,
+        "mode": "deterministic+extractive",
+        "issues": [],
+        "reclassified_from": "sakh",
+        "reclassified_to": "ru_pol"
+      }
+    },
+    {
+      "time_sakhalin": "2026-12-01T17:03:43+11:00",
+      "source": "ASTV",
+      "category": "📍 Сахалин",
+      "category_key": "sakh",
+      "title": "В Южно-Сахалинске 2 декабря отключат воду в 18 домах на проспекте Победы",
+      "url": "https://astv.ru/news/society/2026-12-01-v-yuzhno-sahalinske-2-dekabrya-otklyuchat-vodu-v-18-domah-na-prospekte-pobedy",
+      "image_url": "https://astv.ru/content/NewsImage/95/81/9581670a-496c-4c78-913d-bbebbabea35d_3.jpg",
+      "image_hash": "8d51e2e44d9f6ff9f45c23c41dacf030c95898af",
+      "topic_cluster": "sakh:сахалинске_декабря_отключат_домах_проспекте_победы",
+      "published_at": "2026-11-30T13:00:00+00:00",
+      "with_image": true,
+      "publish_method": "sendPhoto/upload_original_html",
+      "grounded_evidence": true,
+      "news_director": {
+        "version": "director-v2.4",
+        "approved": true,
+        "reason": "approved",
+        "original_category": "sakh",
+        "corrected_category": "sakh",
+        "group": "local",
+        "event_type": "public_service_disruption",
+        "subtype": "public_service_disruption",
+        "seriousness": 84,
+        "threshold": 70,
+        "selection_utility": 112.0,
+        "slot": "backup",
+        "risks": [],
+        "title_original": "В Южно-Сахалинске 2 декабря отключат воду в 18 домах на проспекте Победы",
+        "title_corrected": "В Южно-Сахалинске 2 декабря отключат воду в 18 домах на проспекте Победы",
+        "title_corrections": [],
+        "title_changed": false,
+        "ai_review": null,
+        "final_title_checked": true,
+        "final_category_checked": true,
+        "final_autocorrection": null
+      },
+      "source_title": "В Южно-Сахалинске 2 декабря отключат воду в 18 домах на проспекте Победы",
+      "source_text_excerpt": "Ограничения продлятся с 09:30 до 14:00 Специалисты \"РВК-Сахалин\" в среду устранят повреждение на сетях водоснабжения в районе проспекта Победы. В связи с этим 2 декабря с 09:30 до 14:00 будет ограничено водоснабжение в домах № 6, 7А, 8, 9, 9Б, 10, 11, 12, 12А, 14, 15, 16, 17, 18, 19, 21, 23, 25А по проспекту Победы. Телефоны диспетчерской службы предприятия +7 (4242) 72-32-40, +7 (4242) 49-79-25. *принадлежит Meta, которая признана в РФ экстремистской и запрещена.",
+      "title_original": null,
+      "footer": "САХАЛИН",
+      "published_row": {
+        "reject": false,
+        "title_ru": "В Южно-Сахалинске 2 декабря отключат воду в 18 домах на проспекте Победы",
+        "body": [
+          "Ограничения продлятся с 09:30 до 14:00 Специалисты \"РВК-Сахалин\" в среду устранят повреждение на сетях водоснабжения в районе проспекта Победы.",
+          "В связи с этим 2 декабря с 09:30 до 14:00 будет ограничено водоснабжение в домах № 6, 7А, 8, 9, 9Б, 10, 11, 12, 12А, 14, 15, 16, 17, 18, 19, 21, 23, 25А по проспекту Победы."
+        ],
+        "footer": "САХАЛИН",
+        "editorial_mode": "extractive_fallback",
+        "editorial_gate": {
+          "approved": true,
+          "title_matches_source": 100,
+          "category_matches_story": 100,
+          "facts_supported": true,
+          "meaning_changed": false,
+          "mode": "deterministic+extractive",
+          "issues": []
+        },
+        "news_director": {
+          "version": "director-v2.4",
+          "approved": true,
+          "reason": "approved",
+          "original_category": "sakh",
+          "corrected_category": "sakh",
+          "group": "local",
+          "event_type": "public_service_disruption",
+          "subtype": "public_service_disruption",
+          "seriousness": 84,
+          "threshold": 70,
+          "selection_utility": 112.0,
+          "slot": "backup",
+          "risks": [],
+          "title_original": "В Южно-Сахалинске 2 декабря отключат воду в 18 домах на проспекте Победы",
+          "title_corrected": "В Южно-Сахалинске 2 декабря отключат воду в 18 домах на проспекте Победы",
+          "title_corrections": [],
+          "title_changed": false,
+          "ai_review": null,
+          "final_title_checked": true,
+          "final_category_checked": true,
+          "final_autocorrection": null
+        },
+        "publication_contract": {
+          "approved": true,
+          "expected_category": "sakh",
+          "final_category": "sakh",
+          "event_type": "public_service_disruption",
+          "title_score": 100,
+          "title_precision": 100,
+          "title_coverage": 100,
+          "source_is_russian": true,
+          "foreign_evidence_ok": false,
+          "issues": [],
+          "policy_version": "policy-v2.8",
+          "hardening_version": "editorial-hardening-v1.7",
+          "source_warnings": [],
+          "director_review": {
+            "version": "director-v2.4",
+            "approved": true,
+            "reason": "approved",
+            "original_category": "sakh",
+            "corrected_category": "sakh",
+            "group": "local",
+            "event_type": "public_service_disruption",
+            "subtype": "public_service_disruption",
+            "seriousness": 84,
+            "threshold": 70,
+            "selection_utility": null,
+            "slot": null,
+            "risks": [],
+            "title_original": "В Южно-Сахалинске 2 декабря отключат воду в 18 домах на проспекте Победы",
+            "title_corrected": "В Южно-Сахалинске 2 декабря отключат воду в 18 домах на проспекте Победы",
+            "title_corrections": [],
+            "title_changed": false,
+            "ai_review": null
+          }
+        }
+      },
+      "published_caption": "📍 Сахалин\n\n<b>В Южно-Сахалинске 2 декабря отключат воду в 18 домах на проспекте Победы</b>\n\nОграничения продлятся с 09:30 до 14:00 Специалисты \"РВК-Сахалин\" в среду устранят повреждение на сетях водоснабжения в районе проспекта Победы.\n\nВ связи с этим 2 декабря с 09:30 до 14:00 будет ограничено водоснабжение в домах № 6, 7А, 8, 9, 9Б, 10, 11, 12, 12А, 14, 15, 16, 17, 18, 19, 21, 23, 25А по проспекту Победы.\n\nСАХАЛИН · <a href=\"https://astv.ru/news/society/2026-12-01-v-yuzhno-sahalinske-2-dekabrya-otklyuchat-vodu-v-18-domah-na-prospekte-pobedy\">ASTV</a>",
+      "publication_contract": {
+        "approved": true,
+        "expected_category": "sakh",
+        "final_category": "sakh",
+        "event_type": "public_service_disruption",
+        "title_score": 100,
+        "title_precision": 100,
+        "title_coverage": 100,
+        "source_is_russian": true,
+        "foreign_evidence_ok": false,
+        "issues": [],
+        "policy_version": "policy-v2.8",
+        "hardening_version": "editorial-hardening-v1.7",
+        "source_warnings": [],
+        "director_review": {
+          "version": "director-v2.4",
+          "approved": true,
+          "reason": "approved",
+          "original_category": "sakh",
+          "corrected_category": "sakh",
+          "group": "local",
+          "event_type": "public_service_disruption",
+          "subtype": "public_service_disruption",
+          "seriousness": 84,
+          "threshold": 70,
+          "selection_utility": null,
+          "slot": null,
+          "risks": [],
+          "title_original": "В Южно-Сахалинске 2 декабря отключат воду в 18 домах на проспекте Победы",
+          "title_corrected": "В Южно-Сахалинске 2 декабря отключат воду в 18 домах на проспекте Победы",
+          "title_corrections": [],
+          "title_changed": false,
+          "ai_review": null
+        }
+      },
+      "publisher_version": "stable-v12.1",
+      "telegram_message_id": 724,
+      "telegram_chat_id": -1003918486965,
+      "media_required": true,
+      "media_type": "photo",
+      "media_origin": "source_article_or_feed",
+      "media_delivery_mode": "upload_original_html",
+      "media_delivery_recovered": false,
+      "media_delivery_attempts": 1,
+      "editorial_gate": {
+        "approved": true,
+        "title_matches_source": 100,
+        "category_matches_story": 100,
+        "facts_supported": true,
+        "meaning_changed": false,
+        "mode": "deterministic+extractive",
+        "issues": []
       }
     }
   ],
@@ -15982,11 +15982,11 @@
   },
   "last_run": {
     "version": "stable-v12.1",
-    "started_sakhalin": "2026-12-01T10:58:02+11:00",
+    "started_sakhalin": "2026-12-01T16:57:58+11:00",
     "status": "ok",
-    "candidates": 4,
-    "published": 1,
-    "local_candidates": 0,
+    "candidates": 8,
+    "published": 2,
+    "local_candidates": 3,
     "local_stream": {
       "status": "healthy",
       "ok_sources": 4,
@@ -15995,7 +15995,7 @@
           "source": "Sakhalin Google",
           "status": "ok",
           "entries": 20,
-          "recent": 13
+          "recent": 20
         },
         {
           "source": "SakhalinMedia",
@@ -16007,7 +16007,7 @@
           "source": "ASTV HTML",
           "status": "ok",
           "entries": 22,
-          "recent": 14
+          "recent": 16
         },
         {
           "source": "Sakh.online HTML",
@@ -16017,36 +16017,36 @@
         }
       ]
     },
-    "finished_sakhalin": "2026-12-01T11:02:56+11:00",
+    "finished_sakhalin": "2026-12-01T17:03:51+11:00",
     "stats": {
-      "rss_seen": 149,
-      "old_skip": 54,
-      "google_skip": 11,
-      "duplicate_skip": 0,
-      "low_info_skip": 13,
-      "category_skip": 43,
+      "rss_seen": 148,
+      "old_skip": 48,
+      "google_skip": 16,
+      "duplicate_skip": 1,
+      "low_info_skip": 14,
+      "category_skip": 41,
       "no_image_skip": 0,
-      "bad_image_skip": 7,
-      "logo_image_skip": 19,
-      "text_card_image_skip": 2,
-      "candidates": 25,
-      "rewrite_retry": 1,
-      "editorial_skip": 0,
+      "bad_image_skip": 11,
+      "logo_image_skip": 17,
+      "text_card_image_skip": 3,
+      "candidates": 30,
+      "rewrite_retry": 2,
+      "editorial_skip": 1,
       "telegram_fail": 0,
-      "published": 1,
+      "published": 2,
       "telegram_source_attempt": 4,
       "telegram_source_fail": 0,
-      "telegram_source_seen": 63,
-      "telegram_source_candidates": 27,
-      "ai_calls": 3,
+      "telegram_source_seen": 62,
+      "telegram_source_candidates": 26,
+      "ai_calls": 2,
       "ai_budget_exhausted": 0,
-      "ai_api_fail": 1,
+      "ai_api_fail": 2,
       "evidence_reject": 0,
       "validation_reject": 0,
-      "extractive_fallback": 0,
-      "extractive_first": 0,
-      "editorial_prechecked": 69,
-      "editorial_gate_checked": 2,
+      "extractive_fallback": 2,
+      "extractive_first": 2,
+      "editorial_prechecked": 62,
+      "editorial_gate_checked": 3,
       "editorial_gate_pass": 2,
       "editorial_gate_reject": 0,
       "editorial_gate_fallback": 0,
@@ -16055,22 +16055,22 @@
       "editorial_title_reject": 0,
       "editorial_category_reject": 0,
       "editorial_meaning_reject": 0,
-      "editorial_reclassified": 12,
-      "editorial_offtopic_reject": 30,
-      "openrouter_empty_content": 9,
-      "openrouter_model_fallback": 2,
-      "openrouter_attempts": 11,
-      "openrouter_retries": 7,
+      "editorial_reclassified": 11,
+      "editorial_offtopic_reject": 21,
+      "openrouter_empty_content": 6,
+      "openrouter_model_fallback": 0,
+      "openrouter_attempts": 7,
+      "openrouter_retries": 4,
       "openrouter_invalid_json": 0,
-      "openrouter_success": 2,
+      "openrouter_success": 1,
       "openrouter_circuit_open": 0,
-      "editorial_grounded_translation_fallback": 4,
-      "media_required_skip": 14,
+      "editorial_grounded_translation_fallback": 0,
+      "media_required_skip": 11,
       "media_generic_skip": 0,
-      "media_ready_candidates": 25,
+      "media_ready_candidates": 30,
       "photo_retry": 0,
-      "photo_publish": 1,
-      "photo_upload_original": 1,
+      "photo_publish": 2,
+      "photo_upload_original": 2,
       "photo_upload_reencoded": 0,
       "photo_upload_plain_caption": 0,
       "photo_remote_url": 0,
@@ -16081,213 +16081,31 @@
       "media_queue_recovered": 0,
       "media_queue_expired": 0,
       "text_publish_blocked": 0,
-      "director_seen": 25,
-      "director_approved": 4,
-      "director_rejected": 21,
+      "director_seen": 30,
+      "director_approved": 8,
+      "director_rejected": 22,
       "director_reclassified": 0,
-      "director_title_corrected": 3,
+      "director_title_corrected": 1,
       "director_ai_calls": 1,
-      "director_ai_fail": 1,
+      "director_ai_fail": 0,
       "director_final_checked": 2,
       "director_final_autocorrected": 0,
-      "director_final_reject": 1,
+      "director_final_reject": 0,
       "director_pending_retired": 0,
-      "publication_contract_blocked": 1,
+      "publication_contract_blocked": 0,
       "post_audit_checked": 20,
       "post_audit_anomalies": 0,
       "post_audit_corrected": 0,
       "post_audit_deleted": 0,
-      "tass_world_scanned": 58,
-      "tass_world_screened": 4,
-      "tass_world_candidates": 2
+      "tass_world_scanned": 84,
+      "tass_world_screened": 2,
+      "tass_world_candidates": 1
     },
     "news_director": {
       "version": "director-v2.4",
       "policy_version": "policy-v2.8",
       "mix_policy": "rolling_20_target_optimizer",
       "rolling_balance_before": {
-        "window": 20,
-        "targets": {
-          "local": 6,
-          "ru_pol": 4,
-          "ru_eco": 4,
-          "ru_safety": 3,
-          "world": 2,
-          "it": 1
-        },
-        "target_percent": {
-          "local": 30.0,
-          "ru_pol": 20.0,
-          "ru_eco": 20.0,
-          "ru_safety": 15.0,
-          "world": 10.0,
-          "it": 5.0
-        },
-        "counts": {
-          "local": 6,
-          "ru_pol": 1,
-          "ru_eco": 7,
-          "ru_safety": 0,
-          "world": 1,
-          "it": 5
-        },
-        "scaled_targets": {
-          "local": 6.0,
-          "ru_pol": 4.0,
-          "ru_eco": 4.0,
-          "ru_safety": 3.0,
-          "world": 2.0,
-          "it": 1.0
-        },
-        "deficits": {
-          "local": 0.0,
-          "ru_pol": 3.0,
-          "ru_eco": -3.0,
-          "ru_safety": 3.0,
-          "world": 1.0,
-          "it": -4.0
-        },
-        "distribution_error": 14.0,
-        "subtype_counts": {
-          "macro_economy": 10,
-          "major_it": 5,
-          "political_decision": 1,
-          "major_emergency": 1,
-          "earthquake": 1,
-          "geopolitical_event": 1,
-          "fatal_incident": 1
-        },
-        "sequence": [
-          "local",
-          "local",
-          "it",
-          "ru_pol",
-          "local",
-          "ru_eco",
-          "ru_eco",
-          "local",
-          "ru_eco",
-          "local",
-          "it",
-          "world",
-          "it",
-          "local",
-          "ru_eco",
-          "ru_eco",
-          "it",
-          "ru_eco",
-          "it",
-          "ru_eco"
-        ],
-        "category_sequence": [
-          "sakh",
-          "sakh",
-          "it",
-          "ru_pol",
-          "sakh_chp",
-          "ru_eco",
-          "ru_eco",
-          "sakh",
-          "ru_eco",
-          "sakh_quake",
-          "it",
-          "geo",
-          "it",
-          "sakh_chp",
-          "ru_eco",
-          "ru_eco",
-          "it",
-          "ru_eco",
-          "it",
-          "ru_eco"
-        ],
-        "source_sequence": [
-          "astv",
-          "sakhalinmedia.ru",
-          "bbc technology",
-          "sakh.online",
-          "astv",
-          "sakhalinmedia.ru",
-          "sakhalinmedia.ru",
-          "sakh.online",
-          "sakhalinmedia.ru",
-          "sakh.online",
-          "techmedia techmedia",
-          "tass",
-          "guardian technology",
-          "astv",
-          "sakhalinmedia.ru",
-          "sakhalinmedia.ru",
-          "techmedia techmedia",
-          "sakhalinmedia.ru",
-          "exploit exploitex",
-          "sakh.online"
-        ],
-        "retrospective_anomalies": [],
-        "valid_posts_counted": 20
-      },
-      "candidate_count": 25,
-      "approved_count": 4,
-      "rejected_count": 21,
-      "rejected_by_reason": {
-        "minor_or_routine_crime": 2,
-        "importance_below_threshold": 18,
-        "local_mix_saturated_low_priority": 1
-      },
-      "ai_review_requested": 2,
-      "ai_review_received": 0,
-      "selected_groups": [
-        "world",
-        "it"
-      ],
-      "projected_distribution_error": 16.0,
-      "projected_counts": {
-        "it": 6,
-        "ru_pol": 1,
-        "local": 4,
-        "ru_eco": 7,
-        "world": 2
-      },
-      "projected_length": 20,
-      "selected_preview": [
-        {
-          "slot": 1,
-          "title": "Trump officials warn US companies of China risks amid Nvidia scandal",
-          "category_key": "geo",
-          "group": "world",
-          "event_type": "geopolitical_event",
-          "seriousness": 87,
-          "utility": 115.0
-        },
-        {
-          "slot": 2,
-          "title": "What is Anthropic’s encryption breakthrough and how will it affect data security",
-          "category_key": "it",
-          "group": "it",
-          "event_type": "major_it",
-          "seriousness": 87,
-          "utility": -75.0
-        },
-        {
-          "slot": "backup",
-          "title": "Зависимые от ChatGPT и Claude люди начали собираться на терапии по аналогии с анонимными алкоголиками",
-          "category_key": "it",
-          "group": "it",
-          "event_type": "major_it",
-          "seriousness": 80,
-          "utility": -110.0
-        },
-        {
-          "slot": "backup",
-          "title": "Claude взломал всю современную криптографию — под угрозой КАЖДЫЙ сайт и каждое устройство. The Guardian пишет , что Anthropic собираются объявить об обходе шифрования ML-KEM",
-          "category_key": "it",
-          "group": "it",
-          "event_type": "major_it",
-          "seriousness": 80,
-          "utility": -110.0
-        }
-      ],
-      "rolling_balance_after": {
         "window": 20,
         "targets": {
           "local": 6,
@@ -16407,11 +16225,231 @@
         ],
         "retrospective_anomalies": [],
         "valid_posts_counted": 20
+      },
+      "candidate_count": 30,
+      "approved_count": 8,
+      "rejected_count": 22,
+      "rejected_by_reason": {
+        "importance_below_threshold": 16,
+        "minor_or_routine_crime": 2,
+        "ordinary_weather_not_release_worthy": 1,
+        "independent_editor_veto": 3
+      },
+      "ai_review_requested": 3,
+      "ai_review_received": 3,
+      "selected_groups": [
+        "ru_pol",
+        "world"
+      ],
+      "projected_distribution_error": 14.0,
+      "projected_counts": {
+        "ru_pol": 2,
+        "local": 4,
+        "ru_eco": 7,
+        "it": 5,
+        "world": 2
+      },
+      "projected_length": 20,
+      "selected_preview": [
+        {
+          "slot": 1,
+          "title": "Путин подписал закон о федеральном бюджете на 2027–2029 годы",
+          "category_key": "ru_pol",
+          "group": "ru_pol",
+          "event_type": "political_decision",
+          "seriousness": 95,
+          "utility": 179.0
+        },
+        {
+          "slot": 2,
+          "title": "Премьер Италии Джорджа Мелони заявила, что готова сесть за стол переговоров с Россией по украинскому урегулированию. Ее слова приводит газета Il Sole — 24 ore",
+          "category_key": "geo",
+          "group": "world",
+          "event_type": "geopolitical_event",
+          "seriousness": 88,
+          "utility": 122.0
+        },
+        {
+          "slot": "backup",
+          "title": "В Южно-Сахалинске 2 декабря отключат воду в 18 домах на проспекте Победы",
+          "category_key": "sakh",
+          "group": "local",
+          "event_type": "public_service_disruption",
+          "seriousness": 84,
+          "utility": 112.0
+        },
+        {
+          "slot": "backup",
+          "title": "На Сахалине задержали банду, похитившую и избившую мужчину из-за выплат по контракту СВО",
+          "category_key": "sakh_chp",
+          "group": "local",
+          "event_type": "fatal_incident",
+          "seriousness": 95,
+          "utility": 105.0
+        },
+        {
+          "slot": "backup",
+          "title": "Лжесотрудник налоговой позвонил сахалинцу и выманил почти 3 млн рублей",
+          "category_key": "sakh_chp",
+          "group": "local",
+          "event_type": "fraud",
+          "seriousness": 82,
+          "utility": 92.0
+        },
+        {
+          "slot": "backup",
+          "title": "Trump officials warn US companies of China risks amid Nvidia scandal",
+          "category_key": "geo",
+          "group": "world",
+          "event_type": "geopolitical_event",
+          "seriousness": 87,
+          "utility": 83.0
+        },
+        {
+          "slot": "backup",
+          "title": "Искусственный интеллект все чаще подбирает россиянам инвестиционные портфели",
+          "category_key": "ru_eco",
+          "group": "ru_eco",
+          "event_type": "macro_economy",
+          "seriousness": 90,
+          "utility": -50.0
+        },
+        {
+          "slot": "backup",
+          "title": "How gaming chip maker Nvidia became an AI giant worth trillions â in charts",
+          "category_key": "it",
+          "group": "it",
+          "event_type": "major_it",
+          "seriousness": 85,
+          "utility": -117.0
+        }
+      ],
+      "rolling_balance_after": {
+        "window": 20,
+        "targets": {
+          "local": 6,
+          "ru_pol": 4,
+          "ru_eco": 4,
+          "ru_safety": 3,
+          "world": 2,
+          "it": 1
+        },
+        "target_percent": {
+          "local": 30.0,
+          "ru_pol": 20.0,
+          "ru_eco": 20.0,
+          "ru_safety": 15.0,
+          "world": 10.0,
+          "it": 5.0
+        },
+        "counts": {
+          "local": 5,
+          "ru_pol": 2,
+          "ru_eco": 7,
+          "ru_safety": 0,
+          "world": 1,
+          "it": 5
+        },
+        "scaled_targets": {
+          "local": 6.0,
+          "ru_pol": 4.0,
+          "ru_eco": 4.0,
+          "ru_safety": 3.0,
+          "world": 2.0,
+          "it": 1.0
+        },
+        "deficits": {
+          "local": 1.0,
+          "ru_pol": 2.0,
+          "ru_eco": -3.0,
+          "ru_safety": 3.0,
+          "world": 1.0,
+          "it": -4.0
+        },
+        "distribution_error": 14.0,
+        "subtype_counts": {
+          "political_decision": 2,
+          "major_emergency": 1,
+          "macro_economy": 8,
+          "earthquake": 1,
+          "major_it": 5,
+          "geopolitical_event": 1,
+          "fatal_incident": 1,
+          "public_service_disruption": 1
+        },
+        "sequence": [
+          "ru_pol",
+          "local",
+          "ru_eco",
+          "ru_eco",
+          "local",
+          "ru_eco",
+          "local",
+          "it",
+          "world",
+          "it",
+          "local",
+          "ru_eco",
+          "ru_eco",
+          "it",
+          "ru_eco",
+          "it",
+          "ru_eco",
+          "it",
+          "ru_pol",
+          "local"
+        ],
+        "category_sequence": [
+          "ru_pol",
+          "sakh_chp",
+          "ru_eco",
+          "ru_eco",
+          "sakh",
+          "ru_eco",
+          "sakh_quake",
+          "it",
+          "geo",
+          "it",
+          "sakh_chp",
+          "ru_eco",
+          "ru_eco",
+          "it",
+          "ru_eco",
+          "it",
+          "ru_eco",
+          "it",
+          "ru_pol",
+          "sakh"
+        ],
+        "source_sequence": [
+          "sakh.online",
+          "astv",
+          "sakhalinmedia.ru",
+          "sakhalinmedia.ru",
+          "sakh.online",
+          "sakhalinmedia.ru",
+          "sakh.online",
+          "techmedia techmedia",
+          "tass",
+          "guardian technology",
+          "astv",
+          "sakhalinmedia.ru",
+          "sakhalinmedia.ru",
+          "techmedia techmedia",
+          "sakhalinmedia.ru",
+          "exploit exploitex",
+          "sakh.online",
+          "guardian technology",
+          "sakhalinmedia.ru",
+          "astv"
+        ],
+        "retrospective_anomalies": [],
+        "valid_posts_counted": 20
       }
     },
     "post_publication_audit": {
       "version": "post-audit-v1.1",
-      "checked_at": "2026-11-30T23:58:09+00:00",
+      "checked_at": "2026-12-01T05:58:04+00:00",
       "checked": 20,
       "passed": 20,
       "anomalies": [],
@@ -16432,11 +16470,11 @@
       "implemented_publish_mode": "source_photo",
       "text_only_allowed": false,
       "delivery_failure_policy": "retry_transports_then_persistent_queue",
-      "ready_candidates": 25,
-      "missing_media_rejected": 14,
+      "ready_candidates": 30,
+      "missing_media_rejected": 11,
       "generic_media_rejected": 0,
       "photo_retries": 0,
-      "photo_published": 1,
+      "photo_published": 2,
       "deferred_this_run": 0,
       "pending_queue_size": 0,
       "pending_ready": 0,
@@ -16446,30 +16484,16 @@
       "text_publication_blocked": 0
     },
     "editorial_gate": {
-      "prechecked": 69,
-      "checked": 2,
+      "prechecked": 62,
+      "checked": 3,
       "passed": 2,
       "rejected": 0,
-      "reclassified": 12,
-      "offtopic_reject": 30,
+      "reclassified": 11,
+      "offtopic_reject": 21,
       "fallback": 0,
       "ai_calls": 0,
       "ai_fail": 0,
       "audited_urls": 2
-    },
-    "independent_post_publication_monitor": {
-      "version": "post-audit-v1.1",
-      "checked_at": "2026-12-01T00:03:52+00:00",
-      "checked": 20,
-      "passed": 20,
-      "anomalies": [],
-      "corrected": [],
-      "deleted": [],
-      "failed_actions": [],
-      "unresolved": 0,
-      "unresolved_items": [],
-      "mutations_enabled": true,
-      "legacy_posts_mutated": false
     }
   },
   "pending_media_delivery": [],
@@ -16515,11 +16539,11 @@
     },
     "counts": {
       "local": 5,
-      "ru_pol": 1,
+      "ru_pol": 2,
       "ru_eco": 7,
       "ru_safety": 0,
       "world": 1,
-      "it": 6
+      "it": 5
     },
     "scaled_targets": {
       "local": 6.0,
@@ -16531,25 +16555,24 @@
     },
     "deficits": {
       "local": 1.0,
-      "ru_pol": 3.0,
+      "ru_pol": 2.0,
       "ru_eco": -3.0,
       "ru_safety": 3.0,
       "world": 1.0,
-      "it": -5.0
+      "it": -4.0
     },
-    "distribution_error": 16.0,
+    "distribution_error": 14.0,
     "subtype_counts": {
-      "macro_economy": 9,
-      "major_it": 6,
-      "political_decision": 1,
+      "political_decision": 2,
       "major_emergency": 1,
+      "macro_economy": 8,
       "earthquake": 1,
+      "major_it": 5,
       "geopolitical_event": 1,
-      "fatal_incident": 1
+      "fatal_incident": 1,
+      "public_service_disruption": 1
     },
     "sequence": [
-      "local",
-      "it",
       "ru_pol",
       "local",
       "ru_eco",
@@ -16567,11 +16590,11 @@
       "ru_eco",
       "it",
       "ru_eco",
-      "it"
+      "it",
+      "ru_pol",
+      "local"
     ],
     "category_sequence": [
-      "sakh",
-      "it",
       "ru_pol",
       "sakh_chp",
       "ru_eco",
@@ -16589,11 +16612,11 @@
       "ru_eco",
       "it",
       "ru_eco",
-      "it"
+      "it",
+      "ru_pol",
+      "sakh"
     ],
     "source_sequence": [
-      "sakhalinmedia.ru",
-      "bbc technology",
       "sakh.online",
       "astv",
       "sakhalinmedia.ru",
@@ -16611,7 +16634,9 @@
       "sakhalinmedia.ru",
       "exploit exploitex",
       "sakh.online",
-      "guardian technology"
+      "guardian technology",
+      "sakhalinmedia.ru",
+      "astv"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
@@ -22489,7 +22514,7 @@
   },
   "post_publication_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-01T00:03:52+00:00",
+    "checked_at": "2026-12-01T05:58:04+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -23437,7 +23462,7 @@
     "failed": []
   },
   "telegram_health": {
-    "checked_at_utc": "2026-11-30T23:58:02+00:00",
+    "checked_at_utc": "2026-12-01T05:57:57+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -23460,31 +23485,31 @@
     "repaired": 0,
     "insufficient_source_retired": 0,
     "time_sensitive_retired": 0,
-    "checked_at_utc": "2026-12-01T00:02:56+00:00",
+    "checked_at_utc": "2026-12-01T06:03:51+00:00",
     "version": "pending-hardening-v1.1"
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-01T00:02:56+00:00",
+    "checked_at_utc": "2026-12-01T06:03:51+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 1,
-    "director_approved": 4,
-    "ai_calls": 3,
-    "ai_api_fail": 1,
+    "published": 2,
+    "director_approved": 8,
+    "ai_calls": 2,
+    "ai_api_fail": 2,
     "ai_budget_exhausted": 0,
     "telegram_fail": 0,
-    "publication_contract_blocked": 1
+    "publication_contract_blocked": 0
   },
   "service_planes": {
     "version": "split-plane-v1",
-    "checked_at_utc": "2026-12-01T00:02:56+00:00",
+    "checked_at_utc": "2026-12-01T06:03:51+00:00",
     "editorial": {
       "status": "healthy",
-      "finished_sakhalin": "2026-12-01T11:02:56+11:00",
-      "candidates": 4,
+      "finished_sakhalin": "2026-12-01T17:03:51+11:00",
+      "candidates": 8,
       "queued_for_delivery": 0
     },
     "generation": {
