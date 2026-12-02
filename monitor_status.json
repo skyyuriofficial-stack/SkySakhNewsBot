@@ -1,49 +1,26 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-02T22:41:22+00:00",
-  "checked_at_sakhalin": "2026-12-03T09:41:18+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-02T22:45:20+00:00",
+  "checked_at_sakhalin": "2026-12-03T09:45:16+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_stale",
-      "age_hours": 6.57,
-      "limit_hours": 4.5
-    },
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-03T07:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-03T03:07:26+11:00"
-    },
-    {
-      "type": "mobilization_digest_missing",
-      "slot": "morning",
-      "expected_by_sakhalin": "2026-12-03T08:45:00+11:00",
-      "last_attempt": {
-        "status": "ok",
-        "mode": "evening",
-        "at_utc": "2026-12-02T05:43:14+00:00",
-        "at_sakhalin": "2026-12-02T16:43:14+11:00"
-      }
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-03T03:07:26+11:00",
-    "age_hours": 6.57,
-    "published": 1
+    "finished_sakhalin": "2026-12-03T09:44:45+11:00",
+    "age_hours": 0.01,
+    "published": 2
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-02T16:07:26+00:00",
+    "checked_at_utc": "2026-12-02T22:44:45+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 1,
+    "published": 2,
     "director_approved": 9,
     "ai_calls": 4,
     "ai_api_fail": 4,
@@ -54,11 +31,30 @@
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
     "day_sakhalin": "2026-12-03",
-    "status": "error",
+    "status": "healthy",
     "morning": {
       "due": true,
-      "published": false,
-      "record": {}
+      "published": true,
+      "record": {
+        "status": "ok",
+        "published_at_utc": "2026-12-02T22:43:26+00:00",
+        "published_at_sakhalin": "2026-12-03T09:43:26+11:00",
+        "telegram_message_id": 737,
+        "headline": "Юридический статус и повестки: что подтверждено, а что нет",
+        "evidence_count": 17,
+        "evidence_hash": "b020c553702cdb7858ddac7ec519f9e2abd4839f12fafa1668183aaa507d386c",
+        "source_ids": [
+          4,
+          1,
+          3,
+          7,
+          8,
+          14,
+          2,
+          5,
+          6
+        ]
+      }
     },
     "evening": {
       "due": false,
@@ -67,27 +63,15 @@
     },
     "last_attempt": {
       "status": "ok",
-      "mode": "evening",
-      "at_utc": "2026-12-02T05:43:14+00:00",
-      "at_sakhalin": "2026-12-02T16:43:14+11:00"
+      "mode": "morning",
+      "at_utc": "2026-12-02T22:43:26+00:00",
+      "at_sakhalin": "2026-12-03T09:43:26+11:00"
     },
-    "missing": [
-      {
-        "type": "mobilization_digest_missing",
-        "slot": "morning",
-        "expected_by_sakhalin": "2026-12-03T08:45:00+11:00",
-        "last_attempt": {
-          "status": "ok",
-          "mode": "evening",
-          "at_utc": "2026-12-02T05:43:14+00:00",
-          "at_sakhalin": "2026-12-02T16:43:14+11:00"
-        }
-      }
-    ]
+    "missing": []
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-02T22:41:21+00:00",
+    "checked_at": "2026-12-02T22:45:19+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -100,32 +84,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 710,
-      "title": "Лавров указал на последствия подрыва Европой переговоров по Украине",
-      "category_key": "geo",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "geo",
-      "title_issues": []
-    },
-    {
-      "message_id": 711,
-      "title": "Основатели Anthropic разбогатели на IPO, но до лидеров прошлых технологических волн им далеко",
-      "category_key": "it",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "it",
-      "title_issues": []
-    },
     {
       "message_id": 712,
       "title": "Новые кадры с места трагического ДТП в Томаринском районе: от Toyota Highlander не осталось живого места",
@@ -359,6 +317,32 @@
       "review_reason": "approved",
       "corrected_category": "ru_eco",
       "title_issues": []
+    },
+    {
+      "message_id": 738,
+      "title": "Отопление и горячую воду отключат 3 декабря на нескольких улицах Южно-Сахалинска",
+      "category_key": "sakh",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "sakh",
+      "title_issues": []
+    },
+    {
+      "message_id": 739,
+      "title": "ВТБ закладывает рост чистой прибыли в 2027 году как минимум на 10%",
+      "category_key": "ru_eco",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "ru_eco",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -380,12 +364,12 @@
       "it": 5.0
     },
     "counts": {
-      "local": 5,
+      "local": 6,
       "ru_pol": 3,
-      "ru_eco": 7,
+      "ru_eco": 8,
       "ru_safety": 0,
-      "world": 1,
-      "it": 4
+      "world": 0,
+      "it": 3
     },
     "scaled_targets": {
       "local": 6.0,
@@ -396,26 +380,23 @@
       "it": 1.0
     },
     "deficits": {
-      "local": 1.0,
+      "local": 0.0,
       "ru_pol": 1.0,
-      "ru_eco": -3.0,
+      "ru_eco": -4.0,
       "ru_safety": 3.0,
-      "world": 1.0,
-      "it": -3.0
+      "world": 2.0,
+      "it": -2.0
     },
     "distribution_error": 12.0,
     "subtype_counts": {
-      "geopolitical_event": 1,
-      "major_it": 4,
       "fatal_incident": 1,
-      "macro_economy": 7,
+      "macro_economy": 8,
+      "major_it": 3,
       "political_decision": 4,
-      "public_service_disruption": 1,
+      "public_service_disruption": 2,
       "major_emergency": 2
     },
     "sequence": [
-      "world",
-      "it",
       "local",
       "ru_eco",
       "ru_eco",
@@ -433,11 +414,11 @@
       "local",
       "local",
       "ru_eco",
+      "ru_eco",
+      "local",
       "ru_eco"
     ],
     "category_sequence": [
-      "geo",
-      "it",
       "sakh_chp",
       "ru_eco",
       "ru_eco",
@@ -455,11 +436,11 @@
       "sakh_chp",
       "sakh_chp",
       "ru_eco",
+      "ru_eco",
+      "sakh",
       "ru_eco"
     ],
     "source_sequence": [
-      "tass",
-      "guardian technology",
       "astv",
       "sakhalinmedia.ru",
       "sakhalinmedia.ru",
@@ -477,6 +458,8 @@
       "sakh.online",
       "sakhalinmedia.ru",
       "astv",
+      "sakhalinmedia.ru",
+      "sakh.online",
       "sakhalinmedia.ru"
     ],
     "retrospective_anomalies": [],
@@ -484,7 +467,7 @@
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-02T22:41:15+00:00",
+    "checked_at_utc": "2026-12-02T22:45:13+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -517,12 +500,12 @@
       "distribution_error": 12.0,
       "limit": 8.0,
       "counts": {
-        "local": 5,
+        "local": 6,
         "ru_pol": 3,
-        "ru_eco": 7,
+        "ru_eco": 8,
         "ru_safety": 0,
-        "world": 1,
-        "it": 4
+        "world": 0,
+        "it": 3
       },
       "targets": {
         "local": 6,
@@ -533,12 +516,12 @@
         "it": 1
       },
       "deficits": {
-        "local": 1.0,
+        "local": 0.0,
         "ru_pol": 1.0,
-        "ru_eco": -3.0,
+        "ru_eco": -4.0,
         "ru_safety": 3.0,
-        "world": 1.0,
-        "it": -3.0
+        "world": 2.0,
+        "it": -2.0
       }
     }
   ]
