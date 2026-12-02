@@ -1,13 +1,13 @@
 {
   "version": "mobilization-digest-v1.3",
-  "last_run_utc": "2026-12-01T00:06:34+00:00",
-  "last_run_sakhalin": "2026-12-01T11:06:34+11:00",
+  "last_run_utc": "2026-12-02T01:15:55+00:00",
+  "last_run_sakhalin": "2026-12-02T12:15:55+11:00",
   "mode": "morning",
   "status": "ok",
   "dry_run": false,
-  "telegram_message_id": 722,
-  "evidence_count": 15,
-  "evidence_hash": "35f8b2fd8d0b2c983f58ea0a59ac9e664860f2ee2f0bdeffc82f0a80f94da406",
+  "telegram_message_id": 729,
+  "evidence_count": 17,
+  "evidence_hash": "a8febf5cfcd42e17fea26dff5683d87be08fcb9ee61629d7e1c3ae0c37c1ba89",
   "headline": "Юридический статус и повестки: что подтверждено, а что нет",
   "source_ids": [
     4,
@@ -15,34 +15,12 @@
     3,
     7,
     8,
-    9,
+    12,
     2,
     5,
     6
   ],
   "slots": {
-    "2026-11-08": {
-      "morning": {
-        "status": "ok",
-        "published_at_utc": "2026-11-08T06:35:59+00:00",
-        "published_at_sakhalin": "2026-11-08T17:35:59+11:00",
-        "telegram_message_id": 569,
-        "headline": "Нет признаков новой волны мобилизации; ключевое изменение — проект ответственности за неисполнение решений оперштабов",
-        "evidence_count": 9,
-        "evidence_hash": "5f00c3b84f2d539ca443edf3c255cdd134b8ae2dcb27d58da3fb71e21c131edc",
-        "source_ids": [
-          1,
-          2,
-          4,
-          5,
-          7,
-          8,
-          9,
-          3,
-          6
-        ]
-      }
-    },
     "2026-11-09": {
       "evening": {
         "status": "ok",
@@ -797,13 +775,35 @@
           6
         ]
       }
+    },
+    "2026-12-02": {
+      "morning": {
+        "status": "ok",
+        "published_at_utc": "2026-12-02T01:15:55+00:00",
+        "published_at_sakhalin": "2026-12-02T12:15:55+11:00",
+        "telegram_message_id": 729,
+        "headline": "Юридический статус и повестки: что подтверждено, а что нет",
+        "evidence_count": 17,
+        "evidence_hash": "a8febf5cfcd42e17fea26dff5683d87be08fcb9ee61629d7e1c3ae0c37c1ba89",
+        "source_ids": [
+          4,
+          1,
+          3,
+          7,
+          8,
+          12,
+          2,
+          5,
+          6
+        ]
+      }
     }
   },
   "last_attempt": {
     "status": "ok",
     "mode": "morning",
-    "at_utc": "2026-12-01T00:06:34+00:00",
-    "at_sakhalin": "2026-12-01T11:06:34+11:00"
+    "at_utc": "2026-12-02T01:15:55+00:00",
+    "at_sakhalin": "2026-12-02T12:15:55+11:00"
   },
   "telegram_health": {
     "checked_at_utc": "2026-11-14T01:21:35+00:00",
@@ -817,7 +817,7 @@
     "permissions": {}
   },
   "last_civil_report": {
-    "url": "https://t.me/iditelesom_help/8371",
-    "text_hash": "9f1ff98c681155eeebb3facb407a06efa8cad2380dd46f9c23aff79d71dc157c"
+    "url": "https://t.me/iditelesom_help/8382",
+    "text_hash": "bb1675ac6a9ed086d1ff6a2f4b48255dbcc43b33138c49c090b69dcf08e8c170"
   }
 }
