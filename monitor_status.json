@@ -1,37 +1,30 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-02T08:50:29+00:00",
-  "checked_at_sakhalin": "2026-12-02T19:50:23+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-02T09:00:34+00:00",
+  "checked_at_sakhalin": "2026-12-02T20:00:28+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-02T19:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-02T16:50:00+11:00"
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-02T16:50:00+11:00",
-    "age_hours": 3.01,
+    "finished_sakhalin": "2026-12-02T19:59:58+11:00",
+    "age_hours": 0.01,
     "published": 2
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-02T05:50:00+00:00",
+    "checked_at_utc": "2026-12-02T08:59:58+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
     "published": 2,
-    "director_approved": 15,
-    "ai_calls": 2,
-    "ai_api_fail": 2,
-    "ai_budget_exhausted": 0,
+    "director_approved": 13,
+    "ai_calls": 4,
+    "ai_api_fail": 4,
+    "ai_budget_exhausted": 1,
     "telegram_fail": 0,
     "publication_contract_blocked": 0
   },
@@ -97,7 +90,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-02T08:50:27+00:00",
+    "checked_at": "2026-12-02T09:00:32+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -110,32 +103,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 702,
-      "title": "ВТБ: почти треть платежей россиян проходит без использования банковской карты",
-      "category_key": "ru_eco",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "ru_eco",
-      "title_issues": []
-    },
-    {
-      "message_id": 706,
-      "title": "Отголоски камчатского землетрясения дошли до Северных Курил",
-      "category_key": "sakh_quake",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "sakh_quake",
-      "title_issues": []
-    },
     {
       "message_id": 708,
       "title": "Google начала банить вайбкодеров — пользователи жалуются на блокировки всего аккаунта вместе с Gmail, YouTube и остальными сервисами",
@@ -369,6 +336,32 @@
       "review_reason": "approved",
       "corrected_category": "sakh_chp",
       "title_issues": []
+    },
+    {
+      "message_id": 734,
+      "title": "Губернатор потребовал разобраться с расчисткой реки, подтопившей котельную в Томари",
+      "category_key": "sakh_chp",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "sakh_chp",
+      "title_issues": []
+    },
+    {
+      "message_id": 735,
+      "title": "ВТБ: объём инвестиций в развитие экономики Арктики составил более 800 млрд рублей",
+      "category_key": "ru_eco",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "ru_eco",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -415,18 +408,15 @@
     },
     "distribution_error": 12.0,
     "subtype_counts": {
-      "macro_economy": 6,
-      "earthquake": 1,
       "major_it": 5,
       "geopolitical_event": 1,
       "fatal_incident": 1,
+      "macro_economy": 6,
       "political_decision": 4,
       "public_service_disruption": 1,
-      "major_emergency": 1
+      "major_emergency": 2
     },
     "sequence": [
-      "ru_eco",
-      "local",
       "it",
       "world",
       "it",
@@ -444,11 +434,11 @@
       "local",
       "ru_eco",
       "ru_pol",
-      "local"
+      "local",
+      "local",
+      "ru_eco"
     ],
     "category_sequence": [
-      "ru_eco",
-      "sakh_quake",
       "it",
       "geo",
       "it",
@@ -466,11 +456,11 @@
       "sakh",
       "ru_eco",
       "ru_pol",
-      "sakh_chp"
+      "sakh_chp",
+      "sakh_chp",
+      "ru_eco"
     ],
     "source_sequence": [
-      "sakhalinmedia.ru",
-      "sakh.online",
       "techmedia techmedia",
       "tass",
       "guardian technology",
@@ -488,14 +478,16 @@
       "sakh.online",
       "sakhalinmedia.ru",
       "sakhalinmedia.ru",
-      "sakh.online"
+      "sakh.online",
+      "sakhalinmedia.ru",
+      "astv"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-02T08:50:20+00:00",
+    "checked_at_utc": "2026-12-02T09:00:25+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
