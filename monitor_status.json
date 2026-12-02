@@ -1,37 +1,30 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-02T05:43:48+00:00",
-  "checked_at_sakhalin": "2026-12-02T16:43:42+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-02T05:50:31+00:00",
+  "checked_at_sakhalin": "2026-12-02T16:50:25+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-02T13:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-02T12:16:07+11:00"
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-02T12:16:07+11:00",
-    "age_hours": 4.46,
-    "published": 1
+    "finished_sakhalin": "2026-12-02T16:50:00+11:00",
+    "age_hours": 0.01,
+    "published": 2
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-02T01:16:07+00:00",
+    "checked_at_utc": "2026-12-02T05:50:00+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 1,
-    "director_approved": 10,
-    "ai_calls": 4,
-    "ai_api_fail": 4,
-    "ai_budget_exhausted": 1,
+    "published": 2,
+    "director_approved": 15,
+    "ai_calls": 2,
+    "ai_api_fail": 2,
+    "ai_budget_exhausted": 0,
     "telegram_fail": 0,
     "publication_contract_blocked": 0
   },
@@ -97,7 +90,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-02T05:43:46+00:00",
+    "checked_at": "2026-12-02T05:50:29+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -110,32 +103,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 700,
-      "title": "Опрос ВТБ: к нейросетям с финансовыми вопросами обращались 65% респондентов",
-      "category_key": "ru_eco",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "ru_eco",
-      "title_issues": []
-    },
-    {
-      "message_id": 701,
-      "title": "Сахалинская область стала лидером ДФО по налоговой нагрузке",
-      "category_key": "sakh",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "sakh",
-      "title_issues": []
-    },
     {
       "message_id": 702,
       "title": "ВТБ: почти треть платежей россиян проходит без использования банковской карты",
@@ -369,6 +336,32 @@
       "review_reason": "approved",
       "corrected_category": "ru_eco",
       "title_issues": []
+    },
+    {
+      "message_id": 732,
+      "title": "Банк ВТБ и правительство Чукотки подписали соглашение о сотрудничестве",
+      "category_key": "ru_pol",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "ru_pol",
+      "title_issues": []
+    },
+    {
+      "message_id": 733,
+      "title": "Река Томаринка подтопила котельную и жилые дома: в причинах ЧП разбираются власти",
+      "category_key": "sakh_chp",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "sakh_chp",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -391,8 +384,8 @@
     },
     "counts": {
       "local": 5,
-      "ru_pol": 2,
-      "ru_eco": 7,
+      "ru_pol": 3,
+      "ru_eco": 6,
       "ru_safety": 0,
       "world": 1,
       "it": 5
@@ -407,25 +400,24 @@
     },
     "deficits": {
       "local": 1.0,
-      "ru_pol": 2.0,
-      "ru_eco": -3.0,
+      "ru_pol": 1.0,
+      "ru_eco": -2.0,
       "ru_safety": 3.0,
       "world": 1.0,
       "it": -4.0
     },
-    "distribution_error": 14.0,
+    "distribution_error": 12.0,
     "subtype_counts": {
-      "macro_economy": 8,
+      "macro_economy": 6,
       "earthquake": 1,
       "major_it": 5,
       "geopolitical_event": 1,
       "fatal_incident": 1,
-      "political_decision": 3,
-      "public_service_disruption": 1
+      "political_decision": 4,
+      "public_service_disruption": 1,
+      "major_emergency": 1
     },
     "sequence": [
-      "ru_eco",
-      "local",
       "ru_eco",
       "local",
       "it",
@@ -443,11 +435,11 @@
       "local",
       "ru_pol",
       "local",
-      "ru_eco"
+      "ru_eco",
+      "ru_pol",
+      "local"
     ],
     "category_sequence": [
-      "ru_eco",
-      "sakh",
       "ru_eco",
       "sakh_quake",
       "it",
@@ -465,11 +457,11 @@
       "sakh",
       "ru_pol",
       "sakh",
-      "ru_eco"
+      "ru_eco",
+      "ru_pol",
+      "sakh_chp"
     ],
     "source_sequence": [
-      "sakhalinmedia.ru",
-      "sakh.online",
       "sakhalinmedia.ru",
       "sakh.online",
       "techmedia techmedia",
@@ -487,14 +479,16 @@
       "astv",
       "astv",
       "sakh.online",
-      "sakhalinmedia.ru"
+      "sakhalinmedia.ru",
+      "sakhalinmedia.ru",
+      "sakh.online"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-02T05:43:39+00:00",
+    "checked_at_utc": "2026-12-02T05:50:23+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -524,12 +518,12 @@
   "warnings": [
     {
       "type": "thematic_mix_drift",
-      "distribution_error": 14.0,
+      "distribution_error": 12.0,
       "limit": 8.0,
       "counts": {
         "local": 5,
-        "ru_pol": 2,
-        "ru_eco": 7,
+        "ru_pol": 3,
+        "ru_eco": 6,
         "ru_safety": 0,
         "world": 1,
         "it": 5
@@ -544,8 +538,8 @@
       },
       "deficits": {
         "local": 1.0,
-        "ru_pol": 2.0,
-        "ru_eco": -3.0,
+        "ru_pol": 1.0,
+        "ru_eco": -2.0,
         "ru_safety": 3.0,
         "world": 1.0,
         "it": -4.0
