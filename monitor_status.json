@@ -1,44 +1,32 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-03T10:10:50+00:00",
-  "checked_at_sakhalin": "2026-12-03T21:10:46+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-03T10:18:56+00:00",
+  "checked_at_sakhalin": "2026-12-03T21:18:51+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_stale",
-      "age_hours": 9.8,
-      "limit_hours": 4.5
-    },
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-03T19:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-03T11:23:06+11:00"
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-03T11:23:06+11:00",
-    "age_hours": 9.8,
-    "published": 1
+    "finished_sakhalin": "2026-12-03T21:18:21+11:00",
+    "age_hours": 0.01,
+    "published": 2
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-03T00:23:06+00:00",
+    "checked_at_utc": "2026-12-03T10:18:21+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 1,
+    "published": 2,
     "director_approved": 7,
     "ai_calls": 4,
-    "ai_api_fail": 4,
-    "ai_budget_exhausted": 1,
+    "ai_api_fail": 1,
+    "ai_budget_exhausted": 0,
     "telegram_fail": 0,
-    "publication_contract_blocked": 0
+    "publication_contract_blocked": 1
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
@@ -102,7 +90,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-03T10:10:48+00:00",
+    "checked_at": "2026-12-03T10:18:54+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -115,32 +103,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 713,
-      "title": "ВТБ: россияне могут вложить в программу долгосрочных сбережений 1,3 трлн рублей",
-      "category_key": "ru_eco",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "ru_eco",
-      "title_issues": []
-    },
-    {
-      "message_id": 715,
-      "title": "ВТБ: в декабре сбережения россиян вырастут вдвое быстрее, чем за 11 месяцев",
-      "category_key": "ru_eco",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "ru_eco",
-      "title_issues": []
-    },
     {
       "message_id": 716,
       "title": "Нейросети могли взломать один из главных стандартов шифрования интернета RSA-2048 . Слухи косвенно подкрепил Илон Маск",
@@ -374,6 +336,32 @@
       "review_reason": "approved",
       "corrected_category": "ru_eco",
       "title_issues": []
+    },
+    {
+      "message_id": 742,
+      "title": "Мэрия Холмска из-за нехватки бюджета переносила покупку квартир для жильцов ветхих домов",
+      "category_key": "sakh",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "sakh",
+      "title_issues": []
+    },
+    {
+      "message_id": 743,
+      "title": "Ведущий республиканец обвинил Дженсена Хуанга в «намеренной слепоте» после появления главы Nvidia перед членами Палаты представителей",
+      "category_key": "it",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "it",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -395,12 +383,12 @@
       "it": 5.0
     },
     "counts": {
-      "local": 5,
+      "local": 6,
       "ru_pol": 3,
-      "ru_eco": 9,
+      "ru_eco": 7,
       "ru_safety": 0,
       "world": 0,
-      "it": 3
+      "it": 4
     },
     "scaled_targets": {
       "local": 6.0,
@@ -411,24 +399,22 @@
       "it": 1.0
     },
     "deficits": {
-      "local": 1.0,
+      "local": 0.0,
       "ru_pol": 1.0,
-      "ru_eco": -5.0,
+      "ru_eco": -3.0,
       "ru_safety": 3.0,
       "world": 2.0,
-      "it": -2.0
+      "it": -3.0
     },
-    "distribution_error": 14.0,
+    "distribution_error": 12.0,
     "subtype_counts": {
-      "macro_economy": 9,
-      "major_it": 3,
+      "major_it": 4,
+      "macro_economy": 8,
       "political_decision": 4,
       "public_service_disruption": 2,
       "major_emergency": 2
     },
     "sequence": [
-      "ru_eco",
-      "ru_eco",
       "it",
       "ru_eco",
       "it",
@@ -446,11 +432,11 @@
       "ru_eco",
       "local",
       "ru_eco",
-      "ru_eco"
+      "ru_eco",
+      "local",
+      "it"
     ],
     "category_sequence": [
-      "ru_eco",
-      "ru_eco",
       "it",
       "ru_eco",
       "it",
@@ -468,11 +454,11 @@
       "ru_eco",
       "sakh",
       "ru_eco",
-      "ru_eco"
+      "ru_eco",
+      "sakh",
+      "it"
     ],
     "source_sequence": [
-      "sakhalinmedia.ru",
-      "sakhalinmedia.ru",
       "techmedia techmedia",
       "sakhalinmedia.ru",
       "exploit exploitex",
@@ -490,14 +476,16 @@
       "sakhalinmedia.ru",
       "sakh.online",
       "sakhalinmedia.ru",
-      "sakh.online"
+      "sakh.online",
+      "sakhalinmedia.ru",
+      "guardian technology"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-03T10:10:44+00:00",
+    "checked_at_utc": "2026-12-03T10:18:48+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -527,15 +515,15 @@
   "warnings": [
     {
       "type": "thematic_mix_drift",
-      "distribution_error": 14.0,
+      "distribution_error": 12.0,
       "limit": 8.0,
       "counts": {
-        "local": 5,
+        "local": 6,
         "ru_pol": 3,
-        "ru_eco": 9,
+        "ru_eco": 7,
         "ru_safety": 0,
         "world": 0,
-        "it": 3
+        "it": 4
       },
       "targets": {
         "local": 6,
@@ -546,12 +534,12 @@
         "it": 1
       },
       "deficits": {
-        "local": 1.0,
+        "local": 0.0,
         "ru_pol": 1.0,
-        "ru_eco": -5.0,
+        "ru_eco": -3.0,
         "ru_safety": 3.0,
         "world": 2.0,
-        "it": -2.0
+        "it": -3.0
       }
     }
   ]
