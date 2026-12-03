@@ -1,32 +1,32 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-03T13:55:03+00:00",
-  "checked_at_sakhalin": "2026-12-04T00:54:58+11:00",
+  "checked_at_utc": "2026-12-03T20:36:59+00:00",
+  "checked_at_sakhalin": "2026-12-04T07:36:53+11:00",
   "status": "degraded",
   "mutations_enabled": true,
   "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-04T00:54:31+11:00",
+    "finished_sakhalin": "2026-12-04T07:36:23+11:00",
     "age_hours": 0.01,
     "published": 1
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-03T13:54:31+00:00",
+    "checked_at_utc": "2026-12-03T20:36:23+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
     "published": 1,
-    "director_approved": 6,
-    "ai_calls": 3,
-    "ai_api_fail": 1,
-    "ai_budget_exhausted": 0,
+    "director_approved": 8,
+    "ai_calls": 4,
+    "ai_api_fail": 4,
+    "ai_budget_exhausted": 1,
     "telegram_fail": 0,
-    "publication_contract_blocked": 2
+    "publication_contract_blocked": 1
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
@@ -52,7 +52,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-03T13:55:01+00:00",
+    "checked_at": "2026-12-03T20:36:57+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -65,19 +65,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 717,
-      "title": "ВТБ: вкладчики заработают более 7 трлн рублей по итогам 2026 года",
-      "category_key": "ru_eco",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "ru_eco",
-      "title_issues": []
-    },
     {
       "message_id": 718,
       "title": "До 90% российских пользователей Claude потеряли доступ к нейросети — доля запросов к моделям из КНР выросла почти втрое за полгода",
@@ -324,6 +311,19 @@
       "review_reason": "approved",
       "corrected_category": "it",
       "title_issues": []
+    },
+    {
+      "message_id": 745,
+      "title": "В России утвердили правила регистрации смартфонов: что изменится для владельцев устройств",
+      "category_key": "ru_pol",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "ru_pol",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -346,8 +346,8 @@
     },
     "counts": {
       "local": 6,
-      "ru_pol": 3,
-      "ru_eco": 7,
+      "ru_pol": 4,
+      "ru_eco": 6,
       "ru_safety": 0,
       "world": 0,
       "it": 4
@@ -362,22 +362,21 @@
     },
     "deficits": {
       "local": 0.0,
-      "ru_pol": 1.0,
-      "ru_eco": -3.0,
+      "ru_pol": 0.0,
+      "ru_eco": -2.0,
       "ru_safety": 3.0,
       "world": 2.0,
       "it": -3.0
     },
-    "distribution_error": 12.0,
+    "distribution_error": 10.0,
     "subtype_counts": {
-      "macro_economy": 8,
       "major_it": 4,
-      "political_decision": 4,
+      "macro_economy": 7,
+      "political_decision": 5,
       "public_service_disruption": 2,
       "major_emergency": 2
     },
     "sequence": [
-      "ru_eco",
       "it",
       "ru_eco",
       "it",
@@ -396,10 +395,10 @@
       "ru_eco",
       "local",
       "it",
-      "it"
+      "it",
+      "ru_pol"
     ],
     "category_sequence": [
-      "ru_eco",
       "it",
       "ru_eco",
       "it",
@@ -418,10 +417,10 @@
       "ru_eco",
       "sakh",
       "it",
-      "it"
+      "it",
+      "ru_pol"
     ],
     "source_sequence": [
-      "sakhalinmedia.ru",
       "exploit exploitex",
       "sakh.online",
       "guardian technology",
@@ -440,14 +439,15 @@
       "sakh.online",
       "sakhalinmedia.ru",
       "guardian technology",
-      "bbc technology"
+      "bbc technology",
+      "astv"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-03T13:54:55+00:00",
+    "checked_at_utc": "2026-12-03T20:36:50+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -477,12 +477,12 @@
   "warnings": [
     {
       "type": "thematic_mix_drift",
-      "distribution_error": 12.0,
+      "distribution_error": 10.0,
       "limit": 8.0,
       "counts": {
         "local": 6,
-        "ru_pol": 3,
-        "ru_eco": 7,
+        "ru_pol": 4,
+        "ru_eco": 6,
         "ru_safety": 0,
         "world": 0,
         "it": 4
@@ -497,8 +497,8 @@
       },
       "deficits": {
         "local": 0.0,
-        "ru_pol": 1.0,
-        "ru_eco": -3.0,
+        "ru_pol": 0.0,
+        "ru_eco": -2.0,
         "ru_safety": 3.0,
         "world": 2.0,
         "it": -3.0
