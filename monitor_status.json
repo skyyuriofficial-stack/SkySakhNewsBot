@@ -1,34 +1,27 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-03T00:17:19+00:00",
-  "checked_at_sakhalin": "2026-12-03T11:17:16+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-03T00:23:44+00:00",
+  "checked_at_sakhalin": "2026-12-03T11:23:38+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-03T10:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-03T09:44:45+11:00"
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-03T09:44:45+11:00",
-    "age_hours": 1.54,
-    "published": 2
+    "finished_sakhalin": "2026-12-03T11:23:06+11:00",
+    "age_hours": 0.01,
+    "published": 1
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-02T22:44:45+00:00",
+    "checked_at_utc": "2026-12-03T00:23:06+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 2,
-    "director_approved": 9,
+    "published": 1,
+    "director_approved": 7,
     "ai_calls": 4,
     "ai_api_fail": 4,
     "ai_budget_exhausted": 1,
@@ -78,7 +71,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-03T00:17:18+00:00",
+    "checked_at": "2026-12-03T00:23:42+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -91,19 +84,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 712,
-      "title": "Новые кадры с места трагического ДТП в Томаринском районе: от Toyota Highlander не осталось живого места",
-      "category_key": "sakh_chp",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "sakh_chp",
-      "title_issues": []
-    },
     {
       "message_id": 713,
       "title": "ВТБ: россияне могут вложить в программу долгосрочных сбережений 1,3 трлн рублей",
@@ -350,6 +330,19 @@
       "review_reason": "approved",
       "corrected_category": "ru_eco",
       "title_issues": []
+    },
+    {
+      "message_id": 740,
+      "title": "В России назвали способы ускорения строительства инфраструктуры и привлечения инвестиций",
+      "category_key": "ru_eco",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "ru_eco",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -371,9 +364,9 @@
       "it": 5.0
     },
     "counts": {
-      "local": 6,
+      "local": 5,
       "ru_pol": 3,
-      "ru_eco": 8,
+      "ru_eco": 9,
       "ru_safety": 0,
       "world": 0,
       "it": 3
@@ -387,24 +380,22 @@
       "it": 1.0
     },
     "deficits": {
-      "local": 0.0,
+      "local": 1.0,
       "ru_pol": 1.0,
-      "ru_eco": -4.0,
+      "ru_eco": -5.0,
       "ru_safety": 3.0,
       "world": 2.0,
       "it": -2.0
     },
-    "distribution_error": 12.0,
+    "distribution_error": 14.0,
     "subtype_counts": {
-      "fatal_incident": 1,
-      "macro_economy": 8,
+      "macro_economy": 9,
       "major_it": 3,
       "political_decision": 4,
       "public_service_disruption": 2,
       "major_emergency": 2
     },
     "sequence": [
-      "local",
       "ru_eco",
       "ru_eco",
       "it",
@@ -423,10 +414,10 @@
       "ru_eco",
       "ru_eco",
       "local",
+      "ru_eco",
       "ru_eco"
     ],
     "category_sequence": [
-      "sakh_chp",
       "ru_eco",
       "ru_eco",
       "it",
@@ -445,10 +436,10 @@
       "ru_eco",
       "ru_eco",
       "sakh",
+      "ru_eco",
       "ru_eco"
     ],
     "source_sequence": [
-      "astv",
       "sakhalinmedia.ru",
       "sakhalinmedia.ru",
       "techmedia techmedia",
@@ -467,14 +458,15 @@
       "astv",
       "sakhalinmedia.ru",
       "sakh.online",
-      "sakhalinmedia.ru"
+      "sakhalinmedia.ru",
+      "sakh.online"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-03T00:17:14+00:00",
+    "checked_at_utc": "2026-12-03T00:23:34+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -504,12 +496,12 @@
   "warnings": [
     {
       "type": "thematic_mix_drift",
-      "distribution_error": 12.0,
+      "distribution_error": 14.0,
       "limit": 8.0,
       "counts": {
-        "local": 6,
+        "local": 5,
         "ru_pol": 3,
-        "ru_eco": 8,
+        "ru_eco": 9,
         "ru_safety": 0,
         "world": 0,
         "it": 3
@@ -523,9 +515,9 @@
         "it": 1
       },
       "deficits": {
-        "local": 0.0,
+        "local": 1.0,
         "ru_pol": 1.0,
-        "ru_eco": -4.0,
+        "ru_eco": -5.0,
         "ru_safety": 3.0,
         "world": 2.0,
         "it": -2.0
