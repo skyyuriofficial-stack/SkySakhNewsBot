@@ -1,39 +1,32 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-03T13:47:03+00:00",
-  "checked_at_sakhalin": "2026-12-04T00:46:59+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-03T13:55:03+00:00",
+  "checked_at_sakhalin": "2026-12-04T00:54:58+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-03T22:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-03T21:18:21+11:00"
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-03T21:18:21+11:00",
-    "age_hours": 3.48,
-    "published": 2
+    "finished_sakhalin": "2026-12-04T00:54:31+11:00",
+    "age_hours": 0.01,
+    "published": 1
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-03T10:18:21+00:00",
+    "checked_at_utc": "2026-12-03T13:54:31+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 2,
-    "director_approved": 7,
-    "ai_calls": 4,
+    "published": 1,
+    "director_approved": 6,
+    "ai_calls": 3,
     "ai_api_fail": 1,
     "ai_budget_exhausted": 0,
     "telegram_fail": 0,
-    "publication_contract_blocked": 1
+    "publication_contract_blocked": 2
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
@@ -59,7 +52,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-03T13:47:01+00:00",
+    "checked_at": "2026-12-03T13:55:01+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -72,19 +65,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 716,
-      "title": "Нейросети могли взломать один из главных стандартов шифрования интернета RSA-2048 . Слухи косвенно подкрепил Илон Маск",
-      "category_key": "it",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "it",
-      "title_issues": []
-    },
     {
       "message_id": 717,
       "title": "ВТБ: вкладчики заработают более 7 трлн рублей по итогам 2026 года",
@@ -331,6 +311,19 @@
       "review_reason": "approved",
       "corrected_category": "it",
       "title_issues": []
+    },
+    {
+      "message_id": 744,
+      "title": "Возвращение Дженсена Хуанга в Nvidia вызвало тревожную реакцию у женщин-лидеров tech-отрасли",
+      "category_key": "it",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "it",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -377,14 +370,13 @@
     },
     "distribution_error": 12.0,
     "subtype_counts": {
-      "major_it": 4,
       "macro_economy": 8,
+      "major_it": 4,
       "political_decision": 4,
       "public_service_disruption": 2,
       "major_emergency": 2
     },
     "sequence": [
-      "it",
       "ru_eco",
       "it",
       "ru_eco",
@@ -403,10 +395,10 @@
       "ru_eco",
       "ru_eco",
       "local",
+      "it",
       "it"
     ],
     "category_sequence": [
-      "it",
       "ru_eco",
       "it",
       "ru_eco",
@@ -425,10 +417,10 @@
       "ru_eco",
       "ru_eco",
       "sakh",
+      "it",
       "it"
     ],
     "source_sequence": [
-      "techmedia techmedia",
       "sakhalinmedia.ru",
       "exploit exploitex",
       "sakh.online",
@@ -447,14 +439,15 @@
       "sakhalinmedia.ru",
       "sakh.online",
       "sakhalinmedia.ru",
-      "guardian technology"
+      "guardian technology",
+      "bbc technology"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-03T13:46:57+00:00",
+    "checked_at_utc": "2026-12-03T13:54:55+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
