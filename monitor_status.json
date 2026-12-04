@@ -1,36 +1,29 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-04T13:46:25+00:00",
-  "checked_at_sakhalin": "2026-12-05T00:46:20+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-04T13:54:46+00:00",
+  "checked_at_sakhalin": "2026-12-05T00:54:41+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-04T22:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-04T21:30:00+11:00"
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-04T21:30:00+11:00",
-    "age_hours": 3.27,
-    "published": 1
+    "finished_sakhalin": "2026-12-05T00:54:11+11:00",
+    "age_hours": 0.01,
+    "published": 2
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-04T10:30:00+00:00",
+    "checked_at_utc": "2026-12-04T13:54:11+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 1,
-    "director_approved": 9,
+    "published": 2,
+    "director_approved": 12,
     "ai_calls": 4,
-    "ai_api_fail": 4,
+    "ai_api_fail": 3,
     "ai_budget_exhausted": 1,
     "telegram_fail": 0,
     "publication_contract_blocked": 0
@@ -59,7 +52,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-04T13:46:23+00:00",
+    "checked_at": "2026-12-04T13:54:44+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -72,32 +65,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 725,
-      "title": "На Камчатке запретили вейпы и ввели суровые штрафы за их продажу",
-      "category_key": "ru_pol",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "ru_pol",
-      "title_issues": []
-    },
-    {
-      "message_id": 726,
-      "title": "Лимаренко и Карлов обсудили законопроект, который ускорит реконструкцию Корсаковского порта",
-      "category_key": "sakh",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "sakh",
-      "title_issues": []
-    },
     {
       "message_id": 728,
       "title": "Искусственный интеллект все чаще подбирает россиянам инвестиционные портфели",
@@ -331,6 +298,32 @@
       "review_reason": "approved",
       "corrected_category": "ru_eco",
       "title_issues": []
+    },
+    {
+      "message_id": 753,
+      "title": "\"Аврора\" объявила новогоднюю распродажу авиабилетов из Южно-Сахалинска в Китай",
+      "category_key": "sakh",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "sakh",
+      "title_issues": []
+    },
+    {
+      "message_id": 754,
+      "title": "Нейросети взломали 26 платежных сервисов и украли данные почти миллиона карточек Visa, Mastercard и «Мир» — да, в списке пострадавших есть и россияне",
+      "category_key": "it",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "it",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -353,11 +346,11 @@
     },
     "counts": {
       "local": 6,
-      "ru_pol": 3,
+      "ru_pol": 2,
       "ru_eco": 8,
       "ru_safety": 0,
       "world": 0,
-      "it": 3
+      "it": 4
     },
     "scaled_targets": {
       "local": 6.0,
@@ -369,24 +362,22 @@
     },
     "deficits": {
       "local": 0.0,
-      "ru_pol": 1.0,
+      "ru_pol": 2.0,
       "ru_eco": -4.0,
       "ru_safety": 3.0,
       "world": 2.0,
-      "it": -2.0
+      "it": -3.0
     },
-    "distribution_error": 12.0,
+    "distribution_error": 14.0,
     "subtype_counts": {
-      "political_decision": 4,
       "macro_economy": 9,
+      "political_decision": 3,
       "major_emergency": 2,
       "public_service_disruption": 1,
-      "major_it": 3,
+      "major_it": 4,
       "violent_crime": 1
     },
     "sequence": [
-      "ru_pol",
-      "local",
       "ru_eco",
       "ru_pol",
       "local",
@@ -404,11 +395,11 @@
       "ru_eco",
       "ru_eco",
       "it",
-      "ru_eco"
+      "ru_eco",
+      "local",
+      "it"
     ],
     "category_sequence": [
-      "ru_pol",
-      "sakh",
       "ru_eco",
       "ru_pol",
       "sakh_chp",
@@ -426,11 +417,11 @@
       "ru_eco",
       "ru_eco",
       "it",
-      "ru_eco"
+      "ru_eco",
+      "sakh",
+      "it"
     ],
     "source_sequence": [
-      "astv",
-      "sakh.online",
       "sakhalinmedia.ru",
       "sakhalinmedia.ru",
       "sakh.online",
@@ -448,14 +439,16 @@
       "rbc news rbc news",
       "sakhalinmedia.ru",
       "exploit exploitex",
-      "sakhalinmedia.ru"
+      "sakhalinmedia.ru",
+      "astv",
+      "exploit exploitex"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-04T13:46:17+00:00",
+    "checked_at_utc": "2026-12-04T13:54:38+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -485,15 +478,15 @@
   "warnings": [
     {
       "type": "thematic_mix_drift",
-      "distribution_error": 12.0,
+      "distribution_error": 14.0,
       "limit": 8.0,
       "counts": {
         "local": 6,
-        "ru_pol": 3,
+        "ru_pol": 2,
         "ru_eco": 8,
         "ru_safety": 0,
         "world": 0,
-        "it": 3
+        "it": 4
       },
       "targets": {
         "local": 6,
@@ -505,11 +498,11 @@
       },
       "deficits": {
         "local": 0.0,
-        "ru_pol": 1.0,
+        "ru_pol": 2.0,
         "ru_eco": -4.0,
         "ru_safety": 3.0,
         "world": 2.0,
-        "it": -2.0
+        "it": -3.0
       }
     }
   ]
