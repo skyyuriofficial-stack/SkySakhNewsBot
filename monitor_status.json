@@ -1,44 +1,32 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-04T03:04:00+00:00",
-  "checked_at_sakhalin": "2026-12-04T14:03:55+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-04T03:11:03+00:00",
+  "checked_at_sakhalin": "2026-12-04T14:10:59+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_stale",
-      "age_hours": 6.46,
-      "limit_hours": 4.5
-    },
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-04T13:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-04T07:36:23+11:00"
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-04T07:36:23+11:00",
-    "age_hours": 6.46,
-    "published": 1
+    "finished_sakhalin": "2026-12-04T14:10:25+11:00",
+    "age_hours": 0.01,
+    "published": 2
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-03T20:36:23+00:00",
+    "checked_at_utc": "2026-12-04T03:10:25+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 1,
-    "director_approved": 8,
-    "ai_calls": 4,
-    "ai_api_fail": 4,
-    "ai_budget_exhausted": 1,
+    "published": 2,
+    "director_approved": 10,
+    "ai_calls": 2,
+    "ai_api_fail": 2,
+    "ai_budget_exhausted": 0,
     "telegram_fail": 0,
-    "publication_contract_blocked": 1
+    "publication_contract_blocked": 0
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
@@ -82,7 +70,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-04T03:03:58+00:00",
+    "checked_at": "2026-12-04T03:11:02+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -95,32 +83,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 718,
-      "title": "До 90% российских пользователей Claude потеряли доступ к нейросети — доля запросов к моделям из КНР выросла почти втрое за полгода",
-      "category_key": "it",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "it",
-      "title_issues": []
-    },
-    {
-      "message_id": 720,
-      "title": "ВТБ увеличил чистую прибыль почти на 11% за десять месяцев",
-      "category_key": "ru_eco",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "ru_eco",
-      "title_issues": []
-    },
     {
       "message_id": 721,
       "title": "Anthropic заявила о прорыве в шифровании и отложила следующую модель",
@@ -354,6 +316,32 @@
       "review_reason": "approved",
       "corrected_category": "ru_pol",
       "title_issues": []
+    },
+    {
+      "message_id": 747,
+      "title": "Сахалинец пойдет под суд за нападение и грабеж двух тысяч рублей в туалете",
+      "category_key": "sakh_chp",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "sakh_chp",
+      "title_issues": []
+    },
+    {
+      "message_id": 748,
+      "title": "Ставка 13%, доллар по ₽90,9 и индекс Мосбиржи на уровне 3220 пунктов — такой сценарий на конец 2027 года представили аналитики «ВТБ Мои Инвестиции» на форуме «Россия зовет!»",
+      "category_key": "ru_eco",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "ru_eco",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -375,12 +363,12 @@
       "it": 5.0
     },
     "counts": {
-      "local": 6,
+      "local": 7,
       "ru_pol": 4,
       "ru_eco": 6,
       "ru_safety": 0,
       "world": 0,
-      "it": 4
+      "it": 3
     },
     "scaled_targets": {
       "local": 6.0,
@@ -391,25 +379,24 @@
       "it": 1.0
     },
     "deficits": {
-      "local": 0.0,
+      "local": -1.0,
       "ru_pol": 0.0,
       "ru_eco": -2.0,
       "ru_safety": 3.0,
       "world": 2.0,
-      "it": -3.0
+      "it": -2.0
     },
     "distribution_error": 10.0,
     "subtype_counts": {
-      "major_it": 4,
-      "macro_economy": 7,
+      "major_it": 3,
       "political_decision": 5,
       "public_service_disruption": 2,
-      "major_emergency": 2
+      "macro_economy": 7,
+      "major_emergency": 2,
+      "violent_crime": 1
     },
     "sequence": [
       "it",
-      "ru_eco",
-      "it",
       "ru_pol",
       "local",
       "ru_pol",
@@ -426,12 +413,12 @@
       "local",
       "it",
       "it",
-      "ru_pol"
+      "ru_pol",
+      "local",
+      "ru_eco"
     ],
     "category_sequence": [
       "it",
-      "ru_eco",
-      "it",
       "ru_pol",
       "sakh",
       "ru_pol",
@@ -448,11 +435,11 @@
       "sakh",
       "it",
       "it",
-      "ru_pol"
+      "ru_pol",
+      "sakh_chp",
+      "ru_eco"
     ],
     "source_sequence": [
-      "exploit exploitex",
-      "sakh.online",
       "guardian technology",
       "sakhalinmedia.ru",
       "astv",
@@ -470,14 +457,16 @@
       "sakhalinmedia.ru",
       "guardian technology",
       "bbc technology",
-      "astv"
+      "astv",
+      "sakh.online",
+      "rbc news rbc news"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-04T03:03:53+00:00",
+    "checked_at_utc": "2026-12-04T03:10:57+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -510,12 +499,12 @@
       "distribution_error": 10.0,
       "limit": 8.0,
       "counts": {
-        "local": 6,
+        "local": 7,
         "ru_pol": 4,
         "ru_eco": 6,
         "ru_safety": 0,
         "world": 0,
-        "it": 4
+        "it": 3
       },
       "targets": {
         "local": 6,
@@ -526,12 +515,12 @@
         "it": 1
       },
       "deficits": {
-        "local": 0.0,
+        "local": -1.0,
         "ru_pol": 0.0,
         "ru_eco": -2.0,
         "ru_safety": 3.0,
         "world": 2.0,
-        "it": -3.0
+        "it": -2.0
       }
     }
   ]
