@@ -1,37 +1,30 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-04T07:10:52+00:00",
-  "checked_at_sakhalin": "2026-12-04T18:10:45+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-04T07:20:55+00:00",
+  "checked_at_sakhalin": "2026-12-04T18:20:50+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-04T16:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-04T14:10:25+11:00"
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-04T14:10:25+11:00",
-    "age_hours": 4.01,
+    "finished_sakhalin": "2026-12-04T18:20:20+11:00",
+    "age_hours": 0.01,
     "published": 2
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-04T03:10:25+00:00",
+    "checked_at_utc": "2026-12-04T07:20:20+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
     "published": 2,
-    "director_approved": 10,
-    "ai_calls": 2,
-    "ai_api_fail": 2,
-    "ai_budget_exhausted": 0,
+    "director_approved": 9,
+    "ai_calls": 4,
+    "ai_api_fail": 4,
+    "ai_budget_exhausted": 1,
     "telegram_fail": 0,
     "publication_contract_blocked": 0
   },
@@ -94,7 +87,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-04T07:10:50+00:00",
+    "checked_at": "2026-12-04T07:20:53+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -107,32 +100,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 721,
-      "title": "Anthropic заявила о прорыве в шифровании и отложила следующую модель",
-      "category_key": "it",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "it",
-      "title_issues": []
-    },
-    {
-      "message_id": 723,
-      "title": "Путин подписал закон о федеральном бюджете на 2027–2029 годы",
-      "category_key": "ru_pol",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "ru_pol",
-      "title_issues": []
-    },
     {
       "message_id": 724,
       "title": "В Южно-Сахалинске 2 декабря отключат воду в 18 домах на проспекте Победы",
@@ -366,6 +333,32 @@
       "review_reason": "approved",
       "corrected_category": "ru_eco",
       "title_issues": []
+    },
+    {
+      "message_id": 750,
+      "title": "Суды стали чаще отказываться списать налоговые долги при банкротстве физлиц",
+      "category_key": "ru_eco",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "ru_eco",
+      "title_issues": []
+    },
+    {
+      "message_id": 751,
+      "title": "У Apple закончились запчасти для ремонта складного iPhone Duo — владельцам треснувших экранов приходится ждать",
+      "category_key": "it",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "it",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -388,8 +381,8 @@
     },
     "counts": {
       "local": 7,
-      "ru_pol": 4,
-      "ru_eco": 6,
+      "ru_pol": 3,
+      "ru_eco": 7,
       "ru_safety": 0,
       "world": 0,
       "it": 3
@@ -404,24 +397,22 @@
     },
     "deficits": {
       "local": -1.0,
-      "ru_pol": 0.0,
-      "ru_eco": -2.0,
+      "ru_pol": 1.0,
+      "ru_eco": -3.0,
       "ru_safety": 3.0,
       "world": 2.0,
       "it": -2.0
     },
-    "distribution_error": 10.0,
+    "distribution_error": 12.0,
     "subtype_counts": {
-      "major_it": 3,
-      "political_decision": 5,
       "public_service_disruption": 2,
-      "macro_economy": 7,
+      "political_decision": 4,
+      "macro_economy": 8,
       "major_emergency": 2,
+      "major_it": 3,
       "violent_crime": 1
     },
     "sequence": [
-      "it",
-      "ru_pol",
       "local",
       "ru_pol",
       "local",
@@ -439,11 +430,11 @@
       "it",
       "ru_pol",
       "local",
-      "ru_eco"
+      "ru_eco",
+      "ru_eco",
+      "it"
     ],
     "category_sequence": [
-      "it",
-      "ru_pol",
       "sakh",
       "ru_pol",
       "sakh",
@@ -461,11 +452,11 @@
       "it",
       "ru_pol",
       "sakh_chp",
-      "ru_eco"
+      "ru_eco",
+      "ru_eco",
+      "it"
     ],
     "source_sequence": [
-      "guardian technology",
-      "sakhalinmedia.ru",
       "astv",
       "astv",
       "sakh.online",
@@ -483,14 +474,16 @@
       "bbc technology",
       "astv",
       "sakh.online",
-      "rbc news rbc news"
+      "rbc news rbc news",
+      "sakhalinmedia.ru",
+      "exploit exploitex"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-04T07:10:43+00:00",
+    "checked_at_utc": "2026-12-04T07:20:48+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -520,12 +513,12 @@
   "warnings": [
     {
       "type": "thematic_mix_drift",
-      "distribution_error": 10.0,
+      "distribution_error": 12.0,
       "limit": 8.0,
       "counts": {
         "local": 7,
-        "ru_pol": 4,
-        "ru_eco": 6,
+        "ru_pol": 3,
+        "ru_eco": 7,
         "ru_safety": 0,
         "world": 0,
         "it": 3
@@ -540,8 +533,8 @@
       },
       "deficits": {
         "local": -1.0,
-        "ru_pol": 0.0,
-        "ru_eco": -2.0,
+        "ru_pol": 1.0,
+        "ru_eco": -3.0,
         "ru_safety": 3.0,
         "world": 2.0,
         "it": -2.0
