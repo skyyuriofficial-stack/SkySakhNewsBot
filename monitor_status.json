@@ -1,64 +1,59 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-04T23:50:11+00:00",
-  "checked_at_sakhalin": "2026-12-05T10:50:08+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-04T23:54:53+00:00",
+  "checked_at_sakhalin": "2026-12-05T10:54:48+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_stale",
-      "age_hours": 9.93,
-      "limit_hours": 4.5
-    },
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-05T10:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-05T00:54:11+11:00"
-    },
-    {
-      "type": "mobilization_digest_missing",
-      "slot": "morning",
-      "expected_by_sakhalin": "2026-12-05T08:45:00+11:00",
-      "last_attempt": {
-        "status": "ok",
-        "mode": "evening",
-        "at_utc": "2026-12-04T07:10:20+00:00",
-        "at_sakhalin": "2026-12-04T18:10:20+11:00"
-      }
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-05T00:54:11+11:00",
-    "age_hours": 9.93,
+    "finished_sakhalin": "2026-12-05T10:54:17+11:00",
+    "age_hours": 0.01,
     "published": 2
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-04T13:54:11+00:00",
+    "checked_at_utc": "2026-12-04T23:54:17+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
     "published": 2,
-    "director_approved": 12,
-    "ai_calls": 4,
-    "ai_api_fail": 3,
-    "ai_budget_exhausted": 1,
+    "director_approved": 11,
+    "ai_calls": 2,
+    "ai_api_fail": 2,
+    "ai_budget_exhausted": 0,
     "telegram_fail": 0,
     "publication_contract_blocked": 0
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
     "day_sakhalin": "2026-12-05",
-    "status": "error",
+    "status": "healthy",
     "morning": {
       "due": true,
-      "published": false,
-      "record": {}
+      "published": true,
+      "record": {
+        "status": "ok",
+        "published_at_utc": "2026-12-04T23:52:09+00:00",
+        "published_at_sakhalin": "2026-12-05T10:52:09+11:00",
+        "telegram_message_id": 755,
+        "headline": "Юридический статус и повестки: что подтверждено, а что нет",
+        "evidence_count": 14,
+        "evidence_hash": "1a8bb0c4e96363257316c79d622515b81b200bc68e511324f174934407e2ba86",
+        "source_ids": [
+          4,
+          1,
+          3,
+          7,
+          8,
+          2,
+          5,
+          6
+        ]
+      }
     },
     "evening": {
       "due": false,
@@ -67,27 +62,15 @@
     },
     "last_attempt": {
       "status": "ok",
-      "mode": "evening",
-      "at_utc": "2026-12-04T07:10:20+00:00",
-      "at_sakhalin": "2026-12-04T18:10:20+11:00"
+      "mode": "morning",
+      "at_utc": "2026-12-04T23:52:09+00:00",
+      "at_sakhalin": "2026-12-05T10:52:09+11:00"
     },
-    "missing": [
-      {
-        "type": "mobilization_digest_missing",
-        "slot": "morning",
-        "expected_by_sakhalin": "2026-12-05T08:45:00+11:00",
-        "last_attempt": {
-          "status": "ok",
-          "mode": "evening",
-          "at_utc": "2026-12-04T07:10:20+00:00",
-          "at_sakhalin": "2026-12-04T18:10:20+11:00"
-        }
-      }
-    ]
+    "missing": []
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-04T23:50:10+00:00",
+    "checked_at": "2026-12-04T23:54:51+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -100,32 +83,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 728,
-      "title": "Искусственный интеллект все чаще подбирает россиянам инвестиционные портфели",
-      "category_key": "ru_eco",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "ru_eco",
-      "title_issues": []
-    },
-    {
-      "message_id": 732,
-      "title": "Банк ВТБ и правительство Чукотки подписали соглашение о сотрудничестве",
-      "category_key": "ru_pol",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "ru_pol",
-      "title_issues": []
-    },
     {
       "message_id": 733,
       "title": "Река Томаринка подтопила котельную и жилые дома: в причинах ЧП разбираются власти",
@@ -359,6 +316,32 @@
       "review_reason": "approved",
       "corrected_category": "it",
       "title_issues": []
+    },
+    {
+      "message_id": 756,
+      "title": "В Москве объявили победителей литературной Премии им. Арсеньева",
+      "category_key": "ru_pol",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "ru_pol",
+      "title_issues": []
+    },
+    {
+      "message_id": 757,
+      "title": "Подросток погиб в аварии с 17-летним водителем в Невельске",
+      "category_key": "sakh_chp",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "sakh_chp",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -380,9 +363,9 @@
       "it": 5.0
     },
     "counts": {
-      "local": 6,
+      "local": 7,
       "ru_pol": 2,
-      "ru_eco": 8,
+      "ru_eco": 7,
       "ru_safety": 0,
       "world": 0,
       "it": 4
@@ -396,25 +379,24 @@
       "it": 1.0
     },
     "deficits": {
-      "local": 0.0,
+      "local": -1.0,
       "ru_pol": 2.0,
-      "ru_eco": -4.0,
+      "ru_eco": -3.0,
       "ru_safety": 3.0,
       "world": 2.0,
       "it": -3.0
     },
     "distribution_error": 14.0,
     "subtype_counts": {
-      "macro_economy": 9,
-      "political_decision": 3,
       "major_emergency": 2,
+      "macro_economy": 8,
       "public_service_disruption": 1,
       "major_it": 4,
-      "violent_crime": 1
+      "political_decision": 3,
+      "violent_crime": 1,
+      "fatal_incident": 1
     },
     "sequence": [
-      "ru_eco",
-      "ru_pol",
       "local",
       "local",
       "ru_eco",
@@ -432,11 +414,11 @@
       "it",
       "ru_eco",
       "local",
-      "it"
+      "it",
+      "ru_pol",
+      "local"
     ],
     "category_sequence": [
-      "ru_eco",
-      "ru_pol",
       "sakh_chp",
       "sakh_chp",
       "ru_eco",
@@ -454,11 +436,11 @@
       "it",
       "ru_eco",
       "sakh",
-      "it"
+      "it",
+      "ru_pol",
+      "sakh_chp"
     ],
     "source_sequence": [
-      "sakhalinmedia.ru",
-      "sakhalinmedia.ru",
       "sakh.online",
       "sakhalinmedia.ru",
       "astv",
@@ -476,14 +458,16 @@
       "exploit exploitex",
       "sakhalinmedia.ru",
       "astv",
-      "exploit exploitex"
+      "exploit exploitex",
+      "sakhalinmedia.ru",
+      "sakh.online"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-04T23:50:06+00:00",
+    "checked_at_utc": "2026-12-04T23:54:45+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -516,9 +500,9 @@
       "distribution_error": 14.0,
       "limit": 8.0,
       "counts": {
-        "local": 6,
+        "local": 7,
         "ru_pol": 2,
-        "ru_eco": 8,
+        "ru_eco": 7,
         "ru_safety": 0,
         "world": 0,
         "it": 4
@@ -532,9 +516,9 @@
         "it": 1
       },
       "deficits": {
-        "local": 0.0,
+        "local": -1.0,
         "ru_pol": 2.0,
-        "ru_eco": -4.0,
+        "ru_eco": -3.0,
         "ru_safety": 3.0,
         "world": 2.0,
         "it": -3.0
