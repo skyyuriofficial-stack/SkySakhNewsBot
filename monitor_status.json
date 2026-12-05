@@ -1,28 +1,28 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-05T02:04:54+00:00",
-  "checked_at_sakhalin": "2026-12-05T13:04:49+11:00",
+  "checked_at_utc": "2026-12-05T02:29:31+00:00",
+  "checked_at_sakhalin": "2026-12-05T13:29:26+11:00",
   "status": "degraded",
   "mutations_enabled": true,
   "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-05T10:54:17+11:00",
-    "age_hours": 2.18,
-    "published": 2
+    "finished_sakhalin": "2026-12-05T13:29:03+11:00",
+    "age_hours": 0.01,
+    "published": 1
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-04T23:54:17+00:00",
+    "checked_at_utc": "2026-12-05T02:29:03+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 2,
-    "director_approved": 11,
-    "ai_calls": 2,
+    "published": 1,
+    "director_approved": 8,
+    "ai_calls": 3,
     "ai_api_fail": 2,
     "ai_budget_exhausted": 0,
     "telegram_fail": 0,
@@ -70,7 +70,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-05T02:04:52+00:00",
+    "checked_at": "2026-12-05T02:29:29+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -83,19 +83,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 733,
-      "title": "Река Томаринка подтопила котельную и жилые дома: в причинах ЧП разбираются власти",
-      "category_key": "sakh_chp",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "sakh_chp",
-      "title_issues": []
-    },
     {
       "message_id": 734,
       "title": "Губернатор потребовал разобраться с расчисткой реки, подтопившей котельную в Томари",
@@ -342,6 +329,19 @@
       "review_reason": "approved",
       "corrected_category": "sakh_chp",
       "title_issues": []
+    },
+    {
+      "message_id": 758,
+      "title": "Акции Nvidia упали, а рынки США снизились на фоне сохраняющихся опасений по поводу ИИ",
+      "category_key": "it",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "it",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -363,12 +363,12 @@
       "it": 5.0
     },
     "counts": {
-      "local": 7,
+      "local": 6,
       "ru_pol": 2,
       "ru_eco": 7,
       "ru_safety": 0,
       "world": 0,
-      "it": 4
+      "it": 5
     },
     "scaled_targets": {
       "local": 6.0,
@@ -379,26 +379,25 @@
       "it": 1.0
     },
     "deficits": {
-      "local": -1.0,
+      "local": 0.0,
       "ru_pol": 2.0,
       "ru_eco": -3.0,
       "ru_safety": 3.0,
       "world": 2.0,
-      "it": -3.0
+      "it": -4.0
     },
     "distribution_error": 14.0,
     "subtype_counts": {
-      "major_emergency": 2,
+      "major_emergency": 1,
       "macro_economy": 8,
       "public_service_disruption": 1,
-      "major_it": 4,
+      "major_it": 5,
       "political_decision": 3,
       "violent_crime": 1,
       "fatal_incident": 1
     },
     "sequence": [
       "local",
-      "local",
       "ru_eco",
       "ru_eco",
       "local",
@@ -416,11 +415,11 @@
       "local",
       "it",
       "ru_pol",
-      "local"
+      "local",
+      "it"
     ],
     "category_sequence": [
       "sakh_chp",
-      "sakh_chp",
       "ru_eco",
       "ru_eco",
       "sakh",
@@ -438,10 +437,10 @@
       "sakh",
       "it",
       "ru_pol",
-      "sakh_chp"
+      "sakh_chp",
+      "it"
     ],
     "source_sequence": [
-      "sakh.online",
       "sakhalinmedia.ru",
       "astv",
       "sakhalinmedia.ru",
@@ -460,14 +459,15 @@
       "astv",
       "exploit exploitex",
       "sakhalinmedia.ru",
-      "sakh.online"
+      "sakh.online",
+      "bbc technology"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-05T02:04:47+00:00",
+    "checked_at_utc": "2026-12-05T02:29:23+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -500,12 +500,12 @@
       "distribution_error": 14.0,
       "limit": 8.0,
       "counts": {
-        "local": 7,
+        "local": 6,
         "ru_pol": 2,
         "ru_eco": 7,
         "ru_safety": 0,
         "world": 0,
-        "it": 4
+        "it": 5
       },
       "targets": {
         "local": 6,
@@ -516,12 +516,12 @@
         "it": 1
       },
       "deficits": {
-        "local": -1.0,
+        "local": 0.0,
         "ru_pol": 2.0,
         "ru_eco": -3.0,
         "ru_safety": 3.0,
         "world": 2.0,
-        "it": -3.0
+        "it": -4.0
       }
     }
   ]
