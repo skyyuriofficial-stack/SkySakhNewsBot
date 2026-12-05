@@ -1,52 +1,29 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-05T23:09:49+00:00",
-  "checked_at_sakhalin": "2026-12-06T10:09:42+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-05T23:13:52+00:00",
+  "checked_at_sakhalin": "2026-12-06T10:13:47+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_stale",
-      "age_hours": 6.02,
-      "limit_hours": 4.5
-    },
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-06T07:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-06T04:08:24+11:00"
-    },
-    {
-      "type": "mobilization_digest_missing",
-      "slot": "morning",
-      "expected_by_sakhalin": "2026-12-06T08:45:00+11:00",
-      "last_attempt": {
-        "status": "ok",
-        "mode": "evening",
-        "at_utc": "2026-12-05T09:45:49+00:00",
-        "at_sakhalin": "2026-12-05T20:45:49+11:00"
-      }
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-06T04:08:24+11:00",
-    "age_hours": 6.02,
+    "finished_sakhalin": "2026-12-06T10:13:18+11:00",
+    "age_hours": 0.01,
     "published": 2
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-05T17:08:24+00:00",
+    "checked_at_utc": "2026-12-05T23:13:18+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
     "published": 2,
-    "director_approved": 6,
-    "ai_calls": 4,
-    "ai_api_fail": 2,
+    "director_approved": 9,
+    "ai_calls": 2,
+    "ai_api_fail": 1,
     "ai_budget_exhausted": 0,
     "telegram_fail": 0,
     "publication_contract_blocked": 0
@@ -54,11 +31,29 @@
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
     "day_sakhalin": "2026-12-06",
-    "status": "error",
+    "status": "healthy",
     "morning": {
       "due": true,
-      "published": false,
-      "record": {}
+      "published": true,
+      "record": {
+        "status": "ok",
+        "published_at_utc": "2026-12-05T23:12:18+00:00",
+        "published_at_sakhalin": "2026-12-06T10:12:18+11:00",
+        "telegram_message_id": 767,
+        "headline": "Юридический статус и повестки: что подтверждено, а что нет",
+        "evidence_count": 14,
+        "evidence_hash": "c18598d44e2141eb44f91233426d8e39c48f81105764bf83bcc31aa11ad6c0e6",
+        "source_ids": [
+          4,
+          1,
+          3,
+          7,
+          8,
+          2,
+          5,
+          6
+        ]
+      }
     },
     "evening": {
       "due": false,
@@ -67,27 +62,15 @@
     },
     "last_attempt": {
       "status": "ok",
-      "mode": "evening",
-      "at_utc": "2026-12-05T09:45:49+00:00",
-      "at_sakhalin": "2026-12-05T20:45:49+11:00"
+      "mode": "morning",
+      "at_utc": "2026-12-05T23:12:18+00:00",
+      "at_sakhalin": "2026-12-06T10:12:18+11:00"
     },
-    "missing": [
-      {
-        "type": "mobilization_digest_missing",
-        "slot": "morning",
-        "expected_by_sakhalin": "2026-12-06T08:45:00+11:00",
-        "last_attempt": {
-          "status": "ok",
-          "mode": "evening",
-          "at_utc": "2026-12-05T09:45:49+00:00",
-          "at_sakhalin": "2026-12-05T20:45:49+11:00"
-        }
-      }
-    ]
+    "missing": []
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-05T23:09:47+00:00",
+    "checked_at": "2026-12-05T23:13:50+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -100,32 +83,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 740,
-      "title": "В России назвали способы ускорения строительства инфраструктуры и привлечения инвестиций",
-      "category_key": "ru_eco",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "ru_eco",
-      "title_issues": []
-    },
-    {
-      "message_id": 742,
-      "title": "Мэрия Холмска из-за нехватки бюджета переносила покупку квартир для жильцов ветхих домов",
-      "category_key": "sakh",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "sakh",
-      "title_issues": []
-    },
     {
       "message_id": 743,
       "title": "Ведущий республиканец обвинил Дженсена Хуанга в «намеренной слепоте» после появления главы Nvidia перед членами Палаты представителей",
@@ -359,6 +316,32 @@
       "review_reason": "approved",
       "corrected_category": "it",
       "title_issues": []
+    },
+    {
+      "message_id": 766,
+      "title": "\"С полок все попадало\": холмчане сообщают о землетрясении",
+      "category_key": "sakh_quake",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "sakh_quake",
+      "title_issues": []
+    },
+    {
+      "message_id": 768,
+      "title": "Китайская ценовая война на электромобили дойдет до Британии, заявил глава Geely",
+      "category_key": "geo",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "geo",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -382,9 +365,9 @@
     "counts": {
       "local": 6,
       "ru_pol": 2,
-      "ru_eco": 4,
+      "ru_eco": 3,
       "ru_safety": 0,
-      "world": 0,
+      "world": 1,
       "it": 8
     },
     "scaled_targets": {
@@ -398,22 +381,22 @@
     "deficits": {
       "local": 0.0,
       "ru_pol": 2.0,
-      "ru_eco": 0.0,
+      "ru_eco": 1.0,
       "ru_safety": 3.0,
-      "world": 2.0,
+      "world": 1.0,
       "it": -7.0
     },
     "distribution_error": 14.0,
     "subtype_counts": {
-      "macro_economy": 5,
       "major_it": 8,
       "political_decision": 3,
       "violent_crime": 1,
-      "fatal_incident": 3
+      "macro_economy": 3,
+      "fatal_incident": 3,
+      "earthquake": 1,
+      "geopolitical_event": 1
     },
     "sequence": [
-      "ru_eco",
-      "local",
       "it",
       "it",
       "ru_pol",
@@ -431,11 +414,11 @@
       "local",
       "it",
       "local",
-      "it"
+      "it",
+      "local",
+      "world"
     ],
     "category_sequence": [
-      "ru_eco",
-      "sakh",
       "it",
       "it",
       "ru_pol",
@@ -453,11 +436,11 @@
       "sakh_chp",
       "it",
       "sakh_chp",
-      "it"
+      "it",
+      "sakh_quake",
+      "geo"
     ],
     "source_sequence": [
-      "sakh.online",
-      "sakhalinmedia.ru",
       "guardian technology",
       "bbc technology",
       "astv",
@@ -475,14 +458,16 @@
       "sakh.online",
       "guardian technology",
       "sakhalinmedia.ru",
-      "bbc technology"
+      "bbc technology",
+      "astv",
+      "guardian world"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-05T23:09:39+00:00",
+    "checked_at_utc": "2026-12-05T23:13:45+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -517,9 +502,9 @@
       "counts": {
         "local": 6,
         "ru_pol": 2,
-        "ru_eco": 4,
+        "ru_eco": 3,
         "ru_safety": 0,
-        "world": 0,
+        "world": 1,
         "it": 8
       },
       "targets": {
@@ -533,9 +518,9 @@
       "deficits": {
         "local": 0.0,
         "ru_pol": 2.0,
-        "ru_eco": 0.0,
+        "ru_eco": 1.0,
         "ru_safety": 3.0,
-        "world": 2.0,
+        "world": 1.0,
         "it": -7.0
       }
     }
