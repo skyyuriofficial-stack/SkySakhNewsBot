@@ -223,6 +223,15 @@ def build(evidence, coverage, state, mode, now, local):
             if isinstance(key, str) and (ts := instant(when)) and now - REPORT_LOOKBACK <= ts <= now}
     queued = set(previous.get("queued") or ())
     checked = {k: sampled(coverage.get(k) or {}, now) for k in REQUIRED}
+    # "Confirmed change" describes the finding, not the reach of every feed.
+    # Reopen only the unavailable source's bounded window when it recovers.
+    previous_checked = previous.get("checked")
+    recovered = {
+        axis for axis in REQUIRED if checked[axis] and (
+            (isinstance(previous_checked, dict) and previous_checked.get(axis) is False)
+            or (not isinstance(previous_checked, dict) and previous.get("status") == "incomplete")
+        )
+    }
     complete = bool(cutoff and all(checked.values()))
     unique, recent = {}, {}
     pending = False
@@ -235,8 +244,9 @@ def build(evidence, coverage, state, mode, now, local):
             recent[event["key"]] = event
             at = instant(event["at"])
             still_fresh = now - at <= WINDOW
+            axis = "official" if event["kind"] == "official" else "practice"
             if event["key"] not in seen and still_fresh and (
-                cutoff is None or at > cutoff or previous.get("status") == "incomplete" or event["key"] in queued
+                cutoff is None or at > cutoff or axis in recovered or event["key"] in queued
             ):
                 unique[event["key"]] = event
         elif (row.get("group") == "official" and row.get("evidence_kind") == "candidate_primary_document"

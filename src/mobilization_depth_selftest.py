@@ -375,6 +375,32 @@ class EditorialDeltaTests(unittest.TestCase):
         record["body_sha256"] = sha256(broken.encode()).hexdigest()
         self.assertIn("digest_missing_substantive_analysis", self.e.validate(broken, record))
 
+    def test_recovers_old_report_only_after_its_own_feed_recovers(self):
+        official = {**self.doc, "published_utc": "2026-12-06T09:00:00Z"}
+        report = {**self.report, "published_utc": "2026-12-06T09:30:00Z"}
+        from datetime import datetime
+        self.now = datetime.fromisoformat("2026-12-06T10:00:00+00:00")
+        self.local = self.now.astimezone(self.local.tzinfo)
+        self.checked = {k: {**v, "checked_at_utc": self.now.isoformat()} for k,v in self.checked.items()}
+        _, first = self.render([official], coverage={"official": self.checked["official"]})
+        self.assertEqual(first["status"], "confirmed_change")
+        self.assertFalse(first["complete"])
+        self.assertEqual(first["event_urls"], [official["url"]])
+        self.old["published_at_utc"] = self.now.isoformat()
+        self.old["editorial"] = first
+
+        self.now = datetime.fromisoformat("2026-12-06T12:00:00+00:00")
+        self.local = self.now.astimezone(self.local.tzinfo)
+        self.checked = {k: {**v, "checked_at_utc": self.now.isoformat()} for k,v in self.checked.items()}
+        # An unrelated failure must not make every old official document new.
+        old_official = {**official, "url": official["url"] + "3"}
+        body, second = self.render([official, old_official, report])
+        self.assertEqual(second["event_urls"], [report["url"]])
+        self.assertIn("Ранее опубликовано, найдено при этой проверке. 06.12.2026 20:30", body)
+        self.old["published_at_utc"] = "2026-12-06T11:50:00+00:00"
+        self.old["editorial"] = second
+        self.assertEqual(self.render([report])[1]["event_urls"], [])
+
     def test_primary_article_read_conflicting_date_rejected(self):
         import mobilization_sources as sources
         from unittest.mock import Mock
