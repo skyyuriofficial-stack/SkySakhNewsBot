@@ -259,7 +259,7 @@ class EditorialDeltaTests(unittest.TestCase):
         self.assertEqual(record["prior_message_id"], 767)
         self.assertIn("С прошлого выпуска в проверенных источниках", body)
         self.assertNotIn("19.5.5", body)
-        self.assertLess(len(self.e.visible_text(body)), 500)
+        self.assertLess(len(self.e.visible_text(body)), 900)
 
     def test_source_down_stale_or_zero_and_missing_baseline(self):
         for coverage in ({}, {**self.checked, "official": {"state": "reachable", "sampled": 0}},
@@ -299,15 +299,15 @@ class EditorialDeltaTests(unittest.TestCase):
             {**self.report, "title": "Запасникам: что делать, если пришла повестка?"},
             {**self.report, "title": "Запасники не получили повестки"},
         ]:
-            self.assertEqual(self.render([row])[1]["source_urls"], [])
+            self.assertEqual(self.render([row])[1]["event_urls"], [])
 
     def test_dedup_known_and_ignore_id_renumbering(self):
         _, old = self.render([self.report])
         self.old["editorial"] = old
         repeat = {**self.report, "id": 29, "url": self.report["url"] + "?utm_source=test"}
-        self.assertEqual(self.render([repeat])[1]["source_urls"], [])
+        self.assertEqual(self.render([repeat])[1]["event_urls"], [])
         new = {**self.report, "url": self.report["url"] + "3"}
-        self.assertEqual(self.render([new])[1]["source_urls"], [new["url"]])
+        self.assertEqual(self.render([new])[1]["event_urls"], [new["url"]])
 
     def test_incomplete_candidates_and_late_item_not_lost(self):
         raw = {**self.doc, "evidence_kind": "candidate_primary_document", "published_utc": None}
@@ -323,7 +323,57 @@ class EditorialDeltaTests(unittest.TestCase):
         self.assertNotIn(record["queued"][0], record["seen"])
         self.old["editorial"] = record
         self.old["published_at_utc"] = "2026-12-06T08:30:00Z"
-        self.assertEqual(self.render([self.doc, b])[1]["source_urls"], record["queued"])
+        self.assertEqual(self.render([self.doc, b])[1]["event_urls"], record["queued"])
+
+    def test_both_sources_down_still_has_analysis(self):
+        from datetime import timedelta
+        self.now += timedelta(hours=16)
+        self.local += timedelta(hours=16)
+        body, record = self.render(coverage={})
+        self.assertIn("ограничениях", body)
+        self.assertIn("30 ноября", body)
+        self.assertIn("независимо не подтверждённый случай", body)
+        self.assertIn(self.e.TULA_CASE, record["source_urls"])
+        self.assertIn("Что изменит оценку", body)
+        self.assertLess(body.index("Что это значит"), body.index("Проверка неполная"))
+        self.assertEqual(record["status"], "incomplete")
+        self.assertEqual(record["event_urls"], [])
+        self.old["editorial"] = record
+        later, again = self.render(coverage={})
+        self.assertNotIn(self.e.TULA_CASE, again["source_urls"])
+        self.assertIn("Что это значит", later)
+
+    def test_partial_coverage_with_actual_post_headline_and_question(self):
+        row = {**self.report, "title": "Запасникам приходят уведомления об ограничениях. Действительно ли их ввели?"}
+        body, record = self.render([row], coverage={"practice": self.checked["practice"]})
+        self.assertIn("Уведомление, решение об ограничении и его фактическое исполнение", body)
+        self.assertIn("независимо не подтверждён", body)
+        self.assertLess(body.index(row["title"].split(".")[0]), body.index("Проверка неполная"))
+        self.assertEqual(record["event_urls"], [row["url"]])
+        self.assertEqual(record["status"], "incomplete")
+        self.assertNotIn("Действительно ли их ввели?", body)
+
+    def test_recent_context_not_republished_as_new_and_expires(self):
+        from datetime import timedelta
+        _, first = self.render([self.report])
+        self.old["editorial"] = first
+        self.old["published_at_utc"] = "2026-12-06T08:30:00Z"
+        body, record = self.render(coverage={})
+        self.assertIn("За неделю · не новое событие", body)
+        self.assertFalse(record["event_urls"])
+        self.assertIn(self.report["url"], record["source_urls"])
+        self.now += timedelta(days=8)
+        self.local += timedelta(days=8)
+        body, record = self.render(coverage={})
+        self.assertNotIn(self.report["url"], body)
+        self.assertFalse(record["recent"])
+
+    def test_gate_rejects_an_outage_only_alert_even_with_legitimate_url(self):
+        body, record = self.render(coverage={})
+        from hashlib import sha256
+        broken = body.replace("<b>Что это значит</b>", "<b>Состояние источников</b>")
+        record["body_sha256"] = sha256(broken.encode()).hexdigest()
+        self.assertIn("digest_missing_substantive_analysis", self.e.validate(broken, record))
 
     def test_primary_article_read_conflicting_date_rejected(self):
         import mobilization_sources as sources
