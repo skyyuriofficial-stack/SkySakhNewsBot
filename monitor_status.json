@@ -1,16 +1,23 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-06T10:57:29+00:00",
-  "checked_at_sakhalin": "2026-12-06T21:57:24+11:00",
-  "status": "degraded",
+  "checked_at_utc": "2026-12-06T16:58:49+00:00",
+  "checked_at_sakhalin": "2026-12-07T03:58:45+11:00",
+  "status": "error",
   "mutations_enabled": true,
-  "issues": [],
+  "issues": [
+    {
+      "type": "publisher_slot_missed",
+      "slot_sakhalin": "2026-12-06T22:00+11:00",
+      "grace_minutes": 45,
+      "last_finished_sakhalin": "2026-12-06T20:32:34+11:00"
+    }
+  ],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
     "finished_sakhalin": "2026-12-06T20:32:34+11:00",
-    "age_hours": 1.42,
+    "age_hours": 7.44,
     "published": 1
   },
   "last_production_attempt": {
@@ -30,53 +37,17 @@
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
-    "day_sakhalin": "2026-12-06",
+    "day_sakhalin": "2026-12-07",
     "status": "healthy",
     "morning": {
-      "due": true,
-      "published": true,
-      "record": {
-        "status": "ok",
-        "published_at_utc": "2026-12-05T23:12:18+00:00",
-        "published_at_sakhalin": "2026-12-06T10:12:18+11:00",
-        "telegram_message_id": 767,
-        "headline": "Юридический статус и повестки: что подтверждено, а что нет",
-        "evidence_count": 14,
-        "evidence_hash": "c18598d44e2141eb44f91233426d8e39c48f81105764bf83bcc31aa11ad6c0e6",
-        "source_ids": [
-          4,
-          1,
-          3,
-          7,
-          8,
-          2,
-          5,
-          6
-        ]
-      }
+      "due": false,
+      "published": false,
+      "record": {}
     },
     "evening": {
-      "due": true,
-      "published": true,
-      "record": {
-        "status": "ok",
-        "published_at_utc": "2026-12-06T09:27:47+00:00",
-        "published_at_sakhalin": "2026-12-06T20:27:47+11:00",
-        "telegram_message_id": 771,
-        "headline": "Юридический статус и повестки: что подтверждено, а что нет",
-        "evidence_count": 15,
-        "evidence_hash": "c0386c00d149da1abef6cf87b5b2270a786978b90b7b6721d2369a726f37e6f6",
-        "source_ids": [
-          4,
-          1,
-          3,
-          7,
-          8,
-          2,
-          5,
-          6
-        ]
-      }
+      "due": false,
+      "published": false,
+      "record": {}
     },
     "last_attempt": {
       "status": "ok",
@@ -88,7 +59,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-06T10:57:27+00:00",
+    "checked_at": "2026-12-06T16:58:47+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -486,7 +457,7 @@
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-06T10:57:22+00:00",
+    "checked_at_utc": "2026-12-06T16:58:42+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
