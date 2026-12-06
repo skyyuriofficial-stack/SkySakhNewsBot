@@ -1,44 +1,32 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-06T07:17:50+00:00",
-  "checked_at_sakhalin": "2026-12-06T18:17:46+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-06T07:24:40+00:00",
+  "checked_at_sakhalin": "2026-12-06T18:24:34+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_stale",
-      "age_hours": 8.08,
-      "limit_hours": 4.5
-    },
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-06T16:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-06T10:13:18+11:00"
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-06T10:13:18+11:00",
-    "age_hours": 8.08,
+    "finished_sakhalin": "2026-12-06T18:24:03+11:00",
+    "age_hours": 0.01,
     "published": 2
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-05T23:13:18+00:00",
+    "checked_at_utc": "2026-12-06T07:24:03+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
     "published": 2,
     "director_approved": 9,
-    "ai_calls": 2,
-    "ai_api_fail": 1,
-    "ai_budget_exhausted": 0,
+    "ai_calls": 4,
+    "ai_api_fail": 4,
+    "ai_budget_exhausted": 1,
     "telegram_fail": 0,
-    "publication_contract_blocked": 0
+    "publication_contract_blocked": 1
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
@@ -82,7 +70,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-06T07:17:49+00:00",
+    "checked_at": "2026-12-06T07:24:38+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -95,32 +83,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 743,
-      "title": "Ведущий республиканец обвинил Дженсена Хуанга в «намеренной слепоте» после появления главы Nvidia перед членами Палаты представителей",
-      "category_key": "it",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "it",
-      "title_issues": []
-    },
-    {
-      "message_id": 744,
-      "title": "Возвращение Дженсена Хуанга в Nvidia вызвало тревожную реакцию у женщин-лидеров tech-отрасли",
-      "category_key": "it",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "it",
-      "title_issues": []
-    },
     {
       "message_id": 745,
       "title": "В России утвердили правила регистрации смартфонов: что изменится для владельцев устройств",
@@ -354,6 +316,32 @@
       "review_reason": "approved",
       "corrected_category": "geo",
       "title_issues": []
+    },
+    {
+      "message_id": 769,
+      "title": "Возгорание дивана привело к гибели женщины в Южно-Сахалинске",
+      "category_key": "sakh_chp",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "sakh_chp",
+      "title_issues": []
+    },
+    {
+      "message_id": 770,
+      "title": "Умер автор культовых обоев Windows XP — фотографу Чарльзу О’Риэру было 84 года",
+      "category_key": "it",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "it",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -375,12 +363,12 @@
       "it": 5.0
     },
     "counts": {
-      "local": 6,
+      "local": 7,
       "ru_pol": 2,
       "ru_eco": 3,
       "ru_safety": 0,
       "world": 1,
-      "it": 8
+      "it": 7
     },
     "scaled_targets": {
       "local": 6.0,
@@ -391,26 +379,24 @@
       "it": 1.0
     },
     "deficits": {
-      "local": 0.0,
+      "local": -1.0,
       "ru_pol": 2.0,
       "ru_eco": 1.0,
       "ru_safety": 3.0,
       "world": 1.0,
-      "it": -7.0
+      "it": -6.0
     },
     "distribution_error": 14.0,
     "subtype_counts": {
-      "major_it": 8,
       "political_decision": 3,
       "violent_crime": 1,
       "macro_economy": 3,
-      "fatal_incident": 3,
+      "major_it": 7,
+      "fatal_incident": 4,
       "earthquake": 1,
       "geopolitical_event": 1
     },
     "sequence": [
-      "it",
-      "it",
       "ru_pol",
       "local",
       "ru_eco",
@@ -428,11 +414,11 @@
       "local",
       "it",
       "local",
-      "world"
+      "world",
+      "local",
+      "it"
     ],
     "category_sequence": [
-      "it",
-      "it",
       "ru_pol",
       "sakh_chp",
       "ru_eco",
@@ -450,11 +436,11 @@
       "sakh_chp",
       "it",
       "sakh_quake",
-      "geo"
+      "geo",
+      "sakh_chp",
+      "it"
     ],
     "source_sequence": [
-      "guardian technology",
-      "bbc technology",
       "astv",
       "sakh.online",
       "rbc news rbc news",
@@ -472,14 +458,16 @@
       "sakhalinmedia.ru",
       "bbc technology",
       "astv",
-      "guardian world"
+      "guardian world",
+      "sakhalinmedia.ru",
+      "exploit exploitex"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-06T07:17:44+00:00",
+    "checked_at_utc": "2026-12-06T07:24:31+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -512,12 +500,12 @@
       "distribution_error": 14.0,
       "limit": 8.0,
       "counts": {
-        "local": 6,
+        "local": 7,
         "ru_pol": 2,
         "ru_eco": 3,
         "ru_safety": 0,
         "world": 1,
-        "it": 8
+        "it": 7
       },
       "targets": {
         "local": 6,
@@ -528,12 +516,12 @@
         "it": 1
       },
       "deficits": {
-        "local": 0.0,
+        "local": -1.0,
         "ru_pol": 2.0,
         "ru_eco": 1.0,
         "ru_safety": 3.0,
         "world": 1.0,
-        "it": -7.0
+        "it": -6.0
       }
     }
   ]
