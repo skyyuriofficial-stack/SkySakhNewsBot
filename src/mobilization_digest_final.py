@@ -229,6 +229,10 @@ def robust_collect():
     ), None)
     if civil is not None and civil not in pinned:
         pinned.append(civil)
+    political = next((row for row in unique if row.get("group") == "politics"
+                      and row.get("evidence_kind") == "direct_political_feed"), None)
+    if political is not None:
+        pinned.append(political)
     remaining = [row for row in unique if row not in pinned]
     unique = (pinned + remaining)[:digest.MAX_EVIDENCE]
     for idx, item in enumerate(unique, start=1):

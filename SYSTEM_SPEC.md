@@ -90,3 +90,20 @@ or explain a relevant rule with its text linked. Prior evidence expires after
 seven days and is never represented as a new event. Distinguish an electronic
 notice, a restriction decision, enforcement, and actual reserve mobilisation.
 The validator rejects a source-status-only post, even when it contains valid links.
+
+### Reserve assessment and political context
+
+The lead grades observed signals in a seven-day sample, not the probability of
+mobilization or safety in all regions. Green needs current complete coverage
+and at least three observed dates; yellow is a limited signal; orange requires
+a verified direct document specifically introducing material measures for
+citizens in reserve; red requires a direct official declaration. Routine
+annual training is not escalation, and incomplete coverage defaults to gray
+unless supported recent evidence still warrants a level. Keep the basis and
+its source date across slots, with no silent downgrade after a source outage.
+
+Diplomacy, conditions, territorial concessions and public claims about objectives
+are a distinct report section. Keep first-party claims attributed; selected
+direct reports from named publishers may be cited as reports, never as acts.
+Explain the conditional effect of implemented agreements on staffing demand.
+Negotiations, territorial claims, and rhetoric alone cannot change the alert.

@@ -28,7 +28,7 @@ WINDOW = timedelta(hours=72)
 CIVIL_LINK = "https://t.me/s/iditelesom_help"
 OFFICIAL_LINK = "https://kremlin.ru/events/president/news"
 RESERVE = re.compile(
-    r"запасник|резервист|граждан\w*\s+(?:пребывающ\w*|находящ\w*)\s+в\s+запасе|"
+    r"запасник|резервист|граждан\w*,?\s+(?:пребывающ\w*|находящ\w*)\s+в\s+запасе|"
     r"частичн\w*\s+мобилизац|массов\w*\s+мобилизац|об\s+объявлении\s+мобилизации|"
     r"(?:о|на)\s+военн\w*\s+сбор", re.I
 )
@@ -67,7 +67,7 @@ def canonical_url(value):
         if url.scheme != "https" or not url.hostname or url.username or url.password or url.port is not None:
             return ""
         host = url.hostname.lower()
-        if host not in {"kremlin.ru", "www.kremlin.ru", "publication.pravo.gov.ru", "sozd.duma.gov.ru", "t.me"}:
+        if host not in {"kremlin.ru", "www.kremlin.ru", "publication.pravo.gov.ru", "sozd.duma.gov.ru", "t.me"} | POL_MEDIA_HOSTS:
             return ""
         return urlunsplit(("https", host.removeprefix("www."), url.path.rstrip("/"), "", ""))
     except ValueError:
@@ -124,7 +124,7 @@ def classify(row, now):
     if not re.fullmatch(r"https://(?:kremlin\.ru/(?:events/president/(?:news|transcripts)|acts/news)/\d+|"
                         r"publication\.pravo\.gov\.ru/document/\d+)", url, re.I):
         return None
-    if not RESERVE.search(title) or not ACTION.search(title) or not DIRECT_ACT.search(title) or PROPOSAL.search(title):
+    if not (RESERVE.search(title) or DIRECT_DECLARATION.search(title)) or not ACTION.search(title) or not (DIRECT_ACT.search(title) or DIRECT_DECLARATION.search(title)) or PROPOSAL.search(title):
         return None
     return {"key": url, "url": url, "at": timestamp.isoformat(), "title": title,
             "kind": "official", "topic": topic_for(title)}
@@ -214,6 +214,147 @@ def sampled(entry, now):
                 and isinstance(entry.get("sampled"), int) and entry["sampled"] > 0)
 
 
+SCALE = {
+    "green": "🟢 Зелёный · в проверенной выборке нет усиления",
+    "yellow": "🟡 Жёлтый · есть отдельные сигналы",
+    "orange": "🟠 Оранжевый · подтверждены новые меры для запаса",
+    "red": "🔴 Красный · опубликовано прямое решение о мобилизации",
+    "gray": "⚪ Серый · данных недостаточно для оценки",
+}
+SCALE_ORDER = {"green": 0, "yellow": 1, "orange": 2, "red": 3}
+SCALE_NOTE = "🟢 без усиления · 🟡 отдельные сигналы · 🟠 новые меры · 🔴 прямое решение · ⚪ недостаточно данных"
+DIRECT_DECLARATION = re.compile(
+    r"^(?:(?:подписан\s+)?указ(?:\s+президента(?:\s+(?:россии|российской федерации))?)?"
+    r"(?:\s+от\s+\d{2}\.\d{2}\.\d{4}(?:\s+[№N]\s*\d+)?)?[:\s«\"]+)?"
+    r"[«\"]?об\s+объявлении\s+(?:общей|частичной)\s+мобилизации\b", re.I
+)
+DIRECT_RESERVE_MEASURE = re.compile(
+    r"^\s*(?:указ|постановление|федеральный закон)\b.{0,185}"
+    r"(?:об\s+установлении|о\s+введении|о\s+расширении).{0,80}"
+    r"(?:дополнительн\w*|нов\w*|временн\w*)\s+(?:ограничени\w*|обязанност\w*|мер\w*)", re.I
+)
+POL_COUNTRY = re.compile(
+    r"украин|донбасс|днр|лнр|донецк|луганск|\bсво\b|специальн\w* военн\w* операц|russia.{0,35}ukraine|ukrain", re.I)
+POL_PROCESS = re.compile(
+    r"переговор|перемири|прекращени\w* огня|мирн\w* (?:соглашени|урегулирован|план)|"
+    r"территориальн\w* (?:уступк|вопрос|услови)|услови\w* мира|цел\w* сво|"
+    r"цел\w* специальн\w* военн\w* операц|ceasefire|peace talk|peace deal|"
+    r"territorial concession|peace plan|territorial demand|"
+    r"заявил\w* о (?:достижени\w* цел\w*|контроле над донбасс\w*|взятии под контроль всего донбасс\w*)", re.I)
+TARGETED = re.compile(r"сводка о (?:боях|наступлении)|боев\w* сводк|"
+                      r"где атакован|координат|направлени\w* удара", re.I)
+POL_MEDIA_HOSTS = frozenset(("interfax.ru", "www.interfax.ru", "bbc.com", "www.bbc.com",
+                            "bbc.co.uk", "www.bbc.co.uk", "www.theguardian.com", "theguardian.com"))
+POL_MEDIA_NAMES = {"interfax.ru": "Интерфакс", "bbc.com": "BBC", "bbc.co.uk": "BBC",
+                   "theguardian.com": "The Guardian"}
+
+
+def politics_relevant(title, summary=""):
+    title = clean(title)
+    # Require the diplomatic subject in the headline, not just a mention in boilerplate.
+    return bool(title and POL_PROCESS.search(title) and (POL_COUNTRY.search(title)
+                or POL_COUNTRY.search(clean(summary)[:340])) and not TARGETED.search(title))
+
+
+def politics_item(row, now):
+    url = canonical_url(row.get("url"))
+    title = article_title(row.get("title"), 195)
+    at = instant(row.get("published_utc"))
+    if not url or not at or not timedelta(0) <= now - at <= WINDOW:
+        return None
+    if not politics_relevant(title, row.get("summary")):
+        return None
+    host = urlsplit(url).hostname
+    if row.get("group") == "politics" and row.get("evidence_kind") == "direct_political_feed" and host in POL_MEDIA_NAMES:
+        source = POL_MEDIA_NAMES[host]
+    elif row.get("group") == "official" and row.get("evidence_kind") == "verified_primary_document" and host == "kremlin.ru":
+        source = "Сайт Президента РФ"
+    else:
+        return None
+    if re.search(r"соглашение|перемирие|прекращение огня|ceasefire|peace deal", title, re.I):
+        why = ("Подтверждённое и соблюдаемое соглашение может уменьшить кадровое давление. "
+               "Само сообщение о переговорах или условиях не меняет обязанностей запасников.")
+    elif re.search(r"донбасс|донецк|луганск|уступк|territorial|цел\w* сво|цел\w* специальн", title, re.I):
+        why = ("Заявления о территории, уступках или целях важны для переговоров, но не показывают, "
+               "насколько изменилась потребность в пополнении. Самостоятельно цвет не меняют.")
+    else:
+        why = ("Переговоры могут изменить сценарий, но пока не показывают, что изменилась потребность "
+               "в людях. Для цвета нужны подтверждённые меры или практика в отношении запаса.")
+    return {"at": at.isoformat(), "title": title, "url": url, "source": source, "why": why}
+
+
+def signal_grade(event):
+    title = event["title"]
+    if event["kind"] == "official":
+        if DIRECT_DECLARATION.search(title):
+            return "red"
+        if DIRECT_RESERVE_MEASURE.search(title) and RESERVE.search(title):
+            return "orange"
+        if event.get("topic") == "training" and re.search(r"сбор\w* в 20\d{2} году", title, re.I):
+            return None  # normal annual authorization is not an escalation signal
+    return "yellow"
+
+
+def assessed_state(events, complete, state, previous, now, local):
+    candidates = [e for e in events if carry_valid(e, now)]
+    last = previous.get("assessment") or {}
+    old_basis = last.get("basis")
+    if carry_valid(old_basis, now):
+        candidates.append(old_basis)
+    # Finite, dated observation from the public source; never evidence of
+    # a confirmed nationwide policy or a fresh incident after the window.
+    age = (local.date() - date.fromisoformat(TULA_CASE_DATE)).days
+    if 0 <= age <= 7:
+        case_time = datetime.combine(date.fromisoformat(TULA_CASE_DATE), local.timetz().replace(hour=0, minute=0, second=0, microsecond=0))
+        candidates.append({"key": TULA_CASE, "url": TULA_CASE, "at": case_time.isoformat(),
+                           "title": "Сообщение о том, что уведомление об ограничениях не совпало с их исполнением",
+                           "kind": "reported", "topic": "notice"})
+    basis = max((e for e in candidates if signal_grade(e)),
+                key=lambda e: (SCALE_ORDER[signal_grade(e)], instant(e["at"])), default=None)
+
+    days = {local.date()} if complete else set()
+    for rows in (state.get("slots") or {}).values():
+        if not isinstance(rows, dict):
+            continue
+        for slot in rows.values():
+            if not isinstance(slot, dict) or slot.get("status") != "ok" or not slot.get("telegram_message_id"):
+                continue
+            at = instant(slot.get("published_at_utc"))
+            if not at or not timedelta(0) <= now - at <= REPORT_LOOKBACK:
+                continue
+            if (slot.get("editorial") or {}).get("complete") is True:
+                days.add(at.astimezone(local.tzinfo).date())
+
+    if basis:
+        level = signal_grade(basis)
+        if level == "red":
+            reason = "В открытом официальном источнике опубликован акт об объявлении мобилизации. Это не подтверждает, кто уже получил вызов."
+        elif level == "orange":
+            reason = "Опубликован документ о новых мерах для запаса. Это существенное изменение, но не само объявление мобилизации."
+        elif basis["kind"] == "reported":
+            reason = "Есть сообщение о практике, но по нему нельзя подтвердить масштаб или новую волну."
+        else:
+            reason = "Есть отдельный официальный факт. Он не подтверждает ни новую волну, ни массовое усиление."
+    elif complete and len(days) >= 3 and last.get("level") not in {"red", "orange"}:
+        level = "green"
+        reason = "По проверенным источникам за неделю не выявили усиливающих сигналов. Это не нулевой риск и не вывод по каждому региону."
+    else:
+        level = "gray"
+        reason = ("Нет достаточного охвата или независимой опоры для оценки. Отсутствие свежего подтверждения не означает снижения риска."
+                  if last.get("level") not in {"orange", "red"} else
+                  "Прошлый сильный сигнал вышел за пределы недельной выборки. Это не подтверждает отмену мер или снижение риска.")
+    old = last.get("level")
+    change = ""
+    if old in SCALE_ORDER and level in SCALE_ORDER:
+        if SCALE_ORDER[level] > SCALE_ORDER[old]:
+            change = "Выше прошлого выпуска."
+        elif SCALE_ORDER[level] < SCALE_ORDER[old] and complete:
+            change = "В недельной выборке уровень ниже прошлого выпуска; это не подтверждает отмену действий."
+        elif level == old:
+            change = "Уровень без изменений."
+    return {"level": level, "basis": basis, "checked_days": len(days),
+            "coverage_complete": complete, "reason": reason, "change": change}
+
 def build(evidence, coverage, state, mode, now, local):
     prior = last_publication(state, now)
     cutoff = instant(prior.get("published_at_utc"))
@@ -255,6 +396,9 @@ def build(evidence, coverage, state, mode, now, local):
     complete = complete and not pending
     ranked = sorted(unique.values(), key=lambda e: (e["kind"] == "official", e["at"], e["key"]), reverse=True)
     history = sorted(recent.values(), key=lambda e: (e["at"], e["key"]), reverse=True)[:12]
+    assessment = assessed_state(recent.values(), complete, state, previous, now, local)
+    politics_candidates = [item for row in evidence if (item := politics_item(row, now))]
+    politics = max(politics_candidates, key=lambda x: instant(x["at"]), default=None)
     official = next((e for e in ranked if e["kind"] == "official"), None)
     report = next((e for e in ranked if e["kind"] == "reported"), None)
     if official:
@@ -264,7 +408,19 @@ def build(evidence, coverage, state, mode, now, local):
     else:
         status = "incomplete"
     label = "УТРО" if mode == "morning" else "ВЕЧЕР"
-    parts = [f"🇷🇺 <b>МОБИЛИЗАЦИЯ РФ · {label} · {local:%d.%m.%Y}</b>", "<b>Что изменилось для запасников</b>"]
+    parts = [f"🇷🇺 <b>МОБИЛИЗАЦИЯ РФ · {label} · {local:%d.%m.%Y}</b>"]
+    risk_line = assessment["reason"]
+    sources = []
+    basis = assessment["basis"]
+    if basis:
+        as_of = instant(basis["at"]).astimezone(local.tzinfo)
+        # Reuse the same source and show the original date, not the retrieval date.
+        risk_line += f" {source_link(basis['url'], 'Основание ' + as_of.strftime('%d.%m'))}."
+        sources.append(basis["url"])
+    if assessment["change"]:
+        risk_line += " " + assessment["change"]
+    parts += [f"<b>Обстановка · {SCALE[assessment['level']]}</b>", risk_line,
+              "<b>Что изменилось для запасников</b>"]
     published = []
 
     def observation(event, label, background=False):
@@ -299,7 +455,7 @@ def build(evidence, coverage, state, mode, now, local):
 
     text, watch, references = analysis((perspective or {}).get("topic"), bool(perspective), local, mode, evidence,
                                        TULA_CASE not in seen and not previous.get("dated_case_used"))
-    source_urls = [e["url"] for e in published]
+    source_urls = sources + [e["url"] for e in published]
     if background:
         source_urls.append(background["url"])
     if references:
@@ -308,6 +464,24 @@ def build(evidence, coverage, state, mode, now, local):
     if report and not official:
         text += " По одному источнику масштаб не определить."
     parts += ["<b>Что это значит</b>", text, "<b>Что изменит оценку</b>", watch]
+    if politics:
+        at = instant(politics["at"]).astimezone(local.tzinfo)
+        older = "Ранее: " if cutoff and instant(politics["at"]) <= cutoff else ""
+        if re.search(r"[а-яё]", politics["title"], re.I):
+            subject = f"«{escape(politics['title'])}»."
+        elif re.search(r"ceasefire|peace deal", politics["title"], re.I):
+            subject = "Сообщение о прекращении огня или условиях соглашения."
+        elif re.search(r"territorial", politics["title"], re.I):
+            subject = "Сообщение о территориальных условиях."
+        else:
+            subject = "Сообщение о переговорах."
+        parts += ["<b>Политика и переговоры</b>", f"{older}{at:%d.%m}: {subject} "
+                  f"{source_link(politics['url'], politics['source'])}. {politics['why']}"]
+        source_urls.append(politics["url"])
+    else:
+        parts += ["<b>Политика и переговоры</b>",
+                  "В этой выборке нет проверенного политического сдвига, который можно связать с изменением давления на запас. Это не означает, что переговоров нет."]
+    parts.append(SCALE_NOTE)
     if not complete:
         gaps = []
         if not checked["official"]:
@@ -330,7 +504,8 @@ def build(evidence, coverage, state, mode, now, local):
     risks = ["additional_candidates"] if len(ranked) > len(published) else []
     seen.update({e["key"]: e["at"] for e in published})
     body = "\n\n".join(parts)
-    record = {"version": VERSION, "format": FORMAT, "status": status, "complete": complete, "checked": checked,
+    record = {"version": VERSION, "format": FORMAT, "assessment": assessment,
+              "politics_source_url": politics["url"] if politics else None, "status": status, "complete": complete, "checked": checked,
               "prior_message_id": prior.get("telegram_message_id"),
               "source_urls": list(dict.fromkeys(source_urls)), "event_urls": [e["url"] for e in published],
               "seen": seen, "recent": history,
@@ -367,6 +542,18 @@ def validate(body, record):
     issues = []
     if len(body.encode("utf-16-le")) // 2 > 4000 or "<b>Что изменилось для запасников</b>" not in body:
         issues.append("invalid_reader_layout")
+    assessment = record.get("assessment") or {}
+    level = assessment.get("level")
+    if level not in SCALE or SCALE.get(level) not in body or "<b>Политика и переговоры</b>" not in body:
+        issues.append("missing_assessment_or_politics")
+    if level == "green" and (not assessment.get("coverage_complete") or assessment.get("checked_days", 0) < 3):
+        issues.append("unsupported_green")
+    if level in {"orange", "red"} and (
+        not isinstance(assessment.get("basis"), dict)
+        or assessment["basis"].get("kind") != "official"
+        or signal_grade(assessment["basis"]) != level
+    ):
+        issues.append("unsupported_escalation")
     if ("<b>Что это значит</b>" not in body or "<b>Что изменит оценку</b>" not in body
             or not record.get("source_urls")):
         issues.append("digest_missing_substantive_analysis")
