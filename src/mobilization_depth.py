@@ -167,7 +167,12 @@ def merge_evidence(rows, snapshots, limit=42):
             row["event_family"] = url
         out.append(row)
     out.sort(key=lambda r: (r.get("group") not in {"law", "civil_society"}, not bool(r.get("retrieved_text")), -int(r.get("trust") or 0)))
-    out = out[:limit]
+    political = next((r for r in sorted(out, key=lambda x: str(x.get("published_utc") or ""), reverse=True)
+                      if r.get("group") == "politics" and r.get("evidence_kind") == "direct_political_feed"), None)
+    if political is not None and limit and political not in out[:limit]:
+        out = out[:limit - 1] + [political]
+    else:
+        out = out[:limit]
     for i, row in enumerate(out, 1):
         row["id"] = i
     return out

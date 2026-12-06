@@ -107,8 +107,11 @@ def is_relevant(row: Dict[str, Any]) -> bool:
             str(row.get("url") or "").startswith("https://t.me/iditelesom_help/")
             and MOBILIZATION_RE.search(text)
         )
-    if group == "official":
-        return bool(MOBILIZATION_RE.search(text))
+    if group in {"official", "politics"}:
+        from mobilization_editorial import politics_relevant
+        if group == "politics":
+            return row.get("evidence_kind") == "direct_political_feed" and politics_relevant(title, summary)
+        return bool(MOBILIZATION_RE.search(text) or politics_relevant(title, summary))
     return bool(RUSSIA_RE.search(text) and MOBILIZATION_RE.search(text))
 
 
@@ -117,6 +120,7 @@ def filter_rows(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
 
 
 def fetch_direct_feeds() -> List[Dict[str, Any]]:
+    from mobilization_editorial import politics_item, politics_relevant
     out: List[Dict[str, Any]] = []
     now = datetime.now(timezone.utc)
     for source, group, url, trust in DIRECT_FEEDS:
@@ -142,7 +146,10 @@ def fetch_direct_feeds() -> List[Dict[str, Any]]:
                 "url": clean(entry.get("link")),
                 "published_utc": dt.isoformat() if dt else None,
             }
-            if is_relevant(row):
+            political = {**row, "group": "politics", "evidence_kind": "direct_political_feed"}
+            if politics_relevant(title, summary) and politics_item(political, now):
+                out.append(political)
+            elif is_relevant(row):
                 out.append(row)
     return out
 

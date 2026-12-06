@@ -259,7 +259,7 @@ class EditorialDeltaTests(unittest.TestCase):
         self.assertEqual(record["prior_message_id"], 767)
         self.assertIn("С прошлого выпуска в проверенных источниках", body)
         self.assertNotIn("19.5.5", body)
-        self.assertLess(len(self.e.visible_text(body)), 900)
+        self.assertLess(len(self.e.visible_text(body)), 1350)
 
     def test_source_down_stale_or_zero_and_missing_baseline(self):
         for coverage in ({}, {**self.checked, "official": {"state": "reachable", "sampled": 0}},
@@ -340,7 +340,9 @@ class EditorialDeltaTests(unittest.TestCase):
         self.assertEqual(record["event_urls"], [])
         self.old["editorial"] = record
         later, again = self.render(coverage={})
-        self.assertNotIn(self.e.TULA_CASE, again["source_urls"])
+        # A basis may be linked for the seven-day scale, but is not retold.
+        self.assertNotIn("но банк всё же выдал ему заём", later)
+        self.assertFalse(again["event_urls"])
         self.assertIn("Что это значит", later)
 
     def test_partial_coverage_with_actual_post_headline_and_question(self):
@@ -400,6 +402,93 @@ class EditorialDeltaTests(unittest.TestCase):
         self.old["published_at_utc"] = "2026-12-06T11:50:00+00:00"
         self.old["editorial"] = second
         self.assertEqual(self.render([report])[1]["event_urls"], [])
+
+    def test_scale_gray_yellow_and_never_green_on_outage(self):
+        from datetime import timedelta
+        self.now += timedelta(days=2)
+        self.local += timedelta(days=2)
+        self.report["published_utc"] = self.now.isoformat()
+        body, rec = self.render(coverage={})
+        self.assertEqual(rec["assessment"]["level"], "gray")
+        self.assertIn("Обстановка · ⚪ Серый", body)
+        body, rec = self.render([self.report], coverage={})
+        self.assertEqual(rec["assessment"]["level"], "yellow")
+        self.assertIn("Обстановка · 🟡 Жёлтый", body)
+        self.assertIn(self.report["url"], rec["source_urls"])
+
+    def test_green_requires_three_dates_and_fresh_coverage(self):
+        mt = self.state["slots"]
+        for day in ("04", "05"):
+            mt["2026-12-" + day] = {"morning": {
+                "status": "ok", "telegram_message_id": int(day),
+                "published_at_utc": f"2026-12-{day}T08:00:00Z",
+                "editorial": {"complete": True}}}
+        # Move the clock beyond the dated Tula report; preserve three dates.
+        from datetime import timedelta
+        self.now += timedelta(days=2)
+        self.local += timedelta(days=2)
+        self.checked = {k: {**v, "checked_at_utc": self.now.isoformat()} for k,v in self.checked.items()}
+        _, full = self.render()
+        self.assertEqual(full["assessment"]["level"], "green")
+        _, thin = self.render(coverage={"official": self.checked["official"]})
+        self.assertEqual(thin["assessment"]["level"], "gray")
+
+    def test_orange_red_require_direct_appropriate_act(self):
+        red = {**self.doc, "title": "Указ Президента Российской Федерации об объявлении частичной мобилизации"}
+        orange = {**self.doc, "title": "Постановление об установлении дополнительных ограничений для граждан, пребывающих в запасе"}
+        for row, expected in ((red, "red"), (orange, "orange")):
+            body, rec = self.render([row], coverage={})
+            self.assertEqual(rec["assessment"]["level"], expected)
+            self.assertIn(row["url"], rec["source_urls"])
+        fake = {**red, "title": "Указ о внесении изменений в старый указ об объявлении частичной мобилизации"}
+        self.assertNotEqual(self.render([fake])[1]["assessment"]["level"], "red")
+        negated = {**red, "title": "Президент не объявил новую частичную мобилизацию"}
+        self.assertNotEqual(self.render([negated])[1]["assessment"]["level"], "red")
+        rumor = {**red, "group": "ru_media", "evidence_kind": "news_report"}
+        self.assertNotEqual(self.render([rumor])[1]["assessment"]["level"], "red")
+        annual = {**self.doc, "title": "Указ о призыве граждан, пребывающих в запасе, на военные сборы в 2027 году"}
+        self.assertIsNone(self.e.signal_grade(self.e.classify(annual,self.now)))
+
+    def test_politics_moves_context_not_color(self):
+        for title in ("Переговоры по Украине: обсуждают условия прекращения огня",
+                      "Условия переговоров по Донбассу: обсуждаются территориальные уступки",
+                      "Президент заявил о достижении целей СВО"):
+            row = {**self.doc, "group": "politics", "evidence_kind": "direct_political_feed",
+                   "url":"https://www.interfax.ru/world/999999", "title": title}
+            body, rec = self.render([row], coverage={})
+            self.assertEqual(rec["assessment"]["level"], self.render(coverage={})[1]["assessment"]["level"])
+            self.assertEqual(rec["politics_source_url"], "https://interfax.ru/world/999999")
+            self.assertIn(title, body)
+        self.assertIsNone(self.e.politics_item({**row, "url": "https://example.test/false"}, self.now))
+        self.assertIsNone(self.e.politics_item({**row, "evidence_kind": "unknown"}, self.now))
+        body, rec = self.render([{**row, "title": "По Украине объявили перемирие"}])
+        self.assertIn("Подтверждённое и соблюдаемое соглашение", body)
+
+    def test_political_news_enters_from_direct_feed_and_survives_cap(self):
+        import mobilization_sources as sources
+        from datetime import datetime, timezone
+        from email.utils import format_datetime
+        from unittest.mock import Mock
+        today = datetime.now(timezone.utc)
+        record = ('<rss version="2.0"><channel><title>Test</title><link>https://www.interfax.ru</link>'
+                  '<description>Test</description><item><title>Переговоры по Украине: обсуждают перемирие</title>'
+                  '<link>https://www.interfax.ru/world/999999</link>'
+                  f'<pubDate>{format_datetime(today)}</pubDate></item></channel></rss>')
+        response = Mock(content=record.encode())
+        with patch.object(sources.requests, "get", return_value=response):
+            pol = [r for r in sources.fetch_direct_feeds() if r.get("group") == "politics"]
+        self.assertTrue(pol)
+        self.assertEqual(pol[0]["evidence_kind"], "direct_political_feed")
+        evidence = q.merge_evidence(sources.verified_legal_reference_rows()+pol, [], limit=3)
+        self.assertTrue(any(row["group"]=="politics" for row in evidence))
+
+    def test_confirmed_previous_basis_survives_temporary_outage(self):
+        red = {**self.doc, "title": "Указ об объявлении частичной мобилизации"}
+        _, record = self.render([red])
+        self.old["editorial"] = record
+        _, retained = self.render(coverage={})
+        self.assertEqual(retained["assessment"]["level"], "red")
+        self.assertIn(red["url"], retained["source_urls"])
 
     def test_primary_article_read_conflicting_date_rejected(self):
         import mobilization_sources as sources
