@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import html
+from concurrent.futures import ThreadPoolExecutor
+from html.parser import HTMLParser
 import re
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -19,6 +21,10 @@ IDITELESOM_STATUS: Dict[str, Any] = {
     "checked_at_utc": None,
     "sampled": 0,
     "relevant": 0,
+}
+
+KREMLIN_STATUS: Dict[str, Any] = {
+    "state": "not_checked", "checked_at_utc": None, "sampled": 0,
 }
 
 MOBILIZATION_RE = re.compile(
@@ -182,38 +188,96 @@ def fetch_isw_daily() -> List[Dict[str, Any]]:
     return out
 
 
+class _KremlinArticle(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.in_h1 = False
+        self.title = []
+        self.times = []
+        self.metadata_times = []
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if tag == "h1":
+            self.in_h1 = True
+        if tag == "meta" and values.get("property") == "article:published_time":
+            self.metadata_times.append(values.get("content"))
+        if tag == "time" and values.get("datetime"):
+            self.times.append(values["datetime"])
+
+    def handle_endtag(self, tag):
+        if tag == "h1":
+            self.in_h1 = False
+
+    def handle_data(self, data):
+        if self.in_h1:
+            self.title.append(data)
+
+
+def _verify_kremlin_article(row):
+    from mobilization_editorial import canonical_url, instant
+
+    try:
+        response = requests.get(row["url"], headers=UA, timeout=(5, 10))
+        response.raise_for_status()
+        if canonical_url(response.url) != row["url"]:
+            return row
+        parsed = _KremlinArticle()
+        parsed.feed(response.text[:1_200_000])
+        title = clean(" ".join(parsed.title))
+        # Non-article sidebar time tags are not publication dates. If the
+        # article metadata is absent, only a unique parsed datetime is usable.
+        dates = set(filter(None, map(instant, parsed.metadata_times or parsed.times)))
+        if title and is_relevant({"group": "official", "title": title}):
+            row = {**row, "title": title}
+            if len(dates) == 1:
+                return {**row, "published_utc": dates.pop().isoformat(),
+                        "evidence_kind": "verified_primary_document"}
+    except (requests.RequestException, ValueError):
+        pass
+    return row
+
+
 def fetch_kremlin_index() -> List[Dict[str, Any]]:
     url = "https://kremlin.ru/events/president/news/page/1"
-    out: List[Dict[str, Any]] = []
+    now = datetime.now(timezone.utc)
+    KREMLIN_STATUS.update(state="unavailable", checked_at_utc=now.isoformat(), sampled=0)
     try:
         response = requests.get(url, headers=UA, timeout=20)
         response.raise_for_status()
         page = response.text[:1_500_000]
+        if not re.match(r"https://(?:www\.)?kremlin\.ru/", response.url):
+            return []
     except Exception as exc:
         print(f"Kremlin index error: {exc}", flush=True)
-        return out
+        return []
 
     seen = set()
-    for match in re.finditer(r'href=["\'](/events/president/(?:news|transcripts)/\d+)["\']', page, flags=re.I):
+    candidates = []
+    for match in re.finditer(r"""href=["'](/events/president/(?:news|transcripts)/\d+)["']""", page, flags=re.I):
         path = match.group(1)
         if path in seen:
             continue
         seen.add(path)
-        context = clean(page[max(0, match.start() - 1100): match.end() + 1100])
+        # Strip tags from the anchor itself first; broad neighboring excerpts
+        # are only discovery input and never evidence for publication.
+        tail = page[match.end():match.end() + 750]
+        label = clean(tail.split("</a>", 1)[0].split(">", 1)[-1])
+        context = clean(page[max(0, match.start() - 600):match.end() + 750])
         row = {
-            "group": "official",
-            "trust": 100,
-            "source": "Президент России / Kremlin.ru",
-            "title": context[:320],
-            "summary": context[:1800],
-            "url": "https://kremlin.ru" + path,
-            "published_utc": None,
+            "group": "official", "trust": 100, "source": "Президент России / Kremlin.ru",
+            "title": (label or context)[:320], "summary": context[:1500],
+            "url": "https://kremlin.ru" + path, "published_utc": None,
+            "evidence_kind": "candidate_primary_document",
         }
         if is_relevant(row):
-            out.append(row)
-        if len(out) >= 8:
+            candidates.append(row)
+        if len(seen) >= 25:
             break
-    return out
+    if len(seen) >= 5:
+        KREMLIN_STATUS.update(state="reachable", sampled=len(seen))
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        return list(pool.map(_verify_kremlin_article, candidates[:8]))
 
 
 def fetch_bill_pages() -> List[Dict[str, Any]]:

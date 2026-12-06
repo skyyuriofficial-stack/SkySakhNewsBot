@@ -62,3 +62,23 @@ Owner-approved standard: `mobilization-depth-v2-analytical`, implemented by comm
 - Preserve named, direct source links, distinguish facts from inference, and enforce the Telegram length and factual safeguards.
 
 Handoff to editorial/repair/monitoring and mobilization-report chats: read this contract and current main before changing the digest. Do not revert to the old dry legal-only layout, duplicate published slots or restart disabled ChatGPT automations. Verify the actual next Telegram digest and its state, not just a successful CI status. [Validation run 46370364201](https://github.com/skyyuriofficial-stack/SkySakhNewsBot/actions/runs/46370364201): compilation and 19 depth tests passed, fixture render succeeded; live generation skipped because the morning slot was already published. The first actual v2 publication remains to be verified. Existing morning/evening production schedule remains unchanged.
+
+### Scheduled reserve digest: publication delta (v3)
+
+- The hardened scheduled entry point publishes from validated source evidence,
+  not from the success or failure of a language-model request. The legacy
+  editor/formatter remain available for independent runs and regression checks.
+- Two regular slots remain unchanged. Compare with the last acknowledged
+  Telegram publication, not a draft, preview, or failed attempt. Save recently
+  shown and queued evidence, coverage, mode, body fingerprint, and Telegram text
+  readback in the existing per-slot state. A dry run cannot write a cursor or send.
+- Output starts with an attributable new official development, a scoped
+  no-change result, or a frank incomplete-check result. An independently
+  unverified practice report is labelled separately. Routine draft-law history,
+  ordinary conscription and speculative numerical risk are not mandatory filler.
+- Coverage is a bounded sample of the official president's publication index
+  and a first-party public practice feed. It is not complete coverage of every
+  Russian or regional authority. An unreadable source, unconfirmed recent
+  official candidate, or missing publication baseline cannot produce a
+  confident no-change result. Long-term trend reviews require comparable dated
+  metrics and remain separate from this twice-daily format.

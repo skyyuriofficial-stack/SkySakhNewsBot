@@ -223,5 +223,163 @@ class DepthTests(unittest.TestCase):
         print('--- VERIFIED OFFLINE PREVIEW ---\n' + message)
 
 
+
+class EditorialDeltaTests(unittest.TestCase):
+    def setUp(self):
+        import mobilization_editorial as e
+        from datetime import timedelta, timezone
+        from datetime import datetime
+        self.e = e
+        self.now = datetime(2026, 12, 6, 9, 28, tzinfo=timezone.utc)
+        self.local = self.now.astimezone(timezone(timedelta(hours=11)))
+        self.checked = {k: {"state": "reachable", "sampled": 12,
+                            "checked_at_utc": self.now.isoformat()} for k in e.REQUIRED}
+        self.old = {"status": "ok", "telegram_message_id": 767,
+                    "published_at_utc": "2026-12-05T23:12:18+00:00"}
+        self.state = {"slots": {"2026-12-06": {"morning": self.old}}}
+        self.doc = {"group": "official", "evidence_kind": "verified_primary_document",
+                    "url": "https://kremlin.ru/events/president/news/999991",
+                    "title": "Указ о военных сборах граждан, пребывающих в запасе",
+                    "published_utc": "2026-12-06T06:00:00+00:00"}
+        self.report = {"group": "civil_society", "url": "https://t.me/iditelesom_help/999992",
+                       "title": "Запасники получили повестки на военные сборы",
+                       "published_utc": "2026-12-06T06:15:00+00:00"}
+
+    def render(self, evidence=(), coverage=None, state=None):
+        body, record = self.e.build(evidence, self.checked if coverage is None else coverage,
+                                    self.state if state is None else state,
+                                    "evening", self.now, self.local)
+        self.assertEqual(self.e.validate(body, record), [])
+        return body, record
+
+    def test_quiet_night_no_mandatory_old_law(self):
+        from mobilization_sources import verified_legal_reference_rows
+        body, record = self.render(verified_legal_reference_rows())
+        self.assertEqual(record["status"], "no_confirmed_change")
+        self.assertEqual(record["prior_message_id"], 767)
+        self.assertIn("С прошлого выпуска в проверенных источниках", body)
+        self.assertNotIn("19.5.5", body)
+        self.assertLess(len(self.e.visible_text(body)), 500)
+
+    def test_source_down_stale_or_zero_and_missing_baseline(self):
+        for coverage in ({}, {**self.checked, "official": {"state": "reachable", "sampled": 0}},
+                         {**self.checked, "practice": {"state": "reachable", "sampled": 4,
+                                                     "checked_at_utc": "2026-12-05T00:00:00Z"}}):
+            body, record = self.render(coverage=coverage)
+            self.assertEqual(record["status"], "incomplete")
+            self.assertNotIn("не нашли подтверждённых", body)
+        self.assertEqual(self.render(state={})[1]["status"], "incomplete")
+        self.assertEqual(self.render(state={"slots": {"day": {"morning":
+            {**self.old, "status": "failed"}}}})[1]["status"], "incomplete")
+
+    def test_official_move_leads_and_qualified(self):
+        body, record = self.render([self.doc, self.report])
+        self.assertEqual(record["status"], "confirmed_change")
+        self.assertLess(body.index(self.doc["title"]), body.index(self.report["title"]))
+        self.assertIn("не объявляет новую массовую мобилизацию", body)
+        self.assertIn("независимо не подтверждён", body)
+        self.assertNotEqual(body, self.render()[0])
+
+    def test_report_not_official_and_proxy_links_rejected(self):
+        body, record = self.render([self.report])
+        self.assertEqual(record["status"], "no_confirmed_change")
+        self.assertIn("независимо не подтверждён", body)
+        for url in ("http://kremlin.ru/events/president/news/999991",
+                    "https://kremlin.ru.attacker.test/events/president/news/999991",
+                    "https://kremlin.ru@attacker.test/events/president/news/999991"):
+            self.assertNotIn(self.doc["title"], self.render([{**self.doc, "url": url}])[0])
+
+    def test_not_ordinary_draft_or_stale_law(self):
+        for row in [
+            {**self.doc, "title": "Законопроект о военных сборах резервистов"},
+            {**self.doc, "published_utc": "2026-12-01T10:00:00Z"},
+            {**self.doc, "published_utc": "2026-12-07T10:00:00Z"},
+            {**self.doc, "evidence_kind": "historical_reference"},
+            {**self.report, "title": "Призывнику вручили повестку на срочную службу"},
+            {**self.report, "title": "Запасникам: что делать, если пришла повестка?"},
+            {**self.report, "title": "Запасники не получили повестки"},
+        ]:
+            self.assertEqual(self.render([row])[1]["source_urls"], [])
+
+    def test_dedup_known_and_ignore_id_renumbering(self):
+        _, old = self.render([self.report])
+        self.old["editorial"] = old
+        repeat = {**self.report, "id": 29, "url": self.report["url"] + "?utm_source=test"}
+        self.assertEqual(self.render([repeat])[1]["source_urls"], [])
+        new = {**self.report, "url": self.report["url"] + "3"}
+        self.assertEqual(self.render([new])[1]["source_urls"], [new["url"]])
+
+    def test_incomplete_candidates_and_late_item_not_lost(self):
+        raw = {**self.doc, "evidence_kind": "candidate_primary_document", "published_utc": None}
+        self.assertEqual(self.render([raw])[1]["status"], "incomplete")
+        self.old["editorial"] = {"status": "incomplete", "seen": {}}
+        late = {**self.doc, "published_utc": "2026-12-05T20:00:00Z"}
+        self.assertIn("Ранее опубликовано, найдено при этой проверке", self.render([late])[0])
+
+    def test_overflow_is_carried_and_not_marked_seen_early(self):
+        b = {**self.doc, "url": self.doc["url"] + "2"}
+        _, record = self.render([self.doc, b])
+        self.assertEqual(len(record["queued"]), 1)
+        self.assertNotIn(record["queued"][0], record["seen"])
+        self.old["editorial"] = record
+        self.old["published_at_utc"] = "2026-12-06T08:30:00Z"
+        self.assertEqual(self.render([self.doc, b])[1]["source_urls"], record["queued"])
+
+    def test_primary_article_read_conflicting_date_rejected(self):
+        import mobilization_sources as sources
+        from unittest.mock import Mock
+        raw = {**self.doc, "published_utc": None, "evidence_kind": "candidate_primary_document"}
+        mocked = Mock(url=raw["url"], text=(
+            '<meta property="article:published_time" content="2026-12-06T06:00:00+00:00">'
+            '<h1>Указ о военных сборах граждан, пребывающих в запасе</h1>'
+            '<time datetime="2026-12-06T07:00:00+00:00"></time>'))
+        with patch.object(sources.requests, "get", return_value=mocked):
+            self.assertEqual(sources._verify_kremlin_article(raw)["evidence_kind"], "verified_primary_document")
+            mocked.text = mocked.text.replace("<h1>", '<meta property="article:published_time" content="2026-12-06T08:00:00+00:00"><h1>')
+            self.assertEqual(sources._verify_kremlin_article(raw)["evidence_kind"], "candidate_primary_document")
+
+    def test_real_entrypoint_dry_run_and_mocked_live_readback(self):
+        import json
+        import os
+        from datetime import datetime
+        from unittest.mock import Mock
+        import hardened_digest as entry
+        import mobilization_digest_final as final
+        import mobilization_sources as sources
+        import mobilization_digest as digest
+        import telegram_health
+        from contextlib import redirect_stdout
+        from io import StringIO
+
+        def send(body):
+            return {"result": {"message_id": 888, "text": self.e.visible_text(body)}}
+        now = Mock()
+        now.now.side_effect = lambda tz: self.now.astimezone(tz)
+        with patch.object(q, "install"), patch.object(final, "datetime", now), \
+             patch.object(sources, "KREMLIN_STATUS", self.checked["official"]), \
+             patch.object(sources, "IDITELESOM_STATUS", self.checked["practice"]), \
+             patch.object(digest, "load_state", return_value=self.state), \
+             patch.object(digest, "save_state") as save, \
+             patch.object(digest, "collect_evidence", return_value=[self.doc]), \
+             patch.object(digest, "send_telegram", side_effect=send) as sender, \
+             patch.object(digest, "openrouter", side_effect=AssertionError("not a publication dependency")), \
+             patch.object(telegram_health, "check_telegram", return_value={"status": "healthy"}), \
+             patch.object(telegram_health, "write_status"), redirect_stdout(StringIO()):
+            with patch.dict(os.environ, {"DIGEST_DRY_RUN": "1", "DIGEST_MODE": "evening",
+                                        "GITHUB_EVENT_NAME": "workflow_dispatch"}):
+                self.assertEqual(entry.main(), 0)
+                sender.assert_not_called()
+                save.assert_not_called()
+            with patch.dict(os.environ, {"DIGEST_DRY_RUN": "0", "DIGEST_MODE": "evening",
+                                        "GITHUB_EVENT_NAME": "workflow_dispatch"}):
+                self.assertEqual(entry.main(), 0)
+                self.assertEqual(entry.main(), 0)
+                sender.assert_called_once()
+                save.assert_called_once()
+            record = save.call_args.args[0]["slots"]["2026-12-06"]["evening"]
+            self.assertEqual(record["telegram_message_id"], 888)
+            self.assertTrue(record["editorial"]["telegram_readback_exact"])
+            self.assertEqual(record["editorial"]["status"], "confirmed_change")
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
