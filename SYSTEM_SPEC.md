@@ -82,3 +82,11 @@ Handoff to editorial/repair/monitoring and mobilization-report chats: read this 
   official candidate, or missing publication baseline cannot produce a
   confident no-change result. Long-term trend reviews require comparable dated
   metrics and remain separate from this twice-daily format.
+
+Follow-up: a partial check is a footnote, not a publication format. Each digest
+adds a sourced interpretation and states what evidence would change it. Prefer
+new attributable facts; otherwise retain a bounded, explicitly dated lookback
+or explain a relevant rule with its text linked. Prior evidence expires after
+seven days and is never represented as a new event. Distinguish an electronic
+notice, a restriction decision, enforcement, and actual reserve mobilisation.
+The validator rejects a source-status-only post, even when it contains valid links.
