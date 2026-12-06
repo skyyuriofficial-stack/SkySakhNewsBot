@@ -61,7 +61,7 @@ def main() -> int:
     os.environ["DIGEST_MODE"] = mode
     try:
         if os.getenv("DIGEST_DRY_RUN", "0") == "1":
-            return int(final.main() or 0)
+            return int(final.main(delta=True) or 0)
         health = telegram_health.check_telegram()
         telegram_health.write_status(health)
         if health.get("status") != "healthy":
@@ -72,7 +72,7 @@ def main() -> int:
                 "telegram_health": health,
             }, ensure_ascii=False, indent=2))
             return 0
-        return int(final.main() or 0)
+        return int(final.main(delta=True) or 0)
     finally:
         if previous_mode is None:
             os.environ.pop("DIGEST_MODE", None)

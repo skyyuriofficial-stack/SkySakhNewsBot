@@ -784,6 +784,9 @@ def _record_success(mode, evidence, draft, telegram_result):
             "source_ids": draft.get("source_ids") or [],
         }
 
+    if telegram_result.get("message_id") and draft.get("editorial"):
+        day_slots[mode]["editorial"] = draft["editorial"]
+
     _prune_slots(state)
     digest.save_state(state)
     return state
@@ -816,10 +819,56 @@ digest.mode_now = resolved_mode
 runner.conservative_draft = safe_fallback_draft
 
 
-def main():
+def _publish_editorial_delta(mode):
+    import mobilization_editorial
+
+    evidence = digest.collect_evidence()
+    utc = datetime.now(timezone.utc)
+    local = utc.astimezone(digest.TZ)
+    state = digest.load_state()
+    coverage = {
+        "official": mobilization_sources.KREMLIN_STATUS,
+        "practice": mobilization_sources.IDITELESOM_STATUS,
+    }
+    message, editorial = mobilization_editorial.build(evidence, coverage, state, mode, utc, local)
+    issues = mobilization_editorial.validate(message, editorial)
+    if issues:
+        raise RuntimeError("digest editorial gate: " + ";".join(issues))
+
+    if os.getenv("DIGEST_DRY_RUN", "0") == "1":
+        # A preview never calls Telegram or advances the comparison cursor.
+        print("Digest dry run:", editorial["status"], editorial["body_sha256"], flush=True)
+        print(message, flush=True)
+        return 0
+
+    result = digest.send_telegram(message).get("result") or {}
+    if not result.get("message_id"):
+        raise RuntimeError("Telegram did not acknowledge a digest")
+    shown = mobilization_editorial.visible_text(message)
+    reported = result.get("text")
+    if not isinstance(reported, str):
+        editorial["diagnostics"].append("telegram_body_readback_missing")
+    elif shown != reported:
+        # Keep the acknowledged id to prevent a duplicate on retry.
+        editorial["diagnostics"].append("telegram_body_readback_mismatch")
+    editorial["telegram_text_sha256"] = (
+        hashlib.sha256(reported.encode()).hexdigest() if isinstance(reported, str) else None
+    )
+    editorial["telegram_readback_exact"] = shown == reported
+    draft = {"headline": "Что изменилось для запасников", "source_ids": [], "editorial": editorial}
+    _record_success(mode, evidence, draft, result)
+    print(json.dumps({"telegram_message_id": result["message_id"], "editorial": editorial},
+                     ensure_ascii=False), flush=True)
+    return 0
+
+
+def main(*, delta=False):
     mode = resolved_mode()
     if not _should_execute(mode):
         return 0
+
+    if delta:
+        return _publish_editorial_delta(mode)
 
     evidence = digest.collect_evidence()
     if not evidence:
