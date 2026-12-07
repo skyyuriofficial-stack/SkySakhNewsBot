@@ -1,16 +1,28 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-07T15:57:48+00:00",
-  "checked_at_sakhalin": "2026-12-08T02:57:43+11:00",
-  "status": "degraded",
+  "checked_at_utc": "2026-12-07T21:44:33+00:00",
+  "checked_at_sakhalin": "2026-12-08T08:44:27+11:00",
+  "status": "error",
   "mutations_enabled": true,
-  "issues": [],
+  "issues": [
+    {
+      "type": "publisher_stale",
+      "age_hours": 9.33,
+      "limit_hours": 4.5
+    },
+    {
+      "type": "publisher_slot_missed",
+      "slot_sakhalin": "2026-12-08T07:00+11:00",
+      "grace_minutes": 45,
+      "last_finished_sakhalin": "2026-12-07T23:24:34+11:00"
+    }
+  ],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
     "finished_sakhalin": "2026-12-07T23:24:34+11:00",
-    "age_hours": 3.55,
+    "age_hours": 9.33,
     "published": 2
   },
   "last_production_attempt": {
@@ -39,20 +51,62 @@
     },
     "evening": {
       "due": false,
-      "published": false,
-      "record": {}
+      "published": true,
+      "record": {
+        "status": "ok",
+        "published_at_utc": "2026-12-07T21:44:01+00:00",
+        "published_at_sakhalin": "2026-12-08T08:44:01+11:00",
+        "telegram_message_id": 782,
+        "headline": "Что изменилось для запасников",
+        "evidence_count": 12,
+        "evidence_hash": "62e31d6893e13d0761d57665150d8a781abf305e96d0e7684a14a7a0dc119797",
+        "source_ids": [],
+        "editorial": {
+          "version": "mobilization-delta-v3",
+          "format": "analysis-v1",
+          "assessment": {
+            "level": "gray",
+            "basis": null,
+            "checked_days": 0,
+            "coverage_complete": false,
+            "reason": "Нет достаточного охвата или независимой опоры для оценки. Отсутствие свежего подтверждения не означает снижения риска.",
+            "change": ""
+          },
+          "politics_source_url": null,
+          "status": "incomplete",
+          "complete": false,
+          "checked": {
+            "official": false,
+            "practice": true
+          },
+          "prior_message_id": 778,
+          "source_urls": [
+            "https://sozd.duma.gov.ru/bill/1322096-8"
+          ],
+          "event_urls": [],
+          "seen": {},
+          "recent": [],
+          "dated_case_used": true,
+          "background_key": null,
+          "queued": [],
+          "diagnostics": [],
+          "body_sha256": "802f02fc8678462b566862b2715dc8c0ebb0871c54895191c0e36275ab686925",
+          "telegram_text_sha256": "46eb5fdf0a9837c791b1a8d967748dfffb80efe17d481a3c01f2b10492395d6d",
+          "telegram_readback_exact": true
+        }
+      }
     },
     "last_attempt": {
       "status": "ok",
       "mode": "evening",
-      "at_utc": "2026-12-07T08:53:57+00:00",
-      "at_sakhalin": "2026-12-07T19:53:57+11:00"
+      "at_utc": "2026-12-07T21:44:01+00:00",
+      "at_sakhalin": "2026-12-08T08:44:01+11:00"
     },
     "missing": []
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-07T15:57:46+00:00",
+    "checked_at": "2026-12-07T21:44:31+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -450,7 +504,7 @@
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-07T15:57:41+00:00",
+    "checked_at_utc": "2026-12-07T21:44:23+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
