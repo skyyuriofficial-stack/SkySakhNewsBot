@@ -1,39 +1,32 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-07T07:52:18+00:00",
-  "checked_at_sakhalin": "2026-12-07T18:52:12+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-07T08:00:06+00:00",
+  "checked_at_sakhalin": "2026-12-07T19:00:02+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-07T16:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-07T15:33:17+11:00"
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-07T15:33:17+11:00",
-    "age_hours": 3.32,
-    "published": 2
+    "finished_sakhalin": "2026-12-07T18:59:37+11:00",
+    "age_hours": 0.01,
+    "published": 1
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-07T04:33:17+00:00",
+    "checked_at_utc": "2026-12-07T07:59:37+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 2,
-    "director_approved": 4,
-    "ai_calls": 3,
-    "ai_api_fail": 1,
-    "ai_budget_exhausted": 0,
+    "published": 1,
+    "director_approved": 3,
+    "ai_calls": 4,
+    "ai_api_fail": 3,
+    "ai_budget_exhausted": 1,
     "telegram_fail": 0,
-    "publication_contract_blocked": 1
+    "publication_contract_blocked": 0
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
@@ -109,7 +102,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-07T07:52:16+00:00",
+    "checked_at": "2026-12-07T08:00:05+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -122,19 +115,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 751,
-      "title": "У Apple закончились запчасти для ремонта складного iPhone Duo — владельцам треснувших экранов приходится ждать",
-      "category_key": "it",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "it",
-      "title_issues": []
-    },
     {
       "message_id": 752,
       "title": "Зампред ВТБ Ольга Скоробогатова: банковский сектор лидирует по масштабам инвестиций в ИИ",
@@ -381,6 +361,19 @@
       "review_reason": "approved",
       "corrected_category": "it",
       "title_issues": []
+    },
+    {
+      "message_id": 777,
+      "title": "OpenAI и Anthropic заявили, что их открытие стало причиной предупреждения США о ши encryption",
+      "category_key": "it",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "it",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -427,9 +420,9 @@
     },
     "distribution_error": 16.0,
     "subtype_counts": {
-      "major_it": 8,
       "macro_economy": 2,
       "political_decision": 2,
+      "major_it": 8,
       "fatal_incident": 4,
       "earthquake": 1,
       "geopolitical_event": 1,
@@ -437,7 +430,6 @@
       "military_security": 1
     },
     "sequence": [
-      "it",
       "ru_eco",
       "local",
       "it",
@@ -456,10 +448,10 @@
       "local",
       "ru_safety",
       "ru_eco",
+      "it",
       "it"
     ],
     "category_sequence": [
-      "it",
       "ru_eco",
       "sakh",
       "it",
@@ -478,10 +470,10 @@
       "sakh_chp",
       "ru_security",
       "ru_eco",
+      "it",
       "it"
     ],
     "source_sequence": [
-      "exploit exploitex",
       "sakhalinmedia.ru",
       "astv",
       "exploit exploitex",
@@ -500,14 +492,15 @@
       "sakhalinmedia.ru",
       "tass",
       "astv",
-      "guardian technology"
+      "guardian technology",
+      "bbc technology"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-07T07:52:10+00:00",
+    "checked_at_utc": "2026-12-07T08:00:00+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
