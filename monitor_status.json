@@ -1,44 +1,32 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-07T04:28:09+00:00",
-  "checked_at_sakhalin": "2026-12-07T15:28:04+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-07T04:33:53+00:00",
+  "checked_at_sakhalin": "2026-12-07T15:33:49+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_stale",
-      "age_hours": 5.13,
-      "limit_hours": 4.5
-    },
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-07T13:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-07T10:20:23+11:00"
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-07T10:20:23+11:00",
-    "age_hours": 5.13,
-    "published": 0
+    "finished_sakhalin": "2026-12-07T15:33:17+11:00",
+    "age_hours": 0.01,
+    "published": 2
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-06T23:20:23+00:00",
+    "checked_at_utc": "2026-12-07T04:33:17+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 0,
-    "director_approved": 3,
-    "ai_calls": 4,
-    "ai_api_fail": 2,
-    "ai_budget_exhausted": 1,
+    "published": 2,
+    "director_approved": 4,
+    "ai_calls": 3,
+    "ai_api_fail": 1,
+    "ai_budget_exhausted": 0,
     "telegram_fail": 0,
-    "publication_contract_blocked": 0
+    "publication_contract_blocked": 1
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
@@ -114,7 +102,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-07T04:28:07+00:00",
+    "checked_at": "2026-12-07T04:33:52+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -127,32 +115,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 748,
-      "title": "Ставка 13%, доллар по ₽90,9 и индекс Мосбиржи на уровне 3220 пунктов — такой сценарий на конец 2027 года представили аналитики «ВТБ Мои Инвестиции» на форуме «Россия зовет!»",
-      "category_key": "ru_eco",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "ru_eco",
-      "title_issues": []
-    },
-    {
-      "message_id": 750,
-      "title": "Суды стали чаще отказываться списать налоговые долги при банкротстве физлиц",
-      "category_key": "ru_eco",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "ru_eco",
-      "title_issues": []
-    },
     {
       "message_id": 751,
       "title": "У Apple закончились запчасти для ремонта складного iPhone Duo — владельцам треснувших экранов приходится ждать",
@@ -386,6 +348,32 @@
       "review_reason": "approved",
       "corrected_category": "ru_security",
       "title_issues": []
+    },
+    {
+      "message_id": 775,
+      "title": "Статистика ВТБ: дальневосточники направили в программу долгосрочных сбережений больше 6,5 млрд рублей",
+      "category_key": "ru_eco",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "ru_eco",
+      "title_issues": []
+    },
+    {
+      "message_id": 776,
+      "title": "Anthropic и OpenAI ускоряют внедрение защитных мер для ИИ-моделей",
+      "category_key": "it",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "it",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -409,10 +397,10 @@
     "counts": {
       "local": 7,
       "ru_pol": 1,
-      "ru_eco": 3,
+      "ru_eco": 2,
       "ru_safety": 1,
       "world": 1,
-      "it": 7
+      "it": 8
     },
     "scaled_targets": {
       "local": 6.0,
@@ -425,15 +413,15 @@
     "deficits": {
       "local": -1.0,
       "ru_pol": 3.0,
-      "ru_eco": 1.0,
+      "ru_eco": 2.0,
       "ru_safety": 2.0,
       "world": 1.0,
-      "it": -6.0
+      "it": -7.0
     },
-    "distribution_error": 14.0,
+    "distribution_error": 16.0,
     "subtype_counts": {
-      "macro_economy": 3,
-      "major_it": 7,
+      "major_it": 8,
+      "macro_economy": 2,
       "political_decision": 2,
       "fatal_incident": 4,
       "earthquake": 1,
@@ -442,8 +430,6 @@
       "military_security": 1
     },
     "sequence": [
-      "ru_eco",
-      "ru_eco",
       "it",
       "ru_eco",
       "local",
@@ -461,11 +447,11 @@
       "local",
       "it",
       "local",
-      "ru_safety"
+      "ru_safety",
+      "ru_eco",
+      "it"
     ],
     "category_sequence": [
-      "ru_eco",
-      "ru_eco",
       "it",
       "ru_eco",
       "sakh",
@@ -483,11 +469,11 @@
       "sakh_chp",
       "it",
       "sakh_chp",
-      "ru_security"
+      "ru_security",
+      "ru_eco",
+      "it"
     ],
     "source_sequence": [
-      "rbc news rbc news",
-      "sakhalinmedia.ru",
       "exploit exploitex",
       "sakhalinmedia.ru",
       "astv",
@@ -505,14 +491,16 @@
       "sakhalinmedia.ru",
       "exploit exploitex",
       "sakhalinmedia.ru",
-      "tass"
+      "tass",
+      "astv",
+      "guardian technology"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-07T04:28:01+00:00",
+    "checked_at_utc": "2026-12-07T04:33:48+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -542,15 +530,15 @@
   "warnings": [
     {
       "type": "thematic_mix_drift",
-      "distribution_error": 14.0,
+      "distribution_error": 16.0,
       "limit": 8.0,
       "counts": {
         "local": 7,
         "ru_pol": 1,
-        "ru_eco": 3,
+        "ru_eco": 2,
         "ru_safety": 1,
         "world": 1,
-        "it": 7
+        "it": 8
       },
       "targets": {
         "local": 6,
@@ -563,10 +551,10 @@
       "deficits": {
         "local": -1.0,
         "ru_pol": 3.0,
-        "ru_eco": 1.0,
+        "ru_eco": 2.0,
         "ru_safety": 2.0,
         "world": 1.0,
-        "it": -6.0
+        "it": -7.0
       }
     }
   ]
