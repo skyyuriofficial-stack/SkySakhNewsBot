@@ -1,51 +1,51 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-07T21:44:33+00:00",
-  "checked_at_sakhalin": "2026-12-08T08:44:27+11:00",
+  "checked_at_utc": "2026-12-07T21:51:23+00:00",
+  "checked_at_sakhalin": "2026-12-08T08:51:19+11:00",
   "status": "error",
   "mutations_enabled": true,
   "issues": [
     {
-      "type": "publisher_stale",
-      "age_hours": 9.33,
-      "limit_hours": 4.5
-    },
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-08T07:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-07T23:24:34+11:00"
+      "type": "mobilization_digest_missing",
+      "slot": "morning",
+      "expected_by_sakhalin": "2026-12-08T08:45:00+11:00",
+      "last_attempt": {
+        "status": "ok",
+        "mode": "evening",
+        "at_utc": "2026-12-07T21:44:01+00:00",
+        "at_sakhalin": "2026-12-08T08:44:01+11:00"
+      }
     }
   ],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-07T23:24:34+11:00",
-    "age_hours": 9.33,
+    "finished_sakhalin": "2026-12-08T08:50:30+11:00",
+    "age_hours": 0.01,
     "published": 2
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-07T12:24:34+00:00",
+    "checked_at_utc": "2026-12-07T21:50:30+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
     "published": 2,
-    "director_approved": 5,
-    "ai_calls": 4,
-    "ai_api_fail": 4,
-    "ai_budget_exhausted": 1,
+    "director_approved": 6,
+    "ai_calls": 2,
+    "ai_api_fail": 0,
+    "ai_budget_exhausted": 0,
     "telegram_fail": 0,
-    "publication_contract_blocked": 0
+    "publication_contract_blocked": 1
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
     "day_sakhalin": "2026-12-08",
-    "status": "healthy",
+    "status": "error",
     "morning": {
-      "due": false,
+      "due": true,
       "published": false,
       "record": {}
     },
@@ -102,11 +102,23 @@
       "at_utc": "2026-12-07T21:44:01+00:00",
       "at_sakhalin": "2026-12-08T08:44:01+11:00"
     },
-    "missing": []
+    "missing": [
+      {
+        "type": "mobilization_digest_missing",
+        "slot": "morning",
+        "expected_by_sakhalin": "2026-12-08T08:45:00+11:00",
+        "last_attempt": {
+          "status": "ok",
+          "mode": "evening",
+          "at_utc": "2026-12-07T21:44:01+00:00",
+          "at_sakhalin": "2026-12-08T08:44:01+11:00"
+        }
+      }
+    ]
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-07T21:44:31+00:00",
+    "checked_at": "2026-12-07T21:51:22+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -119,32 +131,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 756,
-      "title": "В Москве объявили победителей литературной Премии им. Арсеньева",
-      "category_key": "ru_pol",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "ru_pol",
-      "title_issues": []
-    },
-    {
-      "message_id": 757,
-      "title": "Подросток погиб в аварии с 17-летним водителем в Невельске",
-      "category_key": "sakh_chp",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "sakh_chp",
-      "title_issues": []
-    },
     {
       "message_id": 758,
       "title": "Акции Nvidia упали, а рынки США снизились на фоне сохраняющихся опасений по поводу ИИ",
@@ -378,6 +364,32 @@
       "review_reason": "approved",
       "corrected_category": "it",
       "title_issues": []
+    },
+    {
+      "message_id": 783,
+      "title": "Росстат и учёные РАН выяснят, почему россияне не хотят заводить больше детей",
+      "category_key": "ru_eco",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "ru_eco",
+      "title_issues": []
+    },
+    {
+      "message_id": 784,
+      "title": "Акции Nvidia упали на фоне задержки финансового отчета из-за скандала вокруг Хуана",
+      "category_key": "it",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "it",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -399,12 +411,12 @@
       "it": 5.0
     },
     "counts": {
-      "local": 6,
-      "ru_pol": 2,
-      "ru_eco": 1,
+      "local": 5,
+      "ru_pol": 1,
+      "ru_eco": 2,
       "ru_safety": 1,
       "world": 1,
-      "it": 9
+      "it": 10
     },
     "scaled_targets": {
       "local": 6.0,
@@ -415,27 +427,25 @@
       "it": 1.0
     },
     "deficits": {
-      "local": 0.0,
-      "ru_pol": 2.0,
-      "ru_eco": 3.0,
+      "local": 1.0,
+      "ru_pol": 3.0,
+      "ru_eco": 2.0,
       "ru_safety": 2.0,
       "world": 1.0,
-      "it": -8.0
+      "it": -9.0
     },
-    "distribution_error": 16.0,
+    "distribution_error": 18.0,
     "subtype_counts": {
-      "political_decision": 2,
-      "fatal_incident": 4,
-      "major_it": 9,
+      "major_it": 10,
+      "fatal_incident": 3,
       "earthquake": 1,
       "geopolitical_event": 1,
       "major_emergency": 1,
       "military_security": 1,
-      "macro_economy": 1
+      "macro_economy": 2,
+      "political_decision": 1
     },
     "sequence": [
-      "ru_pol",
-      "local",
       "it",
       "it",
       "local",
@@ -453,11 +463,11 @@
       "it",
       "it",
       "ru_pol",
+      "it",
+      "ru_eco",
       "it"
     ],
     "category_sequence": [
-      "ru_pol",
-      "sakh_chp",
       "it",
       "it",
       "sakh_chp",
@@ -475,11 +485,11 @@
       "it",
       "it",
       "ru_pol",
+      "it",
+      "ru_eco",
       "it"
     ],
     "source_sequence": [
-      "sakhalinmedia.ru",
-      "sakh.online",
       "bbc technology",
       "techmedia techmedia",
       "sakh.online",
@@ -497,14 +507,16 @@
       "bbc technology",
       "techmedia techmedia",
       "rbc news rbc news",
-      "techmedia techmedia"
+      "techmedia techmedia",
+      "astv",
+      "bbc technology"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-07T21:44:23+00:00",
+    "checked_at_utc": "2026-12-07T21:51:16+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -534,15 +546,15 @@
   "warnings": [
     {
       "type": "thematic_mix_drift",
-      "distribution_error": 16.0,
+      "distribution_error": 18.0,
       "limit": 8.0,
       "counts": {
-        "local": 6,
-        "ru_pol": 2,
-        "ru_eco": 1,
+        "local": 5,
+        "ru_pol": 1,
+        "ru_eco": 2,
         "ru_safety": 1,
         "world": 1,
-        "it": 9
+        "it": 10
       },
       "targets": {
         "local": 6,
@@ -553,12 +565,12 @@
         "it": 1
       },
       "deficits": {
-        "local": 0.0,
-        "ru_pol": 2.0,
-        "ru_eco": 3.0,
+        "local": 1.0,
+        "ru_pol": 3.0,
+        "ru_eco": 2.0,
         "ru_safety": 2.0,
         "world": 1.0,
-        "it": -8.0
+        "it": -9.0
       }
     }
   ]
