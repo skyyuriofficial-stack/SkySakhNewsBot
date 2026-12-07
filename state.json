@@ -602,7 +602,9 @@
     "https://astv.ru/news/company/2026-12-07-statistika-vtb-dal-nevostochniki-napravili-v-programmu-dolgosrochnyh-sberezhenij-bol-she-6-5-mlrd-rublej",
     "https://www.theguardian.com/us-news/2026/dec/05/anthropic-openai-encryption-safeguards",
     "https://www.bbc.co.uk/news/articles/ckreg03197ygo?at_medium=RSS&at_campaign=rss",
-    "https://t.me/techmedia/24665"
+    "https://t.me/techmedia/24665",
+    "https://t.me/rbc_news/162195",
+    "https://t.me/techmedia/24674"
   ],
   "published_title_hashes": [
     "21a88722913b65f109ff323df10d29555d715a68",
@@ -1208,378 +1210,12 @@
     "84fef24fca2d3a462d85139020fa60656f26b3b8",
     "c57f5d96b2ad933406e3f7cb711d6eb36db4043e",
     "e2571ace98c86042906c1e670e233cc42f51c4ee",
-    "e80fc3658f3f90bb0336a068479ae781086c138b"
+    "e80fc3658f3f90bb0336a068479ae781086c138b",
+    "82c09613dc30671bde2fcfbaa7f43babbc6ec8f4",
+    "f54aa4d38f1fcc3e8b290ceaab3ea76649adb8d9"
   ],
-  "last_run_sakhalin": "2026-12-07T19:59:10+11:00",
+  "last_run_sakhalin": "2026-12-07T23:24:34+11:00",
   "last_posts": [
-    {
-      "time_sakhalin": "2026-11-24T07:08:06+11:00",
-      "source": "Sakh.online",
-      "category": "🇷🇺 Россия / происшествия",
-      "category_key": "ru_incident",
-      "title": "Нападение медведя или волка на людей могут признать чрезвычайной ситуацией",
-      "url": "https://sakh.online/news/18/2026-11-23/napadenie-medvedya-ili-volka-na-lyudey-mogut-priznat-chrezvychaynoy-situatsiey-532326",
-      "image_url": "https://sakh.online/attachments/ed81b23299f812c5dd4c09696510a7f085065658/store/crop/0/0/800/451/800/0/0/0/ad06e2968690887c17bb778334b9f59d2476b94ea7b39f6fa72460208401/ad06e2968690887c17bb778334b9f59d2476b94ea7b39f6fa72460208401.webp",
-      "image_hash": "d15383db43c084802641dc1a024f72d2e725c850",
-      "topic_cluster": "ru_incident:нападение_медведя_волка_людей_могут_признать",
-      "published_at": "2026-11-22T13:00:00+00:00",
-      "with_image": true,
-      "publish_method": "sendPhoto/upload_original_html",
-      "grounded_evidence": true,
-      "news_director": {
-        "version": "director-v2.4",
-        "approved": true,
-        "reason": "approved",
-        "original_category": "ru_incident",
-        "corrected_category": "ru_incident",
-        "group": "ru_safety",
-        "event_type": "violent_crime",
-        "subtype": "violent_crime",
-        "seriousness": 100,
-        "threshold": 76,
-        "selection_utility": 155.0,
-        "slot": 1,
-        "risks": [],
-        "title_original": "Нападение медведя или волка на людей могут признать чрезвычайной ситуацией",
-        "title_corrected": "Нападение медведя или волка на людей могут признать чрезвычайной ситуацией",
-        "title_corrections": [],
-        "title_changed": false,
-        "ai_review": null,
-        "final_title_checked": true,
-        "final_category_checked": true,
-        "final_autocorrection": null
-      },
-      "source_title": "Нападение медведя или волка на людей могут признать чрезвычайной ситуацией",
-      "source_text_excerpt": "Документ впервые предусматривает отдельные основания для признания ЧС после нападения медведя или волка на людей в границах населенного пункта. Для этого достаточно одного из трех последствий: гибели хотя бы одного человека, травм пяти и более человек или нарушения условий жизни 50 и более жителей. К последнему критерию могут относиться вынужденная эвакуация, блокировка отдельных кварталов и отмена массовых мероприятий. Присвоение происшествию статуса чрезвычайной ситуации запускает предусмотренные государством механизмы реагирования. В частности, профильные службы должны организовать сбор и обмен информацией, а власти — при необходимости выделить бюджетные средства и привлечь силы гражданской обороны.",
-      "title_original": null,
-      "footer": "РОССИЯ | ПРОИСШЕСТВИЯ",
-      "published_row": {
-        "reject": false,
-        "title_ru": "Нападение медведя или волка на людей могут признать чрезвычайной ситуацией",
-        "body": [
-          "Документ впервые предусматривает отдельные основания для признания ЧС после нападения медведя или волка на людей в границах населенного пункта.",
-          "Для этого достаточно одного из трех последствий: гибели хотя бы одного человека, травм пяти и более человек или нарушения условий жизни 50 и более жителей."
-        ],
-        "footer": "РОССИЯ | ПРОИСШЕСТВИЯ",
-        "editorial_mode": "extractive_fallback",
-        "editorial_gate": {
-          "approved": true,
-          "title_matches_source": 100,
-          "category_matches_story": 100,
-          "facts_supported": true,
-          "meaning_changed": false,
-          "mode": "deterministic+extractive",
-          "issues": [],
-          "reclassified_from": "sakh_chp",
-          "reclassified_to": "ru_incident"
-        },
-        "news_director": {
-          "version": "director-v2.4",
-          "approved": true,
-          "reason": "approved",
-          "original_category": "ru_incident",
-          "corrected_category": "ru_incident",
-          "group": "ru_safety",
-          "event_type": "violent_crime",
-          "subtype": "violent_crime",
-          "seriousness": 100,
-          "threshold": 76,
-          "selection_utility": 155.0,
-          "slot": 1,
-          "risks": [],
-          "title_original": "Нападение медведя или волка на людей могут признать чрезвычайной ситуацией",
-          "title_corrected": "Нападение медведя или волка на людей могут признать чрезвычайной ситуацией",
-          "title_corrections": [],
-          "title_changed": false,
-          "ai_review": null,
-          "final_title_checked": true,
-          "final_category_checked": true,
-          "final_autocorrection": null
-        },
-        "publication_contract": {
-          "approved": true,
-          "expected_category": "ru_incident",
-          "final_category": "ru_incident",
-          "event_type": "violent_crime",
-          "title_score": 100,
-          "title_precision": 100,
-          "title_coverage": 100,
-          "source_is_russian": true,
-          "foreign_evidence_ok": false,
-          "issues": [],
-          "policy_version": "policy-v2.8",
-          "hardening_version": "editorial-hardening-v1.7",
-          "source_warnings": [],
-          "director_review": {
-            "version": "director-v2.4",
-            "approved": true,
-            "reason": "approved",
-            "original_category": "ru_incident",
-            "corrected_category": "ru_incident",
-            "group": "ru_safety",
-            "event_type": "violent_crime",
-            "subtype": "violent_crime",
-            "seriousness": 100,
-            "threshold": 76,
-            "selection_utility": null,
-            "slot": null,
-            "risks": [],
-            "title_original": "Нападение медведя или волка на людей могут признать чрезвычайной ситуацией",
-            "title_corrected": "Нападение медведя или волка на людей могут признать чрезвычайной ситуацией",
-            "title_corrections": [],
-            "title_changed": false,
-            "ai_review": null
-          }
-        }
-      },
-      "published_caption": "🇷🇺 Россия / происшествия\n\n<b>Нападение медведя или волка на людей могут признать чрезвычайной ситуацией</b>\n\nДокумент впервые предусматривает отдельные основания для признания ЧС после нападения медведя или волка на людей в границах населенного пункта.\n\nДля этого достаточно одного из трех последствий: гибели хотя бы одного человека, травм пяти и более человек или нарушения условий жизни 50 и более жителей.\n\nРОССИЯ | ПРОИСШЕСТВИЯ · <a href=\"https://sakh.online/news/18/2026-11-23/napadenie-medvedya-ili-volka-na-lyudey-mogut-priznat-chrezvychaynoy-situatsiey-532326\">Sakh.online</a>",
-      "publication_contract": {
-        "approved": true,
-        "expected_category": "ru_incident",
-        "final_category": "ru_incident",
-        "event_type": "violent_crime",
-        "title_score": 100,
-        "title_precision": 100,
-        "title_coverage": 100,
-        "source_is_russian": true,
-        "foreign_evidence_ok": false,
-        "issues": [],
-        "policy_version": "policy-v2.8",
-        "hardening_version": "editorial-hardening-v1.7",
-        "source_warnings": [],
-        "director_review": {
-          "version": "director-v2.4",
-          "approved": true,
-          "reason": "approved",
-          "original_category": "ru_incident",
-          "corrected_category": "ru_incident",
-          "group": "ru_safety",
-          "event_type": "violent_crime",
-          "subtype": "violent_crime",
-          "seriousness": 100,
-          "threshold": 76,
-          "selection_utility": null,
-          "slot": null,
-          "risks": [],
-          "title_original": "Нападение медведя или волка на людей могут признать чрезвычайной ситуацией",
-          "title_corrected": "Нападение медведя или волка на людей могут признать чрезвычайной ситуацией",
-          "title_corrections": [],
-          "title_changed": false,
-          "ai_review": null
-        }
-      },
-      "publisher_version": "stable-v12.1",
-      "telegram_message_id": 672,
-      "telegram_chat_id": -1003918486965,
-      "media_required": true,
-      "media_type": "photo",
-      "media_origin": "source_article_or_feed",
-      "media_delivery_mode": "upload_original_html",
-      "media_delivery_recovered": false,
-      "media_delivery_attempts": 1,
-      "editorial_gate": {
-        "approved": true,
-        "title_matches_source": 100,
-        "category_matches_story": 100,
-        "facts_supported": true,
-        "meaning_changed": false,
-        "mode": "deterministic+extractive",
-        "issues": [],
-        "reclassified_from": "sakh_chp",
-        "reclassified_to": "ru_incident"
-      },
-      "post_audit": {
-        "version": "post-audit-v1.1",
-        "approved": true,
-        "checked_at": "2026-11-27T21:11:51+00:00"
-      }
-    },
-    {
-      "time_sakhalin": "2026-11-24T07:08:16+11:00",
-      "source": "SakhalinMedia.ru",
-      "category": "🇷🇺 Россия / экономика",
-      "category_key": "ru_eco",
-      "title": "Ключевая ставка останется на прежнем уровне до середины 2027 года - эксперт",
-      "url": "https://sakhalinmedia.ru/news/2690635/",
-      "image_url": "https://sakhalinmedia.ru/f/big/6521/6520407.jpg.webp?v=1795419737",
-      "image_hash": "f4ec7ec9303d6099c8a876b5af3f23c0675c0512",
-      "topic_cluster": "ru_eco:ключевая_ставка_останется_прежнем_уровне_середины",
-      "published_at": "2026-11-23T08:30:00+00:00",
-      "with_image": true,
-      "publish_method": "sendPhoto/upload_original_html",
-      "grounded_evidence": true,
-      "news_director": {
-        "version": "director-v2.4",
-        "approved": true,
-        "reason": "approved",
-        "original_category": "ru_eco",
-        "corrected_category": "ru_eco",
-        "group": "ru_eco",
-        "event_type": "macro_economy",
-        "subtype": "macro_economy",
-        "seriousness": 86,
-        "threshold": 80,
-        "selection_utility": 120.0,
-        "slot": 2,
-        "risks": [],
-        "title_original": "Ключевая ставка останется на прежнем уровне до середины 2027 года - эксперт",
-        "title_corrected": "Ключевая ставка останется на прежнем уровне до середины 2027 года - эксперт",
-        "title_corrections": [],
-        "title_changed": false,
-        "ai_review": null,
-        "final_title_checked": true,
-        "final_category_checked": true,
-        "final_autocorrection": null
-      },
-      "source_title": "Ключевая ставка останется на прежнем уровне до середины 2027 года - эксперт",
-      "source_text_excerpt": "Банк России, скорее всего, не снизит ключевую ставку раньше середины 2027 года. Об этом в интервью РИА Новости (18+) сообщил бывший министр финансов, экономист Михаил Задорнов. По его словам, регулятор уже исчерпал шаги по смягчению денежно-кредитной политики на ближайшее время. По мнению экономиста Михаила Задорнова, ЦБ предпримет дальнейшие шаги только после снижения инфляции Совет директоров Банка России в октябре принял решение сохранить ключевую ставку на уровне 14% годовых и допустил, что она останется неизменной и по итогам декабрьского заседания. По прогнозу ЦБ, годовая инфляция в 2026 году сложится в диапазоне 7,1-7,5%. Как отметил Задорнов, эффективная ставка, то есть ставка за вычетом инфляции, составит при этом меньше 7%. То есть, по своим метрикам ЦБ уже прошел путь снижения ключевой ставки, и дальнейшие шаги могут быть сделаны только тогда, когда мы увидим реальное снижение инфляции. Очевидно, что ни в декабре, ни в январе по ряду причин этого не случится, — добавил он. Эксперт отметил, что рассчитывать на снижение ставки в ближайшие месяцы не стоит, и финансовый рынок это понимает. \"Мы видим это по стоимости денег на рынке, ориентиром которой служит доходность пяти-десятилетних ОФЗ — она сейчас составляет 16-16,5%. Рынок уже закладывает стоимость денег выше ключевой ставки, причем достаточно заметно\", — объяснил он.",
-      "title_original": null,
-      "footer": "РОССИЯ | ЭКОНОМИКА",
-      "published_row": {
-        "reject": false,
-        "title_ru": "Ключевая ставка останется на прежнем уровне до середины 2027 года - эксперт",
-        "body": [
-          "Банк России, скорее всего, не снизит ключевую ставку раньше середины 2027 года.",
-          "Об этом в интервью РИА Новости (18+) сообщил бывший министр финансов, экономист Михаил Задорнов."
-        ],
-        "footer": "РОССИЯ | ЭКОНОМИКА",
-        "editorial_mode": "extractive_fallback",
-        "editorial_gate": {
-          "approved": true,
-          "title_matches_source": 100,
-          "category_matches_story": 100,
-          "facts_supported": true,
-          "meaning_changed": false,
-          "mode": "deterministic+extractive",
-          "issues": [],
-          "reclassified_from": "sakh",
-          "reclassified_to": "ru_eco"
-        },
-        "news_director": {
-          "version": "director-v2.4",
-          "approved": true,
-          "reason": "approved",
-          "original_category": "ru_eco",
-          "corrected_category": "ru_eco",
-          "group": "ru_eco",
-          "event_type": "macro_economy",
-          "subtype": "macro_economy",
-          "seriousness": 86,
-          "threshold": 80,
-          "selection_utility": 120.0,
-          "slot": 2,
-          "risks": [],
-          "title_original": "Ключевая ставка останется на прежнем уровне до середины 2027 года - эксперт",
-          "title_corrected": "Ключевая ставка останется на прежнем уровне до середины 2027 года - эксперт",
-          "title_corrections": [],
-          "title_changed": false,
-          "ai_review": null,
-          "final_title_checked": true,
-          "final_category_checked": true,
-          "final_autocorrection": null
-        },
-        "publication_contract": {
-          "approved": true,
-          "expected_category": "ru_eco",
-          "final_category": "ru_eco",
-          "event_type": "macro_economy",
-          "title_score": 100,
-          "title_precision": 100,
-          "title_coverage": 100,
-          "source_is_russian": true,
-          "foreign_evidence_ok": false,
-          "issues": [],
-          "policy_version": "policy-v2.8",
-          "hardening_version": "editorial-hardening-v1.7",
-          "source_warnings": [],
-          "director_review": {
-            "version": "director-v2.4",
-            "approved": true,
-            "reason": "approved",
-            "original_category": "ru_eco",
-            "corrected_category": "ru_eco",
-            "group": "ru_eco",
-            "event_type": "macro_economy",
-            "subtype": "macro_economy",
-            "seriousness": 84,
-            "threshold": 80,
-            "selection_utility": null,
-            "slot": null,
-            "risks": [
-              "near_threshold"
-            ],
-            "title_original": "Ключевая ставка останется на прежнем уровне до середины 2027 года - эксперт",
-            "title_corrected": "Ключевая ставка останется на прежнем уровне до середины 2027 года - эксперт",
-            "title_corrections": [],
-            "title_changed": false,
-            "ai_review": null
-          }
-        }
-      },
-      "published_caption": "🇷🇺 Россия / экономика\n\n<b>Ключевая ставка останется на прежнем уровне до середины 2027 года - эксперт</b>\n\nБанк России, скорее всего, не снизит ключевую ставку раньше середины 2027 года.\n\nОб этом в интервью РИА Новости (18+) сообщил бывший министр финансов, экономист Михаил Задорнов.\n\nРОССИЯ | ЭКОНОМИКА · <a href=\"https://sakhalinmedia.ru/news/2690635/\">SakhalinMedia.ru</a>",
-      "publication_contract": {
-        "approved": true,
-        "expected_category": "ru_eco",
-        "final_category": "ru_eco",
-        "event_type": "macro_economy",
-        "title_score": 100,
-        "title_precision": 100,
-        "title_coverage": 100,
-        "source_is_russian": true,
-        "foreign_evidence_ok": false,
-        "issues": [],
-        "policy_version": "policy-v2.8",
-        "hardening_version": "editorial-hardening-v1.7",
-        "source_warnings": [],
-        "director_review": {
-          "version": "director-v2.4",
-          "approved": true,
-          "reason": "approved",
-          "original_category": "ru_eco",
-          "corrected_category": "ru_eco",
-          "group": "ru_eco",
-          "event_type": "macro_economy",
-          "subtype": "macro_economy",
-          "seriousness": 84,
-          "threshold": 80,
-          "selection_utility": null,
-          "slot": null,
-          "risks": [
-            "near_threshold"
-          ],
-          "title_original": "Ключевая ставка останется на прежнем уровне до середины 2027 года - эксперт",
-          "title_corrected": "Ключевая ставка останется на прежнем уровне до середины 2027 года - эксперт",
-          "title_corrections": [],
-          "title_changed": false,
-          "ai_review": null
-        }
-      },
-      "publisher_version": "stable-v12.1",
-      "telegram_message_id": 673,
-      "telegram_chat_id": -1003918486965,
-      "media_required": true,
-      "media_type": "photo",
-      "media_origin": "source_article_or_feed",
-      "media_delivery_mode": "upload_original_html",
-      "media_delivery_recovered": false,
-      "media_delivery_attempts": 1,
-      "editorial_gate": {
-        "approved": true,
-        "title_matches_source": 100,
-        "category_matches_story": 100,
-        "facts_supported": true,
-        "meaning_changed": false,
-        "mode": "deterministic+extractive",
-        "issues": [],
-        "reclassified_from": "sakh",
-        "reclassified_to": "ru_eco"
-      },
-      "post_audit": {
-        "version": "post-audit-v1.1",
-        "approved": true,
-        "checked_at": "2026-11-27T21:11:51+00:00"
-      }
-    },
     {
       "time_sakhalin": "2026-11-24T15:58:51+11:00",
       "source": "SakhalinMedia.ru",
@@ -12185,7 +11821,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-07T10:48:41+00:00"
+        "checked_at": "2026-12-07T12:11:57+00:00"
       }
     },
     {
@@ -12363,7 +11999,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-07T10:48:41+00:00"
+        "checked_at": "2026-12-07T12:11:57+00:00"
       }
     },
     {
@@ -12545,7 +12181,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-07T10:48:41+00:00"
+        "checked_at": "2026-12-07T12:11:58+00:00"
       }
     },
     {
@@ -12723,7 +12359,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-07T10:48:41+00:00"
+        "checked_at": "2026-12-07T12:11:58+00:00"
       }
     },
     {
@@ -12910,7 +12546,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-07T10:48:41+00:00"
+        "checked_at": "2026-12-07T12:11:58+00:00"
       }
     },
     {
@@ -13269,7 +12905,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-07T10:48:42+00:00"
+        "checked_at": "2026-12-07T12:11:58+00:00"
       }
     },
     {
@@ -13447,7 +13083,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-07T10:48:42+00:00"
+        "checked_at": "2026-12-07T12:11:58+00:00"
       }
     },
     {
@@ -13636,7 +13272,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-07T10:48:42+00:00"
+        "checked_at": "2026-12-07T12:11:58+00:00"
       }
     },
     {
@@ -13814,7 +13450,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-07T10:48:42+00:00"
+        "checked_at": "2026-12-07T12:11:58+00:00"
       }
     },
     {
@@ -14001,7 +13637,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-07T10:48:42+00:00"
+        "checked_at": "2026-12-07T12:11:58+00:00"
       }
     },
     {
@@ -14179,7 +13815,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-07T10:48:42+00:00"
+        "checked_at": "2026-12-07T12:11:58+00:00"
       }
     },
     {
@@ -14368,7 +14004,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-07T10:48:43+00:00"
+        "checked_at": "2026-12-07T12:11:59+00:00"
       }
     },
     {
@@ -14550,7 +14186,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-07T10:48:43+00:00"
+        "checked_at": "2026-12-07T12:11:59+00:00"
       }
     },
     {
@@ -14732,7 +14368,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-07T10:48:43+00:00"
+        "checked_at": "2026-12-07T12:11:59+00:00"
       }
     },
     {
@@ -14914,7 +14550,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-07T10:48:43+00:00"
+        "checked_at": "2026-12-07T12:11:59+00:00"
       }
     },
     {
@@ -15097,7 +14733,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-07T10:48:43+00:00"
+        "checked_at": "2026-12-07T12:11:59+00:00"
       }
     },
     {
@@ -15279,7 +14915,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-07T10:48:43+00:00"
+        "checked_at": "2026-12-07T12:11:59+00:00"
       }
     },
     {
@@ -15468,7 +15104,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-07T10:48:44+00:00"
+        "checked_at": "2026-12-07T12:11:59+00:00"
       }
     },
     {
@@ -15657,7 +15293,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-07T10:48:44+00:00"
+        "checked_at": "2026-12-07T12:12:00+00:00"
       }
     },
     {
@@ -15843,7 +15479,361 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-07T10:48:44+00:00"
+        "checked_at": "2026-12-07T12:12:00+00:00"
+      }
+    },
+    {
+      "time_sakhalin": "2026-12-07T23:16:59+11:00",
+      "source": "RBC News (@rbc_news)",
+      "category": "💻 IT / технологии",
+      "category_key": "it",
+      "title": "Развивать искусственный интеллект в Якутии планируют на собственной вычислительной инфраструктуре, чтобы не зависеть от удаленных дата-центров. Правительство республики и ИТ-холдин",
+      "url": "https://t.me/rbc_news/162195",
+      "image_url": "https://cdn4.telesco.pe/file/vF9L5gcpDBpV-pwqXH7PpDdaAGcT4-mbHCB_waEe9coFfSGFcC9e1qyRvCvH6Sf8zwIlo79cUKhAXQ24TRdigp4I0QZamxF2xnpSDPG62a9cK9e5vGhMEw7KinHfzHbrri2JPtnYLsRzXTUithkH2VALiHU48ccDcUi9qRKYgEYQ6lO6ykhUbw9hYrL6LRubgOwfepehfk7trbg8nI-wu55BgUi8fFxjuSgfypgv93ePg8rDdpkfkEcOKBuBufzXo004St-DlqLkQiISuTbSvvm2PFdAC_QLAX91otZEp2JWLyYZOgoyWxOC1QhR1OMVzRe6ISdDqefm-nzYZPdqSA.jpg",
+      "image_hash": "6de0d712f8d7d1e28cb848d7103547ce7bb48628",
+      "topic_cluster": "it:развивать_искусственный_интеллект_якутии_планируют_собственной",
+      "published_at": "2026-12-07T12:01:17+00:00",
+      "with_image": true,
+      "publish_method": "sendPhoto/upload_original_html",
+      "grounded_evidence": true,
+      "news_director": {
+        "version": "director-v2.4",
+        "approved": true,
+        "reason": "approved",
+        "original_category": "ru_pol",
+        "corrected_category": "ru_pol",
+        "group": "ru_pol",
+        "event_type": "political_decision",
+        "subtype": "political_decision",
+        "seriousness": 83,
+        "threshold": 75,
+        "selection_utility": 173.0,
+        "slot": 1,
+        "risks": [],
+        "title_original": "Развивать искусственный интеллект в Якутии планируют на собственной вычислительной инфраструктуре, чтобы не зависеть от удаленных дата-центров. Правительство республики и ИТ-холдинг Т1 подписали меморандум о…",
+        "title_corrected": "Развивать искусственный интеллект в Якутии планируют на собственной вычислительной инфраструктуре, чтобы не зависеть от удаленных дата-центров. Правительство республики и ИТ-холдин",
+        "title_corrections": [],
+        "title_changed": true,
+        "ai_review": null,
+        "final_title_checked": true,
+        "final_category_checked": true,
+        "final_autocorrection": null
+      },
+      "source_title": "Развивать искусственный интеллект в Якутии планируют на собственной вычислительной инфраструктуре, чтобы не зависеть от удаленных дата-центров. Правительство республики и ИТ-холдин",
+      "source_text_excerpt": "Развивать искусственный интеллект в Якутии планируют на собственной вычислительной инфраструктуре, чтобы не зависеть от удаленных дата-центров. Правительство республики и ИТ-холдинг Т1 подписали меморандум о сотрудничестве в строительстве центров обработки данных на Крайнем Севере. Партнерам предстоит проработать инженерные решения с учетом северного климата, финансирование и этапы строительства. Т1 подготовит технико-экономические обоснования, а республика обеспечит координацию органов власти и предоставит экспертизу эксплуатации таких объектов в северных широтах. РБК Отрасли",
+      "title_original": "Развивать искусственный интеллект в Якутии планируют на собственной вычислительной инфраструктуре, чтобы не зависеть от удаленных дата-центров. Правительство республики и ИТ-холдинг Т1 подписали меморандум о…",
+      "footer": "IT | ТЕХНОЛОГИИ",
+      "published_row": {
+        "reject": false,
+        "title_ru": "Развивать искусственный интеллект в Якутии планируют на собственной вычислительной инфраструктуре, чтобы не зависеть от удаленных дата-центров. Правительство республики и ИТ-холдин",
+        "body": [
+          "Правительство республики и ИТ-холдинг Т1 подписали меморандум о сотрудничестве в строительстве центров обработки данных на Крайнем Севере.",
+          "Партнерам предстоит проработать инженерные решения с учетом северного климата, финансирование и этапы строительства."
+        ],
+        "footer": "IT | ТЕХНОЛОГИИ",
+        "editorial_mode": "extractive_fallback",
+        "editorial_gate": {
+          "approved": true,
+          "title_matches_source": 100,
+          "category_matches_story": 100,
+          "facts_supported": true,
+          "meaning_changed": false,
+          "mode": "deterministic+extractive",
+          "issues": [],
+          "reclassified_from": "ru_pol",
+          "reclassified_to": "it"
+        },
+        "news_director": {
+          "version": "director-v2.4",
+          "approved": true,
+          "reason": "approved",
+          "original_category": "ru_pol",
+          "corrected_category": "ru_pol",
+          "group": "ru_pol",
+          "event_type": "political_decision",
+          "subtype": "political_decision",
+          "seriousness": 83,
+          "threshold": 75,
+          "selection_utility": 173.0,
+          "slot": 1,
+          "risks": [],
+          "title_original": "Развивать искусственный интеллект в Якутии планируют на собственной вычислительной инфраструктуре, чтобы не зависеть от удаленных дата-центров. Правительство республики и ИТ-холдинг Т1 подписали меморандум о…",
+          "title_corrected": "Развивать искусственный интеллект в Якутии планируют на собственной вычислительной инфраструктуре, чтобы не зависеть от удаленных дата-центров. Правительство республики и ИТ-холдин",
+          "title_corrections": [],
+          "title_changed": true,
+          "ai_review": null,
+          "final_title_checked": true,
+          "final_category_checked": true,
+          "final_autocorrection": null
+        },
+        "publication_contract": {
+          "approved": true,
+          "expected_category": "it",
+          "final_category": "it",
+          "event_type": "major_it",
+          "title_score": 100,
+          "title_precision": 100,
+          "title_coverage": 100,
+          "source_is_russian": true,
+          "foreign_evidence_ok": false,
+          "issues": [],
+          "policy_version": "policy-v2.8",
+          "hardening_version": "editorial-hardening-v1.7",
+          "source_warnings": [],
+          "director_review": {
+            "version": "director-v2.4",
+            "approved": true,
+            "reason": "approved",
+            "original_category": "it",
+            "corrected_category": "it",
+            "group": "it",
+            "event_type": "major_it",
+            "subtype": "major_it",
+            "seriousness": 81,
+            "threshold": 78,
+            "selection_utility": null,
+            "slot": null,
+            "risks": [
+              "near_threshold"
+            ],
+            "title_original": "Развивать искусственный интеллект в Якутии планируют на собственной вычислительной инфраструктуре, чтобы не зависеть от удаленных дата-центров. Правительство республики и ИТ-холдин",
+            "title_corrected": "Развивать искусственный интеллект в Якутии планируют на собственной вычислительной инфраструктуре, чтобы не зависеть от удаленных дата-центров. Правительство республики и ИТ-холдин",
+            "title_corrections": [],
+            "title_changed": false,
+            "ai_review": null
+          }
+        }
+      },
+      "published_caption": "💻 IT / технологии\n\n<b>Развивать искусственный интеллект в Якутии планируют на собственной вычислительной инфраструктуре, чтобы не зависеть от удаленных дата-центров. Правительство республики и ИТ-холдин</b>\n\nПравительство республики и ИТ-холдинг Т1 подписали меморандум о сотрудничестве в строительстве центров обработки данных на Крайнем Севере.\n\nПартнерам предстоит проработать инженерные решения с учетом северного климата, финансирование и этапы строительства.\n\nIT | ТЕХНОЛОГИИ · <a href=\"https://t.me/rbc_news/162195\">RBC News (@rbc_news)</a>",
+      "publication_contract": {
+        "approved": true,
+        "expected_category": "it",
+        "final_category": "it",
+        "event_type": "major_it",
+        "title_score": 100,
+        "title_precision": 100,
+        "title_coverage": 100,
+        "source_is_russian": true,
+        "foreign_evidence_ok": false,
+        "issues": [],
+        "policy_version": "policy-v2.8",
+        "hardening_version": "editorial-hardening-v1.7",
+        "source_warnings": [],
+        "director_review": {
+          "version": "director-v2.4",
+          "approved": true,
+          "reason": "approved",
+          "original_category": "it",
+          "corrected_category": "it",
+          "group": "it",
+          "event_type": "major_it",
+          "subtype": "major_it",
+          "seriousness": 81,
+          "threshold": 78,
+          "selection_utility": null,
+          "slot": null,
+          "risks": [
+            "near_threshold"
+          ],
+          "title_original": "Развивать искусственный интеллект в Якутии планируют на собственной вычислительной инфраструктуре, чтобы не зависеть от удаленных дата-центров. Правительство республики и ИТ-холдин",
+          "title_corrected": "Развивать искусственный интеллект в Якутии планируют на собственной вычислительной инфраструктуре, чтобы не зависеть от удаленных дата-центров. Правительство республики и ИТ-холдин",
+          "title_corrections": [],
+          "title_changed": false,
+          "ai_review": null
+        }
+      },
+      "publisher_version": "stable-v12.1",
+      "telegram_message_id": 780,
+      "telegram_chat_id": -1003918486965,
+      "media_required": true,
+      "media_type": "photo",
+      "media_origin": "source_article_or_feed",
+      "media_delivery_mode": "upload_original_html",
+      "media_delivery_recovered": false,
+      "media_delivery_attempts": 1,
+      "editorial_gate": {
+        "approved": true,
+        "title_matches_source": 100,
+        "category_matches_story": 100,
+        "facts_supported": true,
+        "meaning_changed": false,
+        "mode": "deterministic+extractive",
+        "issues": [],
+        "reclassified_from": "ru_pol",
+        "reclassified_to": "it"
+      }
+    },
+    {
+      "time_sakhalin": "2026-12-07T23:24:26+11:00",
+      "source": "TechMedia (@techmedia)",
+      "category": "💻 IT / технологии",
+      "category_key": "it",
+      "title": "23-летняя работница стартапа зарабатывает 1,15 млн рублей в месяц , потому что заменила коллег нейросетями — Business Insider",
+      "url": "https://t.me/techmedia/24674",
+      "image_url": "https://cdn4.telesco.pe/file/dTxD_A2L04qs6J8ol1EBxbRjTI7KPsv-PJnBvFhzTvGP6KIzqogRT4z_urOA7NsTXFmb5-y2QHUGTV9udODcE9J5LX8wxUIRN60ed7df-UGc1-WfNQh_o0WnQtZEei3WeWPxBI5HH7aKqX3Y53b9bai6LoEd6H5UMzPE0MWul1VVEMVZjX0MkSTFcG4TKMyg0vOvuUSxZp4ngSj_FiMn5fHp0e9x0KcxkwwN70HfXZyhpOZKVRKT7RIg9g8WjBZdh8i89te8iK-OjT-nJU-1TLrZIpeJHXEX28oq341T5SN8hgnod14gXjqS8ZP855k_3KohWDOzoqNX2N4ofnmF6A.jpg",
+      "image_hash": "3c87a4aabcc61c337493a26a93377d268e1264f9",
+      "topic_cluster": "it:летняя_работница_стартапа_зарабатывает_рублей_месяц",
+      "published_at": "2026-12-07T11:53:34+00:00",
+      "with_image": true,
+      "publish_method": "sendPhoto/upload_original_html",
+      "grounded_evidence": true,
+      "news_director": {
+        "version": "director-v2.4",
+        "approved": true,
+        "reason": "approved",
+        "original_category": "it",
+        "corrected_category": "it",
+        "group": "it",
+        "event_type": "major_it",
+        "subtype": "major_it",
+        "seriousness": 87,
+        "threshold": 78,
+        "selection_utility": -202.0,
+        "slot": "backup",
+        "risks": [],
+        "title_original": "23-летняя работница стартапа зарабатывает 1,15 млн рублей в месяц , потому что заменила коллег нейросетями — Business Insider.",
+        "title_corrected": "23-летняя работница стартапа зарабатывает 1,15 млн рублей в месяц , потому что заменила коллег нейросетями — Business Insider",
+        "title_corrections": [],
+        "title_changed": true,
+        "ai_review": null,
+        "final_title_checked": true,
+        "final_category_checked": true,
+        "final_autocorrection": null
+      },
+      "source_title": "23-летняя работница стартапа зарабатывает 1,15 млн рублей в месяц , потому что заменила коллег нейросетями — Business Insider",
+      "source_text_excerpt": "23-летняя работница стартапа зарабатывает 1,15 млн рублей в месяц , потому что заменила коллег нейросетями — Business Insider. Она пришла в компанию джуном и столкнулась с массовыми сокращениями, и в её отделе осталось лишь два человека. Тогда она создала ИИ-агентов в Claude , которые начали заменять всех ушедших. В итоге теперь на джуне держится целый отдел , а сама девушка получила повышение зарплаты и кучу предложений от эйчаров других компаний. Вот и думайте.",
+      "title_original": "23-летняя работница стартапа зарабатывает 1,15 млн рублей в месяц , потому что заменила коллег нейросетями — Business Insider.",
+      "footer": "IT | ТЕХНОЛОГИИ",
+      "published_row": {
+        "reject": false,
+        "title_ru": "23-летняя работница стартапа зарабатывает 1,15 млн рублей в месяц , потому что заменила коллег нейросетями — Business Insider",
+        "body": [
+          "Она пришла в компанию джуном и столкнулась с массовыми сокращениями, и в её отделе осталось лишь два человека.",
+          "Тогда она создала ИИ-агентов в Claude , которые начали заменять всех ушедших."
+        ],
+        "footer": "IT | ТЕХНОЛОГИИ",
+        "editorial_mode": "extractive_fallback",
+        "editorial_gate": {
+          "approved": true,
+          "title_matches_source": 100,
+          "category_matches_story": 100,
+          "facts_supported": true,
+          "meaning_changed": false,
+          "mode": "deterministic+extractive",
+          "issues": []
+        },
+        "news_director": {
+          "version": "director-v2.4",
+          "approved": true,
+          "reason": "approved",
+          "original_category": "it",
+          "corrected_category": "it",
+          "group": "it",
+          "event_type": "major_it",
+          "subtype": "major_it",
+          "seriousness": 87,
+          "threshold": 78,
+          "selection_utility": -202.0,
+          "slot": "backup",
+          "risks": [],
+          "title_original": "23-летняя работница стартапа зарабатывает 1,15 млн рублей в месяц , потому что заменила коллег нейросетями — Business Insider.",
+          "title_corrected": "23-летняя работница стартапа зарабатывает 1,15 млн рублей в месяц , потому что заменила коллег нейросетями — Business Insider",
+          "title_corrections": [],
+          "title_changed": true,
+          "ai_review": null,
+          "final_title_checked": true,
+          "final_category_checked": true,
+          "final_autocorrection": null
+        },
+        "publication_contract": {
+          "approved": true,
+          "expected_category": "it",
+          "final_category": "it",
+          "event_type": "major_it",
+          "title_score": 100,
+          "title_precision": 100,
+          "title_coverage": 100,
+          "source_is_russian": true,
+          "foreign_evidence_ok": false,
+          "issues": [],
+          "policy_version": "policy-v2.8",
+          "hardening_version": "editorial-hardening-v1.7",
+          "source_warnings": [],
+          "director_review": {
+            "version": "director-v2.4",
+            "approved": true,
+            "reason": "approved",
+            "original_category": "it",
+            "corrected_category": "it",
+            "group": "it",
+            "event_type": "major_it",
+            "subtype": "major_it",
+            "seriousness": 87,
+            "threshold": 78,
+            "selection_utility": null,
+            "slot": null,
+            "risks": [],
+            "title_original": "23-летняя работница стартапа зарабатывает 1,15 млн рублей в месяц , потому что заменила коллег нейросетями — Business Insider",
+            "title_corrected": "23-летняя работница стартапа зарабатывает 1,15 млн рублей в месяц , потому что заменила коллег нейросетями — Business Insider",
+            "title_corrections": [],
+            "title_changed": false,
+            "ai_review": null
+          }
+        }
+      },
+      "published_caption": "💻 IT / технологии\n\n<b>23-летняя работница стартапа зарабатывает 1,15 млн рублей в месяц , потому что заменила коллег нейросетями — Business Insider</b>\n\nОна пришла в компанию джуном и столкнулась с массовыми сокращениями, и в её отделе осталось лишь два человека.\n\nТогда она создала ИИ-агентов в Claude , которые начали заменять всех ушедших.\n\nIT | ТЕХНОЛОГИИ · <a href=\"https://t.me/techmedia/24674\">TechMedia (@techmedia)</a>",
+      "publication_contract": {
+        "approved": true,
+        "expected_category": "it",
+        "final_category": "it",
+        "event_type": "major_it",
+        "title_score": 100,
+        "title_precision": 100,
+        "title_coverage": 100,
+        "source_is_russian": true,
+        "foreign_evidence_ok": false,
+        "issues": [],
+        "policy_version": "policy-v2.8",
+        "hardening_version": "editorial-hardening-v1.7",
+        "source_warnings": [],
+        "director_review": {
+          "version": "director-v2.4",
+          "approved": true,
+          "reason": "approved",
+          "original_category": "it",
+          "corrected_category": "it",
+          "group": "it",
+          "event_type": "major_it",
+          "subtype": "major_it",
+          "seriousness": 87,
+          "threshold": 78,
+          "selection_utility": null,
+          "slot": null,
+          "risks": [],
+          "title_original": "23-летняя работница стартапа зарабатывает 1,15 млн рублей в месяц , потому что заменила коллег нейросетями — Business Insider",
+          "title_corrected": "23-летняя работница стартапа зарабатывает 1,15 млн рублей в месяц , потому что заменила коллег нейросетями — Business Insider",
+          "title_corrections": [],
+          "title_changed": false,
+          "ai_review": null
+        }
+      },
+      "publisher_version": "stable-v12.1",
+      "telegram_message_id": 781,
+      "telegram_chat_id": -1003918486965,
+      "media_required": true,
+      "media_type": "photo",
+      "media_origin": "source_article_or_feed",
+      "media_delivery_mode": "upload_original_html",
+      "media_delivery_recovered": false,
+      "media_delivery_attempts": 1,
+      "editorial_gate": {
+        "approved": true,
+        "title_matches_source": 100,
+        "category_matches_story": 100,
+        "facts_supported": true,
+        "meaning_changed": false,
+        "mode": "deterministic+extractive",
+        "issues": []
       }
     }
   ],
@@ -16072,10 +16062,10 @@
   },
   "last_run": {
     "version": "stable-v12.1",
-    "started_sakhalin": "2026-12-07T19:52:13+11:00",
+    "started_sakhalin": "2026-12-07T23:11:53+11:00",
     "status": "ok",
-    "candidates": 3,
-    "published": 1,
+    "candidates": 5,
+    "published": 2,
     "local_candidates": 0,
     "local_stream": {
       "status": "healthy",
@@ -16085,7 +16075,7 @@
           "source": "Sakhalin Google",
           "status": "ok",
           "entries": 20,
-          "recent": 18
+          "recent": 16
         },
         {
           "source": "SakhalinMedia",
@@ -16107,60 +16097,60 @@
         }
       ]
     },
-    "finished_sakhalin": "2026-12-07T19:59:10+11:00",
+    "finished_sakhalin": "2026-12-07T23:24:34+11:00",
     "stats": {
-      "rss_seen": 155,
+      "rss_seen": 154,
       "old_skip": 67,
-      "google_skip": 16,
-      "duplicate_skip": 1,
-      "low_info_skip": 15,
-      "category_skip": 29,
+      "google_skip": 14,
+      "duplicate_skip": 0,
+      "low_info_skip": 13,
+      "category_skip": 37,
       "no_image_skip": 0,
-      "bad_image_skip": 12,
-      "logo_image_skip": 34,
-      "text_card_image_skip": 7,
-      "candidates": 25,
-      "rewrite_retry": 2,
+      "bad_image_skip": 11,
+      "logo_image_skip": 30,
+      "text_card_image_skip": 11,
+      "candidates": 26,
+      "rewrite_retry": 4,
       "editorial_skip": 2,
       "telegram_fail": 0,
-      "published": 1,
+      "published": 2,
       "telegram_source_attempt": 4,
       "telegram_source_fail": 0,
-      "telegram_source_seen": 64,
-      "telegram_source_candidates": 17,
-      "ai_calls": 3,
-      "ai_budget_exhausted": 0,
-      "ai_api_fail": 2,
+      "telegram_source_seen": 63,
+      "telegram_source_candidates": 28,
+      "ai_calls": 4,
+      "ai_budget_exhausted": 1,
+      "ai_api_fail": 4,
       "evidence_reject": 0,
       "validation_reject": 0,
-      "extractive_fallback": 1,
-      "extractive_first": 1,
-      "editorial_prechecked": 49,
-      "editorial_gate_checked": 3,
-      "editorial_gate_pass": 1,
-      "editorial_gate_reject": 2,
+      "extractive_fallback": 2,
+      "extractive_first": 2,
+      "editorial_prechecked": 61,
+      "editorial_gate_checked": 4,
+      "editorial_gate_pass": 2,
+      "editorial_gate_reject": 1,
       "editorial_gate_fallback": 0,
       "editorial_gate_ai_calls": 0,
       "editorial_gate_ai_fail": 0,
-      "editorial_title_reject": 2,
+      "editorial_title_reject": 1,
       "editorial_category_reject": 1,
       "editorial_meaning_reject": 0,
-      "editorial_reclassified": 9,
-      "editorial_offtopic_reject": 14,
-      "openrouter_empty_content": 9,
+      "editorial_reclassified": 13,
+      "editorial_offtopic_reject": 24,
+      "openrouter_empty_content": 14,
       "openrouter_model_fallback": 0,
-      "openrouter_attempts": 10,
-      "openrouter_retries": 6,
-      "openrouter_invalid_json": 0,
-      "openrouter_success": 1,
+      "openrouter_attempts": 15,
+      "openrouter_retries": 10,
+      "openrouter_invalid_json": 1,
+      "openrouter_success": 0,
       "openrouter_circuit_open": 0,
       "editorial_grounded_translation_fallback": 0,
-      "media_required_skip": 9,
+      "media_required_skip": 10,
       "media_generic_skip": 0,
-      "media_ready_candidates": 25,
+      "media_ready_candidates": 26,
       "photo_retry": 0,
-      "photo_publish": 1,
-      "photo_upload_original": 1,
+      "photo_publish": 2,
+      "photo_upload_original": 2,
       "photo_upload_reencoded": 0,
       "photo_upload_plain_caption": 0,
       "photo_remote_url": 0,
@@ -16171,14 +16161,14 @@
       "media_queue_recovered": 0,
       "media_queue_expired": 0,
       "text_publish_blocked": 0,
-      "director_seen": 25,
-      "director_approved": 3,
-      "director_rejected": 22,
+      "director_seen": 26,
+      "director_approved": 5,
+      "director_rejected": 21,
       "director_reclassified": 0,
-      "director_title_corrected": 1,
+      "director_title_corrected": 3,
       "director_ai_calls": 1,
       "director_ai_fail": 1,
-      "director_final_checked": 1,
+      "director_final_checked": 2,
       "director_final_autocorrected": 0,
       "director_final_reject": 0,
       "director_pending_retired": 0,
@@ -16187,190 +16177,15 @@
       "post_audit_anomalies": 0,
       "post_audit_corrected": 0,
       "post_audit_deleted": 0,
-      "tass_world_scanned": 84,
-      "tass_world_screened": 3,
-      "tass_world_candidates": 1
+      "tass_world_scanned": 62,
+      "tass_world_screened": 4,
+      "tass_world_candidates": 2
     },
     "news_director": {
       "version": "director-v2.4",
       "policy_version": "policy-v2.8",
       "mix_policy": "rolling_20_target_optimizer",
       "rolling_balance_before": {
-        "window": 20,
-        "targets": {
-          "local": 6,
-          "ru_pol": 4,
-          "ru_eco": 4,
-          "ru_safety": 3,
-          "world": 2,
-          "it": 1
-        },
-        "target_percent": {
-          "local": 30.0,
-          "ru_pol": 20.0,
-          "ru_eco": 20.0,
-          "ru_safety": 15.0,
-          "world": 10.0,
-          "it": 5.0
-        },
-        "counts": {
-          "local": 7,
-          "ru_pol": 1,
-          "ru_eco": 2,
-          "ru_safety": 1,
-          "world": 1,
-          "it": 8
-        },
-        "scaled_targets": {
-          "local": 6.0,
-          "ru_pol": 4.0,
-          "ru_eco": 4.0,
-          "ru_safety": 3.0,
-          "world": 2.0,
-          "it": 1.0
-        },
-        "deficits": {
-          "local": -1.0,
-          "ru_pol": 3.0,
-          "ru_eco": 2.0,
-          "ru_safety": 2.0,
-          "world": 1.0,
-          "it": -7.0
-        },
-        "distribution_error": 16.0,
-        "subtype_counts": {
-          "macro_economy": 2,
-          "political_decision": 2,
-          "major_it": 8,
-          "fatal_incident": 4,
-          "earthquake": 1,
-          "geopolitical_event": 1,
-          "major_emergency": 1,
-          "military_security": 1
-        },
-        "sequence": [
-          "ru_eco",
-          "local",
-          "it",
-          "ru_pol",
-          "local",
-          "it",
-          "it",
-          "local",
-          "it",
-          "local",
-          "it",
-          "local",
-          "world",
-          "local",
-          "it",
-          "local",
-          "ru_safety",
-          "ru_eco",
-          "it",
-          "it"
-        ],
-        "category_sequence": [
-          "ru_eco",
-          "sakh",
-          "it",
-          "ru_pol",
-          "sakh_chp",
-          "it",
-          "it",
-          "sakh_chp",
-          "it",
-          "sakh_chp",
-          "it",
-          "sakh_quake",
-          "geo",
-          "sakh_chp",
-          "it",
-          "sakh_chp",
-          "ru_security",
-          "ru_eco",
-          "it",
-          "it"
-        ],
-        "source_sequence": [
-          "sakhalinmedia.ru",
-          "astv",
-          "exploit exploitex",
-          "sakhalinmedia.ru",
-          "sakh.online",
-          "bbc technology",
-          "techmedia techmedia",
-          "sakh.online",
-          "guardian technology",
-          "sakhalinmedia.ru",
-          "bbc technology",
-          "astv",
-          "guardian world",
-          "sakhalinmedia.ru",
-          "exploit exploitex",
-          "sakhalinmedia.ru",
-          "tass",
-          "astv",
-          "guardian technology",
-          "bbc technology"
-        ],
-        "retrospective_anomalies": [],
-        "valid_posts_counted": 20
-      },
-      "candidate_count": 25,
-      "approved_count": 3,
-      "rejected_count": 22,
-      "rejected_by_reason": {
-        "importance_below_threshold": 19,
-        "low_scale_incident_not_release_worthy": 1,
-        "ordinary_weather_not_release_worthy": 2
-      },
-      "ai_review_requested": 1,
-      "ai_review_received": 0,
-      "selected_groups": [
-        "world",
-        "it"
-      ],
-      "projected_distribution_error": 16.0,
-      "projected_counts": {
-        "it": 9,
-        "ru_pol": 1,
-        "local": 6,
-        "world": 2,
-        "ru_safety": 1,
-        "ru_eco": 1
-      },
-      "projected_length": 20,
-      "selected_preview": [
-        {
-          "slot": 1,
-          "title": "Zelensky warns UK that Russia 'hates you'",
-          "category_key": "world_ru",
-          "group": "world",
-          "event_type": "geopolitical_event",
-          "seriousness": 88,
-          "utility": 116.0
-        },
-        {
-          "slot": 2,
-          "title": "Apple начнет делать чехлы из ГРИБОВ в 2027 году — материал может заменить нынешние TechWoven",
-          "category_key": "it",
-          "group": "it",
-          "event_type": "major_it",
-          "seriousness": 82,
-          "utility": -198.0
-        },
-        {
-          "slot": "backup",
-          "title": "Israel election: Eisenkot says he has formed a government to replace Netanyahu as Israeli PM",
-          "category_key": "geo",
-          "group": "world",
-          "event_type": "geopolitical_event",
-          "seriousness": 87,
-          "utility": 67.0
-        }
-      ],
-      "rolling_balance_after": {
         "window": 20,
         "targets": {
           "local": 6,
@@ -16491,11 +16306,204 @@
         ],
         "retrospective_anomalies": [],
         "valid_posts_counted": 20
+      },
+      "candidate_count": 26,
+      "approved_count": 5,
+      "rejected_count": 21,
+      "rejected_by_reason": {
+        "importance_below_threshold": 19,
+        "low_scale_incident_not_release_worthy": 1,
+        "ordinary_weather_not_release_worthy": 1
+      },
+      "ai_review_requested": 1,
+      "ai_review_received": 0,
+      "selected_groups": [
+        "ru_pol",
+        "world"
+      ],
+      "projected_distribution_error": 14.0,
+      "projected_counts": {
+        "ru_pol": 2,
+        "local": 6,
+        "it": 8,
+        "world": 2,
+        "ru_safety": 1,
+        "ru_eco": 1
+      },
+      "projected_length": 20,
+      "selected_preview": [
+        {
+          "slot": 1,
+          "title": "Развивать искусственный интеллект в Якутии планируют на собственной вычислительной инфраструктуре, чтобы не зависеть от удаленных дата-центров. Правительство республики и ИТ-холдин",
+          "category_key": "ru_pol",
+          "group": "ru_pol",
+          "event_type": "political_decision",
+          "seriousness": 83,
+          "utility": 173.0
+        },
+        {
+          "slot": 2,
+          "title": "Zelensky warns UK that Russia 'hates you'",
+          "category_key": "world_ru",
+          "group": "world",
+          "event_type": "geopolitical_event",
+          "seriousness": 88,
+          "utility": 122.0
+        },
+        {
+          "slot": "backup",
+          "title": "OpenAI's Sam Altman says US government wants to oversee AI firms' work on cryptography",
+          "category_key": "it",
+          "group": "it",
+          "event_type": "major_it",
+          "seriousness": 86,
+          "utility": -196.0
+        },
+        {
+          "slot": "backup",
+          "title": "23-летняя работница стартапа зарабатывает 1,15 млн рублей в месяц , потому что заменила коллег нейросетями — Business Insider",
+          "category_key": "it",
+          "group": "it",
+          "event_type": "major_it",
+          "seriousness": 87,
+          "utility": -202.0
+        },
+        {
+          "slot": "backup",
+          "title": "В Telegram нашли критическую уязвимость — злоумышленники могли запускать вредоносный код через голосовые сообщения",
+          "category_key": "it",
+          "group": "it",
+          "event_type": "major_it",
+          "seriousness": 80,
+          "utility": -202.0
+        }
+      ],
+      "rolling_balance_after": {
+        "window": 20,
+        "targets": {
+          "local": 6,
+          "ru_pol": 4,
+          "ru_eco": 4,
+          "ru_safety": 3,
+          "world": 2,
+          "it": 1
+        },
+        "target_percent": {
+          "local": 30.0,
+          "ru_pol": 20.0,
+          "ru_eco": 20.0,
+          "ru_safety": 15.0,
+          "world": 10.0,
+          "it": 5.0
+        },
+        "counts": {
+          "local": 6,
+          "ru_pol": 2,
+          "ru_eco": 1,
+          "ru_safety": 1,
+          "world": 1,
+          "it": 9
+        },
+        "scaled_targets": {
+          "local": 6.0,
+          "ru_pol": 4.0,
+          "ru_eco": 4.0,
+          "ru_safety": 3.0,
+          "world": 2.0,
+          "it": 1.0
+        },
+        "deficits": {
+          "local": 0.0,
+          "ru_pol": 2.0,
+          "ru_eco": 3.0,
+          "ru_safety": 2.0,
+          "world": 1.0,
+          "it": -8.0
+        },
+        "distribution_error": 16.0,
+        "subtype_counts": {
+          "political_decision": 2,
+          "fatal_incident": 4,
+          "major_it": 9,
+          "earthquake": 1,
+          "geopolitical_event": 1,
+          "major_emergency": 1,
+          "military_security": 1,
+          "macro_economy": 1
+        },
+        "sequence": [
+          "ru_pol",
+          "local",
+          "it",
+          "it",
+          "local",
+          "it",
+          "local",
+          "it",
+          "local",
+          "world",
+          "local",
+          "it",
+          "local",
+          "ru_safety",
+          "ru_eco",
+          "it",
+          "it",
+          "it",
+          "ru_pol",
+          "it"
+        ],
+        "category_sequence": [
+          "ru_pol",
+          "sakh_chp",
+          "it",
+          "it",
+          "sakh_chp",
+          "it",
+          "sakh_chp",
+          "it",
+          "sakh_quake",
+          "geo",
+          "sakh_chp",
+          "it",
+          "sakh_chp",
+          "ru_security",
+          "ru_eco",
+          "it",
+          "it",
+          "it",
+          "ru_pol",
+          "it"
+        ],
+        "source_sequence": [
+          "sakhalinmedia.ru",
+          "sakh.online",
+          "bbc technology",
+          "techmedia techmedia",
+          "sakh.online",
+          "guardian technology",
+          "sakhalinmedia.ru",
+          "bbc technology",
+          "astv",
+          "guardian world",
+          "sakhalinmedia.ru",
+          "exploit exploitex",
+          "sakhalinmedia.ru",
+          "tass",
+          "astv",
+          "guardian technology",
+          "bbc technology",
+          "techmedia techmedia",
+          "rbc news rbc news",
+          "techmedia techmedia"
+        ],
+        "retrospective_anomalies": [],
+        "valid_posts_counted": 20
       }
     },
     "post_publication_audit": {
       "version": "post-audit-v1.1",
-      "checked_at": "2026-12-07T08:52:20+00:00",
+      "checked_at": "2026-12-07T12:12:00+00:00",
       "checked": 20,
       "passed": 20,
       "anomalies": [],
@@ -16516,11 +16524,11 @@
       "implemented_publish_mode": "source_photo",
       "text_only_allowed": false,
       "delivery_failure_policy": "retry_transports_then_persistent_queue",
-      "ready_candidates": 25,
-      "missing_media_rejected": 9,
+      "ready_candidates": 26,
+      "missing_media_rejected": 10,
       "generic_media_rejected": 0,
       "photo_retries": 0,
-      "photo_published": 1,
+      "photo_published": 2,
       "deferred_this_run": 0,
       "pending_queue_size": 0,
       "pending_ready": 0,
@@ -16530,30 +16538,16 @@
       "text_publication_blocked": 0
     },
     "editorial_gate": {
-      "prechecked": 49,
-      "checked": 3,
-      "passed": 1,
-      "rejected": 2,
-      "reclassified": 9,
-      "offtopic_reject": 14,
+      "prechecked": 61,
+      "checked": 4,
+      "passed": 2,
+      "rejected": 1,
+      "reclassified": 13,
+      "offtopic_reject": 24,
       "fallback": 0,
       "ai_calls": 0,
       "ai_fail": 0,
       "audited_urls": 3
-    },
-    "independent_post_publication_monitor": {
-      "version": "post-audit-v1.1",
-      "checked_at": "2026-12-07T10:48:44+00:00",
-      "checked": 20,
-      "passed": 20,
-      "anomalies": [],
-      "corrected": [],
-      "deleted": [],
-      "failed_actions": [],
-      "unresolved": 0,
-      "unresolved_items": [],
-      "mutations_enabled": true,
-      "legacy_posts_mutated": false
     }
   },
   "pending_media_delivery": [],
@@ -16598,8 +16592,8 @@
       "it": 5.0
     },
     "counts": {
-      "local": 7,
-      "ru_pol": 1,
+      "local": 6,
+      "ru_pol": 2,
       "ru_eco": 1,
       "ru_safety": 1,
       "world": 1,
@@ -16614,18 +16608,18 @@
       "it": 1.0
     },
     "deficits": {
-      "local": -1.0,
-      "ru_pol": 3.0,
+      "local": 0.0,
+      "ru_pol": 2.0,
       "ru_eco": 3.0,
       "ru_safety": 2.0,
       "world": 1.0,
       "it": -8.0
     },
-    "distribution_error": 18.0,
+    "distribution_error": 16.0,
     "subtype_counts": {
       "political_decision": 2,
-      "major_it": 9,
       "fatal_incident": 4,
+      "major_it": 9,
       "earthquake": 1,
       "geopolitical_event": 1,
       "major_emergency": 1,
@@ -16633,8 +16627,6 @@
       "macro_economy": 1
     },
     "sequence": [
-      "local",
-      "it",
       "ru_pol",
       "local",
       "it",
@@ -16652,11 +16644,11 @@
       "ru_eco",
       "it",
       "it",
+      "it",
+      "ru_pol",
       "it"
     ],
     "category_sequence": [
-      "sakh",
-      "it",
       "ru_pol",
       "sakh_chp",
       "it",
@@ -16674,11 +16666,11 @@
       "ru_eco",
       "it",
       "it",
+      "it",
+      "ru_pol",
       "it"
     ],
     "source_sequence": [
-      "astv",
-      "exploit exploitex",
       "sakhalinmedia.ru",
       "sakh.online",
       "bbc technology",
@@ -16696,6 +16688,8 @@
       "astv",
       "guardian technology",
       "bbc technology",
+      "techmedia techmedia",
+      "rbc news rbc news",
       "techmedia techmedia"
     ],
     "retrospective_anomalies": [],
@@ -22574,7 +22568,7 @@
   },
   "post_publication_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-07T10:48:44+00:00",
+    "checked_at": "2026-12-07T12:12:00+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -23522,7 +23516,7 @@
     "failed": []
   },
   "telegram_health": {
-    "checked_at_utc": "2026-12-07T08:52:12+00:00",
+    "checked_at_utc": "2026-12-07T12:11:53+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -23545,31 +23539,31 @@
     "repaired": 0,
     "insufficient_source_retired": 0,
     "time_sensitive_retired": 0,
-    "checked_at_utc": "2026-12-07T08:59:10+00:00",
+    "checked_at_utc": "2026-12-07T12:24:34+00:00",
     "version": "pending-hardening-v1.1"
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-07T08:59:10+00:00",
+    "checked_at_utc": "2026-12-07T12:24:34+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 1,
-    "director_approved": 3,
-    "ai_calls": 3,
-    "ai_api_fail": 2,
-    "ai_budget_exhausted": 0,
+    "published": 2,
+    "director_approved": 5,
+    "ai_calls": 4,
+    "ai_api_fail": 4,
+    "ai_budget_exhausted": 1,
     "telegram_fail": 0,
     "publication_contract_blocked": 0
   },
   "service_planes": {
     "version": "split-plane-v1",
-    "checked_at_utc": "2026-12-07T08:59:10+00:00",
+    "checked_at_utc": "2026-12-07T12:24:34+00:00",
     "editorial": {
       "status": "healthy",
-      "finished_sakhalin": "2026-12-07T19:59:10+11:00",
-      "candidates": 3,
+      "finished_sakhalin": "2026-12-07T23:24:34+11:00",
+      "candidates": 5,
       "queued_for_delivery": 0
     },
     "generation": {
