@@ -598,7 +598,9 @@
     "https://sakhalinmedia.ru/news/2704146/",
     "https://t.me/exploitex/38383",
     "https://sakhalinmedia.ru/news/2704165/",
-    "https://tass.ru/armiya-i-opk/28389613"
+    "https://tass.ru/armiya-i-opk/28389613",
+    "https://astv.ru/news/company/2026-12-07-statistika-vtb-dal-nevostochniki-napravili-v-programmu-dolgosrochnyh-sberezhenij-bol-she-6-5-mlrd-rublej",
+    "https://www.theguardian.com/us-news/2026/dec/05/anthropic-openai-encryption-safeguards"
   ],
   "published_title_hashes": [
     "21a88722913b65f109ff323df10d29555d715a68",
@@ -1200,381 +1202,12 @@
     "b290985b69339b36f1d5ea6ac483e7c1905cdeed",
     "cfc552679a03603466f22511ecf018d584424931",
     "7863ffcc4e65eb068a1ece8f32ccec047fb2424f",
-    "c7a09a1e3e388ae41eca2c4ba527de63b3ec7364"
+    "c7a09a1e3e388ae41eca2c4ba527de63b3ec7364",
+    "84fef24fca2d3a462d85139020fa60656f26b3b8",
+    "c57f5d96b2ad933406e3f7cb711d6eb36db4043e"
   ],
-  "last_run_sakhalin": "2026-12-07T10:20:23+11:00",
+  "last_run_sakhalin": "2026-12-07T15:33:17+11:00",
   "last_posts": [
-    {
-      "time_sakhalin": "2026-11-23T08:17:52+11:00",
-      "source": "Guardian Technology",
-      "category": "💻 IT / технологии",
-      "category_key": "it",
-      "title": "Математик Anthropic: Claude помог доказать гипотезу Римана",
-      "url": "https://www.theguardian.com/technology/anthropic",
-      "image_url": "https://i.guim.co.uk/img/media/2839cb432ed7a9109cae590901c997504e803e00/952_678_2493_1994/master/2493.jpg?width=465&dpr=1&s=none&crop=5%3A4",
-      "image_hash": "e9a687b44718803269700e3c44907cff1c999d5d",
-      "topic_cluster": "it:anthropic_guardian",
-      "published_at": "2026-11-22T17:55:27+00:00",
-      "with_image": true,
-      "publish_method": "sendPhoto/upload_original_html",
-      "grounded_evidence": true,
-      "news_director": {
-        "version": "director-v2.4",
-        "approved": true,
-        "reason": "approved",
-        "original_category": "it",
-        "corrected_category": "it",
-        "group": "it",
-        "event_type": "major_it",
-        "subtype": "major_it",
-        "seriousness": 88,
-        "threshold": 78,
-        "selection_utility": -72.0,
-        "slot": 2,
-        "risks": [],
-        "title_original": "Anthropic | The Guardian",
-        "title_corrected": "Anthropic | The Guardian",
-        "title_corrections": [],
-        "title_changed": false,
-        "ai_review": null,
-        "final_title_checked": true,
-        "final_category_checked": true,
-        "final_autocorrection": null
-      },
-      "source_title": "Anthropic | The Guardian",
-      "source_text_excerpt": "Latest news, sport, business, comment, analysis and reviews from the Guardian, the world's leading liberal voice Anthropic’s Levent Alpöge says it took six weeks for him using the AI tool to solve 19th-century Riemann hypothesis A mathematician at Anthropic has said that the San Francisco -based artificial intelligence (AI) company’s software has helped crack one of the most important unsolved problems in mathematics – and experts say the claim checks out. Levent Alpöge, a Turkish American mathematician, on Friday posted a note on his personal website saying that Claude, the AI software, had helped prove the Riemann hypothesis. He says that Claude helped develop a solution to the problem during the course of about six weeks. This story was edited on 22 November 2026 to account for updated information: the Lean Focused Research Organization and the Mathlib Initiative statement claiming to verify the solution was added, and a quote from a prior story from a mathematician was removed, as updates to the news evolved Continue reading...",
-      "title_original": null,
-      "footer": "IT | ТЕХНОЛОГИИ",
-      "published_row": {
-        "reject": false,
-        "title_ru": "Математик Anthropic: Claude помог доказать гипотезу Римана",
-        "title_evidence": "Claude, the AI software, had helped prove the Riemann hypothesis",
-        "body": [
-          "Математик из Anthropic Левент Альпёге заявил, что программное обеспечение компании помогло решить одну из самых важных нерешённых задач математики. По его словам, Claude помог доказать гипотезу Римана.",
-          "Альпёге, математик турецко-американского происхождения, в пятницу опубликовал на своём сайте заметку о том, что Claude помог найти решение примерно за шесть недель. Эксперты, по данным источника, считают это утверждение правдоподобным.",
-          "Позже в материал были добавлены сведения о заявлении Lean Focused Research Organization и Mathlib Initiative, которые утверждают, что проверили решение."
-        ],
-        "body_evidence": [
-          "Anthropic’s Levent Alpöge says it took six weeks for him using the AI tool to solve 19th-century Riemann hypothesis",
-          "Levent Alpöge, a Turkish American mathematician, on Friday posted a note on his personal website",
-          "the Lean Focused Research Organization and the Mathlib Initiative statement claiming to verify the solution was added"
-        ],
-        "footer": "IT | ТЕХНОЛОГИИ",
-        "category": "💻 IT / технологии",
-        "editorial_gate": {
-          "approved": true,
-          "title_matches_source": 90,
-          "category_matches_story": 100,
-          "facts_supported": true,
-          "meaning_changed": false,
-          "mode": "deterministic+grounded_translation",
-          "issues": [
-            "independent_ai_unavailable:grounded_translation"
-          ]
-        },
-        "news_director": {
-          "version": "director-v2.4",
-          "approved": true,
-          "reason": "approved",
-          "original_category": "it",
-          "corrected_category": "it",
-          "group": "it",
-          "event_type": "major_it",
-          "subtype": "major_it",
-          "seriousness": 88,
-          "threshold": 78,
-          "selection_utility": -72.0,
-          "slot": 2,
-          "risks": [],
-          "title_original": "Anthropic | The Guardian",
-          "title_corrected": "Anthropic | The Guardian",
-          "title_corrections": [],
-          "title_changed": false,
-          "ai_review": null,
-          "final_title_checked": true,
-          "final_category_checked": true,
-          "final_autocorrection": null
-        },
-        "publication_contract": {
-          "approved": true,
-          "expected_category": "it",
-          "final_category": "it",
-          "event_type": "major_it",
-          "title_score": 100,
-          "title_precision": 100,
-          "title_coverage": 100,
-          "source_is_russian": false,
-          "foreign_evidence_ok": true,
-          "issues": [],
-          "policy_version": "policy-v2.8",
-          "hardening_version": "editorial-hardening-v1.7",
-          "source_warnings": [],
-          "director_review": {
-            "version": "director-v2.4",
-            "approved": true,
-            "reason": "approved",
-            "original_category": "it",
-            "corrected_category": "it",
-            "group": "it",
-            "event_type": "major_it",
-            "subtype": "major_it",
-            "seriousness": 85,
-            "threshold": 78,
-            "selection_utility": null,
-            "slot": null,
-            "risks": [],
-            "title_original": "Математик Anthropic: Claude помог доказать гипотезу Римана",
-            "title_corrected": "Математик Anthropic: Claude помог доказать гипотезу Римана",
-            "title_corrections": [],
-            "title_changed": false,
-            "ai_review": null
-          }
-        }
-      },
-      "published_caption": "💻 IT / технологии\n\n<b>Математик Anthropic: Claude помог доказать гипотезу Римана</b>\n\nМатематик из Anthropic Левент Альпёге заявил, что программное обеспечение компании помогло решить одну из самых важных нерешённых задач математики. По его словам, Claude помог доказать гипотезу Римана.\n\nАльпёге, математик турецко-американского происхождения, в пятницу опубликовал на своём сайте заметку о том, что Claude помог найти решение примерно за шесть недель. Эксперты, по данным источника, считают это утверждение правдоподобным.\n\nПозже в материал были добавлены сведения о заявлении Lean Focused Research Organization и Mathlib Initiative, которые утверждают, что проверили решение.\n\nIT | ТЕХНОЛОГИИ · <a href=\"https://www.theguardian.com/technology/anthropic\">Guardian Technology</a>",
-      "publication_contract": {
-        "approved": true,
-        "expected_category": "it",
-        "final_category": "it",
-        "event_type": "major_it",
-        "title_score": 100,
-        "title_precision": 100,
-        "title_coverage": 100,
-        "source_is_russian": false,
-        "foreign_evidence_ok": true,
-        "issues": [],
-        "policy_version": "policy-v2.8",
-        "hardening_version": "editorial-hardening-v1.7",
-        "source_warnings": [],
-        "director_review": {
-          "version": "director-v2.4",
-          "approved": true,
-          "reason": "approved",
-          "original_category": "it",
-          "corrected_category": "it",
-          "group": "it",
-          "event_type": "major_it",
-          "subtype": "major_it",
-          "seriousness": 85,
-          "threshold": 78,
-          "selection_utility": null,
-          "slot": null,
-          "risks": [],
-          "title_original": "Математик Anthropic: Claude помог доказать гипотезу Римана",
-          "title_corrected": "Математик Anthropic: Claude помог доказать гипотезу Римана",
-          "title_corrections": [],
-          "title_changed": false,
-          "ai_review": null
-        }
-      },
-      "publisher_version": "stable-v12.1",
-      "telegram_message_id": 666,
-      "telegram_chat_id": -1003918486965,
-      "media_required": true,
-      "media_type": "photo",
-      "media_origin": "source_article_or_feed",
-      "media_delivery_mode": "upload_original_html",
-      "media_delivery_recovered": false,
-      "media_delivery_attempts": 1,
-      "editorial_gate": {
-        "approved": true,
-        "title_matches_source": 90,
-        "category_matches_story": 100,
-        "facts_supported": true,
-        "meaning_changed": false,
-        "mode": "deterministic+grounded_translation",
-        "issues": [
-          "independent_ai_unavailable:grounded_translation"
-        ]
-      },
-      "post_audit": {
-        "version": "post-audit-v1.1",
-        "approved": true,
-        "checked_at": "2026-11-27T03:02:31+00:00"
-      }
-    },
-    {
-      "time_sakhalin": "2026-11-23T11:15:31+11:00",
-      "source": "SakhalinMedia.ru",
-      "category": "📍 Сахалин",
-      "category_key": "sakh_chp",
-      "title": "Заколол ножом: поронайца подозревают в убийстве женщины после ссоры",
-      "url": "https://sakhalinmedia.ru/news/2689988/",
-      "image_url": "https://sakhalinmedia.ru/f/big/6520/6519135.jpg.webp?v=1795385537",
-      "image_hash": "e10be0b16b5b6c9f436c42c5d821e83f0da08a62",
-      "topic_cluster": "sakh_chp:заколол_ножом_поронайца_подозревают_убийстве_женщины",
-      "published_at": "2026-11-22T22:14:00+00:00",
-      "with_image": true,
-      "publish_method": "sendPhoto/upload_original_html",
-      "grounded_evidence": true,
-      "news_director": {
-        "version": "director-v2.4",
-        "approved": true,
-        "reason": "approved",
-        "original_category": "sakh_chp",
-        "corrected_category": "sakh_chp",
-        "group": "local",
-        "event_type": "violent_crime",
-        "subtype": "violent_crime",
-        "seriousness": 98,
-        "threshold": 70,
-        "selection_utility": 132.0,
-        "slot": 1,
-        "risks": [],
-        "title_original": "Заколол ножом: поронайца подозревают в убийстве женщины после ссоры",
-        "title_corrected": "Заколол ножом: поронайца подозревают в убийстве женщины после ссоры",
-        "title_corrections": [],
-        "title_changed": false,
-        "ai_review": null,
-        "final_title_checked": true,
-        "final_category_checked": true,
-        "final_autocorrection": null
-      },
-      "source_title": "Заколол ножом: поронайца подозревают в убийстве женщины после ссоры",
-      "source_text_excerpt": "Сахалинца подозревают в убийстве женщины. Поронайский межрайонный следственный отдел СУ СК России по Сахалинской области возбудил уголовное дело в отношении 28-летнего местного жителя по ч. 1 ст. 105 УК РФ, сообщает пресс-служба ведомства. Возбуждено дело. По версии следствия, днем 21 ноября между обвиняемым и его 49-летней знакомой в одном из дворе по улице Победы произошел конфликт. Ссора произошла через окно. Фигурант взял разводной ключ и нож, пришел к женщине домой, ударил ключом по голове и не менее семи раз пырнул ножом в различные части тела. От полученных телесных повреждений женщина скончалась на месте происшествия. Фигурант задержан, по уголовному делу проводятся следственные действия, направленные на сбор и закрепление доказательств. Решается вопрос об избрании в отношении него меры пресечения.",
-      "title_original": null,
-      "footer": "ЧП | САХАЛИН",
-      "published_row": {
-        "reject": false,
-        "title_ru": "Заколол ножом: поронайца подозревают в убийстве женщины после ссоры",
-        "body": [
-          "Поронайский межрайонный следственный отдел СУ СК России по Сахалинской области возбудил уголовное дело в отношении 28-летнего местного жителя по ч. 1 ст. 105 УК РФ, сообщает пресс-служба ведомства.",
-          "По версии следствия, днем 21 ноября между обвиняемым и его 49-летней знакомой в одном из дворе по улице Победы произошел конфликт."
-        ],
-        "footer": "ЧП | САХАЛИН",
-        "editorial_mode": "extractive_fallback",
-        "editorial_gate": {
-          "approved": true,
-          "title_matches_source": 100,
-          "category_matches_story": 100,
-          "facts_supported": true,
-          "meaning_changed": false,
-          "mode": "deterministic+extractive",
-          "issues": [],
-          "reclassified_from": "sakh",
-          "reclassified_to": "sakh_chp"
-        },
-        "news_director": {
-          "version": "director-v2.4",
-          "approved": true,
-          "reason": "approved",
-          "original_category": "sakh_chp",
-          "corrected_category": "sakh_chp",
-          "group": "local",
-          "event_type": "violent_crime",
-          "subtype": "violent_crime",
-          "seriousness": 98,
-          "threshold": 70,
-          "selection_utility": 132.0,
-          "slot": 1,
-          "risks": [],
-          "title_original": "Заколол ножом: поронайца подозревают в убийстве женщины после ссоры",
-          "title_corrected": "Заколол ножом: поронайца подозревают в убийстве женщины после ссоры",
-          "title_corrections": [],
-          "title_changed": false,
-          "ai_review": null,
-          "final_title_checked": true,
-          "final_category_checked": true,
-          "final_autocorrection": null
-        },
-        "publication_contract": {
-          "approved": true,
-          "expected_category": "sakh_chp",
-          "final_category": "sakh_chp",
-          "event_type": "violent_crime",
-          "title_score": 100,
-          "title_precision": 100,
-          "title_coverage": 100,
-          "source_is_russian": true,
-          "foreign_evidence_ok": false,
-          "issues": [],
-          "policy_version": "policy-v2.8",
-          "hardening_version": "editorial-hardening-v1.7",
-          "source_warnings": [],
-          "director_review": {
-            "version": "director-v2.4",
-            "approved": true,
-            "reason": "approved",
-            "original_category": "sakh_chp",
-            "corrected_category": "sakh_chp",
-            "group": "local",
-            "event_type": "violent_crime",
-            "subtype": "violent_crime",
-            "seriousness": 98,
-            "threshold": 70,
-            "selection_utility": null,
-            "slot": null,
-            "risks": [],
-            "title_original": "Заколол ножом: поронайца подозревают в убийстве женщины после ссоры",
-            "title_corrected": "Заколол ножом: поронайца подозревают в убийстве женщины после ссоры",
-            "title_corrections": [],
-            "title_changed": false,
-            "ai_review": null
-          }
-        }
-      },
-      "published_caption": "📍 Сахалин\n\n<b>Заколол ножом: поронайца подозревают в убийстве женщины после ссоры</b>\n\nПоронайский межрайонный следственный отдел СУ СК России по Сахалинской области возбудил уголовное дело в отношении 28-летнего местного жителя по ч. 1 ст. 105 УК РФ, сообщает пресс-служба ведомства.\n\nПо версии следствия, днем 21 ноября между обвиняемым и его 49-летней знакомой в одном из дворе по улице Победы произошел конфликт.\n\nЧП | САХАЛИН · <a href=\"https://sakhalinmedia.ru/news/2689988/\">SakhalinMedia.ru</a>",
-      "publication_contract": {
-        "approved": true,
-        "expected_category": "sakh_chp",
-        "final_category": "sakh_chp",
-        "event_type": "violent_crime",
-        "title_score": 100,
-        "title_precision": 100,
-        "title_coverage": 100,
-        "source_is_russian": true,
-        "foreign_evidence_ok": false,
-        "issues": [],
-        "policy_version": "policy-v2.8",
-        "hardening_version": "editorial-hardening-v1.7",
-        "source_warnings": [],
-        "director_review": {
-          "version": "director-v2.4",
-          "approved": true,
-          "reason": "approved",
-          "original_category": "sakh_chp",
-          "corrected_category": "sakh_chp",
-          "group": "local",
-          "event_type": "violent_crime",
-          "subtype": "violent_crime",
-          "seriousness": 98,
-          "threshold": 70,
-          "selection_utility": null,
-          "slot": null,
-          "risks": [],
-          "title_original": "Заколол ножом: поронайца подозревают в убийстве женщины после ссоры",
-          "title_corrected": "Заколол ножом: поронайца подозревают в убийстве женщины после ссоры",
-          "title_corrections": [],
-          "title_changed": false,
-          "ai_review": null
-        }
-      },
-      "publisher_version": "stable-v12.1",
-      "telegram_message_id": 668,
-      "telegram_chat_id": -1003918486965,
-      "media_required": true,
-      "media_type": "photo",
-      "media_origin": "source_article_or_feed",
-      "media_delivery_mode": "upload_original_html",
-      "media_delivery_recovered": false,
-      "media_delivery_attempts": 1,
-      "editorial_gate": {
-        "approved": true,
-        "title_matches_source": 100,
-        "category_matches_story": 100,
-        "facts_supported": true,
-        "meaning_changed": false,
-        "mode": "deterministic+extractive",
-        "issues": [],
-        "reclassified_from": "sakh",
-        "reclassified_to": "sakh_chp"
-      },
-      "post_audit": {
-        "version": "post-audit-v1.1",
-        "approved": true,
-        "checked_at": "2026-11-27T03:02:31+00:00"
-      }
-    },
     {
       "time_sakhalin": "2026-11-23T19:23:02+11:00",
       "source": "BBC World",
@@ -12181,7 +11814,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-06T23:16:06+00:00"
+        "checked_at": "2026-12-07T04:28:34+00:00"
       }
     },
     {
@@ -12367,7 +12000,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-06T23:16:06+00:00"
+        "checked_at": "2026-12-07T04:28:34+00:00"
       }
     },
     {
@@ -12553,7 +12186,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-06T23:16:06+00:00"
+        "checked_at": "2026-12-07T04:28:34+00:00"
       }
     },
     {
@@ -12739,7 +12372,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-06T23:16:06+00:00"
+        "checked_at": "2026-12-07T04:28:34+00:00"
       }
     },
     {
@@ -12917,7 +12550,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-06T23:16:06+00:00"
+        "checked_at": "2026-12-07T04:28:34+00:00"
       }
     },
     {
@@ -13095,7 +12728,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-06T23:16:07+00:00"
+        "checked_at": "2026-12-07T04:28:35+00:00"
       }
     },
     {
@@ -13277,7 +12910,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-06T23:16:07+00:00"
+        "checked_at": "2026-12-07T04:28:35+00:00"
       }
     },
     {
@@ -13455,7 +13088,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-06T23:16:07+00:00"
+        "checked_at": "2026-12-07T04:28:35+00:00"
       }
     },
     {
@@ -13642,7 +13275,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-06T23:16:07+00:00"
+        "checked_at": "2026-12-07T04:28:35+00:00"
       }
     },
     {
@@ -14001,7 +13634,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-06T23:16:07+00:00"
+        "checked_at": "2026-12-07T04:28:35+00:00"
       }
     },
     {
@@ -14179,7 +13812,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-06T23:16:07+00:00"
+        "checked_at": "2026-12-07T04:28:35+00:00"
       }
     },
     {
@@ -14368,7 +14001,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-06T23:16:07+00:00"
+        "checked_at": "2026-12-07T04:28:36+00:00"
       }
     },
     {
@@ -14546,7 +14179,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-06T23:16:07+00:00"
+        "checked_at": "2026-12-07T04:28:36+00:00"
       }
     },
     {
@@ -14733,7 +14366,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-06T23:16:08+00:00"
+        "checked_at": "2026-12-07T04:28:36+00:00"
       }
     },
     {
@@ -14911,7 +14544,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-06T23:16:08+00:00"
+        "checked_at": "2026-12-07T04:28:36+00:00"
       }
     },
     {
@@ -15100,7 +14733,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-06T23:16:08+00:00"
+        "checked_at": "2026-12-07T04:28:36+00:00"
       }
     },
     {
@@ -15282,7 +14915,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-06T23:16:08+00:00"
+        "checked_at": "2026-12-07T04:28:36+00:00"
       }
     },
     {
@@ -15464,7 +15097,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-06T23:16:08+00:00"
+        "checked_at": "2026-12-07T04:28:36+00:00"
       }
     },
     {
@@ -15646,7 +15279,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-06T23:16:08+00:00"
+        "checked_at": "2026-12-07T04:28:37+00:00"
       }
     },
     {
@@ -15829,7 +15462,368 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-06T23:16:08+00:00"
+        "checked_at": "2026-12-07T04:28:37+00:00"
+      }
+    },
+    {
+      "time_sakhalin": "2026-12-07T15:31:51+11:00",
+      "source": "ASTV",
+      "category": "🇷🇺 Россия / экономика",
+      "category_key": "ru_eco",
+      "title": "Статистика ВТБ: дальневосточники направили в программу долгосрочных сбережений больше 6,5 млрд рублей",
+      "url": "https://astv.ru/news/company/2026-12-07-statistika-vtb-dal-nevostochniki-napravili-v-programmu-dolgosrochnyh-sberezhenij-bol-she-6-5-mlrd-rublej",
+      "image_url": "https://astv.ru/content/NewsImage/0e/3a/0e3aaaa5-ab53-471e-a98e-d2ba05e3d5de_3.jpg",
+      "image_hash": "28be8e5067bfd32ccd8d3820a89ac23925aec671",
+      "topic_cluster": "ru_eco:статистика_дальневосточники_направили_программу_долгосрочных_сбережений",
+      "published_at": "2026-12-06T13:00:00+00:00",
+      "with_image": true,
+      "publish_method": "sendPhoto/upload_original_html",
+      "grounded_evidence": true,
+      "news_director": {
+        "version": "director-v2.4",
+        "approved": true,
+        "reason": "approved",
+        "original_category": "ru_eco",
+        "corrected_category": "ru_eco",
+        "group": "ru_eco",
+        "event_type": "macro_economy",
+        "subtype": "macro_economy",
+        "seriousness": 86,
+        "threshold": 80,
+        "selection_utility": 114.0,
+        "slot": 2,
+        "risks": [],
+        "title_original": "Статистика ВТБ: дальневосточники направили в программу долгосрочных сбережений больше 6,5 млрд рублей",
+        "title_corrected": "Статистика ВТБ: дальневосточники направили в программу долгосрочных сбережений больше 6,5 млрд рублей",
+        "title_corrections": [],
+        "title_changed": false,
+        "ai_review": null,
+        "final_title_checked": true,
+        "final_category_checked": true,
+        "final_autocorrection": null
+      },
+      "source_title": "Статистика ВТБ: дальневосточники направили в программу долгосрочных сбережений больше 6,5 млрд рублей",
+      "source_text_excerpt": "Средний объём средств в ДФО - 88 тысяч рублей у женщин и почти 90 тысяч у мужчин Средний объём средств в ДФО - 88 тысяч рублей у женщин и почти 90 тысяч у мужчин Со старта программы долгосрочных сбережений объем личных взносов, направленных жителями Дальневосточного федерального округа в программу долгосрочных сбережений (ПДС) в НПФ ВТБ, превысил 6,5 млрд рублей. Это 2 раза больше, чем по состоянию на сентябрь 2025 года - тогда общая сумма взносов составляла 3 млрд рублей. Средний объём средств, внесенных на свои счета клиентами в ДФО, составляет уже 88 тысяч рублей у женщин и почти 90 тысяч у мужчин. В ВТБ отмечают, что ПДС становится популярнее у молодых. По словам заместителя генерального директора НПФ ВТБ Анны Пролиско, программа подходит для разных жизненных задач: \"ПДС - это великолепный механизм для сбережения и приумножения вашего капитала: вы делаете периодические взносы, НПФ начисляет инвестдоход, государство дает софинансирование и налоговые преференции в виде вычетов. При этом цель накопления может быть вообще любой - оплата образования, накопления на машину, квартиру или просто на финансовую независимость\". О том, как молодёжи использовать программу долгосрочных сбережений, говорили на 17-м Инвестиционном форуме ВТБ \"РОССИЯ ЗОВЕТ!\". Участники дискуссии развеяли миф о том, что ПДС - исключительно пенсионный продукт и показали на примерах, как можно получить от неё пользу в любом возрасте.",
+      "title_original": null,
+      "footer": "РОССИЯ | ЭКОНОМИКА",
+      "published_row": {
+        "reject": false,
+        "title_ru": "Статистика ВТБ: дальневосточники направили в программу долгосрочных сбережений больше 6,5 млрд рублей",
+        "body": [
+          "Средний объём средств в ДФО - 88 тысяч рублей у женщин и почти 90 тысяч у мужчин Средний объём средств в ДФО - 88 тысяч рублей у женщин и почти 90 тысяч у мужчин Со старта программы долгосрочных сбережений объем личных взносов, направленных жителями Дальневосточного федерального округа в программу долгосрочных сбережений (ПДС) в НПФ ВТБ, превысил 6,5 млрд рублей.",
+          "Это 2 раза больше, чем по состоянию на сентябрь 2025 года - тогда общая сумма взносов составляла 3 млрд рублей."
+        ],
+        "footer": "РОССИЯ | ЭКОНОМИКА",
+        "editorial_mode": "extractive_fallback",
+        "editorial_gate": {
+          "approved": true,
+          "title_matches_source": 100,
+          "category_matches_story": 100,
+          "facts_supported": true,
+          "meaning_changed": false,
+          "mode": "deterministic+extractive",
+          "issues": [],
+          "reclassified_from": "sakh_chp",
+          "reclassified_to": "ru_eco"
+        },
+        "news_director": {
+          "version": "director-v2.4",
+          "approved": true,
+          "reason": "approved",
+          "original_category": "ru_eco",
+          "corrected_category": "ru_eco",
+          "group": "ru_eco",
+          "event_type": "macro_economy",
+          "subtype": "macro_economy",
+          "seriousness": 86,
+          "threshold": 80,
+          "selection_utility": 114.0,
+          "slot": 2,
+          "risks": [],
+          "title_original": "Статистика ВТБ: дальневосточники направили в программу долгосрочных сбережений больше 6,5 млрд рублей",
+          "title_corrected": "Статистика ВТБ: дальневосточники направили в программу долгосрочных сбережений больше 6,5 млрд рублей",
+          "title_corrections": [],
+          "title_changed": false,
+          "ai_review": null,
+          "final_title_checked": true,
+          "final_category_checked": true,
+          "final_autocorrection": null
+        },
+        "publication_contract": {
+          "approved": true,
+          "expected_category": "ru_eco",
+          "final_category": "ru_eco",
+          "event_type": "macro_economy",
+          "title_score": 100,
+          "title_precision": 100,
+          "title_coverage": 100,
+          "source_is_russian": true,
+          "foreign_evidence_ok": false,
+          "issues": [],
+          "policy_version": "policy-v2.8",
+          "hardening_version": "editorial-hardening-v1.7",
+          "source_warnings": [],
+          "director_review": {
+            "version": "director-v2.4",
+            "approved": true,
+            "reason": "approved",
+            "original_category": "ru_eco",
+            "corrected_category": "ru_eco",
+            "group": "ru_eco",
+            "event_type": "macro_economy",
+            "subtype": "macro_economy",
+            "seriousness": 86,
+            "threshold": 80,
+            "selection_utility": null,
+            "slot": null,
+            "risks": [],
+            "title_original": "Статистика ВТБ: дальневосточники направили в программу долгосрочных сбережений больше 6,5 млрд рублей",
+            "title_corrected": "Статистика ВТБ: дальневосточники направили в программу долгосрочных сбережений больше 6,5 млрд рублей",
+            "title_corrections": [],
+            "title_changed": false,
+            "ai_review": null
+          }
+        }
+      },
+      "published_caption": "🇷🇺 Россия / экономика\n\n<b>Статистика ВТБ: дальневосточники направили в программу долгосрочных сбережений больше 6,5 млрд рублей</b>\n\nСредний объём средств в ДФО - 88 тысяч рублей у женщин и почти 90 тысяч у мужчин Средний объём средств в ДФО - 88 тысяч рублей у женщин и почти 90 тысяч у мужчин Со старта программы долгосрочных сбережений объем личных взносов, направленных жителями Дальневосточного федерального округа в программу долгосрочных сбережений (ПДС) в НПФ ВТБ, превысил 6,5 млрд рублей.\n\nЭто 2 раза больше, чем по состоянию на сентябрь 2025 года - тогда общая сумма взносов составляла 3 млрд рублей.\n\nРОССИЯ | ЭКОНОМИКА · <a href=\"https://astv.ru/news/company/2026-12-07-statistika-vtb-dal-nevostochniki-napravili-v-programmu-dolgosrochnyh-sberezhenij-bol-she-6-5-mlrd-rublej\">ASTV</a>",
+      "publication_contract": {
+        "approved": true,
+        "expected_category": "ru_eco",
+        "final_category": "ru_eco",
+        "event_type": "macro_economy",
+        "title_score": 100,
+        "title_precision": 100,
+        "title_coverage": 100,
+        "source_is_russian": true,
+        "foreign_evidence_ok": false,
+        "issues": [],
+        "policy_version": "policy-v2.8",
+        "hardening_version": "editorial-hardening-v1.7",
+        "source_warnings": [],
+        "director_review": {
+          "version": "director-v2.4",
+          "approved": true,
+          "reason": "approved",
+          "original_category": "ru_eco",
+          "corrected_category": "ru_eco",
+          "group": "ru_eco",
+          "event_type": "macro_economy",
+          "subtype": "macro_economy",
+          "seriousness": 86,
+          "threshold": 80,
+          "selection_utility": null,
+          "slot": null,
+          "risks": [],
+          "title_original": "Статистика ВТБ: дальневосточники направили в программу долгосрочных сбережений больше 6,5 млрд рублей",
+          "title_corrected": "Статистика ВТБ: дальневосточники направили в программу долгосрочных сбережений больше 6,5 млрд рублей",
+          "title_corrections": [],
+          "title_changed": false,
+          "ai_review": null
+        }
+      },
+      "publisher_version": "stable-v12.1",
+      "telegram_message_id": 775,
+      "telegram_chat_id": -1003918486965,
+      "media_required": true,
+      "media_type": "photo",
+      "media_origin": "source_article_or_feed",
+      "media_delivery_mode": "upload_original_html",
+      "media_delivery_recovered": false,
+      "media_delivery_attempts": 1,
+      "editorial_gate": {
+        "approved": true,
+        "title_matches_source": 100,
+        "category_matches_story": 100,
+        "facts_supported": true,
+        "meaning_changed": false,
+        "mode": "deterministic+extractive",
+        "issues": [],
+        "reclassified_from": "sakh_chp",
+        "reclassified_to": "ru_eco"
+      }
+    },
+    {
+      "time_sakhalin": "2026-12-07T15:33:09+11:00",
+      "source": "Guardian Technology",
+      "category": "💻 IT / технологии",
+      "category_key": "it",
+      "title": "Anthropic и OpenAI ускоряют внедрение защитных мер для ИИ-моделей",
+      "url": "https://www.theguardian.com/us-news/2026/dec/05/anthropic-openai-encryption-safeguards",
+      "image_url": "https://i.guim.co.uk/img/media/835735b9461d2b7effcd304dc24b0fb9eb65d8ea/301_0_2501_2001/master/2501.jpg?width=460&quality=85&auto=format&fit=max&s=c3a99fc38cc46489464bf9ede12c7e7e",
+      "image_hash": "23cbafbd936f89b58544fa1a256eeb72ecfa5eca",
+      "topic_cluster": "it:anthropic_openai_speeding_implementation_safeguards",
+      "published_at": "2026-12-05T19:15:21+00:00",
+      "with_image": true,
+      "publish_method": "sendPhoto/upload_original_html",
+      "grounded_evidence": true,
+      "news_director": {
+        "version": "director-v2.4",
+        "approved": true,
+        "reason": "approved",
+        "original_category": "it",
+        "corrected_category": "it",
+        "group": "it",
+        "event_type": "major_it",
+        "subtype": "major_it",
+        "seriousness": 86,
+        "threshold": 78,
+        "selection_utility": -154.0,
+        "slot": "backup",
+        "risks": [],
+        "title_original": "Anthropic and OpenAI say they are speeding up implementation of AI safeguards",
+        "title_corrected": "Anthropic and OpenAI say they are speeding up implementation of AI safeguards",
+        "title_corrections": [],
+        "title_changed": false,
+        "ai_review": null,
+        "final_title_checked": true,
+        "final_category_checked": true,
+        "final_autocorrection": null
+      },
+      "source_title": "Anthropic and OpenAI say they are speeding up implementation of AI safeguards",
+      "source_text_excerpt": "The move comes after testing revealed weaknesses ⁠in the encoding that keeps data secure The move comes after testing revealed weaknesses ⁠in the encoding that keeps data secure Anthropic and OpenAI said on Saturday they are speeding up implementation ⁠of safeguards on their commercially available and internal AI models to prevent them from ⁠being used to ⁠attack ​the cryptography that protects the internet. The move comes after the companies in testing discovered weaknesses ⁠in the cryptography, the encoding that keeps data secure. Continue reading... Prefer the Guardian on Google Anthropic and OpenAI said on Saturday they are speeding up implementation ⁠of safeguards on their commercially available and internal AI models to prevent them from ⁠being used to ⁠attack ​the cryptography that protects the internet. In line with US government guidance, the ⁠companies said in a joint statement they strongly support a ​move to new standards ‌of cryptography called post-quantum ‌cryptography that rely on different math principles and do ‌not share the weaknesses. The weaknesses pose no immediate threat to the public, they said. Anthropic and OpenAI said they “are aggressively bringing forward the migration of our own systems from several years out to the first half ‌of 2027, with critical systems finishing migration earlier”.",
+      "title_original": null,
+      "footer": "IT | ТЕХНОЛОГИИ",
+      "published_row": {
+        "reject": false,
+        "title_ru": "Anthropic и OpenAI ускоряют внедрение защитных мер для ИИ-моделей",
+        "title_evidence": "Anthropic and OpenAI say they are speeding up implementation of AI safeguards",
+        "body": [
+          "Anthropic и OpenAI сообщили в субботу, что ускоряют внедрение защитных мер для коммерчески доступных и внутренних ИИ-моделей. Цель — не допустить их использования для атак на криптографию, которая защищает интернет.",
+          "Такое решение было принято после того, как в ходе тестирования компании обнаружили слабые места в криптографии — кодировании, обеспечивающем защиту данных. В совместном заявлении Anthropic и OpenAI отметили, что поддерживают переход к постквантовой криптографии, основанной на иных математических принципах и не имеющей таких уязвимостей.",
+          "Компании заявили, что выявленные weaknesses не представляют непосредственной угрозы для общественности. Они также сообщили, что агрессивно ускоряют миграцию собственных систем с нескольких лет до первой половины 2027 года, а критически важные системы завершат переход раньше."
+        ],
+        "body_evidence": [
+          "Anthropic and OpenAI said on Saturday they are speeding up implementation",
+          "The move comes after the companies in testing discovered weaknesses ⁠in the cryptography, the encoding that keeps data secure.",
+          "The weaknesses pose no immediate threat to the public, they said."
+        ],
+        "footer": "IT | ТЕХНОЛОГИИ",
+        "category": "💻 IT / технологии",
+        "editorial_gate": {
+          "approved": true,
+          "title_matches_source": 90,
+          "category_matches_story": 100,
+          "facts_supported": true,
+          "meaning_changed": false,
+          "mode": "deterministic+grounded_translation",
+          "issues": [
+            "independent_ai_unavailable:grounded_translation"
+          ]
+        },
+        "news_director": {
+          "version": "director-v2.4",
+          "approved": true,
+          "reason": "approved",
+          "original_category": "it",
+          "corrected_category": "it",
+          "group": "it",
+          "event_type": "major_it",
+          "subtype": "major_it",
+          "seriousness": 86,
+          "threshold": 78,
+          "selection_utility": -154.0,
+          "slot": "backup",
+          "risks": [],
+          "title_original": "Anthropic and OpenAI say they are speeding up implementation of AI safeguards",
+          "title_corrected": "Anthropic and OpenAI say they are speeding up implementation of AI safeguards",
+          "title_corrections": [],
+          "title_changed": false,
+          "ai_review": null,
+          "final_title_checked": true,
+          "final_category_checked": true,
+          "final_autocorrection": null
+        },
+        "publication_contract": {
+          "approved": true,
+          "expected_category": "it",
+          "final_category": "it",
+          "event_type": "major_it",
+          "title_score": 100,
+          "title_precision": 100,
+          "title_coverage": 100,
+          "source_is_russian": false,
+          "foreign_evidence_ok": true,
+          "issues": [],
+          "policy_version": "policy-v2.8",
+          "hardening_version": "editorial-hardening-v1.7",
+          "source_warnings": [],
+          "director_review": {
+            "version": "director-v2.4",
+            "approved": true,
+            "reason": "approved",
+            "original_category": "it",
+            "corrected_category": "it",
+            "group": "it",
+            "event_type": "major_it",
+            "subtype": "major_it",
+            "seriousness": 86,
+            "threshold": 78,
+            "selection_utility": null,
+            "slot": null,
+            "risks": [],
+            "title_original": "Anthropic и OpenAI ускоряют внедрение защитных мер для ИИ-моделей",
+            "title_corrected": "Anthropic и OpenAI ускоряют внедрение защитных мер для ИИ-моделей",
+            "title_corrections": [],
+            "title_changed": false,
+            "ai_review": null
+          }
+        }
+      },
+      "published_caption": "💻 IT / технологии\n\n<b>Anthropic и OpenAI ускоряют внедрение защитных мер для ИИ-моделей</b>\n\nAnthropic и OpenAI сообщили в субботу, что ускоряют внедрение защитных мер для коммерчески доступных и внутренних ИИ-моделей. Цель — не допустить их использования для атак на криптографию, которая защищает интернет.\n\nТакое решение было принято после того, как в ходе тестирования компании обнаружили слабые места в криптографии — кодировании, обеспечивающем защиту данных. В совместном заявлении Anthropic и OpenAI отметили, что поддерживают переход к постквантовой криптографии, основанной на иных математических принципах и не имеющей таких уязвимостей.\n\nIT | ТЕХНОЛОГИИ · <a href=\"https://www.theguardian.com/us-news/2026/dec/05/anthropic-openai-encryption-safeguards\">Guardian Technology</a>",
+      "publication_contract": {
+        "approved": true,
+        "expected_category": "it",
+        "final_category": "it",
+        "event_type": "major_it",
+        "title_score": 100,
+        "title_precision": 100,
+        "title_coverage": 100,
+        "source_is_russian": false,
+        "foreign_evidence_ok": true,
+        "issues": [],
+        "policy_version": "policy-v2.8",
+        "hardening_version": "editorial-hardening-v1.7",
+        "source_warnings": [],
+        "director_review": {
+          "version": "director-v2.4",
+          "approved": true,
+          "reason": "approved",
+          "original_category": "it",
+          "corrected_category": "it",
+          "group": "it",
+          "event_type": "major_it",
+          "subtype": "major_it",
+          "seriousness": 86,
+          "threshold": 78,
+          "selection_utility": null,
+          "slot": null,
+          "risks": [],
+          "title_original": "Anthropic и OpenAI ускоряют внедрение защитных мер для ИИ-моделей",
+          "title_corrected": "Anthropic и OpenAI ускоряют внедрение защитных мер для ИИ-моделей",
+          "title_corrections": [],
+          "title_changed": false,
+          "ai_review": null
+        }
+      },
+      "publisher_version": "stable-v12.1",
+      "telegram_message_id": 776,
+      "telegram_chat_id": -1003918486965,
+      "media_required": true,
+      "media_type": "photo",
+      "media_origin": "source_article_or_feed",
+      "media_delivery_mode": "upload_original_html",
+      "media_delivery_recovered": false,
+      "media_delivery_attempts": 1,
+      "editorial_gate": {
+        "approved": true,
+        "title_matches_source": 90,
+        "category_matches_story": 100,
+        "facts_supported": true,
+        "meaning_changed": false,
+        "mode": "deterministic+grounded_translation",
+        "issues": [
+          "independent_ai_unavailable:grounded_translation"
+        ]
       }
     }
   ],
@@ -16058,11 +16052,11 @@
   },
   "last_run": {
     "version": "stable-v12.1",
-    "started_sakhalin": "2026-12-07T10:16:01+11:00",
+    "started_sakhalin": "2026-12-07T15:28:30+11:00",
     "status": "ok",
-    "candidates": 3,
-    "published": 0,
-    "local_candidates": 0,
+    "candidates": 4,
+    "published": 2,
+    "local_candidates": 1,
     "local_stream": {
       "status": "healthy",
       "ok_sources": 4,
@@ -16071,7 +16065,7 @@
           "source": "Sakhalin Google",
           "status": "ok",
           "entries": 20,
-          "recent": 13
+          "recent": 20
         },
         {
           "source": "SakhalinMedia",
@@ -16082,8 +16076,8 @@
         {
           "source": "ASTV HTML",
           "status": "ok",
-          "entries": 22,
-          "recent": 14
+          "entries": 21,
+          "recent": 15
         },
         {
           "source": "Sakh.online HTML",
@@ -16093,60 +16087,60 @@
         }
       ]
     },
-    "finished_sakhalin": "2026-12-07T10:20:23+11:00",
+    "finished_sakhalin": "2026-12-07T15:33:17+11:00",
     "stats": {
-      "rss_seen": 154,
-      "old_skip": 67,
-      "google_skip": 13,
+      "rss_seen": 155,
+      "old_skip": 68,
+      "google_skip": 16,
       "duplicate_skip": 0,
-      "low_info_skip": 15,
-      "category_skip": 28,
+      "low_info_skip": 14,
+      "category_skip": 29,
       "no_image_skip": 0,
-      "bad_image_skip": 9,
-      "logo_image_skip": 21,
+      "bad_image_skip": 10,
+      "logo_image_skip": 27,
       "text_card_image_skip": 2,
-      "candidates": 23,
-      "rewrite_retry": 2,
-      "editorial_skip": 3,
+      "candidates": 25,
+      "rewrite_retry": 1,
+      "editorial_skip": 1,
       "telegram_fail": 0,
-      "published": 0,
+      "published": 2,
       "telegram_source_attempt": 4,
       "telegram_source_fail": 0,
       "telegram_source_seen": 67,
-      "telegram_source_candidates": 15,
-      "ai_calls": 4,
-      "ai_budget_exhausted": 1,
-      "ai_api_fail": 2,
+      "telegram_source_candidates": 11,
+      "ai_calls": 3,
+      "ai_budget_exhausted": 0,
+      "ai_api_fail": 1,
       "evidence_reject": 0,
       "validation_reject": 0,
-      "extractive_fallback": 0,
-      "extractive_first": 0,
-      "editorial_prechecked": 56,
-      "editorial_gate_checked": 3,
-      "editorial_gate_pass": 0,
-      "editorial_gate_reject": 3,
+      "extractive_fallback": 2,
+      "extractive_first": 2,
+      "editorial_prechecked": 46,
+      "editorial_gate_checked": 4,
+      "editorial_gate_pass": 3,
+      "editorial_gate_reject": 2,
       "editorial_gate_fallback": 0,
       "editorial_gate_ai_calls": 0,
       "editorial_gate_ai_fail": 0,
-      "editorial_title_reject": 2,
+      "editorial_title_reject": 1,
       "editorial_category_reject": 1,
       "editorial_meaning_reject": 0,
-      "editorial_reclassified": 15,
-      "editorial_offtopic_reject": 24,
-      "openrouter_empty_content": 10,
-      "openrouter_model_fallback": 2,
-      "openrouter_attempts": 12,
-      "openrouter_retries": 8,
+      "editorial_reclassified": 14,
+      "editorial_offtopic_reject": 14,
+      "openrouter_empty_content": 3,
+      "openrouter_model_fallback": 0,
+      "openrouter_attempts": 5,
+      "openrouter_retries": 2,
       "openrouter_invalid_json": 0,
       "openrouter_success": 2,
       "openrouter_circuit_open": 0,
-      "editorial_grounded_translation_fallback": 0,
-      "media_required_skip": 8,
+      "editorial_grounded_translation_fallback": 1,
+      "media_required_skip": 6,
       "media_generic_skip": 0,
-      "media_ready_candidates": 23,
+      "media_ready_candidates": 25,
       "photo_retry": 0,
-      "photo_publish": 0,
-      "photo_upload_original": 0,
+      "photo_publish": 2,
+      "photo_upload_original": 2,
       "photo_upload_reencoded": 0,
       "photo_upload_plain_caption": 0,
       "photo_remote_url": 0,
@@ -16157,24 +16151,24 @@
       "media_queue_recovered": 0,
       "media_queue_expired": 0,
       "text_publish_blocked": 0,
-      "director_seen": 23,
-      "director_approved": 3,
-      "director_rejected": 20,
+      "director_seen": 25,
+      "director_approved": 4,
+      "director_rejected": 21,
       "director_reclassified": 0,
-      "director_title_corrected": 1,
+      "director_title_corrected": 0,
       "director_ai_calls": 0,
       "director_ai_fail": 0,
-      "director_final_checked": 0,
+      "director_final_checked": 3,
       "director_final_autocorrected": 0,
-      "director_final_reject": 0,
+      "director_final_reject": 1,
       "director_pending_retired": 0,
-      "publication_contract_blocked": 0,
+      "publication_contract_blocked": 1,
       "post_audit_checked": 20,
       "post_audit_anomalies": 0,
       "post_audit_corrected": 0,
       "post_audit_deleted": 0,
       "tass_world_scanned": 84,
-      "tass_world_screened": 3,
+      "tass_world_screened": 0,
       "tass_world_candidates": 0
     },
     "news_director": {
@@ -16303,51 +16297,58 @@
         "retrospective_anomalies": [],
         "valid_posts_counted": 20
       },
-      "candidate_count": 23,
-      "approved_count": 3,
-      "rejected_count": 20,
+      "candidate_count": 25,
+      "approved_count": 4,
+      "rejected_count": 21,
       "rejected_by_reason": {
-        "importance_below_threshold": 12,
-        "routine_traffic_statistics": 1,
+        "importance_below_threshold": 16,
+        "local_mix_over_target": 1,
         "low_scale_incident_not_release_worthy": 2,
-        "ordinary_weather_not_release_worthy": 1,
-        "minor_or_routine_crime": 1,
-        "local_mix_over_target": 3
+        "ordinary_weather_not_release_worthy": 2
       },
       "ai_review_requested": 0,
       "ai_review_received": 0,
       "selected_groups": [
-        "world",
-        "it"
+        "local",
+        "ru_eco"
       ],
       "projected_distribution_error": 16.0,
       "projected_counts": {
-        "it": 8,
-        "ru_eco": 1,
-        "local": 7,
+        "it": 7,
+        "ru_eco": 2,
+        "local": 8,
         "ru_pol": 1,
-        "world": 2,
+        "world": 1,
         "ru_safety": 1
       },
       "projected_length": 20,
       "selected_preview": [
         {
           "slot": 1,
-          "title": "Иран готов к продолжению переговоров с США , заявил Арагчи в интервью катарскому Al Araby. Несмотря на нарушения с американской стороны и нападения во время предыдущих раундов пере",
-          "category_key": "geo",
-          "group": "world",
-          "event_type": "violent_crime",
-          "seriousness": 95,
-          "utility": 123.0
+          "title": "Два микрорайона Охи остались без отопления из-за аварии на трубопроводе",
+          "category_key": "sakh_chp",
+          "group": "local",
+          "event_type": "major_emergency",
+          "seriousness": 93,
+          "utility": 51.0
         },
         {
           "slot": 2,
+          "title": "Статистика ВТБ: дальневосточники направили в программу долгосрочных сбережений больше 6,5 млрд рублей",
+          "category_key": "ru_eco",
+          "group": "ru_eco",
+          "event_type": "macro_economy",
+          "seriousness": 86,
+          "utility": 114.0
+        },
+        {
+          "slot": "backup",
           "title": "OpenAI and Anthropic say their discovery prompted US encryption warning",
           "category_key": "it",
           "group": "it",
           "event_type": "major_it",
           "seriousness": 87,
-          "utility": -155.0
+          "utility": -153.0
         },
         {
           "slot": "backup",
@@ -16356,7 +16357,7 @@
           "group": "it",
           "event_type": "major_it",
           "seriousness": 86,
-          "utility": -184.0
+          "utility": -154.0
         }
       ],
       "rolling_balance_after": {
@@ -16380,10 +16381,10 @@
         "counts": {
           "local": 7,
           "ru_pol": 1,
-          "ru_eco": 3,
+          "ru_eco": 2,
           "ru_safety": 1,
           "world": 1,
-          "it": 7
+          "it": 8
         },
         "scaled_targets": {
           "local": 6.0,
@@ -16396,15 +16397,15 @@
         "deficits": {
           "local": -1.0,
           "ru_pol": 3.0,
-          "ru_eco": 1.0,
+          "ru_eco": 2.0,
           "ru_safety": 2.0,
           "world": 1.0,
-          "it": -6.0
+          "it": -7.0
         },
-        "distribution_error": 14.0,
+        "distribution_error": 16.0,
         "subtype_counts": {
-          "macro_economy": 3,
-          "major_it": 7,
+          "major_it": 8,
+          "macro_economy": 2,
           "political_decision": 2,
           "fatal_incident": 4,
           "earthquake": 1,
@@ -16413,8 +16414,6 @@
           "military_security": 1
         },
         "sequence": [
-          "ru_eco",
-          "ru_eco",
           "it",
           "ru_eco",
           "local",
@@ -16432,11 +16431,11 @@
           "local",
           "it",
           "local",
-          "ru_safety"
+          "ru_safety",
+          "ru_eco",
+          "it"
         ],
         "category_sequence": [
-          "ru_eco",
-          "ru_eco",
           "it",
           "ru_eco",
           "sakh",
@@ -16454,11 +16453,11 @@
           "sakh_chp",
           "it",
           "sakh_chp",
-          "ru_security"
+          "ru_security",
+          "ru_eco",
+          "it"
         ],
         "source_sequence": [
-          "rbc news rbc news",
-          "sakhalinmedia.ru",
           "exploit exploitex",
           "sakhalinmedia.ru",
           "astv",
@@ -16476,7 +16475,9 @@
           "sakhalinmedia.ru",
           "exploit exploitex",
           "sakhalinmedia.ru",
-          "tass"
+          "tass",
+          "astv",
+          "guardian technology"
         ],
         "retrospective_anomalies": [],
         "valid_posts_counted": 20
@@ -16484,7 +16485,7 @@
     },
     "post_publication_audit": {
       "version": "post-audit-v1.1",
-      "checked_at": "2026-12-06T23:16:08+00:00",
+      "checked_at": "2026-12-07T04:28:37+00:00",
       "checked": 20,
       "passed": 20,
       "anomalies": [],
@@ -16505,11 +16506,11 @@
       "implemented_publish_mode": "source_photo",
       "text_only_allowed": false,
       "delivery_failure_policy": "retry_transports_then_persistent_queue",
-      "ready_candidates": 23,
-      "missing_media_rejected": 8,
+      "ready_candidates": 25,
+      "missing_media_rejected": 6,
       "generic_media_rejected": 0,
       "photo_retries": 0,
-      "photo_published": 0,
+      "photo_published": 2,
       "deferred_this_run": 0,
       "pending_queue_size": 0,
       "pending_ready": 0,
@@ -16519,16 +16520,16 @@
       "text_publication_blocked": 0
     },
     "editorial_gate": {
-      "prechecked": 56,
-      "checked": 3,
-      "passed": 0,
-      "rejected": 3,
-      "reclassified": 15,
-      "offtopic_reject": 24,
+      "prechecked": 46,
+      "checked": 4,
+      "passed": 3,
+      "rejected": 2,
+      "reclassified": 14,
+      "offtopic_reject": 14,
       "fallback": 0,
       "ai_calls": 0,
       "ai_fail": 0,
-      "audited_urls": 3
+      "audited_urls": 5
     }
   },
   "pending_media_delivery": [],
@@ -16575,10 +16576,10 @@
     "counts": {
       "local": 7,
       "ru_pol": 1,
-      "ru_eco": 3,
+      "ru_eco": 2,
       "ru_safety": 1,
       "world": 1,
-      "it": 7
+      "it": 8
     },
     "scaled_targets": {
       "local": 6.0,
@@ -16591,15 +16592,15 @@
     "deficits": {
       "local": -1.0,
       "ru_pol": 3.0,
-      "ru_eco": 1.0,
+      "ru_eco": 2.0,
       "ru_safety": 2.0,
       "world": 1.0,
-      "it": -6.0
+      "it": -7.0
     },
-    "distribution_error": 14.0,
+    "distribution_error": 16.0,
     "subtype_counts": {
-      "macro_economy": 3,
-      "major_it": 7,
+      "major_it": 8,
+      "macro_economy": 2,
       "political_decision": 2,
       "fatal_incident": 4,
       "earthquake": 1,
@@ -16608,8 +16609,6 @@
       "military_security": 1
     },
     "sequence": [
-      "ru_eco",
-      "ru_eco",
       "it",
       "ru_eco",
       "local",
@@ -16627,11 +16626,11 @@
       "local",
       "it",
       "local",
-      "ru_safety"
+      "ru_safety",
+      "ru_eco",
+      "it"
     ],
     "category_sequence": [
-      "ru_eco",
-      "ru_eco",
       "it",
       "ru_eco",
       "sakh",
@@ -16649,11 +16648,11 @@
       "sakh_chp",
       "it",
       "sakh_chp",
-      "ru_security"
+      "ru_security",
+      "ru_eco",
+      "it"
     ],
     "source_sequence": [
-      "rbc news rbc news",
-      "sakhalinmedia.ru",
       "exploit exploitex",
       "sakhalinmedia.ru",
       "astv",
@@ -16671,7 +16670,9 @@
       "sakhalinmedia.ru",
       "exploit exploitex",
       "sakhalinmedia.ru",
-      "tass"
+      "tass",
+      "astv",
+      "guardian technology"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
@@ -22549,7 +22550,7 @@
   },
   "post_publication_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-06T23:16:08+00:00",
+    "checked_at": "2026-12-07T04:28:37+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -23497,7 +23498,7 @@
     "failed": []
   },
   "telegram_health": {
-    "checked_at_utc": "2026-12-06T23:16:00+00:00",
+    "checked_at_utc": "2026-12-07T04:28:29+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -23520,31 +23521,31 @@
     "repaired": 0,
     "insufficient_source_retired": 0,
     "time_sensitive_retired": 0,
-    "checked_at_utc": "2026-12-06T23:20:23+00:00",
+    "checked_at_utc": "2026-12-07T04:33:17+00:00",
     "version": "pending-hardening-v1.1"
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-06T23:20:23+00:00",
+    "checked_at_utc": "2026-12-07T04:33:17+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 0,
-    "director_approved": 3,
-    "ai_calls": 4,
-    "ai_api_fail": 2,
-    "ai_budget_exhausted": 1,
+    "published": 2,
+    "director_approved": 4,
+    "ai_calls": 3,
+    "ai_api_fail": 1,
+    "ai_budget_exhausted": 0,
     "telegram_fail": 0,
-    "publication_contract_blocked": 0
+    "publication_contract_blocked": 1
   },
   "service_planes": {
     "version": "split-plane-v1",
-    "checked_at_utc": "2026-12-06T23:20:23+00:00",
+    "checked_at_utc": "2026-12-07T04:33:17+00:00",
     "editorial": {
       "status": "healthy",
-      "finished_sakhalin": "2026-12-07T10:20:23+11:00",
-      "candidates": 3,
+      "finished_sakhalin": "2026-12-07T15:33:17+11:00",
+      "candidates": 4,
       "queued_for_delivery": 0
     },
     "generation": {
