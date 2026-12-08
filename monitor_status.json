@@ -1,34 +1,27 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-08T04:48:14+00:00",
-  "checked_at_sakhalin": "2026-12-08T15:48:11+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-08T04:53:21+00:00",
+  "checked_at_sakhalin": "2026-12-08T15:53:15+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-08T13:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-08T11:18:33+11:00"
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-08T11:18:33+11:00",
-    "age_hours": 4.49,
+    "finished_sakhalin": "2026-12-08T15:52:45+11:00",
+    "age_hours": 0.01,
     "published": 2
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-08T00:18:33+00:00",
+    "checked_at_utc": "2026-12-08T04:52:45+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
     "published": 2,
-    "director_approved": 8,
+    "director_approved": 6,
     "ai_calls": 0,
     "ai_api_fail": 0,
     "ai_budget_exhausted": 0,
@@ -143,7 +136,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-08T04:48:13+00:00",
+    "checked_at": "2026-12-08T04:53:19+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -156,32 +149,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 762,
-      "title": "Сбежал от приятелей: после смертельного ДТП в Невельске 17-летнему водителю грозит уголовное дело",
-      "category_key": "sakh_chp",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "sakh_chp",
-      "title_issues": []
-    },
-    {
-      "message_id": 763,
-      "title": "Страхи из-за невыполнения OpenAI планов по выручке спровоцировали распродажу технологических акций",
-      "category_key": "it",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "it",
-      "title_issues": []
-    },
     {
       "message_id": 764,
       "title": "Сахалинку с судимостью за смертельное ДТП будут судить за новую пьяную езду",
@@ -415,6 +382,32 @@
       "review_reason": "approved",
       "corrected_category": "ru_incident",
       "title_issues": []
+    },
+    {
+      "message_id": 788,
+      "title": "В ВТБ рассказали о настроениях бизнеса относительно перспектив экономики",
+      "category_key": "ru_eco",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "ru_eco",
+      "title_issues": []
+    },
+    {
+      "message_id": 789,
+      "title": "Сахалинка напала с ножом на мужа и получила условный срок",
+      "category_key": "sakh_chp",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "sakh_chp",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -438,10 +431,10 @@
     "counts": {
       "local": 5,
       "ru_pol": 2,
-      "ru_eco": 2,
+      "ru_eco": 3,
       "ru_safety": 2,
       "world": 1,
-      "it": 8
+      "it": 7
     },
     "scaled_targets": {
       "local": 6.0,
@@ -454,25 +447,24 @@
     "deficits": {
       "local": 1.0,
       "ru_pol": 2.0,
-      "ru_eco": 2.0,
+      "ru_eco": 1.0,
       "ru_safety": 1.0,
       "world": 1.0,
-      "it": -7.0
+      "it": -6.0
     },
-    "distribution_error": 14.0,
+    "distribution_error": 12.0,
     "subtype_counts": {
-      "fatal_incident": 3,
-      "major_it": 8,
+      "fatal_incident": 2,
+      "major_it": 7,
       "earthquake": 1,
       "geopolitical_event": 1,
       "major_emergency": 2,
       "military_security": 1,
-      "macro_economy": 2,
-      "political_decision": 2
+      "macro_economy": 3,
+      "political_decision": 2,
+      "violent_crime": 1
     },
     "sequence": [
-      "local",
-      "it",
       "local",
       "it",
       "local",
@@ -490,11 +482,11 @@
       "ru_eco",
       "it",
       "ru_pol",
-      "ru_safety"
+      "ru_safety",
+      "ru_eco",
+      "local"
     ],
     "category_sequence": [
-      "sakh_chp",
-      "it",
       "sakh_chp",
       "it",
       "sakh_quake",
@@ -512,11 +504,11 @@
       "ru_eco",
       "it",
       "ru_pol",
-      "ru_incident"
+      "ru_incident",
+      "ru_eco",
+      "sakh_chp"
     ],
     "source_sequence": [
-      "sakh.online",
-      "guardian technology",
       "sakhalinmedia.ru",
       "bbc technology",
       "astv",
@@ -534,14 +526,16 @@
       "astv",
       "bbc technology",
       "sakh.online",
-      "sakhalinmedia.ru"
+      "sakhalinmedia.ru",
+      "sakhalinmedia.ru",
+      "astv"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-08T04:48:09+00:00",
+    "checked_at_utc": "2026-12-08T04:53:12+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -571,15 +565,15 @@
   "warnings": [
     {
       "type": "thematic_mix_drift",
-      "distribution_error": 14.0,
+      "distribution_error": 12.0,
       "limit": 8.0,
       "counts": {
         "local": 5,
         "ru_pol": 2,
-        "ru_eco": 2,
+        "ru_eco": 3,
         "ru_safety": 2,
         "world": 1,
-        "it": 8
+        "it": 7
       },
       "targets": {
         "local": 6,
@@ -592,10 +586,10 @@
       "deficits": {
         "local": 1.0,
         "ru_pol": 2.0,
-        "ru_eco": 2.0,
+        "ru_eco": 1.0,
         "ru_safety": 1.0,
         "world": 1.0,
-        "it": -7.0
+        "it": -6.0
       }
     }
   ]
