@@ -608,7 +608,9 @@
     "https://astv.ru/news/society/2026-12-08-rosstat-i-uchenye-ran-hotyat-vyyasnit-pochemu-rossiyane-ne-hotyat-zavodit-detej",
     "https://www.bbc.co.uk/news/articles/cmvg2ljp9lrdo?at_medium=RSS&at_campaign=rss",
     "https://sakh.online/news/18/2026-12-08/tri-krupnyh-seti-azs-vnov-vveli-limity-na-prodazhu-topliva-na-zapravkah-533664",
-    "https://sakhalinmedia.ru/news/2705833/"
+    "https://sakhalinmedia.ru/news/2705833/",
+    "https://sakhalinmedia.ru/news/2706089/",
+    "https://astv.ru/news/criminal/2026-12-08-sahalinka-napala-s-nozhom-na-muzha-i-poluchila-uslovnyj-srok"
   ],
   "published_title_hashes": [
     "21a88722913b65f109ff323df10d29555d715a68",
@@ -1220,392 +1222,12 @@
     "c69e03c21b97a412294819da260b5ad1c00ada41",
     "ce17b8a1c6a0987732c2d6389b081e5b63393512",
     "5226441a62581349e5764163c0c1dd78e9c1fe3e",
-    "96491eba67f9ab23941acb724eae81d3f0e9abe7"
+    "96491eba67f9ab23941acb724eae81d3f0e9abe7",
+    "a110b50fdd3423f6fc4c7cc36bf556f6380c997f",
+    "e3a9a0cf6ffc911c47ac21aa65859b9074848e4e"
   ],
-  "last_run_sakhalin": "2026-12-08T11:18:33+11:00",
+  "last_run_sakhalin": "2026-12-08T15:52:45+11:00",
   "last_posts": [
-    {
-      "time_sakhalin": "2026-11-25T12:33:45+11:00",
-      "source": "Sakh.online",
-      "category": "🇷🇺 Россия / экономика",
-      "category_key": "ru_eco",
-      "title": "Федеральный бюджет приняли в Госдуме с поправками",
-      "url": "https://sakh.online/news/18/2026-11-25/federalnyy-byudzhet-prinyali-v-gosdume-s-popravkami-532466",
-      "image_url": "https://sakh.online/attachments/55b621fd9c3c98b9a6ee4641df81a398cf3aab19/store/crop/0/351/640/361/800/0/0/0/66ec94d2e7c3dd5508b67642ba3165a0e180ae61ff236e7c46fdc860f791/66ec94d2e7c3dd5508b67642ba3165a0e180ae61ff236e7c46fdc860f791.webp",
-      "image_hash": "e54746d3c9b50f1fa840448cfac9c95775cc5e84",
-      "topic_cluster": "ru_eco:федеральный_бюджет_приняли_госдуме_поправками_online",
-      "published_at": "2026-11-24T13:00:00+00:00",
-      "with_image": true,
-      "publish_method": "sendPhoto/upload_original_html",
-      "grounded_evidence": true,
-      "news_director": {
-        "version": "director-v2.4",
-        "approved": true,
-        "reason": "approved",
-        "original_category": "ru_eco",
-        "corrected_category": "ru_eco",
-        "group": "ru_eco",
-        "event_type": "macro_economy",
-        "subtype": "macro_economy",
-        "seriousness": 82,
-        "threshold": 80,
-        "selection_utility": 35.0,
-        "slot": "backup",
-        "risks": [
-          "near_threshold"
-        ],
-        "title_original": "Федеральный бюджет приняли в Госдуме с поправками",
-        "title_corrected": "Федеральный бюджет приняли в Госдуме с поправками",
-        "title_corrections": [],
-        "title_changed": false,
-        "ai_review": null,
-        "final_title_checked": true,
-        "final_category_checked": true,
-        "final_autocorrection": null
-      },
-      "source_title": "Федеральный бюджет приняли в Госдуме с поправками",
-      "source_text_excerpt": "приняли с поправками Единой России в окончательном, третьем чтении, об этом сообщил депутат Госдумы от Сахалинской области Георгий Карлов в своем MAX-канале. Главный финансовый документ страны получился сбалансированным: он учитывает как текущие вызовы, так и задачи развития России. Основные приоритеты: укрепление обороноспособности России, выполнение социальных обязательств перед гражданами, достижение национальных целей, обозначенных президентом. «Для нашей фракции бюджет — это, в первую очередь, реальные обязательства перед людьми. Все ключевые положения новой Народной программы, с которой партия победила на выборах, обеспечены финансированием», — отметил Георгий Карлов.",
-      "title_original": null,
-      "footer": "РОССИЯ | ЭКОНОМИКА",
-      "published_row": {
-        "reject": false,
-        "title_ru": "Федеральный бюджет приняли в Госдуме с поправками",
-        "body": [
-          "Главный финансовый документ страны получился сбалансированным: он учитывает как текущие вызовы, так и задачи развития России.",
-          "Основные приоритеты: укрепление обороноспособности России, выполнение социальных обязательств перед гражданами, достижение национальных целей, обозначенных президентом."
-        ],
-        "footer": "РОССИЯ | ЭКОНОМИКА",
-        "editorial_mode": "extractive_fallback",
-        "editorial_gate": {
-          "approved": true,
-          "title_matches_source": 100,
-          "category_matches_story": 100,
-          "facts_supported": true,
-          "meaning_changed": false,
-          "mode": "deterministic+extractive",
-          "issues": [],
-          "reclassified_from": "sakh",
-          "reclassified_to": "ru_eco"
-        },
-        "news_director": {
-          "version": "director-v2.4",
-          "approved": true,
-          "reason": "approved",
-          "original_category": "ru_eco",
-          "corrected_category": "ru_eco",
-          "group": "ru_eco",
-          "event_type": "macro_economy",
-          "subtype": "macro_economy",
-          "seriousness": 82,
-          "threshold": 80,
-          "selection_utility": 35.0,
-          "slot": "backup",
-          "risks": [
-            "near_threshold"
-          ],
-          "title_original": "Федеральный бюджет приняли в Госдуме с поправками",
-          "title_corrected": "Федеральный бюджет приняли в Госдуме с поправками",
-          "title_corrections": [],
-          "title_changed": false,
-          "ai_review": null,
-          "final_title_checked": true,
-          "final_category_checked": true,
-          "final_autocorrection": null
-        },
-        "publication_contract": {
-          "approved": true,
-          "expected_category": "ru_eco",
-          "final_category": "ru_eco",
-          "event_type": "macro_economy",
-          "title_score": 100,
-          "title_precision": 100,
-          "title_coverage": 100,
-          "source_is_russian": true,
-          "foreign_evidence_ok": false,
-          "issues": [],
-          "policy_version": "policy-v2.8",
-          "hardening_version": "editorial-hardening-v1.7",
-          "source_warnings": [],
-          "director_review": {
-            "version": "director-v2.4",
-            "approved": true,
-            "reason": "approved",
-            "original_category": "ru_eco",
-            "corrected_category": "ru_eco",
-            "group": "ru_eco",
-            "event_type": "macro_economy",
-            "subtype": "macro_economy",
-            "seriousness": 82,
-            "threshold": 80,
-            "selection_utility": null,
-            "slot": null,
-            "risks": [
-              "near_threshold"
-            ],
-            "title_original": "Федеральный бюджет приняли в Госдуме с поправками",
-            "title_corrected": "Федеральный бюджет приняли в Госдуме с поправками",
-            "title_corrections": [],
-            "title_changed": false,
-            "ai_review": null
-          }
-        }
-      },
-      "published_caption": "🇷🇺 Россия / экономика\n\n<b>Федеральный бюджет приняли в Госдуме с поправками</b>\n\nГлавный финансовый документ страны получился сбалансированным: он учитывает как текущие вызовы, так и задачи развития России.\n\nОсновные приоритеты: укрепление обороноспособности России, выполнение социальных обязательств перед гражданами, достижение национальных целей, обозначенных президентом.\n\nРОССИЯ | ЭКОНОМИКА · <a href=\"https://sakh.online/news/18/2026-11-25/federalnyy-byudzhet-prinyali-v-gosdume-s-popravkami-532466\">Sakh.online</a>",
-      "publication_contract": {
-        "approved": true,
-        "expected_category": "ru_eco",
-        "final_category": "ru_eco",
-        "event_type": "macro_economy",
-        "title_score": 100,
-        "title_precision": 100,
-        "title_coverage": 100,
-        "source_is_russian": true,
-        "foreign_evidence_ok": false,
-        "issues": [],
-        "policy_version": "policy-v2.8",
-        "hardening_version": "editorial-hardening-v1.7",
-        "source_warnings": [],
-        "director_review": {
-          "version": "director-v2.4",
-          "approved": true,
-          "reason": "approved",
-          "original_category": "ru_eco",
-          "corrected_category": "ru_eco",
-          "group": "ru_eco",
-          "event_type": "macro_economy",
-          "subtype": "macro_economy",
-          "seriousness": 82,
-          "threshold": 80,
-          "selection_utility": null,
-          "slot": null,
-          "risks": [
-            "near_threshold"
-          ],
-          "title_original": "Федеральный бюджет приняли в Госдуме с поправками",
-          "title_corrected": "Федеральный бюджет приняли в Госдуме с поправками",
-          "title_corrections": [],
-          "title_changed": false,
-          "ai_review": null
-        }
-      },
-      "publisher_version": "stable-v12.1",
-      "telegram_message_id": 681,
-      "telegram_chat_id": -1003918486965,
-      "media_required": true,
-      "media_type": "photo",
-      "media_origin": "source_article_or_feed",
-      "media_delivery_mode": "upload_original_html",
-      "media_delivery_recovered": false,
-      "media_delivery_attempts": 1,
-      "editorial_gate": {
-        "approved": true,
-        "title_matches_source": 100,
-        "category_matches_story": 100,
-        "facts_supported": true,
-        "meaning_changed": false,
-        "mode": "deterministic+extractive",
-        "issues": [],
-        "reclassified_from": "sakh",
-        "reclassified_to": "ru_eco"
-      },
-      "auto_deleted": true,
-      "post_audit": {
-        "version": "post-audit-hardening-v1.1",
-        "approved": false,
-        "checked_at": "2026-11-25T01:33:56+00:00",
-        "auto_action": "deleted_by_hardening",
-        "reason": "semantic_duplicate_of:Госдума приняла во втором чтении проект федерального бюджета на 2027–2029 годы"
-      }
-    },
-    {
-      "time_sakhalin": "2026-11-25T14:15:39+11:00",
-      "source": "BBC World",
-      "category": "🌍 Мир о России",
-      "category_key": "world_ru",
-      "title": "Генсек НАТО пообещал защиту от космической угрозы после сообщений о российском ядерном спутнике",
-      "url": "https://www.bbc.co.uk/news/articles/c9x2er1ry2mzo?at_medium=RSS&at_campaign=rss",
-      "image_url": "https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/0b47/live/b32fd7a0-b0f1-11f1-bc1f-3f186ca4140c.jpg",
-      "image_hash": "f8a9f545d77efb801284fb1d8c686e45d498256a",
-      "topic_cluster": "world_ru:chief_defence_against_space_threat_after",
-      "published_at": "2026-11-24T10:58:51+00:00",
-      "with_image": true,
-      "publish_method": "sendPhoto/upload_original_html",
-      "grounded_evidence": true,
-      "news_director": {
-        "version": "director-v2.4",
-        "approved": true,
-        "reason": "approved",
-        "original_category": "world_ru",
-        "corrected_category": "world_ru",
-        "group": "world",
-        "event_type": "geopolitical_event",
-        "subtype": "geopolitical_event",
-        "seriousness": 88,
-        "threshold": 78,
-        "selection_utility": 68.0,
-        "slot": "backup",
-        "risks": [],
-        "title_original": "Nato chief vows defence against space threat after Russian nuclear satellite reports",
-        "title_corrected": "Nato chief vows defence against space threat after Russian nuclear satellite reports",
-        "title_corrections": [],
-        "title_changed": false,
-        "ai_review": null,
-        "final_title_checked": true,
-        "final_category_checked": true,
-        "final_autocorrection": null
-      },
-      "source_title": "Nato chief vows defence against space threat after Russian nuclear satellite reports",
-      "source_text_excerpt": "German media said Russia planned to launch a satellite with a nuclear warhead into space in coming weeks. BBC Homepage Skip to content Accessibility Help Your account Home News Sport Earth Reel Worklife Travel Culture Future Music TV Weather Sounds More menu More menu Search BBC Home News Sport Earth Reel Worklife Travel Culture Future Music TV Weather Sounds Close menu BBC News Menu Home Climate World US & Canada UK Business Tech Science Entertainment & Arts Health More In Pictures BBC Verify Newsbeat World Africa Asia Australia Europe Latin America Middle East Nato chief vows defence against space threat after Russian nuclear satellite reports Image source, Getty Images Image caption, Nato chief Mark Rutte and German Chancellor Friedrich Merz respond to reports of Russian plans to launch nuclear weapons into space Nato chief Mark Rutte has said the alliance will defend against any threats in space after German reports that Russia is preparing to launch a nuclear-armed satellite. Intelligence reports about a possible launch in the next 60 days had been shared among Nato countries this month, according to German media. It was not clear which country had authored the reports. German Chancellor Friedrich Merz said such reports were \"not new, yet they remain no less shocking\", and a government spokesman said the reports were being taken \"very seriously\".",
-      "title_original": null,
-      "footer": "МИР О РОССИИ",
-      "published_row": {
-        "reject": false,
-        "title_ru": "Генсек НАТО пообещал защиту от космической угрозы после сообщений о российском ядерном спутнике",
-        "title_evidence": "Nato chief vows defence against space threat after Russian nuclear satellite reports",
-        "body": [
-          "Генсек НАТО Марк Рютте заявил, что альянс будет защищаться от любых угроз в космосе после сообщений в Германии о том, что Россия готовится запустить спутник с ядерным оружием.",
-          "По данным немецких СМИ, разведданные о возможном запуске в ближайшие 60 дней были распространены среди стран НАТО в этом месяце. При этом не уточняется, какая страна подготовила эти данные.",
-          "Канцлер Германии Фридрих Мерц заявил, что такие сообщения «не новы, но от этого не менее шокируют», а представитель правительства сказал, что к ним относятся «очень серьезно»."
-        ],
-        "body_evidence": [
-          "Nato chief Mark Rutte has said the alliance will defend against any threats in space after German reports",
-          "Intelligence reports about a possible launch in the next 60 days had been shared among Nato countries this month",
-          "German Chancellor Friedrich Merz said such reports were \"not new, yet they remain no less shocking\""
-        ],
-        "footer": "МИР О РОССИИ",
-        "category": "🌍 Мир о России",
-        "editorial_gate": {
-          "approved": true,
-          "title_matches_source": 90,
-          "category_matches_story": 100,
-          "facts_supported": true,
-          "meaning_changed": false,
-          "mode": "deterministic+grounded_translation",
-          "issues": [
-            "independent_ai_unavailable:grounded_translation"
-          ]
-        },
-        "news_director": {
-          "version": "director-v2.4",
-          "approved": true,
-          "reason": "approved",
-          "original_category": "world_ru",
-          "corrected_category": "world_ru",
-          "group": "world",
-          "event_type": "geopolitical_event",
-          "subtype": "geopolitical_event",
-          "seriousness": 88,
-          "threshold": 78,
-          "selection_utility": 68.0,
-          "slot": "backup",
-          "risks": [],
-          "title_original": "Nato chief vows defence against space threat after Russian nuclear satellite reports",
-          "title_corrected": "Nato chief vows defence against space threat after Russian nuclear satellite reports",
-          "title_corrections": [],
-          "title_changed": false,
-          "ai_review": null,
-          "final_title_checked": true,
-          "final_category_checked": true,
-          "final_autocorrection": null
-        },
-        "publication_contract": {
-          "approved": true,
-          "expected_category": "world_ru",
-          "final_category": "world_ru",
-          "event_type": "geopolitical_event",
-          "title_score": 100,
-          "title_precision": 100,
-          "title_coverage": 100,
-          "source_is_russian": false,
-          "foreign_evidence_ok": true,
-          "issues": [],
-          "policy_version": "policy-v2.8",
-          "hardening_version": "editorial-hardening-v1.7",
-          "source_warnings": [],
-          "director_review": {
-            "version": "director-v2.4",
-            "approved": true,
-            "reason": "approved",
-            "original_category": "world_ru",
-            "corrected_category": "world_ru",
-            "group": "world",
-            "event_type": "geopolitical_event",
-            "subtype": "geopolitical_event",
-            "seriousness": 83,
-            "threshold": 78,
-            "selection_utility": null,
-            "slot": null,
-            "risks": [],
-            "title_original": "Генсек НАТО пообещал защиту от космической угрозы после сообщений о российском ядерном спутнике",
-            "title_corrected": "Генсек НАТО пообещал защиту от космической угрозы после сообщений о российском ядерном спутнике",
-            "title_corrections": [],
-            "title_changed": false,
-            "ai_review": null
-          }
-        }
-      },
-      "published_caption": "🌍 Мир о России\n\n<b>Генсек НАТО пообещал защиту от космической угрозы после сообщений о российском ядерном спутнике</b>\n\nГенсек НАТО Марк Рютте заявил, что альянс будет защищаться от любых угроз в космосе после сообщений в Германии о том, что Россия готовится запустить спутник с ядерным оружием.\n\nПо данным немецких СМИ, разведданные о возможном запуске в ближайшие 60 дней были распространены среди стран НАТО в этом месяце. При этом не уточняется, какая страна подготовила эти данные.\n\nКанцлер Германии Фридрих Мерц заявил, что такие сообщения «не новы, но от этого не менее шокируют», а представитель правительства сказал, что к ним относятся «очень серьезно».\n\nМИР О РОССИИ · <a href=\"https://www.bbc.co.uk/news/articles/c9x2er1ry2mzo?at_medium=RSS&amp;at_campaign=rss\">BBC World</a>",
-      "publication_contract": {
-        "approved": true,
-        "expected_category": "world_ru",
-        "final_category": "world_ru",
-        "event_type": "geopolitical_event",
-        "title_score": 100,
-        "title_precision": 100,
-        "title_coverage": 100,
-        "source_is_russian": false,
-        "foreign_evidence_ok": true,
-        "issues": [],
-        "policy_version": "policy-v2.8",
-        "hardening_version": "editorial-hardening-v1.7",
-        "source_warnings": [],
-        "director_review": {
-          "version": "director-v2.4",
-          "approved": true,
-          "reason": "approved",
-          "original_category": "world_ru",
-          "corrected_category": "world_ru",
-          "group": "world",
-          "event_type": "geopolitical_event",
-          "subtype": "geopolitical_event",
-          "seriousness": 83,
-          "threshold": 78,
-          "selection_utility": null,
-          "slot": null,
-          "risks": [],
-          "title_original": "Генсек НАТО пообещал защиту от космической угрозы после сообщений о российском ядерном спутнике",
-          "title_corrected": "Генсек НАТО пообещал защиту от космической угрозы после сообщений о российском ядерном спутнике",
-          "title_corrections": [],
-          "title_changed": false,
-          "ai_review": null
-        }
-      },
-      "publisher_version": "stable-v12.1",
-      "telegram_message_id": 682,
-      "telegram_chat_id": -1003918486965,
-      "media_required": true,
-      "media_type": "photo",
-      "media_origin": "source_article_or_feed",
-      "media_delivery_mode": "upload_original_html",
-      "media_delivery_recovered": false,
-      "media_delivery_attempts": 1,
-      "editorial_gate": {
-        "approved": true,
-        "title_matches_source": 90,
-        "category_matches_story": 100,
-        "facts_supported": true,
-        "meaning_changed": false,
-        "mode": "deterministic+grounded_translation",
-        "issues": [
-          "independent_ai_unavailable:grounded_translation"
-        ]
-      },
-      "post_audit": {
-        "version": "post-audit-v1.1",
-        "approved": true,
-        "checked_at": "2026-11-30T04:12:30+00:00"
-      }
-    },
     {
       "time_sakhalin": "2026-11-25T14:15:48+11:00",
       "source": "Exploit (@exploitex)",
@@ -12371,7 +11993,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-08T00:19:43+00:00"
+        "checked_at": "2026-12-08T04:48:39+00:00"
       }
     },
     {
@@ -12560,7 +12182,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-08T00:19:43+00:00"
+        "checked_at": "2026-12-08T04:48:39+00:00"
       }
     },
     {
@@ -12738,7 +12360,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-08T00:19:43+00:00"
+        "checked_at": "2026-12-08T04:48:39+00:00"
       }
     },
     {
@@ -12925,7 +12547,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-08T00:19:43+00:00"
+        "checked_at": "2026-12-08T04:48:39+00:00"
       }
     },
     {
@@ -13103,7 +12725,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-08T00:19:43+00:00"
+        "checked_at": "2026-12-08T04:48:39+00:00"
       }
     },
     {
@@ -13292,7 +12914,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-08T00:19:44+00:00"
+        "checked_at": "2026-12-08T04:48:39+00:00"
       }
     },
     {
@@ -13474,7 +13096,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-08T00:19:44+00:00"
+        "checked_at": "2026-12-08T04:48:40+00:00"
       }
     },
     {
@@ -13656,7 +13278,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-08T00:19:44+00:00"
+        "checked_at": "2026-12-08T04:48:40+00:00"
       }
     },
     {
@@ -13838,7 +13460,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-08T00:19:44+00:00"
+        "checked_at": "2026-12-08T04:48:40+00:00"
       }
     },
     {
@@ -14021,7 +13643,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-08T00:19:44+00:00"
+        "checked_at": "2026-12-08T04:48:40+00:00"
       }
     },
     {
@@ -14203,7 +13825,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-08T00:19:44+00:00"
+        "checked_at": "2026-12-08T04:48:40+00:00"
       }
     },
     {
@@ -14392,7 +14014,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-08T00:19:44+00:00"
+        "checked_at": "2026-12-08T04:48:40+00:00"
       }
     },
     {
@@ -14581,7 +14203,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-08T00:19:45+00:00"
+        "checked_at": "2026-12-08T04:48:40+00:00"
       }
     },
     {
@@ -14767,7 +14389,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-08T00:19:45+00:00"
+        "checked_at": "2026-12-08T04:48:40+00:00"
       }
     },
     {
@@ -14953,7 +14575,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-08T00:19:45+00:00"
+        "checked_at": "2026-12-08T04:48:40+00:00"
       }
     },
     {
@@ -15131,7 +14753,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-08T00:19:45+00:00"
+        "checked_at": "2026-12-08T04:48:41+00:00"
       }
     },
     {
@@ -15317,7 +14939,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-08T00:19:45+00:00"
+        "checked_at": "2026-12-08T04:48:41+00:00"
       }
     },
     {
@@ -15504,7 +15126,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-08T00:19:45+00:00"
+        "checked_at": "2026-12-08T04:48:41+00:00"
       }
     },
     {
@@ -15686,7 +15308,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-08T00:19:45+00:00"
+        "checked_at": "2026-12-08T04:48:41+00:00"
       }
     },
     {
@@ -15868,7 +15490,361 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-08T00:19:45+00:00"
+        "checked_at": "2026-12-08T04:48:41+00:00"
+      }
+    },
+    {
+      "time_sakhalin": "2026-12-08T15:52:28+11:00",
+      "source": "SakhalinMedia.ru",
+      "category": "🇷🇺 Россия / экономика",
+      "category_key": "ru_eco",
+      "title": "В ВТБ рассказали о настроениях бизнеса относительно перспектив экономики",
+      "url": "https://sakhalinmedia.ru/news/2706089/",
+      "image_url": "https://sakhalinmedia.ru/f/big/6549/6548434.jpg.webp?v=1796695737",
+      "image_hash": "055d516a1b12b5bc72890e6e6b9164e79cedff6c",
+      "topic_cluster": "ru_eco:рассказали_настроениях_бизнеса_относительно_перспектив_экономики",
+      "published_at": "2026-12-08T02:05:00+00:00",
+      "with_image": true,
+      "publish_method": "sendPhoto/upload_original_html",
+      "grounded_evidence": true,
+      "news_director": {
+        "version": "director-v2.4",
+        "approved": true,
+        "reason": "approved",
+        "original_category": "ru_eco",
+        "corrected_category": "ru_eco",
+        "group": "ru_eco",
+        "event_type": "macro_economy",
+        "subtype": "macro_economy",
+        "seriousness": 91,
+        "threshold": 80,
+        "selection_utility": 140.0,
+        "slot": 1,
+        "risks": [],
+        "title_original": "В ВТБ рассказали о настроениях бизнеса относительно перспектив экономики",
+        "title_corrected": "В ВТБ рассказали о настроениях бизнеса относительно перспектив экономики",
+        "title_corrections": [],
+        "title_changed": false,
+        "ai_review": null,
+        "final_title_checked": true,
+        "final_category_checked": true,
+        "final_autocorrection": null
+      },
+      "source_title": "В ВТБ рассказали о настроениях бизнеса относительно перспектив экономики",
+      "source_text_excerpt": "Участники 17-го инвестиционного форума ВТБ Россия зовет! (18+) сохраняют оптимизм в оценках перспектив российской экономики, несмотря на продолжительный период жестких денежно-кредитных условий. Об этом в интервью телеканалу Россия 24 первый заместитель президента — председателя правления ВТБ Дмитрий Пьянов. По его словам, большинство участников форума сходятся в том, что в области денежно-кредитной политики и роста экономики нас ждет статус-кво достаточно продолжительное время. Ключевым ограничением для более быстрого роста Пьянов назвал необходимость сдерживания инфляции. \"Какой сегодняшний потенциал роста экономики России? Около 2%. Потому что, как только мы росли 4%, этот рост был инфляционным... Он был выше потенциала и, соответственно, порождал инфляцию, которая неизбежно вызывала необходимость охлаждения\", — пояснил он. Таким образом, попытка расти выше потенциала на 4% обернулась двузначной инфляцией и последующим охлаждением, которое, по оценке Пьянова, перешло в \"перелет\" в другую сторону — переохлаждение. Одна из причин, по которой рост на 4% сопровождался двузначной инфляцией, — ограниченность трудовых ресурсов. Пьянов отметил, что их нехватка сильно распределена регионально: существует несовпадение наличия трудовых ресурсов и потребности в них в региональном развитии, население слабо мобильно, а подпитка извне слаба по объективным и субъективным причинам. Решить проблему он предлагает через повышение производительности труда и инновационный подход к трудовым ресурсам.",
+      "title_original": null,
+      "footer": "РОССИЯ | ЭКОНОМИКА",
+      "published_row": {
+        "reject": false,
+        "title_ru": "В ВТБ рассказали о настроениях бизнеса относительно перспектив экономики",
+        "body": [
+          "(18+) сохраняют оптимизм в оценках перспектив российской экономики, несмотря на продолжительный период жестких денежно-кредитных условий.",
+          "Об этом в интервью телеканалу Россия 24 первый заместитель президента — председателя правления ВТБ Дмитрий Пьянов."
+        ],
+        "footer": "РОССИЯ | ЭКОНОМИКА",
+        "editorial_mode": "extractive_fallback",
+        "editorial_gate": {
+          "approved": true,
+          "title_matches_source": 100,
+          "category_matches_story": 100,
+          "facts_supported": true,
+          "meaning_changed": false,
+          "mode": "deterministic+extractive",
+          "issues": [],
+          "reclassified_from": "sakh",
+          "reclassified_to": "ru_eco"
+        },
+        "news_director": {
+          "version": "director-v2.4",
+          "approved": true,
+          "reason": "approved",
+          "original_category": "ru_eco",
+          "corrected_category": "ru_eco",
+          "group": "ru_eco",
+          "event_type": "macro_economy",
+          "subtype": "macro_economy",
+          "seriousness": 91,
+          "threshold": 80,
+          "selection_utility": 140.0,
+          "slot": 1,
+          "risks": [],
+          "title_original": "В ВТБ рассказали о настроениях бизнеса относительно перспектив экономики",
+          "title_corrected": "В ВТБ рассказали о настроениях бизнеса относительно перспектив экономики",
+          "title_corrections": [],
+          "title_changed": false,
+          "ai_review": null,
+          "final_title_checked": true,
+          "final_category_checked": true,
+          "final_autocorrection": null
+        },
+        "publication_contract": {
+          "approved": true,
+          "expected_category": "ru_eco",
+          "final_category": "ru_eco",
+          "event_type": "macro_economy",
+          "title_score": 100,
+          "title_precision": 100,
+          "title_coverage": 100,
+          "source_is_russian": true,
+          "foreign_evidence_ok": false,
+          "issues": [],
+          "policy_version": "policy-v2.8",
+          "hardening_version": "editorial-hardening-v1.7",
+          "source_warnings": [],
+          "director_review": {
+            "version": "director-v2.4",
+            "approved": true,
+            "reason": "approved",
+            "original_category": "ru_eco",
+            "corrected_category": "ru_eco",
+            "group": "ru_eco",
+            "event_type": "macro_economy",
+            "subtype": "macro_economy",
+            "seriousness": 84,
+            "threshold": 80,
+            "selection_utility": null,
+            "slot": null,
+            "risks": [
+              "near_threshold"
+            ],
+            "title_original": "В ВТБ рассказали о настроениях бизнеса относительно перспектив экономики",
+            "title_corrected": "В ВТБ рассказали о настроениях бизнеса относительно перспектив экономики",
+            "title_corrections": [],
+            "title_changed": false,
+            "ai_review": null
+          }
+        }
+      },
+      "published_caption": "🇷🇺 Россия / экономика\n\n<b>В ВТБ рассказали о настроениях бизнеса относительно перспектив экономики</b>\n\n(18+) сохраняют оптимизм в оценках перспектив российской экономики, несмотря на продолжительный период жестких денежно-кредитных условий.\n\nОб этом в интервью телеканалу Россия 24 первый заместитель президента — председателя правления ВТБ Дмитрий Пьянов.\n\nРОССИЯ | ЭКОНОМИКА · <a href=\"https://sakhalinmedia.ru/news/2706089/\">SakhalinMedia.ru</a>",
+      "publication_contract": {
+        "approved": true,
+        "expected_category": "ru_eco",
+        "final_category": "ru_eco",
+        "event_type": "macro_economy",
+        "title_score": 100,
+        "title_precision": 100,
+        "title_coverage": 100,
+        "source_is_russian": true,
+        "foreign_evidence_ok": false,
+        "issues": [],
+        "policy_version": "policy-v2.8",
+        "hardening_version": "editorial-hardening-v1.7",
+        "source_warnings": [],
+        "director_review": {
+          "version": "director-v2.4",
+          "approved": true,
+          "reason": "approved",
+          "original_category": "ru_eco",
+          "corrected_category": "ru_eco",
+          "group": "ru_eco",
+          "event_type": "macro_economy",
+          "subtype": "macro_economy",
+          "seriousness": 84,
+          "threshold": 80,
+          "selection_utility": null,
+          "slot": null,
+          "risks": [
+            "near_threshold"
+          ],
+          "title_original": "В ВТБ рассказали о настроениях бизнеса относительно перспектив экономики",
+          "title_corrected": "В ВТБ рассказали о настроениях бизнеса относительно перспектив экономики",
+          "title_corrections": [],
+          "title_changed": false,
+          "ai_review": null
+        }
+      },
+      "publisher_version": "stable-v12.1",
+      "telegram_message_id": 788,
+      "telegram_chat_id": -1003918486965,
+      "media_required": true,
+      "media_type": "photo",
+      "media_origin": "source_article_or_feed",
+      "media_delivery_mode": "upload_original_html",
+      "media_delivery_recovered": false,
+      "media_delivery_attempts": 1,
+      "editorial_gate": {
+        "approved": true,
+        "title_matches_source": 100,
+        "category_matches_story": 100,
+        "facts_supported": true,
+        "meaning_changed": false,
+        "mode": "deterministic+extractive",
+        "issues": [],
+        "reclassified_from": "sakh",
+        "reclassified_to": "ru_eco"
+      }
+    },
+    {
+      "time_sakhalin": "2026-12-08T15:52:37+11:00",
+      "source": "ASTV",
+      "category": "📍 Сахалин",
+      "category_key": "sakh_chp",
+      "title": "Сахалинка напала с ножом на мужа и получила условный срок",
+      "url": "https://astv.ru/news/criminal/2026-12-08-sahalinka-napala-s-nozhom-na-muzha-i-poluchila-uslovnyj-srok",
+      "image_url": "https://astv.ru/content/NewsImage/5f/1b/5f1bd12a-461c-44a7-9fe6-57cbd3235b2a_3.jpg",
+      "image_hash": "d5c6527b907b209b0e3b79a6d0a45d2f63d9d79c",
+      "topic_cluster": "sakh_chp:сахалинка_напала_ножом_получила_условный",
+      "published_at": "2026-12-07T13:00:00+00:00",
+      "with_image": true,
+      "publish_method": "sendPhoto/upload_original_html",
+      "grounded_evidence": true,
+      "news_director": {
+        "version": "director-v2.4",
+        "approved": true,
+        "reason": "approved",
+        "original_category": "sakh_chp",
+        "corrected_category": "sakh_chp",
+        "group": "local",
+        "event_type": "violent_crime",
+        "subtype": "violent_crime",
+        "seriousness": 96,
+        "threshold": 70,
+        "selection_utility": 130.0,
+        "slot": 2,
+        "risks": [],
+        "title_original": "Сахалинка напала с ножом на мужа и получила условный срок",
+        "title_corrected": "Сахалинка напала с ножом на мужа и получила условный срок",
+        "title_corrections": [],
+        "title_changed": false,
+        "ai_review": null,
+        "final_title_checked": true,
+        "final_category_checked": true,
+        "final_autocorrection": null
+      },
+      "source_title": "Сахалинка напала с ножом на мужа и получила условный срок",
+      "source_text_excerpt": "Конфликт между супругами произошёл во время застолья со спиртным Конфликт между супругами произошёл во время застолья со спиртным. В Южно-Сахалинске местную жительницу признали виновной в умышленном причинении тяжкого вреда здоровью с применением предмета, используемого в качестве оружия (пункт \"з\" части 2 статьи 111 УК РФ). Как сообщают в городском суде, инцидент произошел в одной из квартир на улице Пушкина. Во время совместного застолья со спиртным женщина поссорилась с супругом и ударила его хозяйственным ножом в грудь. Травмы, полученные мужчиной, квалифицировали как тяжкий вред здоровью.",
+      "title_original": null,
+      "footer": "ЧП | САХАЛИН",
+      "published_row": {
+        "reject": false,
+        "title_ru": "Сахалинка напала с ножом на мужа и получила условный срок",
+        "body": [
+          "Конфликт между супругами произошёл во время застолья со спиртным.",
+          "В Южно-Сахалинске местную жительницу признали виновной в умышленном причинении тяжкого вреда здоровью с применением предмета, используемого в качестве оружия (пункт \"з\" части 2 статьи 111 УК РФ)."
+        ],
+        "footer": "ЧП | САХАЛИН",
+        "editorial_mode": "extractive_fallback",
+        "editorial_gate": {
+          "approved": true,
+          "title_matches_source": 100,
+          "category_matches_story": 100,
+          "facts_supported": true,
+          "meaning_changed": false,
+          "mode": "deterministic+extractive",
+          "issues": []
+        },
+        "news_director": {
+          "version": "director-v2.4",
+          "approved": true,
+          "reason": "approved",
+          "original_category": "sakh_chp",
+          "corrected_category": "sakh_chp",
+          "group": "local",
+          "event_type": "violent_crime",
+          "subtype": "violent_crime",
+          "seriousness": 96,
+          "threshold": 70,
+          "selection_utility": 130.0,
+          "slot": 2,
+          "risks": [],
+          "title_original": "Сахалинка напала с ножом на мужа и получила условный срок",
+          "title_corrected": "Сахалинка напала с ножом на мужа и получила условный срок",
+          "title_corrections": [],
+          "title_changed": false,
+          "ai_review": null,
+          "final_title_checked": true,
+          "final_category_checked": true,
+          "final_autocorrection": null
+        },
+        "publication_contract": {
+          "approved": true,
+          "expected_category": "sakh_chp",
+          "final_category": "sakh_chp",
+          "event_type": "violent_crime",
+          "title_score": 100,
+          "title_precision": 100,
+          "title_coverage": 100,
+          "source_is_russian": true,
+          "foreign_evidence_ok": false,
+          "issues": [],
+          "policy_version": "policy-v2.8",
+          "hardening_version": "editorial-hardening-v1.7",
+          "source_warnings": [],
+          "director_review": {
+            "version": "director-v2.4",
+            "approved": true,
+            "reason": "approved",
+            "original_category": "sakh_chp",
+            "corrected_category": "sakh_chp",
+            "group": "local",
+            "event_type": "violent_crime",
+            "subtype": "violent_crime",
+            "seriousness": 96,
+            "threshold": 70,
+            "selection_utility": null,
+            "slot": null,
+            "risks": [],
+            "title_original": "Сахалинка напала с ножом на мужа и получила условный срок",
+            "title_corrected": "Сахалинка напала с ножом на мужа и получила условный срок",
+            "title_corrections": [],
+            "title_changed": false,
+            "ai_review": null
+          }
+        }
+      },
+      "published_caption": "📍 Сахалин\n\n<b>Сахалинка напала с ножом на мужа и получила условный срок</b>\n\nКонфликт между супругами произошёл во время застолья со спиртным.\n\nВ Южно-Сахалинске местную жительницу признали виновной в умышленном причинении тяжкого вреда здоровью с применением предмета, используемого в качестве оружия (пункт \"з\" части 2 статьи 111 УК РФ).\n\nЧП | САХАЛИН · <a href=\"https://astv.ru/news/criminal/2026-12-08-sahalinka-napala-s-nozhom-na-muzha-i-poluchila-uslovnyj-srok\">ASTV</a>",
+      "publication_contract": {
+        "approved": true,
+        "expected_category": "sakh_chp",
+        "final_category": "sakh_chp",
+        "event_type": "violent_crime",
+        "title_score": 100,
+        "title_precision": 100,
+        "title_coverage": 100,
+        "source_is_russian": true,
+        "foreign_evidence_ok": false,
+        "issues": [],
+        "policy_version": "policy-v2.8",
+        "hardening_version": "editorial-hardening-v1.7",
+        "source_warnings": [],
+        "director_review": {
+          "version": "director-v2.4",
+          "approved": true,
+          "reason": "approved",
+          "original_category": "sakh_chp",
+          "corrected_category": "sakh_chp",
+          "group": "local",
+          "event_type": "violent_crime",
+          "subtype": "violent_crime",
+          "seriousness": 96,
+          "threshold": 70,
+          "selection_utility": null,
+          "slot": null,
+          "risks": [],
+          "title_original": "Сахалинка напала с ножом на мужа и получила условный срок",
+          "title_corrected": "Сахалинка напала с ножом на мужа и получила условный срок",
+          "title_corrections": [],
+          "title_changed": false,
+          "ai_review": null
+        }
+      },
+      "publisher_version": "stable-v12.1",
+      "telegram_message_id": 789,
+      "telegram_chat_id": -1003918486965,
+      "media_required": true,
+      "media_type": "photo",
+      "media_origin": "source_article_or_feed",
+      "media_delivery_mode": "upload_original_html",
+      "media_delivery_recovered": false,
+      "media_delivery_attempts": 1,
+      "editorial_gate": {
+        "approved": true,
+        "title_matches_source": 100,
+        "category_matches_story": 100,
+        "facts_supported": true,
+        "meaning_changed": false,
+        "mode": "deterministic+extractive",
+        "issues": []
       }
     }
   ],
@@ -16097,11 +16073,11 @@
   },
   "last_run": {
     "version": "stable-v12.1",
-    "started_sakhalin": "2026-12-08T11:14:22+11:00",
+    "started_sakhalin": "2026-12-08T15:48:35+11:00",
     "status": "ok",
-    "candidates": 8,
+    "candidates": 6,
     "published": 2,
-    "local_candidates": 2,
+    "local_candidates": 1,
     "local_stream": {
       "status": "healthy",
       "ok_sources": 4,
@@ -16122,7 +16098,7 @@
           "source": "ASTV HTML",
           "status": "ok",
           "entries": 22,
-          "recent": 14
+          "recent": 15
         },
         {
           "source": "Sakh.online HTML",
@@ -16132,19 +16108,19 @@
         }
       ]
     },
-    "finished_sakhalin": "2026-12-08T11:18:33+11:00",
+    "finished_sakhalin": "2026-12-08T15:52:45+11:00",
     "stats": {
-      "rss_seen": 155,
-      "old_skip": 67,
-      "google_skip": 11,
-      "duplicate_skip": 3,
-      "low_info_skip": 16,
-      "category_skip": 33,
+      "rss_seen": 158,
+      "old_skip": 71,
+      "google_skip": 12,
+      "duplicate_skip": 2,
+      "low_info_skip": 15,
+      "category_skip": 29,
       "no_image_skip": 0,
       "bad_image_skip": 10,
-      "logo_image_skip": 14,
-      "text_card_image_skip": 5,
-      "candidates": 20,
+      "logo_image_skip": 26,
+      "text_card_image_skip": 6,
+      "candidates": 30,
       "rewrite_retry": 0,
       "editorial_skip": 0,
       "telegram_fail": 0,
@@ -16160,18 +16136,18 @@
       "validation_reject": 0,
       "extractive_fallback": 2,
       "extractive_first": 2,
-      "editorial_prechecked": 57,
+      "editorial_prechecked": 66,
       "editorial_gate_checked": 2,
       "editorial_gate_pass": 2,
-      "editorial_gate_reject": 1,
+      "editorial_gate_reject": 0,
       "editorial_gate_fallback": 0,
       "editorial_gate_ai_calls": 0,
       "editorial_gate_ai_fail": 0,
-      "editorial_title_reject": 1,
-      "editorial_category_reject": 1,
+      "editorial_title_reject": 0,
+      "editorial_category_reject": 0,
       "editorial_meaning_reject": 0,
       "editorial_reclassified": 11,
-      "editorial_offtopic_reject": 30,
+      "editorial_offtopic_reject": 29,
       "openrouter_empty_content": 3,
       "openrouter_model_fallback": 0,
       "openrouter_attempts": 3,
@@ -16180,9 +16156,9 @@
       "openrouter_success": 0,
       "openrouter_circuit_open": 0,
       "editorial_grounded_translation_fallback": 0,
-      "media_required_skip": 6,
+      "media_required_skip": 7,
       "media_generic_skip": 0,
-      "media_ready_candidates": 20,
+      "media_ready_candidates": 30,
       "photo_retry": 0,
       "photo_publish": 2,
       "photo_upload_original": 2,
@@ -16196,9 +16172,9 @@
       "media_queue_recovered": 0,
       "media_queue_expired": 0,
       "text_publish_blocked": 0,
-      "director_seen": 20,
-      "director_approved": 8,
-      "director_rejected": 12,
+      "director_seen": 30,
+      "director_approved": 6,
+      "director_rejected": 24,
       "director_reclassified": 0,
       "director_title_corrected": 2,
       "director_ai_calls": 1,
@@ -16221,225 +16197,6 @@
       "policy_version": "policy-v2.8",
       "mix_policy": "rolling_20_target_optimizer",
       "rolling_balance_before": {
-        "window": 20,
-        "targets": {
-          "local": 6,
-          "ru_pol": 4,
-          "ru_eco": 4,
-          "ru_safety": 3,
-          "world": 2,
-          "it": 1
-        },
-        "target_percent": {
-          "local": 30.0,
-          "ru_pol": 20.0,
-          "ru_eco": 20.0,
-          "ru_safety": 15.0,
-          "world": 10.0,
-          "it": 5.0
-        },
-        "counts": {
-          "local": 5,
-          "ru_pol": 1,
-          "ru_eco": 2,
-          "ru_safety": 1,
-          "world": 1,
-          "it": 10
-        },
-        "scaled_targets": {
-          "local": 6.0,
-          "ru_pol": 4.0,
-          "ru_eco": 4.0,
-          "ru_safety": 3.0,
-          "world": 2.0,
-          "it": 1.0
-        },
-        "deficits": {
-          "local": 1.0,
-          "ru_pol": 3.0,
-          "ru_eco": 2.0,
-          "ru_safety": 2.0,
-          "world": 1.0,
-          "it": -9.0
-        },
-        "distribution_error": 18.0,
-        "subtype_counts": {
-          "major_it": 10,
-          "fatal_incident": 3,
-          "earthquake": 1,
-          "geopolitical_event": 1,
-          "major_emergency": 1,
-          "military_security": 1,
-          "macro_economy": 2,
-          "political_decision": 1
-        },
-        "sequence": [
-          "it",
-          "it",
-          "local",
-          "it",
-          "local",
-          "it",
-          "local",
-          "world",
-          "local",
-          "it",
-          "local",
-          "ru_safety",
-          "ru_eco",
-          "it",
-          "it",
-          "it",
-          "ru_pol",
-          "it",
-          "ru_eco",
-          "it"
-        ],
-        "category_sequence": [
-          "it",
-          "it",
-          "sakh_chp",
-          "it",
-          "sakh_chp",
-          "it",
-          "sakh_quake",
-          "geo",
-          "sakh_chp",
-          "it",
-          "sakh_chp",
-          "ru_security",
-          "ru_eco",
-          "it",
-          "it",
-          "it",
-          "ru_pol",
-          "it",
-          "ru_eco",
-          "it"
-        ],
-        "source_sequence": [
-          "bbc technology",
-          "techmedia techmedia",
-          "sakh.online",
-          "guardian technology",
-          "sakhalinmedia.ru",
-          "bbc technology",
-          "astv",
-          "guardian world",
-          "sakhalinmedia.ru",
-          "exploit exploitex",
-          "sakhalinmedia.ru",
-          "tass",
-          "astv",
-          "guardian technology",
-          "bbc technology",
-          "techmedia techmedia",
-          "rbc news rbc news",
-          "techmedia techmedia",
-          "astv",
-          "bbc technology"
-        ],
-        "retrospective_anomalies": [],
-        "valid_posts_counted": 20
-      },
-      "candidate_count": 20,
-      "approved_count": 8,
-      "rejected_count": 12,
-      "rejected_by_reason": {
-        "importance_below_threshold": 11,
-        "minor_or_routine_crime": 1
-      },
-      "ai_review_requested": 3,
-      "ai_review_received": 0,
-      "selected_groups": [
-        "ru_pol",
-        "ru_safety"
-      ],
-      "projected_distribution_error": 14.0,
-      "projected_counts": {
-        "local": 5,
-        "it": 8,
-        "world": 1,
-        "ru_safety": 2,
-        "ru_eco": 2,
-        "ru_pol": 2
-      },
-      "projected_length": 20,
-      "selected_preview": [
-        {
-          "slot": 1,
-          "title": "Три крупные сети АЗС ввели лимиты на продажу топлива",
-          "category_key": "ru_pol",
-          "group": "ru_pol",
-          "event_type": "political_decision",
-          "seriousness": 90,
-          "utility": 180.0
-        },
-        {
-          "slot": 2,
-          "title": "Прокуратура Охи начала проверку по факту аварийного отключения отопления",
-          "category_key": "ru_incident",
-          "group": "ru_safety",
-          "event_type": "major_emergency",
-          "seriousness": 91,
-          "utility": 153.0
-        },
-        {
-          "slot": "backup",
-          "title": "В Вахрушеве активно восстанавливают дом, пострадавший от пожара",
-          "category_key": "sakh_chp",
-          "group": "local",
-          "event_type": "major_emergency",
-          "seriousness": 90,
-          "utility": 100.0
-        },
-        {
-          "slot": "backup",
-          "title": "Мошенники от имени приятелей попросили деньги в долг у жителей Сахалина",
-          "category_key": "sakh_chp",
-          "group": "local",
-          "event_type": "fraud",
-          "seriousness": 70,
-          "utility": 80.0
-        },
-        {
-          "slot": "backup",
-          "title": "Только Gemini решила спасти человечество во время Третьей мировой войны — разработчики сымитировали начало глобального конфликта и подменили интернет фейковыми новостями о катастро",
-          "category_key": "it",
-          "group": "it",
-          "event_type": "major_it",
-          "seriousness": 82,
-          "utility": -200.0
-        },
-        {
-          "slot": "backup",
-          "title": "OpenAI's Sam Altman says US government wants to oversee AI firms' work on cryptography",
-          "category_key": "it",
-          "group": "it",
-          "event_type": "major_it",
-          "seriousness": 87,
-          "utility": -202.0
-        },
-        {
-          "slot": "backup",
-          "title": "В Telegram нашли критическую уязвимость — злоумышленники могли запускать вредоносный код через голосовые сообщения",
-          "category_key": "it",
-          "group": "it",
-          "event_type": "major_it",
-          "seriousness": 80,
-          "utility": -202.0
-        },
-        {
-          "slot": "backup",
-          "title": "Finding out about Huang's affair was 'not good', Nvidia's top lawyer says",
-          "category_key": "it",
-          "group": "it",
-          "event_type": "major_it",
-          "seriousness": 85,
-          "utility": -204.0
-        }
-      ],
-      "rolling_balance_after": {
         "window": 20,
         "targets": {
           "local": 6,
@@ -16560,11 +16317,215 @@
         ],
         "retrospective_anomalies": [],
         "valid_posts_counted": 20
+      },
+      "candidate_count": 30,
+      "approved_count": 6,
+      "rejected_count": 24,
+      "rejected_by_reason": {
+        "importance_below_threshold": 20,
+        "minor_or_routine_crime": 1,
+        "ordinary_weather_not_release_worthy": 2,
+        "low_scale_incident_not_release_worthy": 1
+      },
+      "ai_review_requested": 2,
+      "ai_review_received": 0,
+      "selected_groups": [
+        "ru_eco",
+        "local"
+      ],
+      "projected_distribution_error": 12.0,
+      "projected_counts": {
+        "local": 5,
+        "it": 7,
+        "world": 1,
+        "ru_safety": 2,
+        "ru_eco": 3,
+        "ru_pol": 2
+      },
+      "projected_length": 20,
+      "selected_preview": [
+        {
+          "slot": 1,
+          "title": "В ВТБ рассказали о настроениях бизнеса относительно перспектив экономики",
+          "category_key": "ru_eco",
+          "group": "ru_eco",
+          "event_type": "macro_economy",
+          "seriousness": 91,
+          "utility": 140.0
+        },
+        {
+          "slot": 2,
+          "title": "Сахалинка напала с ножом на мужа и получила условный срок",
+          "category_key": "sakh_chp",
+          "group": "local",
+          "event_type": "violent_crime",
+          "seriousness": 96,
+          "utility": 130.0
+        },
+        {
+          "slot": "backup",
+          "title": "OpenAI's Sam Altman says US government wants to oversee AI firms' work on cryptography",
+          "category_key": "it",
+          "group": "it",
+          "event_type": "major_it",
+          "seriousness": 87,
+          "utility": -195.0
+        },
+        {
+          "slot": "backup",
+          "title": "Nvidia lawyer details when he found out about Jensen Huang's affair with alleged spy",
+          "category_key": "it",
+          "group": "it",
+          "event_type": "major_it",
+          "seriousness": 85,
+          "utility": -197.0
+        },
+        {
+          "slot": "backup",
+          "title": "Только Gemini решила спасти человечество во время Третьей мировой войны — разработчики сымитировали начало глобального конфликта и подменили интернет фейковыми новостями о катастро",
+          "category_key": "it",
+          "group": "it",
+          "event_type": "major_it",
+          "seriousness": 82,
+          "utility": -200.0
+        },
+        {
+          "slot": "backup",
+          "title": "В Telegram нашли критическую уязвимость — злоумышленники могли запускать вредоносный код через голосовые сообщения",
+          "category_key": "it",
+          "group": "it",
+          "event_type": "major_it",
+          "seriousness": 80,
+          "utility": -202.0
+        }
+      ],
+      "rolling_balance_after": {
+        "window": 20,
+        "targets": {
+          "local": 6,
+          "ru_pol": 4,
+          "ru_eco": 4,
+          "ru_safety": 3,
+          "world": 2,
+          "it": 1
+        },
+        "target_percent": {
+          "local": 30.0,
+          "ru_pol": 20.0,
+          "ru_eco": 20.0,
+          "ru_safety": 15.0,
+          "world": 10.0,
+          "it": 5.0
+        },
+        "counts": {
+          "local": 5,
+          "ru_pol": 2,
+          "ru_eco": 3,
+          "ru_safety": 2,
+          "world": 1,
+          "it": 7
+        },
+        "scaled_targets": {
+          "local": 6.0,
+          "ru_pol": 4.0,
+          "ru_eco": 4.0,
+          "ru_safety": 3.0,
+          "world": 2.0,
+          "it": 1.0
+        },
+        "deficits": {
+          "local": 1.0,
+          "ru_pol": 2.0,
+          "ru_eco": 1.0,
+          "ru_safety": 1.0,
+          "world": 1.0,
+          "it": -6.0
+        },
+        "distribution_error": 12.0,
+        "subtype_counts": {
+          "fatal_incident": 2,
+          "major_it": 7,
+          "earthquake": 1,
+          "geopolitical_event": 1,
+          "major_emergency": 2,
+          "military_security": 1,
+          "macro_economy": 3,
+          "political_decision": 2,
+          "violent_crime": 1
+        },
+        "sequence": [
+          "local",
+          "it",
+          "local",
+          "world",
+          "local",
+          "it",
+          "local",
+          "ru_safety",
+          "ru_eco",
+          "it",
+          "it",
+          "it",
+          "ru_pol",
+          "it",
+          "ru_eco",
+          "it",
+          "ru_pol",
+          "ru_safety",
+          "ru_eco",
+          "local"
+        ],
+        "category_sequence": [
+          "sakh_chp",
+          "it",
+          "sakh_quake",
+          "geo",
+          "sakh_chp",
+          "it",
+          "sakh_chp",
+          "ru_security",
+          "ru_eco",
+          "it",
+          "it",
+          "it",
+          "ru_pol",
+          "it",
+          "ru_eco",
+          "it",
+          "ru_pol",
+          "ru_incident",
+          "ru_eco",
+          "sakh_chp"
+        ],
+        "source_sequence": [
+          "sakhalinmedia.ru",
+          "bbc technology",
+          "astv",
+          "guardian world",
+          "sakhalinmedia.ru",
+          "exploit exploitex",
+          "sakhalinmedia.ru",
+          "tass",
+          "astv",
+          "guardian technology",
+          "bbc technology",
+          "techmedia techmedia",
+          "rbc news rbc news",
+          "techmedia techmedia",
+          "astv",
+          "bbc technology",
+          "sakh.online",
+          "sakhalinmedia.ru",
+          "sakhalinmedia.ru",
+          "astv"
+        ],
+        "retrospective_anomalies": [],
+        "valid_posts_counted": 20
       }
     },
     "post_publication_audit": {
       "version": "post-audit-v1.1",
-      "checked_at": "2026-12-08T00:14:30+00:00",
+      "checked_at": "2026-12-08T04:48:41+00:00",
       "checked": 20,
       "passed": 20,
       "anomalies": [],
@@ -16585,8 +16546,8 @@
       "implemented_publish_mode": "source_photo",
       "text_only_allowed": false,
       "delivery_failure_policy": "retry_transports_then_persistent_queue",
-      "ready_candidates": 20,
-      "missing_media_rejected": 6,
+      "ready_candidates": 30,
+      "missing_media_rejected": 7,
       "generic_media_rejected": 0,
       "photo_retries": 0,
       "photo_published": 2,
@@ -16599,30 +16560,16 @@
       "text_publication_blocked": 0
     },
     "editorial_gate": {
-      "prechecked": 57,
+      "prechecked": 66,
       "checked": 2,
       "passed": 2,
-      "rejected": 1,
+      "rejected": 0,
       "reclassified": 11,
-      "offtopic_reject": 30,
+      "offtopic_reject": 29,
       "fallback": 0,
       "ai_calls": 0,
       "ai_fail": 0,
-      "audited_urls": 3
-    },
-    "independent_post_publication_monitor": {
-      "version": "post-audit-v1.1",
-      "checked_at": "2026-12-08T00:19:45+00:00",
-      "checked": 20,
-      "passed": 20,
-      "anomalies": [],
-      "corrected": [],
-      "deleted": [],
-      "failed_actions": [],
-      "unresolved": 0,
-      "unresolved_items": [],
-      "mutations_enabled": true,
-      "legacy_posts_mutated": false
+      "audited_urls": 2
     }
   },
   "pending_media_delivery": [],
@@ -16669,10 +16616,10 @@
     "counts": {
       "local": 5,
       "ru_pol": 2,
-      "ru_eco": 2,
+      "ru_eco": 3,
       "ru_safety": 2,
       "world": 1,
-      "it": 8
+      "it": 7
     },
     "scaled_targets": {
       "local": 6.0,
@@ -16685,25 +16632,24 @@
     "deficits": {
       "local": 1.0,
       "ru_pol": 2.0,
-      "ru_eco": 2.0,
+      "ru_eco": 1.0,
       "ru_safety": 1.0,
       "world": 1.0,
-      "it": -7.0
+      "it": -6.0
     },
-    "distribution_error": 14.0,
+    "distribution_error": 12.0,
     "subtype_counts": {
-      "fatal_incident": 3,
-      "major_it": 8,
+      "fatal_incident": 2,
+      "major_it": 7,
       "earthquake": 1,
       "geopolitical_event": 1,
       "major_emergency": 2,
       "military_security": 1,
-      "macro_economy": 2,
-      "political_decision": 2
+      "macro_economy": 3,
+      "political_decision": 2,
+      "violent_crime": 1
     },
     "sequence": [
-      "local",
-      "it",
       "local",
       "it",
       "local",
@@ -16721,11 +16667,11 @@
       "ru_eco",
       "it",
       "ru_pol",
-      "ru_safety"
+      "ru_safety",
+      "ru_eco",
+      "local"
     ],
     "category_sequence": [
-      "sakh_chp",
-      "it",
       "sakh_chp",
       "it",
       "sakh_quake",
@@ -16743,11 +16689,11 @@
       "ru_eco",
       "it",
       "ru_pol",
-      "ru_incident"
+      "ru_incident",
+      "ru_eco",
+      "sakh_chp"
     ],
     "source_sequence": [
-      "sakh.online",
-      "guardian technology",
       "sakhalinmedia.ru",
       "bbc technology",
       "astv",
@@ -16765,7 +16711,9 @@
       "astv",
       "bbc technology",
       "sakh.online",
-      "sakhalinmedia.ru"
+      "sakhalinmedia.ru",
+      "sakhalinmedia.ru",
+      "astv"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
@@ -22643,7 +22591,7 @@
   },
   "post_publication_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-08T00:19:45+00:00",
+    "checked_at": "2026-12-08T04:48:41+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -23591,7 +23539,7 @@
     "failed": []
   },
   "telegram_health": {
-    "checked_at_utc": "2026-12-08T00:14:21+00:00",
+    "checked_at_utc": "2026-12-08T04:48:34+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -23614,18 +23562,18 @@
     "repaired": 0,
     "insufficient_source_retired": 0,
     "time_sensitive_retired": 0,
-    "checked_at_utc": "2026-12-08T00:18:33+00:00",
+    "checked_at_utc": "2026-12-08T04:52:45+00:00",
     "version": "pending-hardening-v1.1"
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-08T00:18:33+00:00",
+    "checked_at_utc": "2026-12-08T04:52:45+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
     "published": 2,
-    "director_approved": 8,
+    "director_approved": 6,
     "ai_calls": 0,
     "ai_api_fail": 0,
     "ai_budget_exhausted": 0,
@@ -23634,11 +23582,11 @@
   },
   "service_planes": {
     "version": "split-plane-v1",
-    "checked_at_utc": "2026-12-08T00:18:33+00:00",
+    "checked_at_utc": "2026-12-08T04:52:45+00:00",
     "editorial": {
       "status": "healthy",
-      "finished_sakhalin": "2026-12-08T11:18:33+11:00",
-      "candidates": 8,
+      "finished_sakhalin": "2026-12-08T15:52:45+11:00",
+      "candidates": 6,
       "queued_for_delivery": 0
     },
     "generation": {
