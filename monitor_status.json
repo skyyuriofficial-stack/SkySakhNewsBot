@@ -1,35 +1,39 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-08T20:55:56+00:00",
-  "checked_at_sakhalin": "2026-12-09T07:55:50+11:00",
+  "checked_at_utc": "2026-12-08T22:24:47+00:00",
+  "checked_at_sakhalin": "2026-12-09T09:24:43+11:00",
   "status": "error",
   "mutations_enabled": true,
   "issues": [
     {
-      "type": "publisher_blocked",
-      "slot_sakhalin": "2026-12-09T07:00+11:00",
-      "required_slot_sakhalin": "2026-12-09T07:00+11:00",
-      "reason": "generation_provider_unavailable",
-      "attempted_at_utc": "2026-12-08T20:54:36+00:00"
+      "type": "mobilization_digest_missing",
+      "slot": "morning",
+      "expected_by_sakhalin": "2026-12-09T08:45:00+11:00",
+      "last_attempt": {
+        "status": "ok",
+        "mode": "morning",
+        "at_utc": "2026-12-07T21:53:25+00:00",
+        "at_sakhalin": "2026-12-08T08:53:25+11:00"
+      }
     }
   ],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-09T07:54:36+11:00",
-    "age_hours": 0.02,
-    "published": 0
+    "finished_sakhalin": "2026-12-09T09:24:17+11:00",
+    "age_hours": 0.01,
+    "published": 1
   },
   "last_production_attempt": {
-    "status": "blocked",
-    "reason": "generation_provider_unavailable",
-    "checked_at_utc": "2026-12-08T20:54:36+00:00",
+    "status": "ok",
+    "reason": null,
+    "checked_at_utc": "2026-12-08T22:24:17+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 0,
-    "director_approved": 7,
+    "published": 1,
+    "director_approved": 9,
     "ai_calls": 4,
     "ai_api_fail": 4,
     "ai_budget_exhausted": 1,
@@ -39,9 +43,9 @@
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
     "day_sakhalin": "2026-12-09",
-    "status": "healthy",
+    "status": "error",
     "morning": {
-      "due": false,
+      "due": true,
       "published": false,
       "record": {}
     },
@@ -56,11 +60,23 @@
       "at_utc": "2026-12-07T21:53:25+00:00",
       "at_sakhalin": "2026-12-08T08:53:25+11:00"
     },
-    "missing": []
+    "missing": [
+      {
+        "type": "mobilization_digest_missing",
+        "slot": "morning",
+        "expected_by_sakhalin": "2026-12-09T08:45:00+11:00",
+        "last_attempt": {
+          "status": "ok",
+          "mode": "morning",
+          "at_utc": "2026-12-07T21:53:25+00:00",
+          "at_sakhalin": "2026-12-08T08:53:25+11:00"
+        }
+      }
+    ]
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-08T20:55:54+00:00",
+    "checked_at": "2026-12-08T22:24:46+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -73,19 +89,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 764,
-      "title": "Сахалинку с судимостью за смертельное ДТП будут судить за новую пьяную езду",
-      "category_key": "sakh_chp",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "sakh_chp",
-      "title_issues": []
-    },
     {
       "message_id": 765,
       "title": "Глава Nvidia заявил о контрабанде чипов в Китай на слушаниях в Сенате",
@@ -332,6 +335,19 @@
       "review_reason": "approved",
       "corrected_category": "sakh_chp",
       "title_issues": []
+    },
+    {
+      "message_id": 790,
+      "title": "Помещение заволокло дымом: на карьере недалеко от Курильска загорелась дробилка",
+      "category_key": "sakh_chp",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "sakh_chp",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -378,10 +394,10 @@
     },
     "distribution_error": 12.0,
     "subtype_counts": {
-      "fatal_incident": 2,
       "major_it": 7,
       "earthquake": 1,
       "geopolitical_event": 1,
+      "fatal_incident": 2,
       "major_emergency": 2,
       "military_security": 1,
       "macro_economy": 3,
@@ -389,7 +405,6 @@
       "violent_crime": 1
     },
     "sequence": [
-      "local",
       "it",
       "local",
       "world",
@@ -408,10 +423,10 @@
       "ru_pol",
       "ru_safety",
       "ru_eco",
+      "local",
       "local"
     ],
     "category_sequence": [
-      "sakh_chp",
       "it",
       "sakh_quake",
       "geo",
@@ -430,10 +445,10 @@
       "ru_pol",
       "ru_incident",
       "ru_eco",
+      "sakh_chp",
       "sakh_chp"
     ],
     "source_sequence": [
-      "sakhalinmedia.ru",
       "bbc technology",
       "astv",
       "guardian world",
@@ -452,6 +467,7 @@
       "sakh.online",
       "sakhalinmedia.ru",
       "sakhalinmedia.ru",
+      "astv",
       "astv"
     ],
     "retrospective_anomalies": [],
@@ -459,7 +475,7 @@
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-08T20:55:47+00:00",
+    "checked_at_utc": "2026-12-08T22:24:40+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
