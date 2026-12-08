@@ -1,56 +1,16 @@
 {
   "version": "mobilization-digest-v1.3",
-  "last_run_utc": "2026-12-07T21:53:25+00:00",
-  "last_run_sakhalin": "2026-12-08T08:53:25+11:00",
+  "last_run_utc": "2026-12-08T22:26:46+00:00",
+  "last_run_sakhalin": "2026-12-09T09:26:46+11:00",
   "mode": "morning",
   "status": "ok",
   "dry_run": false,
-  "telegram_message_id": 785,
-  "evidence_count": 12,
-  "evidence_hash": "36daee255a86df9d6e984ea68e7dfb2a1aa9b2b04a8eb71693d0506fa859f45c",
+  "telegram_message_id": 791,
+  "evidence_count": 13,
+  "evidence_hash": "6b06ba7ffc170ba28e10fad754b53c812b0e667d581966a20c5e772fbf65a819",
   "headline": "Что изменилось для запасников",
   "source_ids": [],
   "slots": {
-    "2026-11-18": {
-      "morning": {
-        "status": "ok",
-        "published_at_utc": "2026-11-17T22:14:30+00:00",
-        "published_at_sakhalin": "2026-11-18T09:14:30+11:00",
-        "telegram_message_id": 618,
-        "headline": "Юридический статус и повестки: что подтверждено, а что нет",
-        "evidence_count": 10,
-        "evidence_hash": "73c27f0baf78c74381b03b3200474a06d6a017656d047b5e24e741625c97d444",
-        "source_ids": [
-          3,
-          1,
-          5,
-          6,
-          7,
-          10,
-          2,
-          4
-        ]
-      },
-      "evening": {
-        "status": "ok",
-        "published_at_utc": "2026-11-18T08:56:03+00:00",
-        "published_at_sakhalin": "2026-11-18T19:56:03+11:00",
-        "telegram_message_id": 624,
-        "headline": "Юридический статус и повестки: что подтверждено, а что нет",
-        "evidence_count": 10,
-        "evidence_hash": "062046a6450c2b8eb334b4b57239b29bb951caa630ceb1df6c3b7196afca1580",
-        "source_ids": [
-          3,
-          1,
-          2,
-          6,
-          7,
-          10,
-          4,
-          5
-        ]
-      }
-    },
     "2026-11-19": {
       "morning": {
         "status": "ok",
@@ -969,13 +929,58 @@
           "telegram_readback_exact": true
         }
       }
+    },
+    "2026-12-09": {
+      "morning": {
+        "status": "ok",
+        "published_at_utc": "2026-12-08T22:26:46+00:00",
+        "published_at_sakhalin": "2026-12-09T09:26:46+11:00",
+        "telegram_message_id": 791,
+        "headline": "Что изменилось для запасников",
+        "evidence_count": 13,
+        "evidence_hash": "6b06ba7ffc170ba28e10fad754b53c812b0e667d581966a20c5e772fbf65a819",
+        "source_ids": [],
+        "editorial": {
+          "version": "mobilization-delta-v3",
+          "format": "analysis-v1",
+          "assessment": {
+            "level": "gray",
+            "basis": null,
+            "checked_days": 0,
+            "coverage_complete": false,
+            "reason": "Нет достаточного охвата или независимой опоры для оценки. Отсутствие свежего подтверждения не означает снижения риска.",
+            "change": ""
+          },
+          "politics_source_url": null,
+          "status": "incomplete",
+          "complete": false,
+          "checked": {
+            "official": false,
+            "practice": true
+          },
+          "prior_message_id": 785,
+          "source_urls": [
+            "https://publication.pravo.gov.ru/document/0001202512080052"
+          ],
+          "event_urls": [],
+          "seen": {},
+          "recent": [],
+          "dated_case_used": true,
+          "background_key": null,
+          "queued": [],
+          "diagnostics": [],
+          "body_sha256": "25424798ec56bcb7db7b6fc53c5a0c84706cbe688b5a57731e6e54b5079c67a2",
+          "telegram_text_sha256": "39ad80b3ebefd7a0fa147f621c4642e1e983302d6906c8e74c44f952859ca647",
+          "telegram_readback_exact": true
+        }
+      }
     }
   },
   "last_attempt": {
     "status": "ok",
     "mode": "morning",
-    "at_utc": "2026-12-07T21:53:25+00:00",
-    "at_sakhalin": "2026-12-08T08:53:25+11:00"
+    "at_utc": "2026-12-08T22:26:46+00:00",
+    "at_sakhalin": "2026-12-09T09:26:46+11:00"
   },
   "telegram_health": {
     "checked_at_utc": "2026-11-14T01:21:35+00:00",
