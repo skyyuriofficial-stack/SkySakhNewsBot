@@ -1,58 +1,16 @@
 {
   "version": "mobilization-digest-v1.3",
-  "last_run_utc": "2026-12-08T22:26:46+00:00",
-  "last_run_sakhalin": "2026-12-09T09:26:46+11:00",
+  "last_run_utc": "2026-12-09T22:04:33+00:00",
+  "last_run_sakhalin": "2026-12-10T09:04:33+11:00",
   "mode": "morning",
   "status": "ok",
   "dry_run": false,
-  "telegram_message_id": 791,
+  "telegram_message_id": 796,
   "evidence_count": 13,
-  "evidence_hash": "6b06ba7ffc170ba28e10fad754b53c812b0e667d581966a20c5e772fbf65a819",
+  "evidence_hash": "49f24d798d1123796a716477da25c19a9cda945635dd8b8bc56ef23d06c4bc09",
   "headline": "Что изменилось для запасников",
   "source_ids": [],
   "slots": {
-    "2026-11-19": {
-      "morning": {
-        "status": "ok",
-        "published_at_utc": "2026-11-18T21:53:41+00:00",
-        "published_at_sakhalin": "2026-11-19T08:53:41+11:00",
-        "telegram_message_id": 626,
-        "headline": "Юридический статус и повестки: что подтверждено, а что нет",
-        "evidence_count": 12,
-        "evidence_hash": "48698f4aef408c792e3025638aea7a20d131ba4f571d1ca6a35529f908204033",
-        "source_ids": [
-          4,
-          1,
-          3,
-          7,
-          8,
-          12,
-          2,
-          5,
-          6
-        ]
-      },
-      "evening": {
-        "status": "ok",
-        "published_at_utc": "2026-11-19T09:49:54+00:00",
-        "published_at_sakhalin": "2026-11-19T20:49:54+11:00",
-        "telegram_message_id": 634,
-        "headline": "Юридический статус и повестки: что подтверждено, а что нет",
-        "evidence_count": 12,
-        "evidence_hash": "2b12daf7a2070e485568db61349581ef9656d90ec093f597cc967a27683e8b56",
-        "source_ids": [
-          4,
-          1,
-          3,
-          7,
-          8,
-          12,
-          2,
-          5,
-          6
-        ]
-      }
-    },
     "2026-11-20": {
       "morning": {
         "status": "ok",
@@ -974,13 +932,59 @@
           "telegram_readback_exact": true
         }
       }
+    },
+    "2026-12-10": {
+      "morning": {
+        "status": "ok",
+        "published_at_utc": "2026-12-09T22:04:33+00:00",
+        "published_at_sakhalin": "2026-12-10T09:04:33+11:00",
+        "telegram_message_id": 796,
+        "headline": "Что изменилось для запасников",
+        "evidence_count": 13,
+        "evidence_hash": "49f24d798d1123796a716477da25c19a9cda945635dd8b8bc56ef23d06c4bc09",
+        "source_ids": [],
+        "editorial": {
+          "version": "mobilization-delta-v3",
+          "format": "analysis-v1",
+          "assessment": {
+            "level": "gray",
+            "basis": null,
+            "checked_days": 0,
+            "coverage_complete": false,
+            "reason": "Нет достаточного охвата или независимой опоры для оценки. Отсутствие свежего подтверждения не означает снижения риска.",
+            "change": ""
+          },
+          "politics_source_url": "https://interfax.ru/world/1134538",
+          "status": "incomplete",
+          "complete": false,
+          "checked": {
+            "official": false,
+            "practice": true
+          },
+          "prior_message_id": 791,
+          "source_urls": [
+            "https://publication.pravo.gov.ru/document/0001202512080052",
+            "https://interfax.ru/world/1134538"
+          ],
+          "event_urls": [],
+          "seen": {},
+          "recent": [],
+          "dated_case_used": true,
+          "background_key": null,
+          "queued": [],
+          "diagnostics": [],
+          "body_sha256": "fd1e82b32c3965cc3b73fc5741219330ffe192ae43aafb5ca165fdfb35c0b529",
+          "telegram_text_sha256": "7c985490de9dcd8dc9394c6ba13508d308d892b4fe5daf31f68f5a0efdf07c2d",
+          "telegram_readback_exact": true
+        }
+      }
     }
   },
   "last_attempt": {
     "status": "ok",
     "mode": "morning",
-    "at_utc": "2026-12-08T22:26:46+00:00",
-    "at_sakhalin": "2026-12-09T09:26:46+11:00"
+    "at_utc": "2026-12-09T22:04:33+00:00",
+    "at_sakhalin": "2026-12-10T09:04:33+11:00"
   },
   "telegram_health": {
     "checked_at_utc": "2026-11-14T01:21:35+00:00",
