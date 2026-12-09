@@ -1,16 +1,23 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-09T07:59:56+00:00",
-  "checked_at_sakhalin": "2026-12-09T18:59:52+11:00",
-  "status": "degraded",
+  "checked_at_utc": "2026-12-09T13:59:36+00:00",
+  "checked_at_sakhalin": "2026-12-10T00:59:30+11:00",
+  "status": "error",
   "mutations_enabled": true,
-  "issues": [],
+  "issues": [
+    {
+      "type": "publisher_slot_missed",
+      "slot_sakhalin": "2026-12-09T22:00+11:00",
+      "grace_minutes": 45,
+      "last_finished_sakhalin": "2026-12-09T16:33:31+11:00"
+    }
+  ],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
     "finished_sakhalin": "2026-12-09T16:33:31+11:00",
-    "age_hours": 2.44,
+    "age_hours": 8.43,
     "published": 1
   },
   "last_production_attempt": {
@@ -30,54 +37,12 @@
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
-    "day_sakhalin": "2026-12-09",
+    "day_sakhalin": "2026-12-10",
     "status": "healthy",
     "morning": {
-      "due": true,
-      "published": true,
-      "record": {
-        "status": "ok",
-        "published_at_utc": "2026-12-08T22:26:46+00:00",
-        "published_at_sakhalin": "2026-12-09T09:26:46+11:00",
-        "telegram_message_id": 791,
-        "headline": "Что изменилось для запасников",
-        "evidence_count": 13,
-        "evidence_hash": "6b06ba7ffc170ba28e10fad754b53c812b0e667d581966a20c5e772fbf65a819",
-        "source_ids": [],
-        "editorial": {
-          "version": "mobilization-delta-v3",
-          "format": "analysis-v1",
-          "assessment": {
-            "level": "gray",
-            "basis": null,
-            "checked_days": 0,
-            "coverage_complete": false,
-            "reason": "Нет достаточного охвата или независимой опоры для оценки. Отсутствие свежего подтверждения не означает снижения риска.",
-            "change": ""
-          },
-          "politics_source_url": null,
-          "status": "incomplete",
-          "complete": false,
-          "checked": {
-            "official": false,
-            "practice": true
-          },
-          "prior_message_id": 785,
-          "source_urls": [
-            "https://publication.pravo.gov.ru/document/0001202512080052"
-          ],
-          "event_urls": [],
-          "seen": {},
-          "recent": [],
-          "dated_case_used": true,
-          "background_key": null,
-          "queued": [],
-          "diagnostics": [],
-          "body_sha256": "25424798ec56bcb7db7b6fc53c5a0c84706cbe688b5a57731e6e54b5079c67a2",
-          "telegram_text_sha256": "39ad80b3ebefd7a0fa147f621c4642e1e983302d6906c8e74c44f952859ca647",
-          "telegram_readback_exact": true
-        }
-      }
+      "due": false,
+      "published": false,
+      "record": {}
     },
     "evening": {
       "due": false,
@@ -94,7 +59,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-09T07:59:55+00:00",
+    "checked_at": "2026-12-09T13:59:34+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -493,7 +458,7 @@
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-09T07:59:49+00:00",
+    "checked_at_utc": "2026-12-09T13:59:26+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
