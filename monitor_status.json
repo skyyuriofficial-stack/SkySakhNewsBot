@@ -1,34 +1,27 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-09T13:59:36+00:00",
-  "checked_at_sakhalin": "2026-12-10T00:59:30+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-09T14:07:19+00:00",
+  "checked_at_sakhalin": "2026-12-10T01:07:13+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-09T22:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-09T16:33:31+11:00"
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-09T16:33:31+11:00",
-    "age_hours": 8.43,
-    "published": 1
+    "finished_sakhalin": "2026-12-10T01:06:43+11:00",
+    "age_hours": 0.01,
+    "published": 2
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-09T05:33:31+00:00",
+    "checked_at_utc": "2026-12-09T14:06:43+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 1,
-    "director_approved": 13,
+    "published": 2,
+    "director_approved": 12,
     "ai_calls": 4,
     "ai_api_fail": 4,
     "ai_budget_exhausted": 1,
@@ -59,7 +52,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-09T13:59:34+00:00",
+    "checked_at": "2026-12-09T14:07:17+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -72,32 +65,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 766,
-      "title": "\"С полок все попадало\": холмчане сообщают о землетрясении",
-      "category_key": "sakh_quake",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "sakh_quake",
-      "title_issues": []
-    },
-    {
-      "message_id": 768,
-      "title": "Китайская ценовая война на электромобили дойдет до Британии, заявил глава Geely",
-      "category_key": "geo",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "geo",
-      "title_issues": []
-    },
     {
       "message_id": 769,
       "title": "Возгорание дивана привело к гибели женщины в Южно-Сахалинске",
@@ -331,6 +298,32 @@
       "review_reason": "approved",
       "corrected_category": "sakh_chp",
       "title_issues": []
+    },
+    {
+      "message_id": 793,
+      "title": "Рынок труда 2026: кто станет богаче и чего ждать в 2027 году",
+      "category_key": "ru_eco",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "ru_eco",
+      "title_issues": []
+    },
+    {
+      "message_id": 794,
+      "title": "Нейросети на службе власти: как ИИ помогает чиновникам",
+      "category_key": "it",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "it",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -352,12 +345,12 @@
       "it": 5.0
     },
     "counts": {
-      "local": 6,
+      "local": 5,
       "ru_pol": 2,
-      "ru_eco": 3,
+      "ru_eco": 4,
       "ru_safety": 2,
-      "world": 1,
-      "it": 6
+      "world": 0,
+      "it": 7
     },
     "scaled_targets": {
       "local": 6.0,
@@ -368,29 +361,25 @@
       "it": 1.0
     },
     "deficits": {
-      "local": 0.0,
+      "local": 1.0,
       "ru_pol": 2.0,
-      "ru_eco": 1.0,
+      "ru_eco": 0.0,
       "ru_safety": 1.0,
-      "world": 1.0,
-      "it": -5.0
+      "world": 2.0,
+      "it": -6.0
     },
-    "distribution_error": 10.0,
+    "distribution_error": 12.0,
     "subtype_counts": {
-      "earthquake": 1,
-      "geopolitical_event": 1,
       "fatal_incident": 2,
-      "major_it": 6,
+      "major_it": 7,
       "major_emergency": 3,
       "military_security": 1,
-      "macro_economy": 3,
+      "macro_economy": 4,
       "political_decision": 2,
       "violent_crime": 1
     },
     "sequence": [
       "local",
-      "world",
-      "local",
       "it",
       "local",
       "ru_safety",
@@ -407,11 +396,11 @@
       "ru_eco",
       "local",
       "local",
-      "local"
+      "local",
+      "ru_eco",
+      "it"
     ],
     "category_sequence": [
-      "sakh_quake",
-      "geo",
       "sakh_chp",
       "it",
       "sakh_chp",
@@ -429,11 +418,11 @@
       "ru_eco",
       "sakh_chp",
       "sakh_chp",
-      "sakh_chp"
+      "sakh_chp",
+      "ru_eco",
+      "it"
     ],
     "source_sequence": [
-      "astv",
-      "guardian world",
       "sakhalinmedia.ru",
       "exploit exploitex",
       "sakhalinmedia.ru",
@@ -451,6 +440,8 @@
       "sakhalinmedia.ru",
       "astv",
       "astv",
+      "sakh.online",
+      "sakh.online",
       "sakh.online"
     ],
     "retrospective_anomalies": [],
@@ -458,7 +449,7 @@
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-09T13:59:26+00:00",
+    "checked_at_utc": "2026-12-09T14:07:10+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -488,15 +479,15 @@
   "warnings": [
     {
       "type": "thematic_mix_drift",
-      "distribution_error": 10.0,
+      "distribution_error": 12.0,
       "limit": 8.0,
       "counts": {
-        "local": 6,
+        "local": 5,
         "ru_pol": 2,
-        "ru_eco": 3,
+        "ru_eco": 4,
         "ru_safety": 2,
-        "world": 1,
-        "it": 6
+        "world": 0,
+        "it": 7
       },
       "targets": {
         "local": 6,
@@ -507,12 +498,12 @@
         "it": 1
       },
       "deficits": {
-        "local": 0.0,
+        "local": 1.0,
         "ru_pol": 2.0,
-        "ru_eco": 1.0,
+        "ru_eco": 0.0,
         "ru_safety": 1.0,
-        "world": 1.0,
-        "it": -5.0
+        "world": 2.0,
+        "it": -6.0
       }
     }
   ]
