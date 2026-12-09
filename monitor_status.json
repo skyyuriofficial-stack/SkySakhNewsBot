@@ -1,28 +1,16 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-09T22:02:26+00:00",
-  "checked_at_sakhalin": "2026-12-10T09:02:21+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-09T23:22:23+00:00",
+  "checked_at_sakhalin": "2026-12-10T10:22:19+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "mobilization_digest_missing",
-      "slot": "morning",
-      "expected_by_sakhalin": "2026-12-10T08:45:00+11:00",
-      "last_attempt": {
-        "status": "ok",
-        "mode": "morning",
-        "at_utc": "2026-12-08T22:26:46+00:00",
-        "at_sakhalin": "2026-12-09T09:26:46+11:00"
-      }
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
     "finished_sakhalin": "2026-12-10T08:43:51+11:00",
-    "age_hours": 0.31,
+    "age_hours": 1.64,
     "published": 1
   },
   "last_production_attempt": {
@@ -43,40 +31,114 @@
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
     "day_sakhalin": "2026-12-10",
-    "status": "error",
+    "status": "healthy",
     "morning": {
       "due": true,
-      "published": false,
-      "record": {}
+      "published": true,
+      "record": {
+        "status": "ok",
+        "published_at_utc": "2026-12-09T22:04:33+00:00",
+        "published_at_sakhalin": "2026-12-10T09:04:33+11:00",
+        "telegram_message_id": 796,
+        "headline": "Что изменилось для запасников",
+        "evidence_count": 13,
+        "evidence_hash": "49f24d798d1123796a716477da25c19a9cda945635dd8b8bc56ef23d06c4bc09",
+        "source_ids": [],
+        "editorial": {
+          "version": "mobilization-delta-v3",
+          "format": "analysis-v1",
+          "assessment": {
+            "level": "gray",
+            "basis": null,
+            "checked_days": 0,
+            "coverage_complete": false,
+            "reason": "Нет достаточного охвата или независимой опоры для оценки. Отсутствие свежего подтверждения не означает снижения риска.",
+            "change": ""
+          },
+          "politics_source_url": "https://interfax.ru/world/1134538",
+          "status": "incomplete",
+          "complete": false,
+          "checked": {
+            "official": false,
+            "practice": true
+          },
+          "prior_message_id": 791,
+          "source_urls": [
+            "https://publication.pravo.gov.ru/document/0001202512080052",
+            "https://interfax.ru/world/1134538"
+          ],
+          "event_urls": [],
+          "seen": {},
+          "recent": [],
+          "dated_case_used": true,
+          "background_key": null,
+          "queued": [],
+          "diagnostics": [],
+          "body_sha256": "fd1e82b32c3965cc3b73fc5741219330ffe192ae43aafb5ca165fdfb35c0b529",
+          "telegram_text_sha256": "7c985490de9dcd8dc9394c6ba13508d308d892b4fe5daf31f68f5a0efdf07c2d",
+          "telegram_readback_exact": true
+        }
+      }
     },
     "evening": {
       "due": false,
-      "published": false,
-      "record": {}
+      "published": true,
+      "record": {
+        "status": "ok",
+        "published_at_utc": "2026-12-09T23:21:49+00:00",
+        "published_at_sakhalin": "2026-12-10T10:21:49+11:00",
+        "telegram_message_id": 797,
+        "headline": "Что изменилось для запасников",
+        "evidence_count": 13,
+        "evidence_hash": "97f5ba6f129397623481936f2cf8b24657e9f19a9bebc2acf4cdaa71849de3fd",
+        "source_ids": [],
+        "editorial": {
+          "version": "mobilization-delta-v3",
+          "format": "analysis-v1",
+          "assessment": {
+            "level": "gray",
+            "basis": null,
+            "checked_days": 0,
+            "coverage_complete": false,
+            "reason": "Нет достаточного охвата или независимой опоры для оценки. Отсутствие свежего подтверждения не означает снижения риска.",
+            "change": ""
+          },
+          "politics_source_url": "https://interfax.ru/world/1134538",
+          "status": "incomplete",
+          "complete": false,
+          "checked": {
+            "official": false,
+            "practice": true
+          },
+          "prior_message_id": 796,
+          "source_urls": [
+            "https://sozd.duma.gov.ru/bill/1322096-8",
+            "https://interfax.ru/world/1134538"
+          ],
+          "event_urls": [],
+          "seen": {},
+          "recent": [],
+          "dated_case_used": true,
+          "background_key": null,
+          "queued": [],
+          "diagnostics": [],
+          "body_sha256": "2c0d639f20fa3b195851e0855d066443caf7925feffea3d9d08cd55e7411f00f",
+          "telegram_text_sha256": "8492616429efa9c5d1b1b0ee1632137fe5cf96f5359b47f1e32b87cc8475f216",
+          "telegram_readback_exact": true
+        }
+      }
     },
     "last_attempt": {
       "status": "ok",
-      "mode": "morning",
-      "at_utc": "2026-12-08T22:26:46+00:00",
-      "at_sakhalin": "2026-12-09T09:26:46+11:00"
+      "mode": "evening",
+      "at_utc": "2026-12-09T23:21:49+00:00",
+      "at_sakhalin": "2026-12-10T10:21:49+11:00"
     },
-    "missing": [
-      {
-        "type": "mobilization_digest_missing",
-        "slot": "morning",
-        "expected_by_sakhalin": "2026-12-10T08:45:00+11:00",
-        "last_attempt": {
-          "status": "ok",
-          "mode": "morning",
-          "at_utc": "2026-12-08T22:26:46+00:00",
-          "at_sakhalin": "2026-12-09T09:26:46+11:00"
-        }
-      }
-    ]
+    "missing": []
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-09T22:02:25+00:00",
+    "checked_at": "2026-12-09T23:22:22+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -474,7 +536,7 @@
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-09T22:02:19+00:00",
+    "checked_at_utc": "2026-12-09T23:22:16+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
