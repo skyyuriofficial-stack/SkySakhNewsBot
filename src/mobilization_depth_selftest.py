@@ -464,6 +464,41 @@ class EditorialDeltaTests(unittest.TestCase):
         body, rec = self.render([{**row, "title": "По Украине объявили перемирие"}])
         self.assertIn("Подтверждённое и соблюдаемое соглашение", body)
 
+    def test_dec10_evening_no_recycled_bill_or_rubio(self):
+        # Replay the archived slot's coverage/evidence shape, not live sources.
+        from datetime import datetime
+        from mobilization_sources import verified_legal_reference_rows
+        self.now = datetime.fromisoformat("2026-12-09T23:21:49+00:00")
+        self.local = self.now.astimezone(self.local.tzinfo)
+        rubio = {**self.doc, "group": "politics", "evidence_kind": "direct_political_feed",
+                 "url": "https://interfax.ru/world/1134538",
+                 "title": "Рубио назвал США единственным возможным посредником в переговорах по Украине",
+                 "published_utc": "2026-12-09T21:00:00+00:00"}
+        self.old.update(published_at_utc="2026-12-09T22:04:33+00:00",
+                        telegram_message_id=796,
+                        editorial={"dated_case_used": True, "politics_source_url": rubio["url"]})
+        coverage = {"practice": {"state": "reachable", "sampled": 6,
+                                 "checked_at_utc": self.now.isoformat()}}
+        body, rec = self.render(verified_legal_reference_rows() + [rubio], coverage=coverage)
+        self.assertEqual(rec["prior_message_id"], 796)
+        self.assertEqual(rec["assessment"]["level"], "gray")
+        self.assertEqual(rec["status"], "incomplete")
+        self.assertFalse(rec["event_urls"])
+        self.assertIsNone(rec["politics_source_url"])
+        self.assertNotIn("1322096-8", body)
+        self.assertNotIn("Рубио", body)
+        self.assertIn("Не удалось проверить ленту Кремля", body)
+        self.assertIn("В просмотренных сообщениях о практике не нашли нового случая", body)
+        self.assertIn("Новых обязанностей для запасников по этим данным не установлено", body)
+        self.assertIn("Открытые сообщения проекта", body)
+
+        late = {**rubio, "url": "https://interfax.ru/world/1134539"}
+        shown, rec = self.render([rubio, late], coverage=coverage)
+        self.assertEqual(rec["politics_source_url"], late["url"])
+        self.assertIn("Ранее опубликовано, найдено при этой проверке", shown)
+        self.assertIn("а не объявление договорённости", shown)
+        self.assertEqual(rec["assessment"]["level"], "gray")
+
     def test_political_news_enters_from_direct_feed_and_survives_cap(self):
         import mobilization_sources as sources
         from datetime import datetime, timezone

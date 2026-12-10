@@ -139,7 +139,7 @@ def carry_valid(event, now):
     return bool(at and timedelta(0) <= now - at <= REPORT_LOOKBACK)
 
 
-def analysis(topic, has_event, local, mode, evidence, allow_case):
+def analysis(topic, has_event, local, allow_case):
     """One bounded takeaway plus evidence that would actually change the verdict."""
     if not has_event and allow_case and 0 <= (local.date() - date.fromisoformat(TULA_CASE_DATE)).days <= 7:
         return (
@@ -148,6 +148,8 @@ def analysis(topic, has_event, local, mode, evidence, allow_case):
             "Для пересмотра оценки надо отличать уведомление, решение об ограничении и фактическое исполнение. Один случай не показывает масштаб.",
             ((TULA_CASE, "Сообщение проекта о случае 30.11"),),
         )
+    if not has_event:
+        return "", "", ()
     if topic == "notice":
         return (
             "Уведомление, решение об ограничении и его фактическое исполнение — разные вещи. "
@@ -167,27 +169,11 @@ def analysis(topic, has_event, local, mode, evidence, allow_case):
             "В первую очередь проверяем текст решения и отдельно — подтверждённую практику его исполнения.",
             ((MOBILIZATION_LAW, "31-ФЗ, ст. 4"),),
         )
-    if topic == "training" or (not has_event and local.year == 2026 and local.month == 12 and local.day >= 24):
+    if topic == "training":
         return (
             "Военные сборы — отдельное основание для вызова запасников. Сам по себе документ о сборах не объявляет новую массовую мобилизацию.",
             "Для оценки важна цель вызова и подтверждённая практика географически независимых источников, а не само слово «повестка».",
             ((TRAINING_LAW, "53-ФЗ, ст. 54"),),
-        )
-    if not has_event and local.year == 2026 and local.month == 12 and local.day <= 23 and mode == "morning":
-        return (
-            "Указ №892 от 8 декабря 2025 года предусматривал сборы именно на 2026 год. "
-            "Это исходная точка для сравнения с новым актом, а не новость дня и не объявление мобилизации.",
-            "Для пересмотра оценки нужен новый документ с конкретной целью вызова или независимо подтверждённая практика вызовов именно по мобилизации.",
-            ((TRAINING_2026, "Указ №892 от 08.12.2025"),),
-        )
-    has_docket = any(r.get("legal_role") == "first_reading_baseline"
-                     and "1322096-8" in str(r.get("url")) for r in evidence)
-    if (not has_event and has_docket and mode == "evening"
-            and 0 <= (local.date() - date(2026, 10, 27)).days <= 45):
-        return (
-            "Из известной редакции проекта №1322096-8 следует, что речь шла об ответственности за неисполнение решений региональных властей, а не о вызове людей из запаса. Первое чтение 27 октября не вводит новые обязанности.",
-            "Отдельно проверяем дальнейшую стадию проекта и практику. Даже принятие этой нормы само по себе не будет решением о новой волне.",
-            ((BILL_CARD, "Карточка проекта №1322096-8"),),
         )
     return (
         "Вызовы для сверки данных, сборы и призыв по мобилизации нельзя складывать в один счётчик. Для запасника важна конкретная цель вызова, для общей оценки — повторяемость подтверждённых случаев.",
@@ -274,6 +260,9 @@ def politics_item(row, now):
     if re.search(r"соглашение|перемирие|прекращение огня|ceasefire|peace deal", title, re.I):
         why = ("Подтверждённое и соблюдаемое соглашение может уменьшить кадровое давление. "
                "Само сообщение о переговорах или условиях не меняет обязанностей запасников.")
+    elif re.search(r"посредник|посредничеств|mediat", title, re.I):
+        why = ("Это заявление о том, кто может вести переговоры, а не объявление договорённости. "
+               "Для оценки потребности в пополнении важнее, согласованы ли условия и выполняются ли они.")
     elif re.search(r"донбасс|донецк|луганск|уступк|territorial|цел\w* сво|цел\w* специальн", title, re.I):
         why = ("Заявления о территории, уступках или целях важны для переговоров, но не показывают, "
                "насколько изменилась потребность в пополнении. Самостоятельно цвет не меняют.")
@@ -398,7 +387,17 @@ def build(evidence, coverage, state, mode, now, local):
     history = sorted(recent.values(), key=lambda e: (e["at"], e["key"]), reverse=True)[:12]
     assessment = assessed_state(recent.values(), complete, state, previous, now, local)
     politics_candidates = [item for row in evidence if (item := politics_item(row, now))]
-    politics = max(politics_candidates, key=lambda x: instant(x["at"]), default=None)
+    # An article already used in a published slot is not new just because the
+    # feed still returns it. Do not lose genuinely new items found late.
+    politics_seen = {
+        canonical_url((slot.get("editorial") or {}).get("politics_source_url"))
+        for slots in (state.get("slots") or {}).values() if isinstance(slots, dict)
+        for slot in slots.values()
+        if isinstance(slot, dict) and slot.get("status") == "ok" and slot.get("telegram_message_id")
+        and (when := instant(slot.get("published_at_utc"))) and when < now
+    }
+    politics = max((item for item in politics_candidates if item["url"] not in politics_seen),
+                   key=lambda x: instant(x["at"]), default=None)
     official = next((e for e in ranked if e["kind"] == "official"), None)
     report = next((e for e in ranked if e["kind"] == "reported"), None)
     if official:
@@ -410,6 +409,9 @@ def build(evidence, coverage, state, mode, now, local):
     label = "УТРО" if mode == "morning" else "ВЕЧЕР"
     parts = [f"🇷🇺 <b>МОБИЛИЗАЦИЯ РФ · {label} · {local:%d.%m.%Y}</b>"]
     risk_line = assessment["reason"]
+    if (assessment["level"] == "gray" and not checked["official"]
+            and (previous.get("assessment") or {}).get("level") not in {"orange", "red"}):
+        risk_line = "Не удалось проверить ленту Кремля. По остальным данным нельзя оценить общую обстановку."
     sources = []
     basis = assessment["basis"]
     if basis:
@@ -433,12 +435,15 @@ def build(evidence, coverage, state, mode, now, local):
         parts.append(observation(official, "Официальная публикация"))
         published.append(official)
     elif report:
-        parts.append("Есть сообщение о практике, но не подтверждение новой мобилизации.")
+        parts.append("В этом выпуске есть сообщение о практике, но не подтверждённое решение.")
     elif status == "no_confirmed_change":
         parts.append("С прошлого выпуска в проверенных источниках не нашли подтверждённых изменений для запасников.")
     else:
         # Incomplete verification is metadata, not the only content of the digest.
-        parts.append("Нового подтверждённого изменения для запасников эта проверка не установила.")
+        if checked["practice"]:
+            parts.append("В просмотренных сообщениях о практике не нашли нового случая, который можно привязать к запасникам.")
+        else:
+            parts.append("Этот выпуск не установил, были ли новые решения или случаи вызова запасников.")
     if report:
         parts += ["<b>Сигнал с места, независимо не подтверждён</b>",
                   observation(report, "Сообщение проекта «Идите лесом»")]
@@ -453,8 +458,15 @@ def build(evidence, coverage, state, mode, now, local):
     else:
         background = None
 
-    text, watch, references = analysis((perspective or {}).get("topic"), bool(perspective), local, mode, evidence,
+    text, watch, references = analysis((perspective or {}).get("topic"), bool(perspective), local,
                                        TULA_CASE not in seen and not previous.get("dated_case_used"))
+    if not perspective and not references:
+        if complete:
+            text = "В проверенной выборке оснований говорить об изменении для запасников нет. Это вывод по выборке, не по всем регионам."
+        else:
+            text = ("Новых обязанностей для запасников по этим данным не установлено. Без официальной сверки нельзя сделать вывод по стране.")
+        watch = ("Оценку изменит новый официальный акт либо независимое подтверждение того, "
+                 "что запасников вызывают именно по мобилизации, а не на сборы или для сверки данных.")
     source_urls = sources + [e["url"] for e in published]
     if background:
         source_urls.append(background["url"])
@@ -466,7 +478,7 @@ def build(evidence, coverage, state, mode, now, local):
     parts += ["<b>Что это значит</b>", text, "<b>Что изменит оценку</b>", watch]
     if politics:
         at = instant(politics["at"]).astimezone(local.tzinfo)
-        older = "Ранее: " if cutoff and instant(politics["at"]) <= cutoff else ""
+        older = "Ранее опубликовано, найдено при этой проверке. " if cutoff and instant(politics["at"]) <= cutoff else ""
         if re.search(r"[а-яё]", politics["title"], re.I):
             subject = f"«{escape(politics['title'])}»."
         elif re.search(r"ceasefire|peace deal", politics["title"], re.I):
@@ -480,12 +492,12 @@ def build(evidence, coverage, state, mode, now, local):
         source_urls.append(politics["url"])
     else:
         parts += ["<b>Политика и переговоры</b>",
-                  "В этой выборке нет проверенного политического сдвига, который можно связать с изменением давления на запас. Это не означает, что переговоров нет."]
+                  "В просмотренных сообщениях нет новой договорённости или подтверждения её исполнения, которые меняли бы оценку."]
     parts.append(SCALE_NOTE)
     if not complete:
         gaps = []
         if not checked["official"]:
-            gaps.append("официальная лента")
+            gaps.append("лента Кремля")
         if not checked["practice"]:
             gaps.append("лента сообщений о практике")
         if pending:
@@ -496,11 +508,17 @@ def build(evidence, coverage, state, mode, now, local):
             parts.append("Проверка неполная: " + "; ".join(gaps) + ".")
     links = []
     if checked["official"]:
-        links.append(source_link(OFFICIAL_LINK, "Официальные публикации"))
+        links.append(source_link(OFFICIAL_LINK, "Лента Кремля"))
+        source_urls.append(OFFICIAL_LINK)
     if checked["practice"]:
-        links.append(source_link(CIVIL_LINK, "Сообщения о практике"))
+        links.append(source_link(CIVIL_LINK, "Открытые сообщения проекта «Идите лесом»"))
+        source_urls.append(CIVIL_LINK)
     if links:
         parts.append("Проверено: " + " · ".join(links))
+    if not source_urls:
+        parts.append("Не проверены: " + source_link(OFFICIAL_LINK, "лента Кремля") + " и "
+                     + source_link(CIVIL_LINK, "лента сообщений о практике") + ".")
+        source_urls.extend((OFFICIAL_LINK, CIVIL_LINK))
     risks = ["additional_candidates"] if len(ranked) > len(published) else []
     seen.update({e["key"]: e["at"] for e in published})
     body = "\n\n".join(parts)
