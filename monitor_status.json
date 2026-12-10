@@ -1,37 +1,30 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-10T09:18:12+00:00",
-  "checked_at_sakhalin": "2026-12-10T20:18:07+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-10T09:26:44+00:00",
+  "checked_at_sakhalin": "2026-12-10T20:26:40+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-10T19:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-10T16:02:21+11:00"
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-10T16:02:21+11:00",
-    "age_hours": 4.26,
+    "finished_sakhalin": "2026-12-10T20:25:59+11:00",
+    "age_hours": 0.01,
     "published": 2
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-10T05:02:21+00:00",
+    "checked_at_utc": "2026-12-10T09:25:59+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
     "published": 2,
-    "director_approved": 13,
-    "ai_calls": 0,
-    "ai_api_fail": 0,
-    "ai_budget_exhausted": 0,
+    "director_approved": 9,
+    "ai_calls": 4,
+    "ai_api_fail": 4,
+    "ai_budget_exhausted": 1,
     "telegram_fail": 0,
     "publication_contract_blocked": 0
   },
@@ -145,7 +138,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-10T09:18:10+00:00",
+    "checked_at": "2026-12-10T09:26:42+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -158,32 +151,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 773,
-      "title": "ТАСС: ВС РФ уничтожили в ноябре 117 боевиков ВСУ из Винницкой области",
-      "category_key": "ru_security",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "ru_security",
-      "title_issues": []
-    },
-    {
-      "message_id": 775,
-      "title": "Статистика ВТБ: дальневосточники направили в программу долгосрочных сбережений больше 6,5 млрд рублей",
-      "category_key": "ru_eco",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "ru_eco",
-      "title_issues": []
-    },
     {
       "message_id": 776,
       "title": "Anthropic и OpenAI ускоряют внедрение защитных мер для ИИ-моделей",
@@ -417,6 +384,32 @@
       "review_reason": "approved",
       "corrected_category": "ru_pol",
       "title_issues": []
+    },
+    {
+      "message_id": 800,
+      "title": "На Сахалине одобрили проект бюджета на 2027–2029 годы",
+      "category_key": "sakh",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "sakh",
+      "title_issues": []
+    },
+    {
+      "message_id": 801,
+      "title": "Современная городская экономика формируется не только вокруг крупных предприятий, но и благодаря малому и среднему бизнесу. По данным ФНС России, в ноябре 2026 года численность раб",
+      "category_key": "ru_eco",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "ru_eco",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -438,10 +431,10 @@
       "it": 5.0
     },
     "counts": {
-      "local": 4,
+      "local": 5,
       "ru_pol": 3,
       "ru_eco": 4,
-      "ru_safety": 2,
+      "ru_safety": 1,
       "world": 1,
       "it": 6
     },
@@ -454,19 +447,18 @@
       "it": 1.0
     },
     "deficits": {
-      "local": 2.0,
+      "local": 1.0,
       "ru_pol": 1.0,
       "ru_eco": 0.0,
-      "ru_safety": 1.0,
+      "ru_safety": 2.0,
       "world": 1.0,
       "it": -5.0
     },
     "distribution_error": 10.0,
     "subtype_counts": {
-      "military_security": 1,
-      "macro_economy": 4,
       "major_it": 6,
-      "political_decision": 3,
+      "political_decision": 4,
+      "macro_economy": 4,
       "major_emergency": 2,
       "violent_crime": 1,
       "fatal_incident": 1,
@@ -474,8 +466,6 @@
       "earthquake": 1
     },
     "sequence": [
-      "ru_safety",
-      "ru_eco",
       "it",
       "it",
       "it",
@@ -493,11 +483,11 @@
       "it",
       "world",
       "local",
-      "ru_pol"
+      "ru_pol",
+      "local",
+      "ru_eco"
     ],
     "category_sequence": [
-      "ru_security",
-      "ru_eco",
       "it",
       "it",
       "it",
@@ -515,11 +505,11 @@
       "it",
       "geo",
       "sakh_quake",
-      "ru_pol"
+      "ru_pol",
+      "sakh",
+      "ru_eco"
     ],
     "source_sequence": [
-      "tass",
-      "astv",
       "guardian technology",
       "bbc technology",
       "techmedia techmedia",
@@ -537,14 +527,16 @@
       "sakh.online",
       "rbc news rbc news",
       "astv",
-      "sakhalinmedia.ru"
+      "sakhalinmedia.ru",
+      "sakh.online",
+      "rbc news rbc news"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-10T09:18:03+00:00",
+    "checked_at_utc": "2026-12-10T09:26:38+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -577,10 +569,10 @@
       "distribution_error": 10.0,
       "limit": 8.0,
       "counts": {
-        "local": 4,
+        "local": 5,
         "ru_pol": 3,
         "ru_eco": 4,
-        "ru_safety": 2,
+        "ru_safety": 1,
         "world": 1,
         "it": 6
       },
@@ -593,10 +585,10 @@
         "it": 1
       },
       "deficits": {
-        "local": 2.0,
+        "local": 1.0,
         "ru_pol": 1.0,
         "ru_eco": 0.0,
-        "ru_safety": 1.0,
+        "ru_safety": 2.0,
         "world": 1.0,
         "it": -5.0
       }
