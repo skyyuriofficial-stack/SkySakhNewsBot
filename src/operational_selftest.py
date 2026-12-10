@@ -698,7 +698,7 @@ def main() -> int:
         delayed_watchdog = hardened_digest.resolved_mode(
             now_local=datetime(2026, 10, 1, 19, 30, tzinfo=sakhalin_tz)
         )
-        assert delayed_watchdog == "evening", delayed_watchdog
+        assert delayed_watchdog == "morning", delayed_watchdog
     finally:
         for key, value in (("DIGEST_MODE", old_digest_mode), ("DIGEST_SCHEDULE", old_digest_schedule)):
             if value is None:

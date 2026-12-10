@@ -24,12 +24,14 @@ def resolved_mode(*, now_local: datetime | None = None) -> str:
     scheduled = os.getenv("DIGEST_SCHEDULE", "").strip()
     current = _CURRENT_SCHEDULE_MODES.get(scheduled)
     if current:
-        local_now = now_local or datetime.now(digest.TZ)
-        # A delayed morning trigger must not replace the evening update.
-        if current == "morning" and local_now.hour >= 19:
-            return "evening"
         return current
-    return final.resolved_mode()
+    local_now = now_local or datetime.now(digest.TZ)
+    return "morning" if local_now.hour < 19 else "evening"
+
+
+def in_publication_window(mode: str, now_local: datetime) -> bool:
+    hour = now_local.astimezone(digest.TZ).hour
+    return (mode == "morning" and 8 <= hour < 19) or (mode == "evening" and hour >= 19)
 
 
 def _record_blocked(mode: str, health: dict) -> None:
@@ -49,18 +51,23 @@ def _record_blocked(mode: str, health: dict) -> None:
     digest.save_state(state)
 
 
-def main() -> int:
+def main(*, now_local: datetime | None = None) -> int:
     # Install once at execution, not at import: read-only tools and other
     # production entrypoints retain their own independent behaviour.
     import mobilization_depth
     import mobilization_sources
     import mobilization_digest_runner
+    local_now = now_local or datetime.now(digest.TZ)
+    mode = resolved_mode(now_local=local_now)
+    dry_run = os.getenv("DIGEST_DRY_RUN", "0") == "1"
+    if not dry_run and not in_publication_window(mode, local_now):
+        print(f"Digest skipped outside the {mode} window: {local_now.astimezone(digest.TZ).isoformat()}", flush=True)
+        return 0
     mobilization_depth.install(digest, final, mobilization_sources, mobilization_digest_runner)
-    mode = resolved_mode()
     previous_mode = os.environ.get("DIGEST_MODE")
     os.environ["DIGEST_MODE"] = mode
     try:
-        if os.getenv("DIGEST_DRY_RUN", "0") == "1":
+        if dry_run:
             return int(final.main(delta=True) or 0)
         health = telegram_health.check_telegram()
         telegram_health.write_status(health)
