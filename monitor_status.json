@@ -1,34 +1,27 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-10T16:44:59+00:00",
-  "checked_at_sakhalin": "2026-12-11T03:44:55+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-10T16:55:37+00:00",
+  "checked_at_sakhalin": "2026-12-11T03:55:33+11:00",
+  "status": "healthy",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-10T22:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-10T20:25:59+11:00"
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-10T20:25:59+11:00",
-    "age_hours": 7.32,
+    "finished_sakhalin": "2026-12-11T03:54:58+11:00",
+    "age_hours": 0.01,
     "published": 2
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-10T09:25:59+00:00",
+    "checked_at_utc": "2026-12-10T16:54:58+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
     "published": 2,
-    "director_approved": 9,
+    "director_approved": 13,
     "ai_calls": 4,
     "ai_api_fail": 4,
     "ai_budget_exhausted": 1,
@@ -59,7 +52,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-10T16:44:58+00:00",
+    "checked_at": "2026-12-10T16:55:36+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -72,32 +65,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 776,
-      "title": "Anthropic и OpenAI ускоряют внедрение защитных мер для ИИ-моделей",
-      "category_key": "it",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "it",
-      "title_issues": []
-    },
-    {
-      "message_id": 777,
-      "title": "OpenAI и Anthropic заявили, что их открытие стало причиной предупреждения США о ши encryption",
-      "category_key": "it",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "it",
-      "title_issues": []
-    },
     {
       "message_id": 779,
       "title": "Apple начнет делать чехлы из ГРИБОВ в 2027 году — материал может заменить нынешние TechWoven",
@@ -331,6 +298,32 @@
       "review_reason": "approved",
       "corrected_category": "ru_eco",
       "title_issues": []
+    },
+    {
+      "message_id": 802,
+      "title": "Путин: арсенал тактического ядерного оружия России в разы больше потенциала всех стран НАТО",
+      "category_key": "geo",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "geo",
+      "title_issues": []
+    },
+    {
+      "message_id": 803,
+      "title": "Путин поручил увеличить производство базовых продуктов питания и снизить их себестоимость",
+      "category_key": "ru_pol",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "ru_pol",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -353,11 +346,11 @@
     },
     "counts": {
       "local": 5,
-      "ru_pol": 3,
+      "ru_pol": 4,
       "ru_eco": 4,
       "ru_safety": 1,
-      "world": 1,
-      "it": 6
+      "world": 2,
+      "it": 4
     },
     "scaled_targets": {
       "local": 6.0,
@@ -369,26 +362,24 @@
     },
     "deficits": {
       "local": 1.0,
-      "ru_pol": 1.0,
+      "ru_pol": 0.0,
       "ru_eco": 0.0,
       "ru_safety": 2.0,
-      "world": 1.0,
-      "it": -5.0
+      "world": 0.0,
+      "it": -3.0
     },
-    "distribution_error": 10.0,
+    "distribution_error": 6.0,
     "subtype_counts": {
-      "major_it": 6,
-      "political_decision": 4,
+      "major_it": 4,
+      "political_decision": 5,
       "macro_economy": 4,
       "major_emergency": 2,
       "violent_crime": 1,
       "fatal_incident": 1,
-      "geopolitical_event": 1,
+      "geopolitical_event": 2,
       "earthquake": 1
     },
     "sequence": [
-      "it",
-      "it",
       "it",
       "ru_pol",
       "it",
@@ -406,11 +397,11 @@
       "local",
       "ru_pol",
       "local",
-      "ru_eco"
+      "ru_eco",
+      "world",
+      "ru_pol"
     ],
     "category_sequence": [
-      "it",
-      "it",
       "it",
       "ru_pol",
       "it",
@@ -428,11 +419,11 @@
       "sakh_quake",
       "ru_pol",
       "sakh",
-      "ru_eco"
+      "ru_eco",
+      "geo",
+      "ru_pol"
     ],
     "source_sequence": [
-      "guardian technology",
-      "bbc technology",
       "techmedia techmedia",
       "rbc news rbc news",
       "techmedia techmedia",
@@ -450,14 +441,16 @@
       "astv",
       "sakhalinmedia.ru",
       "sakh.online",
-      "rbc news rbc news"
+      "rbc news rbc news",
+      "sakh.online",
+      "sakhalinmedia.ru"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-10T16:44:53+00:00",
+    "checked_at_utc": "2026-12-10T16:55:31+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -484,35 +477,5 @@
   "delivery_outbox_repaired": false,
   "hardening_actions": [],
   "hardening_failed_actions": [],
-  "warnings": [
-    {
-      "type": "thematic_mix_drift",
-      "distribution_error": 10.0,
-      "limit": 8.0,
-      "counts": {
-        "local": 5,
-        "ru_pol": 3,
-        "ru_eco": 4,
-        "ru_safety": 1,
-        "world": 1,
-        "it": 6
-      },
-      "targets": {
-        "local": 6,
-        "ru_pol": 4,
-        "ru_eco": 4,
-        "ru_safety": 3,
-        "world": 2,
-        "it": 1
-      },
-      "deficits": {
-        "local": 1.0,
-        "ru_pol": 1.0,
-        "ru_eco": 0.0,
-        "ru_safety": 2.0,
-        "world": 1.0,
-        "it": -5.0
-      }
-    }
-  ]
+  "warnings": []
 }
