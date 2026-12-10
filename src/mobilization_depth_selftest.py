@@ -538,6 +538,38 @@ class EditorialDeltaTests(unittest.TestCase):
             mocked.text = mocked.text.replace("<h1>", '<meta property="article:published_time" content="2026-12-06T08:00:00+00:00"><h1>')
             self.assertEqual(sources._verify_kremlin_article(raw)["evidence_kind"], "candidate_primary_document")
 
+    def test_late_schedule_cannot_take_a_different_slot(self):
+        import os
+        from datetime import datetime
+        from contextlib import redirect_stdout
+        from io import StringIO
+        import hardened_digest as entry
+
+        utc = lambda value: datetime.fromisoformat(value + "+00:00")
+        evening = "7,37 8,9,10,11 * * *"
+        morning = "7 2,3,4,5,6,7 * * *"
+        for schedule, expected, time, allowed in (
+            (evening, "evening", "2026-12-09T23:19:50", False),  # #797 delayed to 10:19 local
+            (morning, "morning", "2026-12-10T08:30:00", False),  # 19:30 local
+            (evening, "evening", "2026-12-10T07:59:59", False),
+            (evening, "evening", "2026-12-10T08:00:00", True),
+            (morning, "morning", "2026-12-10T20:59:59", False),
+            (morning, "morning", "2026-12-10T21:00:00", True),
+        ):
+            with self.subTest(schedule=schedule, time=time), patch.dict(os.environ, {
+                    "DIGEST_SCHEDULE": schedule, "DIGEST_MODE": "", "DIGEST_DRY_RUN": "0"}):
+                at = utc(time).astimezone(self.local.tzinfo)
+                self.assertEqual(entry.resolved_mode(now_local=at), expected)
+                self.assertEqual(entry.in_publication_window(expected, at), allowed)
+                with patch.object(entry.telegram_health, "check_telegram",
+                                  return_value={"status": "healthy"}) as health, \
+                     patch.object(entry.telegram_health, "write_status"), \
+                     patch.object(q, "install"), patch.object(entry.final, "main") as publish, \
+                     redirect_stdout(StringIO()):
+                    entry.main(now_local=at)
+                self.assertEqual(publish.called, allowed)
+                self.assertEqual(health.called, allowed)
+
     def test_real_entrypoint_dry_run_and_mocked_live_readback(self):
         import json
         import os
@@ -567,13 +599,13 @@ class EditorialDeltaTests(unittest.TestCase):
              patch.object(telegram_health, "write_status"), redirect_stdout(StringIO()):
             with patch.dict(os.environ, {"DIGEST_DRY_RUN": "1", "DIGEST_MODE": "evening",
                                         "GITHUB_EVENT_NAME": "workflow_dispatch"}):
-                self.assertEqual(entry.main(), 0)
+                self.assertEqual(entry.main(now_local=self.local), 0)
                 sender.assert_not_called()
                 save.assert_not_called()
             with patch.dict(os.environ, {"DIGEST_DRY_RUN": "0", "DIGEST_MODE": "evening",
                                         "GITHUB_EVENT_NAME": "workflow_dispatch"}):
-                self.assertEqual(entry.main(), 0)
-                self.assertEqual(entry.main(), 0)
+                self.assertEqual(entry.main(now_local=self.local), 0)
+                self.assertEqual(entry.main(now_local=self.local), 0)
                 sender.assert_called_once()
                 save.assert_called_once()
             record = save.call_args.args[0]["slots"]["2026-12-06"]["evening"]
