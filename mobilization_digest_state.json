@@ -1,56 +1,16 @@
 {
   "version": "mobilization-digest-v1.3",
-  "last_run_utc": "2026-12-11T10:39:33+00:00",
-  "last_run_sakhalin": "2026-12-11T21:39:33+11:00",
-  "mode": "evening",
+  "last_run_utc": "2026-12-11T22:30:14+00:00",
+  "last_run_sakhalin": "2026-12-12T09:30:14+11:00",
+  "mode": "morning",
   "status": "ok",
   "dry_run": false,
-  "telegram_message_id": 807,
-  "evidence_count": 15,
-  "evidence_hash": "322beef72ef4c27c271e1ad052da3a7a729c128a5c7d19a84e5242229c2e8da8",
+  "telegram_message_id": 811,
+  "evidence_count": 20,
+  "evidence_hash": "1bed451f01f0f70f76c609b64280e75e8499874dd57ee494432d99ef4dfb28f5",
   "headline": "Что изменилось для запасников",
   "source_ids": [],
   "slots": {
-    "2026-11-21": {
-      "morning": {
-        "status": "ok",
-        "published_at_utc": "2026-11-21T00:35:24+00:00",
-        "published_at_sakhalin": "2026-11-21T11:35:24+11:00",
-        "telegram_message_id": 644,
-        "headline": "Юридический статус и повестки: что подтверждено, а что нет",
-        "evidence_count": 15,
-        "evidence_hash": "30e143eedd5d9ae559398546fb380899ed6c7f8de266945742131e5a6dff4459",
-        "source_ids": [
-          4,
-          1,
-          3,
-          7,
-          8,
-          2,
-          5,
-          6
-        ]
-      },
-      "evening": {
-        "status": "ok",
-        "published_at_utc": "2026-11-21T09:39:27+00:00",
-        "published_at_sakhalin": "2026-11-21T20:39:27+11:00",
-        "telegram_message_id": 653,
-        "headline": "Юридический статус и повестки: что подтверждено, а что нет",
-        "evidence_count": 15,
-        "evidence_hash": "0915110ef6924636a5254b84d7f30429ae469a25cc13c1df1fc09a80660832f5",
-        "source_ids": [
-          4,
-          1,
-          3,
-          7,
-          8,
-          2,
-          5,
-          6
-        ]
-      }
-    },
     "2026-11-22": {
       "morning": {
         "status": "ok",
@@ -1070,13 +1030,59 @@
           "telegram_readback_exact": true
         }
       }
+    },
+    "2026-12-12": {
+      "morning": {
+        "status": "ok",
+        "published_at_utc": "2026-12-11T22:30:14+00:00",
+        "published_at_sakhalin": "2026-12-12T09:30:14+11:00",
+        "telegram_message_id": 811,
+        "headline": "Что изменилось для запасников",
+        "evidence_count": 20,
+        "evidence_hash": "1bed451f01f0f70f76c609b64280e75e8499874dd57ee494432d99ef4dfb28f5",
+        "source_ids": [],
+        "editorial": {
+          "version": "mobilization-delta-v3",
+          "format": "analysis-v1",
+          "assessment": {
+            "level": "gray",
+            "basis": null,
+            "checked_days": 0,
+            "coverage_complete": false,
+            "reason": "Нет достаточного охвата или независимой опоры для оценки. Отсутствие свежего подтверждения не означает снижения риска.",
+            "change": ""
+          },
+          "politics_source_url": "https://theguardian.com/us-news/live/2026/dec/11/senate-shutdown-bill-funding-donald-trump-latest-news-updates",
+          "status": "incomplete",
+          "complete": false,
+          "checked": {
+            "official": false,
+            "practice": true
+          },
+          "prior_message_id": 807,
+          "source_urls": [
+            "https://theguardian.com/us-news/live/2026/dec/11/senate-shutdown-bill-funding-donald-trump-latest-news-updates",
+            "https://t.me/s/iditelesom_help"
+          ],
+          "event_urls": [],
+          "seen": {},
+          "recent": [],
+          "dated_case_used": true,
+          "background_key": null,
+          "queued": [],
+          "diagnostics": [],
+          "body_sha256": "d0cfad6b0eec72a73f018c38da6a9c240642875271df025257d71e79bc6ec73e",
+          "telegram_text_sha256": "192244f10020cd4d7fa2948738ad40aad46cf98a0402edc3f2ccc5c50a5dc063",
+          "telegram_readback_exact": true
+        }
+      }
     }
   },
   "last_attempt": {
     "status": "ok",
-    "mode": "evening",
-    "at_utc": "2026-12-11T10:39:33+00:00",
-    "at_sakhalin": "2026-12-11T21:39:33+11:00"
+    "mode": "morning",
+    "at_utc": "2026-12-11T22:30:14+00:00",
+    "at_sakhalin": "2026-12-12T09:30:14+11:00"
   },
   "telegram_health": {
     "checked_at_utc": "2026-11-14T01:21:35+00:00",
