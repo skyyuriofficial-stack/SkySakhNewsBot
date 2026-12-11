@@ -1,8 +1,8 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-11T22:28:08+00:00",
-  "checked_at_sakhalin": "2026-12-12T09:28:03+11:00",
+  "checked_at_utc": "2026-12-11T22:32:21+00:00",
+  "checked_at_sakhalin": "2026-12-12T09:32:17+11:00",
   "status": "error",
   "mutations_enabled": true,
   "issues": [
@@ -11,31 +11,20 @@
       "slot_sakhalin": "2026-12-12T07:00+11:00",
       "required_slot_sakhalin": "2026-12-12T07:00+11:00",
       "reason": "generation_provider_unavailable",
-      "attempted_at_utc": "2026-12-11T21:23:08+00:00"
-    },
-    {
-      "type": "mobilization_digest_missing",
-      "slot": "morning",
-      "expected_by_sakhalin": "2026-12-12T08:45:00+11:00",
-      "last_attempt": {
-        "status": "ok",
-        "mode": "evening",
-        "at_utc": "2026-12-11T10:39:33+00:00",
-        "at_sakhalin": "2026-12-11T21:39:33+11:00"
-      }
+      "attempted_at_utc": "2026-12-11T22:31:39+00:00"
     }
   ],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-12T08:23:08+11:00",
-    "age_hours": 1.08,
+    "finished_sakhalin": "2026-12-12T09:31:39+11:00",
+    "age_hours": 0.01,
     "published": 0
   },
   "last_production_attempt": {
     "status": "blocked",
     "reason": "generation_provider_unavailable",
-    "checked_at_utc": "2026-12-11T21:23:08+00:00",
+    "checked_at_utc": "2026-12-11T22:31:39+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
@@ -50,11 +39,54 @@
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
     "day_sakhalin": "2026-12-12",
-    "status": "error",
+    "status": "healthy",
     "morning": {
       "due": true,
-      "published": false,
-      "record": {}
+      "published": true,
+      "record": {
+        "status": "ok",
+        "published_at_utc": "2026-12-11T22:30:14+00:00",
+        "published_at_sakhalin": "2026-12-12T09:30:14+11:00",
+        "telegram_message_id": 811,
+        "headline": "Что изменилось для запасников",
+        "evidence_count": 20,
+        "evidence_hash": "1bed451f01f0f70f76c609b64280e75e8499874dd57ee494432d99ef4dfb28f5",
+        "source_ids": [],
+        "editorial": {
+          "version": "mobilization-delta-v3",
+          "format": "analysis-v1",
+          "assessment": {
+            "level": "gray",
+            "basis": null,
+            "checked_days": 0,
+            "coverage_complete": false,
+            "reason": "Нет достаточного охвата или независимой опоры для оценки. Отсутствие свежего подтверждения не означает снижения риска.",
+            "change": ""
+          },
+          "politics_source_url": "https://theguardian.com/us-news/live/2026/dec/11/senate-shutdown-bill-funding-donald-trump-latest-news-updates",
+          "status": "incomplete",
+          "complete": false,
+          "checked": {
+            "official": false,
+            "practice": true
+          },
+          "prior_message_id": 807,
+          "source_urls": [
+            "https://theguardian.com/us-news/live/2026/dec/11/senate-shutdown-bill-funding-donald-trump-latest-news-updates",
+            "https://t.me/s/iditelesom_help"
+          ],
+          "event_urls": [],
+          "seen": {},
+          "recent": [],
+          "dated_case_used": true,
+          "background_key": null,
+          "queued": [],
+          "diagnostics": [],
+          "body_sha256": "d0cfad6b0eec72a73f018c38da6a9c240642875271df025257d71e79bc6ec73e",
+          "telegram_text_sha256": "192244f10020cd4d7fa2948738ad40aad46cf98a0402edc3f2ccc5c50a5dc063",
+          "telegram_readback_exact": true
+        }
+      }
     },
     "evening": {
       "due": false,
@@ -63,27 +95,15 @@
     },
     "last_attempt": {
       "status": "ok",
-      "mode": "evening",
-      "at_utc": "2026-12-11T10:39:33+00:00",
-      "at_sakhalin": "2026-12-11T21:39:33+11:00"
+      "mode": "morning",
+      "at_utc": "2026-12-11T22:30:14+00:00",
+      "at_sakhalin": "2026-12-12T09:30:14+11:00"
     },
-    "missing": [
-      {
-        "type": "mobilization_digest_missing",
-        "slot": "morning",
-        "expected_by_sakhalin": "2026-12-12T08:45:00+11:00",
-        "last_attempt": {
-          "status": "ok",
-          "mode": "evening",
-          "at_utc": "2026-12-11T10:39:33+00:00",
-          "at_sakhalin": "2026-12-11T21:39:33+11:00"
-        }
-      }
-    ]
+    "missing": []
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-11T22:28:07+00:00",
+    "checked_at": "2026-12-11T22:32:20+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -482,7 +502,7 @@
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-11T22:28:01+00:00",
+    "checked_at_utc": "2026-12-11T22:32:15+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
