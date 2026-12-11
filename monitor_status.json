@@ -1,60 +1,37 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-11T10:37:29+00:00",
-  "checked_at_sakhalin": "2026-12-11T21:37:24+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-11T10:41:47+00:00",
+  "checked_at_sakhalin": "2026-12-11T21:41:44+11:00",
+  "status": "healthy",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_stale",
-      "age_hours": 7.16,
-      "limit_hours": 4.5
-    },
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-11T19:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-11T14:27:51+11:00"
-    },
-    {
-      "type": "mobilization_digest_missing",
-      "slot": "evening",
-      "expected_by_sakhalin": "2026-12-11T19:45:00+11:00",
-      "last_attempt": {
-        "status": "ok",
-        "mode": "morning",
-        "at_utc": "2026-12-11T01:27:00+00:00",
-        "at_sakhalin": "2026-12-11T12:27:00+11:00"
-      }
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-11T14:27:51+11:00",
-    "age_hours": 7.16,
-    "published": 0
+    "finished_sakhalin": "2026-12-11T21:41:19+11:00",
+    "age_hours": 0.01,
+    "published": 2
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-11T03:27:51+00:00",
+    "checked_at_utc": "2026-12-11T10:41:19+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 0,
-    "director_approved": 11,
-    "ai_calls": 4,
-    "ai_api_fail": 4,
-    "ai_budget_exhausted": 1,
+    "published": 2,
+    "director_approved": 14,
+    "ai_calls": 1,
+    "ai_api_fail": 0,
+    "ai_budget_exhausted": 0,
     "telegram_fail": 0,
     "publication_contract_blocked": 1
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
     "day_sakhalin": "2026-12-11",
-    "status": "error",
+    "status": "healthy",
     "morning": {
       "due": true,
       "published": true,
@@ -104,32 +81,63 @@
     },
     "evening": {
       "due": true,
-      "published": false,
-      "record": {}
+      "published": true,
+      "record": {
+        "status": "ok",
+        "published_at_utc": "2026-12-11T10:39:33+00:00",
+        "published_at_sakhalin": "2026-12-11T21:39:33+11:00",
+        "telegram_message_id": 807,
+        "headline": "Что изменилось для запасников",
+        "evidence_count": 15,
+        "evidence_hash": "322beef72ef4c27c271e1ad052da3a7a729c128a5c7d19a84e5242229c2e8da8",
+        "source_ids": [],
+        "editorial": {
+          "version": "mobilization-delta-v3",
+          "format": "analysis-v1",
+          "assessment": {
+            "level": "gray",
+            "basis": null,
+            "checked_days": 0,
+            "coverage_complete": false,
+            "reason": "Нет достаточного охвата или независимой опоры для оценки. Отсутствие свежего подтверждения не означает снижения риска.",
+            "change": ""
+          },
+          "politics_source_url": "https://interfax.ru/russia/1134982",
+          "status": "incomplete",
+          "complete": false,
+          "checked": {
+            "official": false,
+            "practice": true
+          },
+          "prior_message_id": 804,
+          "source_urls": [
+            "https://interfax.ru/russia/1134982",
+            "https://t.me/s/iditelesom_help"
+          ],
+          "event_urls": [],
+          "seen": {},
+          "recent": [],
+          "dated_case_used": true,
+          "background_key": null,
+          "queued": [],
+          "diagnostics": [],
+          "body_sha256": "1eb3b85e2e7c4e480ba5d53c170ca6209b43d34b397cbb11e2f36e30104cf276",
+          "telegram_text_sha256": "ff2a9f19330f4b4829f8198346aa8d91b03fcfa3b1de74233beea9cde4523982",
+          "telegram_readback_exact": true
+        }
+      }
     },
     "last_attempt": {
       "status": "ok",
-      "mode": "morning",
-      "at_utc": "2026-12-11T01:27:00+00:00",
-      "at_sakhalin": "2026-12-11T12:27:00+11:00"
+      "mode": "evening",
+      "at_utc": "2026-12-11T10:39:33+00:00",
+      "at_sakhalin": "2026-12-11T21:39:33+11:00"
     },
-    "missing": [
-      {
-        "type": "mobilization_digest_missing",
-        "slot": "evening",
-        "expected_by_sakhalin": "2026-12-11T19:45:00+11:00",
-        "last_attempt": {
-          "status": "ok",
-          "mode": "morning",
-          "at_utc": "2026-12-11T01:27:00+00:00",
-          "at_sakhalin": "2026-12-11T12:27:00+11:00"
-        }
-      }
-    ]
+    "missing": []
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-11T10:37:27+00:00",
+    "checked_at": "2026-12-11T10:41:46+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -142,32 +150,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 781,
-      "title": "23-летняя работница стартапа зарабатывает 1,15 млн рублей в месяц , потому что заменила коллег нейросетями — Business Insider",
-      "category_key": "it",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "it",
-      "title_issues": []
-    },
-    {
-      "message_id": 783,
-      "title": "Росстат и учёные РАН выяснят, почему россияне не хотят заводить больше детей",
-      "category_key": "ru_eco",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "ru_eco",
-      "title_issues": []
-    },
     {
       "message_id": 784,
       "title": "Акции Nvidia упали на фоне задержки финансового отчета из-за скандала вокруг Хуана",
@@ -401,6 +383,32 @@
       "review_reason": "approved",
       "corrected_category": "it",
       "title_issues": []
+    },
+    {
+      "message_id": 808,
+      "title": "Прокуратура проверит факт нападения стаи бездомных собак на ребенка в Охе",
+      "category_key": "ru_incident",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "ru_incident",
+      "title_issues": []
+    },
+    {
+      "message_id": 809,
+      "title": "Китай представил рои дронов, беспилотные стелс-истребители и роботов-солдат, стремясь сократить разрыв с США",
+      "category_key": "geo",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "geo",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -424,10 +432,10 @@
     "counts": {
       "local": 6,
       "ru_pol": 3,
-      "ru_eco": 4,
-      "ru_safety": 1,
-      "world": 2,
-      "it": 4
+      "ru_eco": 3,
+      "ru_safety": 2,
+      "world": 3,
+      "it": 3
     },
     "scaled_targets": {
       "local": 6.0,
@@ -440,25 +448,24 @@
     "deficits": {
       "local": 0.0,
       "ru_pol": 1.0,
-      "ru_eco": 0.0,
-      "ru_safety": 2.0,
-      "world": 0.0,
-      "it": -3.0
+      "ru_eco": 1.0,
+      "ru_safety": 1.0,
+      "world": -1.0,
+      "it": -2.0
     },
     "distribution_error": 6.0,
     "subtype_counts": {
-      "major_it": 4,
-      "macro_economy": 4,
+      "major_it": 3,
       "political_decision": 4,
       "major_emergency": 2,
-      "violent_crime": 1,
+      "macro_economy": 3,
+      "violent_crime": 2,
       "fatal_incident": 2,
       "geopolitical_event": 2,
-      "earthquake": 1
+      "earthquake": 1,
+      "military_security": 1
     },
     "sequence": [
-      "it",
-      "ru_eco",
       "it",
       "ru_pol",
       "ru_safety",
@@ -476,11 +483,11 @@
       "world",
       "ru_pol",
       "local",
-      "it"
+      "it",
+      "ru_safety",
+      "world"
     ],
     "category_sequence": [
-      "it",
-      "ru_eco",
       "it",
       "ru_pol",
       "ru_incident",
@@ -498,11 +505,11 @@
       "geo",
       "ru_pol",
       "sakh_chp",
-      "it"
+      "it",
+      "ru_incident",
+      "geo"
     ],
     "source_sequence": [
-      "techmedia techmedia",
-      "astv",
       "bbc technology",
       "sakh.online",
       "sakhalinmedia.ru",
@@ -520,14 +527,16 @@
       "sakh.online",
       "sakhalinmedia.ru",
       "sakh.online",
-      "techmedia techmedia"
+      "techmedia techmedia",
+      "sakh.online",
+      "guardian world"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-11T10:37:21+00:00",
+    "checked_at_utc": "2026-12-11T10:41:42+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
