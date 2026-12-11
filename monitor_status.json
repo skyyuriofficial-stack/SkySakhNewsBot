@@ -1,50 +1,27 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-11T01:24:52+00:00",
-  "checked_at_sakhalin": "2026-12-11T12:24:49+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-11T01:33:34+00:00",
+  "checked_at_sakhalin": "2026-12-11T12:33:30+11:00",
+  "status": "healthy",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_stale",
-      "age_hours": 8.5,
-      "limit_hours": 4.5
-    },
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-11T10:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-11T03:54:58+11:00"
-    },
-    {
-      "type": "mobilization_digest_missing",
-      "slot": "morning",
-      "expected_by_sakhalin": "2026-12-11T08:45:00+11:00",
-      "last_attempt": {
-        "status": "ok",
-        "mode": "evening",
-        "at_utc": "2026-12-09T23:21:49+00:00",
-        "at_sakhalin": "2026-12-10T10:21:49+11:00"
-      }
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-11T03:54:58+11:00",
-    "age_hours": 8.5,
+    "finished_sakhalin": "2026-12-11T12:33:05+11:00",
+    "age_hours": 0.01,
     "published": 2
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-10T16:54:58+00:00",
+    "checked_at_utc": "2026-12-11T01:33:05+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
     "published": 2,
-    "director_approved": 13,
+    "director_approved": 18,
     "ai_calls": 4,
     "ai_api_fail": 4,
     "ai_budget_exhausted": 1,
@@ -54,11 +31,53 @@
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
     "day_sakhalin": "2026-12-11",
-    "status": "error",
+    "status": "healthy",
     "morning": {
       "due": true,
-      "published": false,
-      "record": {}
+      "published": true,
+      "record": {
+        "status": "ok",
+        "published_at_utc": "2026-12-11T01:27:00+00:00",
+        "published_at_sakhalin": "2026-12-11T12:27:00+11:00",
+        "telegram_message_id": 804,
+        "headline": "Что изменилось для запасников",
+        "evidence_count": 14,
+        "evidence_hash": "ed1d4cd2248f5bb1ae6d8797cc445da0f6df87b89a19a7124932941adfdc92fa",
+        "source_ids": [],
+        "editorial": {
+          "version": "mobilization-delta-v3",
+          "format": "analysis-v1",
+          "assessment": {
+            "level": "gray",
+            "basis": null,
+            "checked_days": 0,
+            "coverage_complete": false,
+            "reason": "Нет достаточного охвата или независимой опоры для оценки. Отсутствие свежего подтверждения не означает снижения риска.",
+            "change": ""
+          },
+          "politics_source_url": null,
+          "status": "incomplete",
+          "complete": false,
+          "checked": {
+            "official": false,
+            "practice": true
+          },
+          "prior_message_id": 797,
+          "source_urls": [
+            "https://t.me/s/iditelesom_help"
+          ],
+          "event_urls": [],
+          "seen": {},
+          "recent": [],
+          "dated_case_used": true,
+          "background_key": null,
+          "queued": [],
+          "diagnostics": [],
+          "body_sha256": "17ceffcdacc80f7d27f14c5d08a629c73a7de9d6bdb1218513ae65ab95ffa3a1",
+          "telegram_text_sha256": "0d94375268d4710ddf70df047acc119f78d43853bcf11546ec2ff733bb5168db",
+          "telegram_readback_exact": true
+        }
+      }
     },
     "evening": {
       "due": false,
@@ -67,27 +86,15 @@
     },
     "last_attempt": {
       "status": "ok",
-      "mode": "evening",
-      "at_utc": "2026-12-09T23:21:49+00:00",
-      "at_sakhalin": "2026-12-10T10:21:49+11:00"
+      "mode": "morning",
+      "at_utc": "2026-12-11T01:27:00+00:00",
+      "at_sakhalin": "2026-12-11T12:27:00+11:00"
     },
-    "missing": [
-      {
-        "type": "mobilization_digest_missing",
-        "slot": "morning",
-        "expected_by_sakhalin": "2026-12-11T08:45:00+11:00",
-        "last_attempt": {
-          "status": "ok",
-          "mode": "evening",
-          "at_utc": "2026-12-09T23:21:49+00:00",
-          "at_sakhalin": "2026-12-10T10:21:49+11:00"
-        }
-      }
-    ]
+    "missing": []
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-11T01:24:51+00:00",
+    "checked_at": "2026-12-11T01:33:33+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -100,32 +107,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 779,
-      "title": "Apple начнет делать чехлы из ГРИБОВ в 2027 году — материал может заменить нынешние TechWoven",
-      "category_key": "it",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "it",
-      "title_issues": []
-    },
-    {
-      "message_id": 780,
-      "title": "Развивать искусственный интеллект в Якутии планируют на собственной вычислительной инфраструктуре, чтобы не зависеть от удаленных дата-центров. Правительство республики и ИТ-холдин",
-      "category_key": "it",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "it",
-      "title_issues": []
-    },
     {
       "message_id": 781,
       "title": "23-летняя работница стартапа зарабатывает 1,15 млн рублей в месяц , потому что заменила коллег нейросетями — Business Insider",
@@ -359,6 +340,32 @@
       "review_reason": "approved",
       "corrected_category": "ru_pol",
       "title_issues": []
+    },
+    {
+      "message_id": 805,
+      "title": "Пожарные час тушили крышу частного дома в Невельске",
+      "category_key": "sakh_chp",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "sakh_chp",
+      "title_issues": []
+    },
+    {
+      "message_id": 806,
+      "title": "ИИ может уничтожить человечество к 2030 году . Знаменитый прогноз AI 2027 от экс-исследователя OpenAI Дэниела Кокотайло во многом сбывается — пишет MIT Technology Review",
+      "category_key": "it",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "it",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -380,8 +387,8 @@
       "it": 5.0
     },
     "counts": {
-      "local": 5,
-      "ru_pol": 4,
+      "local": 6,
+      "ru_pol": 3,
       "ru_eco": 4,
       "ru_safety": 1,
       "world": 2,
@@ -396,8 +403,8 @@
       "it": 1.0
     },
     "deficits": {
-      "local": 1.0,
-      "ru_pol": 0.0,
+      "local": 0.0,
+      "ru_pol": 1.0,
       "ru_eco": 0.0,
       "ru_safety": 2.0,
       "world": 0.0,
@@ -406,17 +413,15 @@
     "distribution_error": 6.0,
     "subtype_counts": {
       "major_it": 4,
-      "political_decision": 5,
       "macro_economy": 4,
+      "political_decision": 4,
       "major_emergency": 2,
       "violent_crime": 1,
-      "fatal_incident": 1,
+      "fatal_incident": 2,
       "geopolitical_event": 2,
       "earthquake": 1
     },
     "sequence": [
-      "it",
-      "ru_pol",
       "it",
       "ru_eco",
       "it",
@@ -434,11 +439,11 @@
       "local",
       "ru_eco",
       "world",
-      "ru_pol"
+      "ru_pol",
+      "local",
+      "it"
     ],
     "category_sequence": [
-      "it",
-      "ru_pol",
       "it",
       "ru_eco",
       "it",
@@ -456,11 +461,11 @@
       "sakh",
       "ru_eco",
       "geo",
-      "ru_pol"
+      "ru_pol",
+      "sakh_chp",
+      "it"
     ],
     "source_sequence": [
-      "techmedia techmedia",
-      "rbc news rbc news",
       "techmedia techmedia",
       "astv",
       "bbc technology",
@@ -478,14 +483,16 @@
       "sakh.online",
       "rbc news rbc news",
       "sakh.online",
-      "sakhalinmedia.ru"
+      "sakhalinmedia.ru",
+      "sakh.online",
+      "techmedia techmedia"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-11T01:24:46+00:00",
+    "checked_at_utc": "2026-12-11T01:33:28+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
