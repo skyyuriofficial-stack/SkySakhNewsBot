@@ -1,57 +1,16 @@
 {
   "version": "mobilization-digest-v1.3",
-  "last_run_utc": "2026-12-09T23:21:49+00:00",
-  "last_run_sakhalin": "2026-12-10T10:21:49+11:00",
-  "mode": "evening",
+  "last_run_utc": "2026-12-11T01:27:00+00:00",
+  "last_run_sakhalin": "2026-12-11T12:27:00+11:00",
+  "mode": "morning",
   "status": "ok",
   "dry_run": false,
-  "telegram_message_id": 797,
-  "evidence_count": 13,
-  "evidence_hash": "97f5ba6f129397623481936f2cf8b24657e9f19a9bebc2acf4cdaa71849de3fd",
+  "telegram_message_id": 804,
+  "evidence_count": 14,
+  "evidence_hash": "ed1d4cd2248f5bb1ae6d8797cc445da0f6df87b89a19a7124932941adfdc92fa",
   "headline": "Что изменилось для запасников",
   "source_ids": [],
   "slots": {
-    "2026-11-20": {
-      "morning": {
-        "status": "ok",
-        "published_at_utc": "2026-11-19T21:58:22+00:00",
-        "published_at_sakhalin": "2026-11-20T08:58:22+11:00",
-        "telegram_message_id": 637,
-        "headline": "Юридический статус и повестки: что подтверждено, а что нет",
-        "evidence_count": 14,
-        "evidence_hash": "985e02e6e7edae4a1a4b50e8b5ada0605f97218ee4ba5bac6a0838437c95dae2",
-        "source_ids": [
-          4,
-          1,
-          3,
-          7,
-          8,
-          14,
-          2,
-          5,
-          6
-        ]
-      },
-      "evening": {
-        "status": "ok",
-        "published_at_utc": "2026-11-20T09:22:44+00:00",
-        "published_at_sakhalin": "2026-11-20T20:22:44+11:00",
-        "telegram_message_id": 641,
-        "headline": "Юридический статус и повестки: что подтверждено, а что нет",
-        "evidence_count": 13,
-        "evidence_hash": "c87540e877a0978facdcb158f87b008890d749ac88e86c95f93cf90faa1756f4",
-        "source_ids": [
-          3,
-          4,
-          2,
-          6,
-          7,
-          13,
-          1,
-          5
-        ]
-      }
-    },
     "2026-11-21": {
       "morning": {
         "status": "ok",
@@ -1022,13 +981,58 @@
           "telegram_readback_exact": true
         }
       }
+    },
+    "2026-12-11": {
+      "morning": {
+        "status": "ok",
+        "published_at_utc": "2026-12-11T01:27:00+00:00",
+        "published_at_sakhalin": "2026-12-11T12:27:00+11:00",
+        "telegram_message_id": 804,
+        "headline": "Что изменилось для запасников",
+        "evidence_count": 14,
+        "evidence_hash": "ed1d4cd2248f5bb1ae6d8797cc445da0f6df87b89a19a7124932941adfdc92fa",
+        "source_ids": [],
+        "editorial": {
+          "version": "mobilization-delta-v3",
+          "format": "analysis-v1",
+          "assessment": {
+            "level": "gray",
+            "basis": null,
+            "checked_days": 0,
+            "coverage_complete": false,
+            "reason": "Нет достаточного охвата или независимой опоры для оценки. Отсутствие свежего подтверждения не означает снижения риска.",
+            "change": ""
+          },
+          "politics_source_url": null,
+          "status": "incomplete",
+          "complete": false,
+          "checked": {
+            "official": false,
+            "practice": true
+          },
+          "prior_message_id": 797,
+          "source_urls": [
+            "https://t.me/s/iditelesom_help"
+          ],
+          "event_urls": [],
+          "seen": {},
+          "recent": [],
+          "dated_case_used": true,
+          "background_key": null,
+          "queued": [],
+          "diagnostics": [],
+          "body_sha256": "17ceffcdacc80f7d27f14c5d08a629c73a7de9d6bdb1218513ae65ab95ffa3a1",
+          "telegram_text_sha256": "0d94375268d4710ddf70df047acc119f78d43853bcf11546ec2ff733bb5168db",
+          "telegram_readback_exact": true
+        }
+      }
     }
   },
   "last_attempt": {
     "status": "ok",
-    "mode": "evening",
-    "at_utc": "2026-12-09T23:21:49+00:00",
-    "at_sakhalin": "2026-12-10T10:21:49+11:00"
+    "mode": "morning",
+    "at_utc": "2026-12-11T01:27:00+00:00",
+    "at_sakhalin": "2026-12-11T12:27:00+11:00"
   },
   "telegram_health": {
     "checked_at_utc": "2026-11-14T01:21:35+00:00",
