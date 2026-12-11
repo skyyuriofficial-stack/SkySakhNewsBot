@@ -1,39 +1,32 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-11T17:58:34+00:00",
-  "checked_at_sakhalin": "2026-12-12T04:58:30+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-11T18:09:39+00:00",
+  "checked_at_sakhalin": "2026-12-12T05:09:35+11:00",
+  "status": "healthy",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-11T22:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-11T21:41:19+11:00"
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-11T21:41:19+11:00",
-    "age_hours": 7.29,
-    "published": 2
+    "finished_sakhalin": "2026-12-12T05:08:59+11:00",
+    "age_hours": 0.01,
+    "published": 1
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-11T10:41:19+00:00",
+    "checked_at_utc": "2026-12-11T18:08:59+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 2,
-    "director_approved": 14,
-    "ai_calls": 1,
-    "ai_api_fail": 0,
-    "ai_budget_exhausted": 0,
+    "published": 1,
+    "director_approved": 5,
+    "ai_calls": 4,
+    "ai_api_fail": 4,
+    "ai_budget_exhausted": 1,
     "telegram_fail": 0,
-    "publication_contract_blocked": 1
+    "publication_contract_blocked": 0
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
@@ -59,7 +52,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-11T17:58:33+00:00",
+    "checked_at": "2026-12-11T18:09:38+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -72,19 +65,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 784,
-      "title": "Акции Nvidia упали на фоне задержки финансового отчета из-за скандала вокруг Хуана",
-      "category_key": "it",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "it",
-      "title_issues": []
-    },
     {
       "message_id": 786,
       "title": "Три крупные сети АЗС ввели лимиты на продажу топлива",
@@ -331,6 +311,19 @@
       "review_reason": "approved",
       "corrected_category": "geo",
       "title_issues": []
+    },
+    {
+      "message_id": 810,
+      "title": "В Ногликском районе жителя оштрафовали за нападение на полицейского",
+      "category_key": "sakh_chp",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "sakh_chp",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -352,12 +345,12 @@
       "it": 5.0
     },
     "counts": {
-      "local": 6,
+      "local": 7,
       "ru_pol": 3,
       "ru_eco": 3,
       "ru_safety": 2,
       "world": 3,
-      "it": 3
+      "it": 2
     },
     "scaled_targets": {
       "local": 6.0,
@@ -368,27 +361,26 @@
       "it": 1.0
     },
     "deficits": {
-      "local": 0.0,
+      "local": -1.0,
       "ru_pol": 1.0,
       "ru_eco": 1.0,
       "ru_safety": 1.0,
       "world": -1.0,
-      "it": -2.0
+      "it": -1.0
     },
     "distribution_error": 6.0,
     "subtype_counts": {
-      "major_it": 3,
       "political_decision": 4,
       "major_emergency": 2,
       "macro_economy": 3,
-      "violent_crime": 2,
+      "violent_crime": 3,
       "fatal_incident": 2,
+      "major_it": 2,
       "geopolitical_event": 2,
       "earthquake": 1,
       "military_security": 1
     },
     "sequence": [
-      "it",
       "ru_pol",
       "ru_safety",
       "ru_eco",
@@ -407,10 +399,10 @@
       "local",
       "it",
       "ru_safety",
-      "world"
+      "world",
+      "local"
     ],
     "category_sequence": [
-      "it",
       "ru_pol",
       "ru_incident",
       "ru_eco",
@@ -429,10 +421,10 @@
       "sakh_chp",
       "it",
       "ru_incident",
-      "geo"
+      "geo",
+      "sakh_chp"
     ],
     "source_sequence": [
-      "bbc technology",
       "sakh.online",
       "sakhalinmedia.ru",
       "sakhalinmedia.ru",
@@ -451,14 +443,15 @@
       "sakh.online",
       "techmedia techmedia",
       "sakh.online",
-      "guardian world"
+      "guardian world",
+      "sakh.online"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-11T17:58:27+00:00",
+    "checked_at_utc": "2026-12-11T18:09:33+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
