@@ -1,8 +1,8 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-12T10:42:37+00:00",
-  "checked_at_sakhalin": "2026-12-12T21:42:32+11:00",
+  "checked_at_utc": "2026-12-12T10:55:29+00:00",
+  "checked_at_sakhalin": "2026-12-12T21:55:25+11:00",
   "status": "error",
   "mutations_enabled": true,
   "issues": [
@@ -12,24 +12,13 @@
       "required_slot_sakhalin": "2026-12-12T19:00+11:00",
       "reason": "generation_provider_unavailable",
       "attempted_at_utc": "2026-12-12T10:42:01+00:00"
-    },
-    {
-      "type": "mobilization_digest_missing",
-      "slot": "evening",
-      "expected_by_sakhalin": "2026-12-12T19:45:00+11:00",
-      "last_attempt": {
-        "status": "ok",
-        "mode": "morning",
-        "at_utc": "2026-12-11T22:30:14+00:00",
-        "at_sakhalin": "2026-12-12T09:30:14+11:00"
-      }
     }
   ],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
     "finished_sakhalin": "2026-12-12T21:42:01+11:00",
-    "age_hours": 0.01,
+    "age_hours": 0.22,
     "published": 0
   },
   "last_production_attempt": {
@@ -50,7 +39,7 @@
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
     "day_sakhalin": "2026-12-12",
-    "status": "error",
+    "status": "healthy",
     "morning": {
       "due": true,
       "published": true,
@@ -101,32 +90,84 @@
     },
     "evening": {
       "due": true,
-      "published": false,
-      "record": {}
+      "published": true,
+      "record": {
+        "status": "ok",
+        "published_at_utc": "2026-12-12T10:44:44+00:00",
+        "published_at_sakhalin": "2026-12-12T21:44:44+11:00",
+        "telegram_message_id": 812,
+        "headline": "Что изменилось для запасников",
+        "evidence_count": 19,
+        "evidence_hash": "6f0136b63f02671f9225b8c5acc6be020d30029c28054104cea54aad5b397906",
+        "source_ids": [],
+        "editorial": {
+          "version": "mobilization-delta-v3",
+          "format": "analysis-v1",
+          "assessment": {
+            "level": "yellow",
+            "basis": {
+              "key": "https://t.me/iditelesom_help/8428",
+              "url": "https://t.me/iditelesom_help/8428",
+              "at": "2026-12-12T09:29:01+00:00",
+              "title": "Призывники и запасники продолжают успешно сниматься с воинского учёта — в том числе с действующими повестками",
+              "kind": "reported",
+              "topic": "records"
+            },
+            "checked_days": 0,
+            "coverage_complete": false,
+            "reason": "Есть сообщение о практике, но по нему нельзя подтвердить масштаб или новую волну.",
+            "change": ""
+          },
+          "politics_source_url": "https://bbc.co.uk/news/articles/c6y80m73jd1go",
+          "status": "incomplete",
+          "complete": false,
+          "checked": {
+            "official": false,
+            "practice": true
+          },
+          "prior_message_id": 811,
+          "source_urls": [
+            "https://t.me/iditelesom_help/8428",
+            "https://bbc.co.uk/news/articles/c6y80m73jd1go",
+            "https://t.me/s/iditelesom_help"
+          ],
+          "event_urls": [
+            "https://t.me/iditelesom_help/8428"
+          ],
+          "seen": {
+            "https://t.me/iditelesom_help/8428": "2026-12-12T09:29:01+00:00"
+          },
+          "recent": [
+            {
+              "key": "https://t.me/iditelesom_help/8428",
+              "url": "https://t.me/iditelesom_help/8428",
+              "at": "2026-12-12T09:29:01+00:00",
+              "title": "Призывники и запасники продолжают успешно сниматься с воинского учёта — в том числе с действующими повестками",
+              "kind": "reported",
+              "topic": "records"
+            }
+          ],
+          "dated_case_used": true,
+          "background_key": null,
+          "queued": [],
+          "diagnostics": [],
+          "body_sha256": "c0b4f672d17549f6824814b3332e7f51b034d6d1876945e1afaafc54e99aada7",
+          "telegram_text_sha256": "776e19d2d087ddc256ae720b36017427fa94983fa7f351b8e67b440b0a92fb73",
+          "telegram_readback_exact": true
+        }
+      }
     },
     "last_attempt": {
       "status": "ok",
-      "mode": "morning",
-      "at_utc": "2026-12-11T22:30:14+00:00",
-      "at_sakhalin": "2026-12-12T09:30:14+11:00"
+      "mode": "evening",
+      "at_utc": "2026-12-12T10:44:44+00:00",
+      "at_sakhalin": "2026-12-12T21:44:44+11:00"
     },
-    "missing": [
-      {
-        "type": "mobilization_digest_missing",
-        "slot": "evening",
-        "expected_by_sakhalin": "2026-12-12T19:45:00+11:00",
-        "last_attempt": {
-          "status": "ok",
-          "mode": "morning",
-          "at_utc": "2026-12-11T22:30:14+00:00",
-          "at_sakhalin": "2026-12-12T09:30:14+11:00"
-        }
-      }
-    ]
+    "missing": []
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-12T10:42:35+00:00",
+    "checked_at": "2026-12-12T10:55:28+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -525,7 +566,7 @@
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-12T10:42:29+00:00",
+    "checked_at_utc": "2026-12-12T10:55:23+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
