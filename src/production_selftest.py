@@ -9,6 +9,7 @@ from __future__ import annotations
 import copy
 import os
 from datetime import datetime, timedelta, timezone
+from unittest.mock import patch
 
 import category_reconciler as reconciler
 import editorial_gate as gate
@@ -1573,7 +1574,41 @@ def version_and_media_regressions():
     assert media._is_source_media({})[0] is False
 
 
+def extractive_parent_roundup_regression():
+    # Saved #815: the parent title must not be used for one unrelated item.
+    bad = {
+        "title": "Неделя с SakhalinMedia: прямая линия президента, налоги и новые выплаты для мам",
+        "source_text": "Конфликтные медведи на СахалинеВ первом фрагменте подборки речь идёт о животных. "
+        "Следующий фрагмент содержит отдельную новость об изменении ставок.",
+        "category_key": "ru_eco",
+        "url": "https://sakhalinmedia.ru/news/2711214/",
+    }
+    # Ordinary source article, not the parent anthology.
+    good = {
+        "title": "На Сахалине подрядчик устранил повреждение теплоцентрали",
+        "source_text": "Аварийная бригада ночью заменила повреждённый участок трубы "
+        "и проверила герметичность соединений перед заполнением контура. "
+        "Управляющие организации утром начали проверку параметров отопления "
+        "в домах на аварийном участке городской сети.",
+        "category_key": "sakh_chp",
+        "url": "https://sakhalinmedia.ru/news/example-direct-story/",
+    }
+    with patch.object(
+        publisher.core, "generate_grounded", side_effect=AssertionError("unexpected provider call")
+    ) as generate:
+        assert publisher.prod.is_parent_roundup(bad)
+        assert publisher.prod._extractive_fallback(bad) is None
+        assert publisher.prod.valid_post_v99(bad) is None
+        edited = dict(bad, title="На Сахалине рассказали о ситуации с медведями", title_original=bad["title"])
+        assert publisher.prod.valid_post_v99(edited) is None
+        assert not publisher.prod.is_parent_roundup(good)
+        row = publisher.prod.valid_post_v99(good)
+        assert row and row["editorial_mode"] == "extractive_fallback"
+        generate.assert_not_called()
+
+
 def main():
+    extractive_parent_roundup_regression()
     tass_world_backfill_regression()
     mandatory_telegram_source_regressions()
     hard_reject_sber_and_foreign_auto_regressions()
