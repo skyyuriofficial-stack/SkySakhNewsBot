@@ -278,8 +278,27 @@ def _display_title(c):
     return title or core.b.clean(c.get("title"))
 
 
+_PARENT_ROUNDUP_TITLE = re.compile(
+    r"^(?:неделя\s+с\s+[^:]{1,100}:|"
+    r"(?:новостной\s+)?дайджест\s+(?:новостей|за\s+(?:день|неделю))\b|"
+    r"самые популярные новости\s+(?:за|с)\b|"
+    r"(?:weekly|daily)\s+(?:news\s+)?roundup\b)",
+    re.IGNORECASE,
+)
+
+
+def is_parent_roundup(candidate):
+    """Distinguish a collection's headline from the title of a single story."""
+    return any(
+        _PARENT_ROUNDUP_TITLE.match(core.b.clean(candidate.get(field) or ""))
+        for field in ("title_original", "title")
+    )
+
+
 def _extractive_fallback(c):
     """Russian fail-safe: copy source sentences, never invent or paraphrase."""
+    if is_parent_roundup(c):
+        return None
     source = core.b.clean(c.get("source_text"))
     title = _display_title(c)
     if not _looks_russian(title + " " + source):
@@ -387,6 +406,13 @@ def _api_failure_is_systemic(ex):
 
 def valid_post_v99(c):
     global _AI_CALLS, _AI_CIRCUIT_OPEN
+    # A collection can mix unrelated stories from one URL. Selecting two
+    # sentences from it cannot validate an item under the parent headline.
+    # Hold the parent in ordinary news; a direct item is evaluated separately.
+    if is_parent_roundup(c):
+        core.b.STATS["editorial_skip"] += 1
+        core.b.log("editorial hold: parent roundup requires a direct story source")
+        return None
     last_error = ""
     attempts = 0
 
