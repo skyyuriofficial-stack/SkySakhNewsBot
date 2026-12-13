@@ -1,24 +1,23 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-13T09:02:06+00:00",
-  "checked_at_sakhalin": "2026-12-13T20:02:01+11:00",
+  "checked_at_utc": "2026-12-13T15:52:16+00:00",
+  "checked_at_sakhalin": "2026-12-14T02:52:12+11:00",
   "status": "error",
   "mutations_enabled": true,
   "issues": [
     {
-      "type": "publisher_blocked",
-      "slot_sakhalin": "2026-12-13T19:00+11:00",
-      "required_slot_sakhalin": "2026-12-13T19:00+11:00",
-      "reason": "generation_provider_unavailable",
-      "attempted_at_utc": "2026-12-13T09:01:33+00:00"
+      "type": "publisher_slot_missed",
+      "slot_sakhalin": "2026-12-13T22:00+11:00",
+      "grace_minutes": 45,
+      "last_finished_sakhalin": "2026-12-13T20:01:33+11:00"
     }
   ],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
     "finished_sakhalin": "2026-12-13T20:01:33+11:00",
-    "age_hours": 0.01,
+    "age_hours": 6.85,
     "published": 0
   },
   "last_production_attempt": {
@@ -38,140 +37,17 @@
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
-    "day_sakhalin": "2026-12-13",
+    "day_sakhalin": "2026-12-14",
     "status": "healthy",
     "morning": {
-      "due": true,
-      "published": true,
-      "record": {
-        "status": "ok",
-        "published_at_utc": "2026-12-13T00:00:09+00:00",
-        "published_at_sakhalin": "2026-12-13T11:00:09+11:00",
-        "telegram_message_id": 813,
-        "headline": "Что изменилось для запасников",
-        "evidence_count": 20,
-        "evidence_hash": "b25d1126d2854f378c0e1b7dad798e80457bd421f6a5da34969a6c71cb875585",
-        "source_ids": [],
-        "editorial": {
-          "version": "mobilization-delta-v3",
-          "format": "analysis-v1",
-          "assessment": {
-            "level": "yellow",
-            "basis": {
-              "key": "https://t.me/iditelesom_help/8428",
-              "url": "https://t.me/iditelesom_help/8428",
-              "at": "2026-12-12T09:29:01+00:00",
-              "title": "Призывники и запасники продолжают успешно сниматься с воинского учёта — в том числе с действующими повестками",
-              "kind": "reported",
-              "topic": "records"
-            },
-            "checked_days": 0,
-            "coverage_complete": false,
-            "reason": "Есть сообщение о практике, но по нему нельзя подтвердить масштаб или новую волну.",
-            "change": "Уровень без изменений."
-          },
-          "politics_source_url": "https://interfax.ru/world/1135231",
-          "status": "incomplete",
-          "complete": false,
-          "checked": {
-            "official": false,
-            "practice": true
-          },
-          "prior_message_id": 812,
-          "source_urls": [
-            "https://t.me/iditelesom_help/8428",
-            "https://interfax.ru/world/1135231",
-            "https://t.me/s/iditelesom_help"
-          ],
-          "event_urls": [],
-          "seen": {
-            "https://t.me/iditelesom_help/8428": "2026-12-12T09:29:01+00:00"
-          },
-          "recent": [
-            {
-              "key": "https://t.me/iditelesom_help/8428",
-              "url": "https://t.me/iditelesom_help/8428",
-              "at": "2026-12-12T09:29:01+00:00",
-              "title": "Призывники и запасники продолжают успешно сниматься с воинского учёта — в том числе с действующими повестками",
-              "kind": "reported",
-              "topic": "records"
-            }
-          ],
-          "dated_case_used": true,
-          "background_key": "https://t.me/iditelesom_help/8428",
-          "queued": [],
-          "diagnostics": [],
-          "body_sha256": "02be1d5806beb336960af6aed88430ea788ff6138ba6f8bf2920efc0127a0803",
-          "telegram_text_sha256": "9c288dba32924ab943db96d7033685b9695ea39d58878856e88d0797873b5717",
-          "telegram_readback_exact": true
-        }
-      }
+      "due": false,
+      "published": false,
+      "record": {}
     },
     "evening": {
-      "due": true,
-      "published": true,
-      "record": {
-        "status": "ok",
-        "published_at_utc": "2026-12-13T08:56:43+00:00",
-        "published_at_sakhalin": "2026-12-13T19:56:43+11:00",
-        "telegram_message_id": 816,
-        "headline": "Что изменилось для запасников",
-        "evidence_count": 21,
-        "evidence_hash": "c301795397f6ff9b46d9ae6c608690681c0265ce949c22c04232856d2347d357",
-        "source_ids": [],
-        "editorial": {
-          "version": "mobilization-delta-v3",
-          "format": "analysis-v1",
-          "assessment": {
-            "level": "yellow",
-            "basis": {
-              "key": "https://t.me/iditelesom_help/8428",
-              "url": "https://t.me/iditelesom_help/8428",
-              "at": "2026-12-12T09:29:01+00:00",
-              "title": "Призывники и запасники продолжают успешно сниматься с воинского учёта — в том числе с действующими повестками",
-              "kind": "reported",
-              "topic": "records"
-            },
-            "checked_days": 0,
-            "coverage_complete": false,
-            "reason": "Есть сообщение о практике, но по нему нельзя подтвердить масштаб или новую волну.",
-            "change": "Уровень без изменений."
-          },
-          "politics_source_url": null,
-          "status": "incomplete",
-          "complete": false,
-          "checked": {
-            "official": false,
-            "practice": true
-          },
-          "prior_message_id": 813,
-          "source_urls": [
-            "https://t.me/iditelesom_help/8428",
-            "https://t.me/s/iditelesom_help"
-          ],
-          "event_urls": [],
-          "seen": {
-            "https://t.me/iditelesom_help/8428": "2026-12-12T09:29:01+00:00"
-          },
-          "recent": [
-            {
-              "key": "https://t.me/iditelesom_help/8428",
-              "url": "https://t.me/iditelesom_help/8428",
-              "at": "2026-12-12T09:29:01+00:00",
-              "title": "Призывники и запасники продолжают успешно сниматься с воинского учёта — в том числе с действующими повестками",
-              "kind": "reported",
-              "topic": "records"
-            }
-          ],
-          "dated_case_used": true,
-          "background_key": "https://t.me/iditelesom_help/8428",
-          "queued": [],
-          "diagnostics": [],
-          "body_sha256": "cb2329dd54cefd8f7eaf6a98f683e436e65718fe5ea2a02a7c6ba3220b340c98",
-          "telegram_text_sha256": "5bd2b04ead1ef43afbf575575d43d9a4aeb13e2e74fc3225531e8567266b86ce",
-          "telegram_readback_exact": true
-        }
-      }
+      "due": false,
+      "published": false,
+      "record": {}
     },
     "last_attempt": {
       "status": "ok",
@@ -183,7 +59,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-13T09:02:04+00:00",
+    "checked_at": "2026-12-13T15:52:15+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -582,7 +458,7 @@
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-13T09:01:58+00:00",
+    "checked_at_utc": "2026-12-13T15:52:09+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
