@@ -1,22 +1,22 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-13T00:09:26+00:00",
-  "checked_at_sakhalin": "2026-12-13T11:09:23+11:00",
+  "checked_at_utc": "2026-12-13T02:24:59+00:00",
+  "checked_at_sakhalin": "2026-12-13T13:24:55+11:00",
   "status": "healthy",
   "mutations_enabled": true,
   "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-13T11:08:48+11:00",
+    "finished_sakhalin": "2026-12-13T13:24:31+11:00",
     "age_hours": 0.01,
     "published": 1
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-13T00:08:48+00:00",
+    "checked_at_utc": "2026-12-13T02:24:31+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
@@ -114,7 +114,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-13T00:09:25+00:00",
+    "checked_at": "2026-12-13T02:24:58+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -127,19 +127,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 786,
-      "title": "Три крупные сети АЗС ввели лимиты на продажу топлива",
-      "category_key": "ru_pol",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "ru_pol",
-      "title_issues": []
-    },
     {
       "message_id": 787,
       "title": "Прокуратура Охи начала проверку по факту аварийного отключения отопления",
@@ -386,6 +373,19 @@
       "review_reason": "approved",
       "corrected_category": "sakh_chp",
       "title_issues": []
+    },
+    {
+      "message_id": 815,
+      "title": "Неделя с SakhalinMedia: прямая линия президента, налоги и новые выплаты для мам",
+      "category_key": "ru_eco",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "ru_eco",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -408,8 +408,8 @@
     },
     "counts": {
       "local": 7,
-      "ru_pol": 3,
-      "ru_eco": 3,
+      "ru_pol": 2,
+      "ru_eco": 4,
       "ru_safety": 2,
       "world": 3,
       "it": 2
@@ -424,26 +424,25 @@
     },
     "deficits": {
       "local": -1.0,
-      "ru_pol": 1.0,
-      "ru_eco": 1.0,
+      "ru_pol": 2.0,
+      "ru_eco": 0.0,
       "ru_safety": 1.0,
       "world": -1.0,
       "it": -1.0
     },
     "distribution_error": 6.0,
     "subtype_counts": {
-      "political_decision": 4,
       "major_emergency": 2,
-      "macro_economy": 3,
+      "macro_economy": 4,
       "violent_crime": 3,
       "fatal_incident": 2,
       "major_it": 2,
       "geopolitical_event": 2,
       "earthquake": 1,
+      "political_decision": 3,
       "military_security": 1
     },
     "sequence": [
-      "ru_pol",
       "ru_safety",
       "ru_eco",
       "local",
@@ -462,10 +461,10 @@
       "it",
       "ru_safety",
       "world",
-      "local"
+      "local",
+      "ru_eco"
     ],
     "category_sequence": [
-      "ru_pol",
       "ru_incident",
       "ru_eco",
       "sakh_chp",
@@ -484,10 +483,10 @@
       "it",
       "ru_incident",
       "geo",
-      "sakh_chp"
+      "sakh_chp",
+      "ru_eco"
     ],
     "source_sequence": [
-      "sakh.online",
       "sakhalinmedia.ru",
       "sakhalinmedia.ru",
       "astv",
@@ -506,14 +505,15 @@
       "techmedia techmedia",
       "sakh.online",
       "guardian world",
-      "sakh.online"
+      "sakh.online",
+      "sakhalinmedia.ru"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-13T00:09:21+00:00",
+    "checked_at_utc": "2026-12-13T02:24:52+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
