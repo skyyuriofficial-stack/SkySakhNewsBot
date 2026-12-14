@@ -1,35 +1,27 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-14T08:12:20+00:00",
-  "checked_at_sakhalin": "2026-12-14T19:12:17+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-14T08:22:45+00:00",
+  "checked_at_sakhalin": "2026-12-14T19:22:40+11:00",
+  "status": "healthy",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_blocked",
-      "slot_sakhalin": "2026-12-14T16:00+11:00",
-      "required_slot_sakhalin": "2026-12-14T16:00+11:00",
-      "reason": "generation_provider_unavailable",
-      "attempted_at_utc": "2026-12-14T07:51:15+00:00"
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-14T18:51:15+11:00",
-    "age_hours": 0.35,
-    "published": 0
+    "finished_sakhalin": "2026-12-14T19:22:12+11:00",
+    "age_hours": 0.01,
+    "published": 1
   },
   "last_production_attempt": {
-    "status": "blocked",
-    "reason": "generation_provider_unavailable",
-    "checked_at_utc": "2026-12-14T07:51:15+00:00",
+    "status": "ok",
+    "reason": null,
+    "checked_at_utc": "2026-12-14T08:22:12+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 0,
-    "director_approved": 4,
+    "published": 1,
+    "director_approved": 5,
     "ai_calls": 4,
     "ai_api_fail": 4,
     "ai_budget_exhausted": 1,
@@ -121,7 +113,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-14T08:12:19+00:00",
+    "checked_at": "2026-12-14T08:22:43+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -134,19 +126,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 787,
-      "title": "Прокуратура Охи начала проверку по факту аварийного отключения отопления",
-      "category_key": "ru_incident",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "ru_incident",
-      "title_issues": []
-    },
     {
       "message_id": 788,
       "title": "В ВТБ рассказали о настроениях бизнеса относительно перспектив экономики",
@@ -393,6 +372,19 @@
       "review_reason": "approved",
       "corrected_category": "ru_eco",
       "title_issues": []
+    },
+    {
+      "message_id": 819,
+      "title": "Во Владивостоке пенсионер ударил прохожего, а тот умер",
+      "category_key": "ru_incident",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "ru_incident",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -439,10 +431,10 @@
     },
     "distribution_error": 6.0,
     "subtype_counts": {
-      "major_emergency": 2,
       "macro_economy": 4,
       "violent_crime": 3,
-      "fatal_incident": 2,
+      "fatal_incident": 3,
+      "major_emergency": 1,
       "major_it": 2,
       "geopolitical_event": 2,
       "earthquake": 1,
@@ -450,7 +442,6 @@
       "military_security": 1
     },
     "sequence": [
-      "ru_safety",
       "ru_eco",
       "local",
       "local",
@@ -469,10 +460,10 @@
       "ru_safety",
       "world",
       "local",
-      "ru_eco"
+      "ru_eco",
+      "ru_safety"
     ],
     "category_sequence": [
-      "ru_incident",
       "ru_eco",
       "sakh_chp",
       "sakh_chp",
@@ -491,10 +482,10 @@
       "ru_incident",
       "geo",
       "sakh_chp",
-      "ru_eco"
+      "ru_eco",
+      "ru_incident"
     ],
     "source_sequence": [
-      "sakhalinmedia.ru",
       "sakhalinmedia.ru",
       "astv",
       "astv",
@@ -513,14 +504,15 @@
       "sakh.online",
       "guardian world",
       "sakh.online",
-      "sakhalinmedia.ru"
+      "sakhalinmedia.ru",
+      "astv"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-14T08:12:15+00:00",
+    "checked_at_utc": "2026-12-14T08:22:37+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
