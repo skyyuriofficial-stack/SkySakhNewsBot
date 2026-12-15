@@ -217,9 +217,19 @@ def _reconcile_slot_verdicts(
     return after, after != before
 
 
-def _slot_issues(verdicts: Mapping[str, Mapping[str, Any]]) -> list[Dict[str, Any]]:
+def _slot_issues(
+    verdicts: Mapping[str, Mapping[str, Any]],
+    active_slots: Optional[list[datetime]] = None,
+) -> list[Dict[str, Any]]:
+    active_keys = (
+        {schedule_guard.slot_id(slot) for slot in active_slots}
+        if active_slots is not None
+        else set(verdicts)
+    )
     issues = []
     for key in sorted(verdicts):
+        if key not in active_keys:
+            continue
         verdict = verdicts[key]
         status = str(verdict.get("status") or "")
         if status == "missed":
@@ -237,12 +247,8 @@ def _slot_issues(verdicts: Mapping[str, Mapping[str, Any]]) -> list[Dict[str, An
                 "reason": verdict.get("reason"),
                 "attempted_at_utc": verdict.get("checked_at_utc"),
             })
-        elif status == "unknown":
-            issues.append({
-                "type": "publisher_slot_unknown",
-                "slot_sakhalin": key,
-                "reason": verdict.get("reason"),
-            })
+        # unknown is retained in the durable ledger but is intentionally not an
+        # actionable recovery issue: absence of legacy evidence is not a miss.
     return issues
 
 
@@ -528,8 +534,9 @@ def run_monitor(*, mutate: bool = True, persist_state: bool = True) -> Dict[str,
             "limit_hours": freshness_limit,
         })
 
+    active_slots = _recent_required_slots(now_local)
     slot_verdicts, slot_verdicts_changed = _reconcile_slot_verdicts(state, now_local)
-    issues.extend(_slot_issues(slot_verdicts))
+    issues.extend(_slot_issues(slot_verdicts, active_slots))
 
     unresolved = int(audit.get("unresolved") or 0)
     failed_actions = list(audit.get("failed_actions") or [])
