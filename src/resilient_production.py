@@ -439,7 +439,7 @@ def main() -> int:
             verdict_status = (
                 "blocked"
                 if attempt.get("status") == "blocked"
-                else ("ok" if run.get("status") in (None, "ok") else "failed")
+                else ("ok" if run.get("status") in (None, "ok") else "missed")
             )
             schedule_guard.record_slot_verdict(
                 state,
