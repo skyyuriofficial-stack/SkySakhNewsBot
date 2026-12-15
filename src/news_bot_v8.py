@@ -198,6 +198,11 @@ def img_candidates_from_html(page, base):
             out.append({"url": src, "source": scope_name, "context": (alt + " " + ctx)[:900]})
     return out
 
+def is_astv_article(url):
+    parsed = urllib.parse.urlparse(url or "")
+    return parsed.hostname in ("astv.ru", "www.astv.ru") and parsed.path.startswith("/news/")
+
+
 def page_info(url):
     if not url or is_google(url): return {}
     try:
@@ -215,6 +220,17 @@ def page_info(url):
             if len(p) < 55 or any(x in low for x in ("cookie", "javascript", "подпис", "реклама", "newsletter", "advertisement")): continue
             paragraphs.append(p)
             if len(paragraphs) >= 4: break
+        if is_astv_article(final_url) and desc:
+            # ASTV can render its metadata deck as a leading <p>. Strip only
+            # an exact normalized duplicate, and only if a body follows it.
+            deck = norm(desc)
+            if deck:
+                first_body = next(
+                    (i for i, paragraph in enumerate(paragraphs) if norm(paragraph) != deck),
+                    len(paragraphs),
+                )
+                if 0 < first_body < len(paragraphs):
+                    paragraphs = paragraphs[first_body:]
         article = " ".join(paragraphs)[:1700]
         if title and article and title_overlap(title, article) < 0.10: article = ""
         imgs = img_candidates_from_html(page, final_url)
@@ -366,7 +382,12 @@ def collect(state):
             if page.get("published") and not fresh(page["published"]): STATS["old_skip"] += 1; continue
             title = page.get("title") or clean(e.get("title", ""))
             desc = page.get("desc") or ""
-            text = " ".join(x for x in (desc, rss_text, page.get("article")) if x).strip()[:1800]
+            if is_astv_article(page.get("url") or url):
+                # Google-origin RSS can also resolve to ASTV. Do not prepend
+                # its metadata or summary to a verified article body.
+                text = (page.get("article") or rss_text or desc).strip()[:1800]
+            else:
+                text = " ".join(x for x in (desc, rss_text, page.get("article")) if x).strip()[:1800]
             url = page.get("url") or url
             if len(clean(title)) < 24 or len(clean(text)) < 140: STATS["low_info_skip"] += 1; continue
             th = htitle(title)
