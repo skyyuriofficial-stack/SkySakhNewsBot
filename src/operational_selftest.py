@@ -754,7 +754,13 @@ def main() -> int:
             )
             assert changed_19 is True, verdicts_19
             assert verdicts_19["2026-12-15T19:00+1100"]["status"] == "missed", verdicts_19
-            editorial_monitor._save_json(editorial_monitor.STATE_PATH, state_19)
+            editorial_monitor._persist_monitor_state(
+                state_19,
+                {"ordinary_slot_verdicts_changed": changed_19},
+                persist_state=False,
+                mutated_state=False,
+                slot_verdicts_changed=changed_19,
+            )
 
             # Simulate the next workflow checkout reading the committed state.
             next_state = json.loads(
