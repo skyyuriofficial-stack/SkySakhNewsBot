@@ -152,33 +152,9 @@ jobs:
               state=json.load(open('state.json',encoding='utf-8'))
           except Exception:
               sys.exit(1)
-          issue_types={
-              str(item.get('type')) for item in (status.get('issues') or [])
-              if isinstance(item,dict)
-          }
-          missed_slot='publisher_slot_missed' in issue_types
-          blocked='publisher_blocked' in issue_types
-          telegram_healthy=tg.get('status') == 'healthy'
-
-          # Compatibility recovery for a full AI outage written by the old
-          # pre-fix state recorder. Keep one canonical predicate in
-          # schedule_guard so monitor and publisher cannot drift.
-          run=state.get('last_run') or {}
-          legacy_generation_blocked=schedule_guard.generation_provider_unavailable(run)
-
-          # The same guard that gates the publisher is authoritative here too.
-          # In particular it prevents a monitor heartbeat from dispatching a
-          # no-op publisher during the 15-minute blocked-attempt cooldown.
-          guard=schedule_guard.production_due()
-          recovery_intent=(
-              missed_slot
-              or (blocked and telegram_healthy)
-              or (legacy_generation_blocked and telegram_healthy)
-          )
-          recoverable=bool(recovery_intent and guard.get('due'))
-          if recovery_intent and not guard.get('due'):
-              print('Recovery intent held by schedule guard:', json.dumps(guard, ensure_ascii=False))
-          sys.exit(0 if recoverable else 1)
+          decision=schedule_guard.monitor_recovery_decision(status, tg, state)
+          print('Recovery decision:', json.dumps(decision, ensure_ascii=False))
+          sys.exit(0 if decision.get('recoverable') else 1)
           PY
           then
             active=0
