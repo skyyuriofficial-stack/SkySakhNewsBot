@@ -515,6 +515,31 @@ def main() -> int:
         generation_outage_run, healthy_generation_transport
     )
 
+    # Four logical calls are a ceiling, not a requisite for a proven outage.
+    all_empty_short_run = {
+        **generation_outage_run,
+        "stats": {
+            **generation_outage_run["stats"], "director_approved": 2,
+            "ai_calls": 2, "ai_api_fail": 2, "ai_budget_exhausted": 0,
+            "ai_draft_empty_plan": 2,
+        },
+    }
+    assert schedule_guard.generation_provider_unavailable(all_empty_short_run)
+    assert resilient_production._generation_provider_unavailable(
+        all_empty_short_run, healthy_generation_transport
+    )
+    for overrides in (
+        {"ai_calls": 0, "ai_api_fail": 0, "ai_draft_empty_plan": 0},  # quiet
+        {"ai_api_fail": 1, "ai_draft_empty_plan": 1, "validation_reject": 1},  # real draft rejected
+        {"ai_draft_empty_plan": 1},  # one request failed without proof of an all-empty plan
+        {"publication_contract_blocked": 1},  # publication blocked elsewhere
+    ):
+        mixed = {**all_empty_short_run, "stats": {**all_empty_short_run["stats"], **overrides}}
+        assert not schedule_guard.generation_provider_unavailable(mixed), mixed
+        assert not resilient_production._generation_provider_unavailable(
+            mixed, healthy_generation_transport
+        ), mixed
+
     contract_reject_run = {
         **generation_outage_run,
         "stats": {

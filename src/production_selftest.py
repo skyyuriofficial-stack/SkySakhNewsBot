@@ -773,6 +773,7 @@ def openrouter_resilience_regression():
             "category_key": "sakh_chp",
         }
         free_draft = "google/gemma-4-26b-a4b-it:free"
+        empty_plans_before = prod.core.b.STATS["ai_draft_empty_plan"]
         calls.clear()
         responses.extend(FakeResponse({
             "model": free_draft,
@@ -791,6 +792,7 @@ def openrouter_resilience_regression():
             assert prod.valid_post_v99(foreign) is None
             draft.assert_called_once()
             assert prod._AI_CALLS == 1
+            assert prod.core.b.STATS["ai_draft_empty_plan"] == empty_plans_before + 1
             assert not prod.ORDINARY_DRAFT.get()
             assert "finish_reason=length completion_tokens=1100" in editorial._OPENROUTER_CIRCUIT_REASON
             assert [call["json"]["model"] for call in calls] == ["openrouter/free", free_draft, "openrouter/free"]
