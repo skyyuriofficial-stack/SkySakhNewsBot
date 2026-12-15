@@ -405,6 +405,23 @@ def digest_recovery_mode(
     return None
 
 
+def _persist_monitor_state(
+    state: Dict[str, Any],
+    report: Dict[str, Any],
+    *,
+    persist_state: bool,
+    mutated_state: bool,
+    slot_verdicts_changed: bool,
+) -> None:
+    """Persist durable state changes even under hardened_monitor's report-only mode."""
+
+    if persist_state:
+        state["continuous_editorial_monitor"] = report
+        _save_json(STATE_PATH, state)
+    elif mutated_state or slot_verdicts_changed:
+        _save_json(STATE_PATH, state)
+
+
 def run_monitor(*, mutate: bool = True, persist_state: bool = True) -> Dict[str, Any]:
     state = _load_state()
     now_local = datetime.now(publisher.core.b.TZ)
@@ -549,11 +566,13 @@ def run_monitor(*, mutate: bool = True, persist_state: bool = True) -> Dict[str,
     }
 
     mutated_state = bool((audit.get("corrected") or []) or (audit.get("deleted") or []))
-    if persist_state:
-        state["continuous_editorial_monitor"] = report
-        _save_json(STATE_PATH, state)
-    elif mutated_state:
-        _save_json(STATE_PATH, state)
+    _persist_monitor_state(
+        state,
+        report,
+        persist_state=persist_state,
+        mutated_state=mutated_state,
+        slot_verdicts_changed=slot_verdicts_changed,
+    )
     _save_json(STATUS_PATH, report)
     return report
 
