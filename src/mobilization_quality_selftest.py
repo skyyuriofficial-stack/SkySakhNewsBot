@@ -8,6 +8,7 @@ from __future__ import annotations
 import copy
 from datetime import datetime, timedelta, timezone
 
+import mobilization_editorial as editorial
 import mobilization_digest as digest
 import mobilization_digest_final as final
 import mobilization_digest_runner as runner
@@ -195,12 +196,36 @@ def check_first_party_source_attribution():
         sources.IDITELESOM_STATUS.update(previous)
 
 
+def check_political_source_headline():
+    now = datetime(2026, 12, 15, 5, tzinfo=timezone.utc)
+    url = "https://bbc.co.uk/news/articles/ckq6e3jy6gv5o"
+    title = "Russia confirms Christmas and New Year ceasefires in Ukraine"
+    row = {"group": "politics", "evidence_kind": "direct_political_feed",
+           "title": title, "summary": "", "url": url,
+           "published_utc": (now - timedelta(hours=1)).isoformat()}
+    baseline, baseline_record = editorial.build([], {}, {}, "morning", now, now)
+    body, record = editorial.build([row], {}, {}, "morning", now, now)
+    assert f"«{title}»." in body, body
+    assert f'<a href="{url}">BBC</a>' in body, body
+    assert "Сообщение о прекращении огня или условиях соглашения." not in body, body
+    assert record["assessment"] == baseline_record["assessment"], record
+    assert record["politics_source_url"] == url, record
+    markup_body, _ = editorial.build(
+        [{**row, "title": f"<b>{title}</b> &amp; talks"}], {}, {}, "morning", now, now)
+    assert f"«&lt;b&gt;{title}&lt;/b&gt; &amp; talks»." in markup_body, markup_body
+    assert f"<b>{title}</b>" not in markup_body, markup_body
+    stale = {**row, "published_utc": (now - timedelta(days=8)).isoformat()}
+    _, stale_record = editorial.build([stale], {}, {}, "morning", now, now)
+    assert stale_record["politics_source_url"] is None, stale_record
+
+
 def main():
     check_old_three_source_regression()
     rows = check_robust_collection_keeps_distinct_legal_and_civil()
     check_analytical_draft(rows)
     check_civil_source_failure_is_not_reported_empty()
     check_first_party_source_attribution()
+    check_political_source_headline()
     print("mobilization quality selftest: ALL PASS")
 
 
