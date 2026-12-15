@@ -476,6 +476,11 @@ def _recent_publish_in_cooldown():
         if run.get("status") != "ok" or int(run.get("published") or 0) <= 0:
             return False
         raw = run.get("finished_sakhalin")
+        selected = os.getenv("PRODUCTION_SLOT")
+        if selected:
+            from schedule_guard import record_slot
+            if selected != record_slot(run, raw):
+                return False
         if not raw:
             return False
         finished = datetime.fromisoformat(raw)
