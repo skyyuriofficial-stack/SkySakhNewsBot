@@ -158,10 +158,17 @@ def _reconcile_slot_verdicts(
 
     for slot in _recent_required_slots(now_local):
         key = schedule_guard.slot_id(slot)
-        if key in before:
-            continue
+        existing = before.get(key)
+        direct_run = bool(
+            run_slot_id == key and run.get("status") in (None, "ok")
+        )
+        direct_block = bool(
+            attempt.get("status") == "blocked" and attempt_slot_id == key
+        )
 
-        if run_slot_id == key and run.get("status") in (None, "ok"):
+        # Direct evidence for this exact slot may resolve an older
+        # missed/blocked/unknown verdict. A different, newer slot may not.
+        if direct_run:
             _write_slot_verdict(
                 state,
                 slot,
@@ -173,7 +180,7 @@ def _reconcile_slot_verdicts(
             )
             continue
 
-        if attempt.get("status") == "blocked" and attempt_slot_id == key:
+        if direct_block:
             _write_slot_verdict(
                 state,
                 slot,
@@ -183,6 +190,9 @@ def _reconcile_slot_verdicts(
                 checked_at_utc=attempt.get("checked_at_utc"),
                 published=run.get("published"),
             )
+            continue
+
+        if existing is not None:
             continue
 
         run_slot = _parse_dt(run_slot_id)
