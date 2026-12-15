@@ -450,7 +450,7 @@ def astv_visible_deck_regression():
             get.return_value.status_code = 200
             get.return_value.text = html
             get.return_value.url = url
-            return source_core.b.page_info(url)
+            return publisher.prod._original_page_info(url)
 
     for deck, lead, title in cases:
         page = read_page(astv, deck, title, [deck, lead, second])
@@ -471,7 +471,6 @@ def astv_visible_deck_regression():
 
 
 def local_feed_quality_regressions():
-    astv_visible_deck_regression()
     astv_metadata_deck_regression()
     weak_accident = candidate(
         "На Сахалине пассажир грузовика пострадал в ДТП",
@@ -1764,6 +1763,7 @@ def main():
     scope_and_stream_regressions()
     boilerplate_and_language_regressions()
     exact_proportion_and_selection_regression()
+    astv_visible_deck_regression()
     local_feed_quality_regressions()
     source_diversity_regression()
     repetition_regression()
