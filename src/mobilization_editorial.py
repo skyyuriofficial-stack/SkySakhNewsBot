@@ -479,14 +479,8 @@ def build(evidence, coverage, state, mode, now, local):
     if politics:
         at = instant(politics["at"]).astimezone(local.tzinfo)
         older = "Ранее опубликовано, найдено при этой проверке. " if cutoff and instant(politics["at"]) <= cutoff else ""
-        if re.search(r"[а-яё]", politics["title"], re.I):
-            subject = f"«{escape(politics['title'])}»."
-        elif re.search(r"ceasefire|peace deal", politics["title"], re.I):
-            subject = "Сообщение о прекращении огня или условиях соглашения."
-        elif re.search(r"territorial", politics["title"], re.I):
-            subject = "Сообщение о территориальных условиях."
-        else:
-            subject = "Сообщение о переговорах."
+        # No verified translation is available here: keep the sanitized, attributed source title.
+        subject = f"«{escape(politics['title'])}»."
         parts += ["<b>Политика и переговоры</b>", f"{older}{at:%d.%m}: {subject} "
                   f"{source_link(politics['url'], politics['source'])}. {politics['why']}"]
         source_urls.append(politics["url"])
