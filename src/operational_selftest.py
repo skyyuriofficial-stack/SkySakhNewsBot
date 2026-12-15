@@ -540,6 +540,29 @@ def main() -> int:
             mixed, healthy_generation_transport
         ), mixed
 
+    mixed_provider_short_run = {
+        **all_empty_short_run,
+        "stats": {
+            **all_empty_short_run["stats"], "ai_draft_empty_plan": 0,
+            "ai_draft_unavailable_plan": 2,
+        },
+    }
+    assert schedule_guard.generation_provider_unavailable(mixed_provider_short_run)
+    assert resilient_production._generation_provider_unavailable(
+        mixed_provider_short_run, healthy_generation_transport
+    )
+    mixed_with_real_reject = {
+        **mixed_provider_short_run,
+        "stats": {
+            **mixed_provider_short_run["stats"], "ai_draft_unavailable_plan": 1,
+            "ai_api_fail": 1, "validation_reject": 1,
+        },
+    }
+    assert not schedule_guard.generation_provider_unavailable(mixed_with_real_reject)
+    assert not resilient_production._generation_provider_unavailable(
+        mixed_with_real_reject, healthy_generation_transport
+    )
+
     contract_reject_run = {
         **generation_outage_run,
         "stats": {
