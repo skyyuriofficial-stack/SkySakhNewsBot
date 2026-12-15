@@ -806,6 +806,83 @@ def main() -> int:
     finally:
         editorial_monitor.STATE_PATH = old_monitor_state_path
 
+    # The journal must never become a retro-publication queue. At 22:07 a
+    # stored 19:00 miss or a still-cooling 19:00 blocked attempt cannot prevent
+    # schedule_guard from granting the fresh 22:00 slot.
+    old_schedule_state_path = schedule_guard.STATE_PATH
+    old_event_name = os.environ.get("GITHUB_EVENT_NAME")
+    old_force_production = os.environ.get("FORCE_PRODUCTION")
+    try:
+        with TemporaryDirectory() as td:
+            schedule_guard.STATE_PATH = Path(td) / "state.json"
+            os.environ["GITHUB_EVENT_NAME"] = "schedule"
+            os.environ["FORCE_PRODUCTION"] = "0"
+            schedule_guard.STATE_PATH.write_text(
+                json.dumps({
+                    "last_run": {
+                        "status": "ok",
+                        "production_slot": "2026-12-15T19:00+1100",
+                        "started_sakhalin": "2026-12-15T19:07:00+11:00",
+                        "finished_sakhalin": "2026-12-15T19:08:00+11:00",
+                        "published": 0,
+                        "stats": {},
+                    },
+                    "last_production_attempt": {
+                        "status": "blocked",
+                        "reason": "generation_provider_unavailable",
+                        "production_slot": "2026-12-15T19:00+1100",
+                        "checked_at_utc": "2026-12-15T11:59:00+00:00",
+                    },
+                    "ordinary_slot_verdicts": {
+                        "2026-12-15T19:00+1100": {
+                            "status": "missed",
+                            "reason": "no_completed_attempt_for_slot",
+                        }
+                    },
+                }),
+                encoding="utf-8",
+            )
+            fresh_22 = schedule_guard.production_due(
+                datetime(2026, 12, 15, 22, 7, tzinfo=sakhalin_tz)
+            )
+            assert fresh_22["due"] is True, fresh_22
+            assert fresh_22["slot"] == "2026-12-15T22:00+1100", fresh_22
+            assert fresh_22["reason"] == "slot_missing_or_failed", fresh_22
+
+            schedule_guard.STATE_PATH.write_text(
+                json.dumps({
+                    "last_run": {
+                        "status": "ok",
+                        "production_slot": "2026-12-15T22:00+1100",
+                        "started_sakhalin": "2026-12-15T22:07:00+11:00",
+                        "finished_sakhalin": "2026-12-15T22:10:00+11:00",
+                        "published": 2,
+                        "stats": {},
+                    },
+                    "ordinary_slot_verdicts": {
+                        "2026-12-15T19:00+1100": {"status": "missed"},
+                        "2026-12-15T22:00+1100": {"status": "ok"},
+                    },
+                }),
+                encoding="utf-8",
+            )
+            duplicate_22 = schedule_guard.production_due(
+                datetime(2026, 12, 15, 22, 17, tzinfo=sakhalin_tz)
+            )
+            assert duplicate_22["due"] is False, duplicate_22
+            assert duplicate_22["slot"] == "2026-12-15T22:00+1100", duplicate_22
+            assert duplicate_22["reason"] == "slot_already_processed", duplicate_22
+    finally:
+        schedule_guard.STATE_PATH = old_schedule_state_path
+        if old_event_name is None:
+            os.environ.pop("GITHUB_EVENT_NAME", None)
+        else:
+            os.environ["GITHUB_EVENT_NAME"] = old_event_name
+        if old_force_production is None:
+            os.environ.pop("FORCE_PRODUCTION", None)
+        else:
+            os.environ["FORCE_PRODUCTION"] = old_force_production
+
     # Editorial slot cap is not POSTS_PER_RUN. It counts unique confirmed
     # published units plus confirmed durable queue entries assigned to the exact
     # logical slot. Historical #815/#819/#822 have no slot attribution and must
