@@ -35,6 +35,7 @@ for key in (
     "editorial_reclassified",
     "editorial_offtopic_reject",
     "openrouter_empty_content",
+    "ai_draft_empty_plan",
     "openrouter_model_fallback",
     "openrouter_attempts",
     "openrouter_retries",
@@ -164,6 +165,7 @@ def resilient_openrouter(messages, max_tokens=1100):
 
     plan = _openrouter_model_plan()
     errors = []
+    empty_replies = 0
 
     for attempt, model in enumerate(plan):
         core.b.STATS["openrouter_attempts"] += 1
@@ -218,6 +220,7 @@ def resilient_openrouter(messages, max_tokens=1100):
 
                         if not text:
                             core.b.STATS["openrouter_empty_content"] += 1
+                            empty_replies += 1
                             detail = f"{model}: empty message content"
                             if prod.ORDINARY_DRAFT.get():
                                 detail += " (" + _empty_draft_details(payload, first) + ")"
@@ -248,6 +251,8 @@ def resilient_openrouter(messages, max_tokens=1100):
             if delay > 0:
                 time.sleep(delay)
 
+    if prod.ORDINARY_DRAFT.get() and empty_replies == len(plan):
+        core.b.STATS["ai_draft_empty_plan"] += 1
     _OPENROUTER_CIRCUIT_REASON = " | ".join(errors[-4:]) or "unknown failure"
     # Empty output, malformed JSON, 429s and provider outages are transient.
     # Do not poison the rest of the release. Only credentials/authorization
