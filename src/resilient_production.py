@@ -434,7 +434,22 @@ def main() -> int:
             run["production_slot"] = selected
         _record_plane_status(state, health)
         if selected:
-            state["last_production_attempt"]["production_slot"] = selected
+            attempt = state["last_production_attempt"]
+            attempt["production_slot"] = selected
+            verdict_status = (
+                "blocked"
+                if attempt.get("status") == "blocked"
+                else ("ok" if run.get("status") in (None, "ok") else "failed")
+            )
+            schedule_guard.record_slot_verdict(
+                state,
+                selected,
+                status=verdict_status,
+                reason=attempt.get("reason"),
+                finished_sakhalin=run.get("finished_sakhalin"),
+                checked_at_utc=attempt.get("checked_at_utc"),
+                published=run.get("published"),
+            )
     _write_outbox(state, health)
     hardened._save_state(state)
 
