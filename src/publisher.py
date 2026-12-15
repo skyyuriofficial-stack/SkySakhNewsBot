@@ -32,6 +32,9 @@ _CANDIDATE_BY_URL: Dict[str, Dict[str, Any]] = {}
 _ROW_BY_URL: Dict[str, Dict[str, Any]] = {}
 _CAPTION_BY_URL: Dict[str, str] = {}
 _CONTRACT_BY_URL: Dict[str, Dict[str, Any]] = {}
+SLOT_POST_LIMIT = 2
+_SLOT_STATE: Dict[str, Any] = {}
+_SLOT_CONFIRMED_BY_SLOT: Dict[str, set[str]] = {}
 
 for key in (
     "director_seen",
@@ -50,6 +53,7 @@ for key in (
     "post_audit_anomalies",
     "post_audit_corrected",
     "post_audit_deleted",
+    "slot_post_limit_blocked",
 ):
     core.b.STATS.setdefault(key, 0)
 
@@ -91,6 +95,98 @@ def _director_ai_review(
 _original_collect = core.b.collect
 
 
+def _slot_item_key(item: Mapping[str, Any]) -> str:
+    url = str(item.get("url") or "").strip()
+    if url:
+        return "url:" + url
+    title_hash = str(item.get("title_hash") or "").strip()
+    if title_hash:
+        return "title_hash:" + title_hash
+    return ""
+
+
+def _confirmed_item(item: Mapping[str, Any]) -> bool:
+    contract = item.get("publication_contract")
+    if isinstance(contract, Mapping) and contract.get("approved") is True:
+        return True
+    audit = item.get("post_audit")
+    if isinstance(audit, Mapping) and audit.get("approved") is True:
+        return True
+    row = item.get("row")
+    if isinstance(row, Mapping):
+        gate = row.get("editorial_gate")
+        if (
+            isinstance(gate, Mapping)
+            and gate.get("approved") is True
+            and gate.get("facts_supported") is True
+            and gate.get("meaning_changed") is False
+            and int(gate.get("title_matches_source") or 0) >= 90
+            and int(gate.get("category_matches_story") or 0) >= 90
+        ):
+            return True
+    return False
+
+
+def _confirmed_slot_keys(state: Mapping[str, Any], slot: str) -> set[str]:
+    """Count unique confirmed published + queued units assigned to one logical slot."""
+
+    if not slot or slot == "manual":
+        return set()
+
+    posts = [
+        item for item in (state.get("last_posts") or [])
+        if isinstance(item, Mapping)
+    ]
+    run = state.get("last_run") if isinstance(state.get("last_run"), Mapping) else {}
+    run_slot = str(run.get("production_slot") or "")
+    run_published = max(0, int(run.get("published") or 0))
+    inferred_start = max(0, len(posts) - run_published) if run_slot == slot else len(posts)
+
+    keys: set[str] = set()
+    for index, post in enumerate(posts):
+        post_slot = str(post.get("production_slot") or "")
+        if not post_slot and run_slot == slot and index >= inferred_start:
+            # Backward compatibility for the most recent run written before
+            # per-post slot attribution existed (e.g. Telegram #823/#824).
+            post_slot = slot
+        if post_slot != slot or not _confirmed_item(post):
+            continue
+        key = _slot_item_key(post)
+        if key:
+            keys.add(key)
+
+    for item in (state.get(media.PENDING_KEY) or []):
+        if not isinstance(item, Mapping):
+            continue
+        if str(item.get("production_slot") or "") != slot:
+            continue
+        if not _confirmed_item(item):
+            continue
+        key = _slot_item_key(item)
+        if key:
+            keys.add(key)
+    return keys
+
+
+def _candidate_slot(candidate: Mapping[str, Any]) -> str:
+    return str(
+        candidate.get("_production_slot")
+        or os.getenv("PRODUCTION_SLOT", "")
+    ).strip()
+
+
+def _slot_allows_candidate(
+    state: Mapping[str, Any],
+    candidate: Mapping[str, Any],
+) -> bool:
+    slot = _candidate_slot(candidate)
+    if not slot or slot == "manual":
+        return True
+    keys = _confirmed_slot_keys(state, slot)
+    key = _slot_item_key(candidate)
+    return bool(key and (key in keys or len(keys) < SLOT_POST_LIMIT))
+
+
 def _audit_existing_posts(state: Dict[str, Any]) -> None:
     try:
         report = publication_auditor.audit_recent_posts(
@@ -109,7 +205,10 @@ def _audit_existing_posts(state: Dict[str, Any]) -> None:
 
 def collect_with_news_director(state):
     global _DIRECTOR_REPORT, _DIRECTOR_BY_URL, _CANDIDATE_BY_URL
+    global _SLOT_STATE, _SLOT_CONFIRMED_BY_SLOT
 
+    _SLOT_STATE = state
+    _SLOT_CONFIRMED_BY_SLOT = {}
     _audit_existing_posts(state)
     candidates = _original_collect(state)
     pending_before = {
@@ -286,6 +385,21 @@ def valid_post_with_news_director(candidate):
         core.b.STATS["director_final_reject"] += 1
         return None
 
+    slot = _candidate_slot(candidate)
+    if slot and slot != "manual":
+        candidate["_production_slot"] = slot
+        keys = _SLOT_CONFIRMED_BY_SLOT.setdefault(
+            slot, _confirmed_slot_keys(_SLOT_STATE, slot)
+        )
+        key = _slot_item_key(candidate)
+        if not key or (key not in keys and len(keys) >= SLOT_POST_LIMIT):
+            core.b.STATS["slot_post_limit_blocked"] += 1
+            core.b.log(
+                f"slot post limit hold [{slot}]: "
+                + str(candidate.get("title") or "")[:100]
+            )
+            return None
+
     row = _original_valid_post(candidate)
     if not row:
         return None
@@ -321,6 +435,10 @@ def valid_post_with_news_director(candidate):
     _CONTRACT_BY_URL[url] = copy.deepcopy(contract)
     candidate["_final_row"] = copy.deepcopy(row)
     candidate["_publication_contract"] = copy.deepcopy(contract)
+    if slot and slot != "manual":
+        key = _slot_item_key(candidate)
+        if key:
+            _SLOT_CONFIRMED_BY_SLOT.setdefault(slot, set()).add(key)
     return row
 
 
@@ -349,6 +467,9 @@ _original_delivery_success = media._delivery_success
 def delivery_success_with_message_id(candidate, result, mode):
     value = _original_delivery_success(candidate, result, mode)
     record = media._DELIVERY_BY_URL.setdefault(str(candidate.get("url") or ""), {})
+    production_slot = _candidate_slot(candidate)
+    if production_slot and production_slot != "manual":
+        record["production_slot"] = production_slot
     payload = result.get("result") if isinstance(result, dict) else None
     if isinstance(payload, dict):
         if payload.get("message_id") is not None:
@@ -390,6 +511,11 @@ def save_state_with_news_director(state):
             post["publisher_version"] = VERSION
 
             delivery = media._DELIVERY_BY_URL.get(url) or {}
+            production_slot = str(
+                delivery.get("production_slot") or os.getenv("PRODUCTION_SLOT", "")
+            ).strip()
+            if production_slot and production_slot != "manual":
+                post["production_slot"] = production_slot
             if delivery.get("message_id") is not None:
                 post["telegram_message_id"] = delivery.get("message_id")
             if delivery.get("chat_id") is not None:
