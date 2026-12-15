@@ -695,6 +695,116 @@ def main() -> int:
                 current, {}, rollover_required, rollover_now,
             ) is None
 
+            # Ordered catch-up: if 16:00 is the last exact completed slot and
+            # both 19:00 and 22:00 are overdue, recover 19:00 first. The monitor
+            # must keep separate verdicts for both overdue slots.
+            backlog_now = datetime(2026, 12, 15, 22, 47, tzinfo=sakhalin_tz)
+            last_16 = dict(
+                published_fallback,
+                production_slot="2026-12-15T16:00+1100",
+                started_sakhalin="2026-12-15T16:16:00+11:00",
+                finished_sakhalin="2026-12-15T16:20:56+11:00",
+            )
+            backlog_state = {"last_run": last_16, "last_production_attempt": {}}
+            schedule_guard.STATE_PATH.write_text(
+                json.dumps(backlog_state), encoding="utf-8"
+            )
+            oldest = schedule_guard.production_due(backlog_now)
+            assert oldest["due"] is True, oldest
+            assert oldest["slot"] == "2026-12-15T19:00+1100", oldest
+            assert oldest["reason"] == "slot_missing_or_failed", oldest
+
+            verdicts = editorial_monitor._reconcile_slot_verdicts(
+                backlog_state, backlog_now
+            )
+            assert verdicts["2026-12-15T19:00+1100"]["status"] == "missed", verdicts
+            assert verdicts["2026-12-15T22:00+1100"]["status"] == "missed", verdicts
+            backlog_issues = editorial_monitor._slot_issues(verdicts)
+            backlog_issue_slots = {
+                item.get("slot_sakhalin")
+                for item in backlog_issues
+                if item.get("type") == "publisher_slot_missed"
+            }
+            assert "2026-12-15T19:00+1100" in backlog_issue_slots, backlog_issues
+            assert "2026-12-15T22:00+1100" in backlog_issue_slots, backlog_issues
+
+            # Lateness: a 19:00 catch-up finishing after 22:00 remains attached
+            # to 19:00; it makes 22:00 the next due slot rather than closing it.
+            late_19 = dict(
+                published_fallback,
+                production_slot="2026-12-15T19:00+1100",
+                started_sakhalin="2026-12-15T21:57:00+11:00",
+                finished_sakhalin="2026-12-15T22:02:00+11:00",
+            )
+            schedule_guard.STATE_PATH.write_text(
+                json.dumps({
+                    "last_run": late_19,
+                    schedule_guard.SLOT_VERDICTS_KEY: {
+                        "2026-12-15T19:00+1100": {
+                            "status": "ok",
+                            "finished_sakhalin": late_19["finished_sakhalin"],
+                        }
+                    },
+                }),
+                encoding="utf-8",
+            )
+            after_late_19 = schedule_guard.production_due(
+                datetime(2026, 12, 15, 22, 7, tzinfo=sakhalin_tz)
+            )
+            assert after_late_19["due"] is True, after_late_19
+            assert after_late_19["slot"] == "2026-12-15T22:00+1100", after_late_19
+
+            # A newer 22:00 success cannot erase an already durable 19:00 miss.
+            newer_22 = dict(
+                published_fallback,
+                production_slot="2026-12-15T22:00+1100",
+                started_sakhalin="2026-12-15T22:07:00+11:00",
+                finished_sakhalin="2026-12-15T22:10:00+11:00",
+            )
+            retained_miss = {
+                "last_run": newer_22,
+                schedule_guard.SLOT_VERDICTS_KEY: {
+                    "2026-12-15T19:00+1100": {
+                        "status": "missed",
+                        "reason": "no_completed_attempt_for_slot",
+                    },
+                    "2026-12-15T22:00+1100": {
+                        "status": "ok",
+                        "finished_sakhalin": newer_22["finished_sakhalin"],
+                    },
+                },
+            }
+            schedule_guard.STATE_PATH.write_text(
+                json.dumps(retained_miss), encoding="utf-8"
+            )
+            retained = schedule_guard.production_due(
+                datetime(2026, 12, 15, 22, 27, tzinfo=sakhalin_tz)
+            )
+            assert retained["due"] is True, retained
+            assert retained["slot"] == "2026-12-15T19:00+1100", retained
+
+            # Duplicate/no-op: once the exact current slot has an OK verdict,
+            # another recovery pulse must be a no-op rather than a second run.
+            covered = {
+                "last_run": newer_22,
+                schedule_guard.SLOT_VERDICTS_KEY: {
+                    "2026-12-15T19:00+1100": {"status": "ok"},
+                    "2026-12-15T22:00+1100": {
+                        "status": "ok",
+                        "finished_sakhalin": newer_22["finished_sakhalin"],
+                    },
+                },
+            }
+            schedule_guard.STATE_PATH.write_text(
+                json.dumps(covered), encoding="utf-8"
+            )
+            duplicate = schedule_guard.production_due(
+                datetime(2026, 12, 15, 22, 37, tzinfo=sakhalin_tz)
+            )
+            assert duplicate["due"] is False, duplicate
+            assert duplicate["slot"] == "2026-12-15T22:00+1100", duplicate
+            assert duplicate["reason"] == "slot_already_processed", duplicate
+
             # A genuine successful/fallback publication must still close the slot.
             schedule_guard.STATE_PATH.write_text(
                 json.dumps({
