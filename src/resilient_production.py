@@ -394,6 +394,7 @@ def _record_plane_status(state: Dict[str, Any], health: Dict[str, Any]) -> None:
         "ai_api_fail": int(stats.get("ai_api_fail") or 0),
         "ai_budget_exhausted": int(stats.get("ai_budget_exhausted") or 0),
         "ai_draft_empty_plan": int(stats.get("ai_draft_empty_plan") or 0),
+        "ai_draft_unavailable_plan": int(stats.get("ai_draft_unavailable_plan") or 0),
         "telegram_fail": int(stats.get("telegram_fail") or 0),
         "publication_contract_blocked": int(stats.get("publication_contract_blocked") or 0),
     }

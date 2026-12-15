@@ -36,6 +36,7 @@ for key in (
     "editorial_offtopic_reject",
     "openrouter_empty_content",
     "ai_draft_empty_plan",
+    "ai_draft_unavailable_plan",
     "openrouter_model_fallback",
     "openrouter_attempts",
     "openrouter_retries",
@@ -166,6 +167,7 @@ def resilient_openrouter(messages, max_tokens=1100):
     plan = _openrouter_model_plan()
     errors = []
     empty_replies = 0
+    throttled_replies = 0
 
     for attempt, model in enumerate(plan):
         core.b.STATS["openrouter_attempts"] += 1
@@ -196,6 +198,8 @@ def resilient_openrouter(messages, max_tokens=1100):
             )
 
             if response.status_code >= 400:
+                if response.status_code == 429:
+                    throttled_replies += 1
                 detail = (response.text or "")[:300]
                 errors.append(f"{model}: HTTP {response.status_code}: {detail}")
                 if response.status_code in {401, 403}:
@@ -251,8 +255,13 @@ def resilient_openrouter(messages, max_tokens=1100):
             if delay > 0:
                 time.sleep(delay)
 
-    if prod.ORDINARY_DRAFT.get() and empty_replies == len(plan):
-        core.b.STATS["ai_draft_empty_plan"] += 1
+    if prod.ORDINARY_DRAFT.get():
+        if empty_replies == len(plan):
+            core.b.STATS["ai_draft_empty_plan"] += 1
+        # A provider may alternate HTTP 200 with no final text and an upstream
+        # HTTP 429; this remains a failed draft, not a quiet editorial cycle.
+        if empty_replies + throttled_replies == len(plan):
+            core.b.STATS["ai_draft_unavailable_plan"] += 1
     _OPENROUTER_CIRCUIT_REASON = " | ".join(errors[-4:]) or "unknown failure"
     # Empty output, malformed JSON, 429s and provider outages are transient.
     # Do not poison the rest of the release. Only credentials/authorization

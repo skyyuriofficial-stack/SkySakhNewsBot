@@ -799,6 +799,23 @@ def openrouter_resilience_regression():
             assert prod.valid_post_v99(local)["editorial_mode"] == "extractive_fallback"
             draft.assert_called_once()
 
+        # Replay two distinct draft candidates that each receive empty/429/empty.
+        unavailable_before = prod.core.b.STATS["ai_draft_unavailable_plan"]
+        empty_before = prod.core.b.STATS["ai_draft_empty_plan"]
+        for _ in range(2):
+            first = FakeResponse({"choices": [{"finish_reason": "length", "message": {"content": ""}}]})
+            limited = FakeResponse({})
+            limited.status_code = 429
+            last = FakeResponse({"choices": [{"finish_reason": "length", "message": {"content": ""}}]})
+            responses.extend([first, limited, last])
+        with patch.object(prod, "_AI_CALLS", 0), patch.object(prod, "AI_CALL_BUDGET", 4), \
+             patch.object(publisher.core, "generate_grounded", side_effect=draft_through_adapter):
+            assert prod.valid_post_v99(foreign) is None
+            assert prod.valid_post_v99({**foreign, "title": "Another editorial candidate"}) is None
+            assert prod._AI_CALLS == 2
+            assert prod.core.b.STATS["ai_draft_empty_plan"] == empty_before
+            assert prod.core.b.STATS["ai_draft_unavailable_plan"] == unavailable_before + 2
+
         scope = prod.ORDINARY_DRAFT.set(True)
         try:
             os.environ["OPENROUTER_MODEL"] = "configured/model:free"

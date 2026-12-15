@@ -44,7 +44,10 @@ def generation_provider_unavailable(run: Dict[str, Any]) -> bool:
     ai_calls = int(stats.get("ai_calls") or 0)
     ai_api_fail = int(stats.get("ai_api_fail") or 0)
     ai_budget_exhausted = int(stats.get("ai_budget_exhausted") or 0)
-    all_draft_plans_empty = ai_calls == int(stats.get("ai_draft_empty_plan") or 0)
+    unavailable_plans = max(
+        int(stats.get("ai_draft_unavailable_plan") or 0),
+        int(stats.get("ai_draft_empty_plan") or 0),  # pre-mixed-accounting records
+    )
     telegram_fail = int(stats.get("telegram_fail") or 0)
     contract_blocked = int(stats.get("publication_contract_blocked") or 0)
     return bool(
@@ -54,7 +57,7 @@ def generation_provider_unavailable(run: Dict[str, Any]) -> bool:
         and ai_api_fail >= ai_calls
         # A short list can exhaust every relevant adapter plan without
         # hitting the logical budget ceiling (kept for legacy run records).
-        and (ai_budget_exhausted > 0 or all_draft_plans_empty)
+        and (ai_budget_exhausted > 0 or unavailable_plans == ai_calls)
         and telegram_fail == 0
         and contract_blocked == 0
     )
