@@ -7,6 +7,7 @@ collection/grounding; this module applies runtime invariants and fail-safe polic
 import os
 import re
 import urllib.parse
+from contextvars import ContextVar
 from datetime import datetime, timezone
 
 import news_bot_v9 as core
@@ -187,6 +188,8 @@ core.b.ordered = ordered_v99
 AI_CALL_BUDGET = max(0, int(os.getenv("AI_CALL_BUDGET", "4")))
 _AI_CALLS = 0
 _AI_CIRCUIT_OPEN = False
+# This flag covers grounded ordinary-news drafting only, not selection or audit.
+ORDINARY_DRAFT = ContextVar("ordinary_draft", default=False)
 
 for _key in (
     "ai_calls", "ai_budget_exhausted", "ai_api_fail", "evidence_reject",
@@ -431,7 +434,11 @@ def valid_post_v99(c):
         _AI_CALLS += 1
         core.b.STATS["ai_calls"] = _AI_CALLS
         try:
-            row = core.generate_grounded(c, last_error)
+            scope = ORDINARY_DRAFT.set(True)
+            try:
+                row = core.generate_grounded(c, last_error)
+            finally:
+                ORDINARY_DRAFT.reset(scope)
             errors = _validate_generated_v99(row, c)
             if not errors:
                 return row
@@ -441,15 +448,15 @@ def valid_post_v99(c):
             core.b.log(f"rewrite required: {c['title'][:70]} | {last_error}")
         except Exception as ex:
             core.b.STATS["ai_api_fail"] += 1
-            core.b.STATS["rewrite_retry"] += 1
             last_error = str(ex)[:500]
             core.b.log(f"AI generation failed: {c['title'][:70]} | {last_error}")
-            # Transient provider failures are isolated to this attempt.
-            # The global release must continue to the next model/candidate.
             if any(code in str(ex).lower() for code in ("401", "403", "invalid api key")):
                 _AI_CIRCUIT_OPEN = True
-                core.b.log("AI authentication failure; disabling further AI calls for this run")
-                break
+                core.b.log("AI authentication failure; adapter disables further network calls for this run")
+            # The adapter has already tried its bounded provider plan. Retrying
+            # this same source here spends another logical draft and cannot
+            # correct an editorial defect because it received no draft.
+            break
 
     if _AI_CALLS >= AI_CALL_BUDGET:
         core.b.STATS["ai_budget_exhausted"] = 1
