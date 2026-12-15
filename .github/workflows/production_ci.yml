@@ -12,7 +12,7 @@ on:
       - ".github/workflows/editorial_monitor.yml"
       - ".github/workflows/production_ci.yml"
   push:
-    branches: [main]
+    branches: [main, "fix/**", "repair/**"]
     paths:
       - "src/news_bot_v8.py"
       - "src/mobilization_digest.py"
