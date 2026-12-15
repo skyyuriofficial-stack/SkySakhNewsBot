@@ -717,6 +717,62 @@ def openrouter_resilience_regression():
         assert editorial.core.b.parse_obj(raw) == {"ok": True}
         assert len(calls) == 3
         assert all(call["json"]["response_format"] == {"type": "json_object"} for call in calls)
+        assert [call["json"]["model"] for call in calls] == ["openrouter/free"] * 3
+
+        prod = publisher.prod
+        foreign = {
+            "title": "Foreign source with a headline in English",
+            "source_text": "The available full article is also in English.",
+            "category_key": "geo",
+        }
+        local = {
+            "title": "На Сахалине подрядчик устранил повреждение теплоцентрали",
+            "source_text": "Аварийная бригада ночью заменила повреждённый участок трубы "
+            "и проверила герметичность соединений перед заполнением контура. "
+            "Управляющие организации утром начали проверку параметров отопления "
+            "в домах на аварийном участке городской сети.",
+            "category_key": "sakh_chp",
+        }
+        free_draft = "google/gemma-4-26b-a4b-it:free"
+        calls.clear()
+        responses.extend(FakeResponse({
+            "model": free_draft,
+            "usage": {"completion_tokens": 1100},
+            "choices": [{"finish_reason": "length", "message": {"content": ""}}],
+        }) for _ in range(3))
+
+        def draft_through_adapter(candidate, last_error):
+            assert prod.ORDINARY_DRAFT.get()
+            return editorial.core.b.parse_obj(editorial.resilient_openrouter(
+                [{"role": "user", "content": "Return JSON"}]
+            ))
+
+        with patch.object(prod, "_AI_CALLS", 0), patch.object(prod, "AI_CALL_BUDGET", 4), \
+             patch.object(publisher.core, "generate_grounded", side_effect=draft_through_adapter) as draft:
+            assert prod.valid_post_v99(foreign) is None
+            draft.assert_called_once()
+            assert prod._AI_CALLS == 1
+            assert not prod.ORDINARY_DRAFT.get()
+            assert "finish_reason=length completion_tokens=1100" in editorial._OPENROUTER_CIRCUIT_REASON
+            assert [call["json"]["model"] for call in calls] == ["openrouter/free", free_draft, "openrouter/free"]
+            assert prod.valid_post_v99(local)["editorial_mode"] == "extractive_fallback"
+            draft.assert_called_once()
+
+        scope = prod.ORDINARY_DRAFT.set(True)
+        try:
+            os.environ["OPENROUTER_MODEL"] = "configured/model:free"
+            assert editorial._openrouter_model_plan() == ["configured/model:free", "openrouter/free", "openrouter/free"]
+        finally:
+            prod.ORDINARY_DRAFT.reset(scope)
+
+        # A usable draft rejected for correctable editorial problems may still
+        # get one rewrite, and it sees the reason rather than repeating blindly.
+        with patch.object(prod, "_AI_CALLS", 0), patch.object(prod, "AI_CALL_BUDGET", 4), \
+             patch.object(publisher.core, "generate_grounded", side_effect=[{"body": []}, {"body": ["ok"]}]) as draft, \
+             patch.object(prod, "_validate_generated_v99", side_effect=[["body_too_short"], []]):
+            assert prod.valid_post_v99(foreign) == {"body": ["ok"]}
+            assert draft.call_args_list[1].args[1] == "body_too_short"
+            assert not prod.ORDINARY_DRAFT.get()
     finally:
         editorial.core.b.requests.post = saved_post
         editorial._OPENROUTER_CIRCUIT_OPEN = saved_open

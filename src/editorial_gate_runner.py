@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import random
+import re
 import time
 from typing import Any, Dict, Optional
 
@@ -67,6 +68,9 @@ def _message_text(message: Any) -> Optional[str]:
 
 _OPENROUTER_CIRCUIT_OPEN = False
 _OPENROUTER_CIRCUIT_REASON = ""
+# JSON succeeded on this explicitly free model in run #1233 (selection).
+# Draft success is not assumed: keep the router after it and the same cap.
+_ORDINARY_DRAFT_FREE_MODEL = "google/gemma-4-26b-a4b-it:free"
 
 
 def _openrouter_model_plan():
@@ -95,6 +99,8 @@ def _openrouter_model_plan():
     # implicit fallback; retired free model ids are skipped completely.
     if "openrouter/free" not in plan:
         plan.append("openrouter/free")
+    if prod.ORDINARY_DRAFT.get() and plan == ["openrouter/free"]:
+        plan.append(_ORDINARY_DRAFT_FREE_MODEL)
 
     while len(plan) < max_attempts:
         plan.append("openrouter/free")
@@ -124,6 +130,24 @@ def _is_json_object(text):
         return isinstance(core.b.parse_obj(text), dict)
     except Exception:
         return False
+
+
+def _empty_draft_details(payload, choice):
+    # Allowlisted response metadata only. Never log the prompt, response body,
+    # message content, request headers, or reasoning text.
+    returned_model = payload.get("model")
+    if not isinstance(returned_model, str) or not re.fullmatch(
+        r"[a-zA-Z0-9._-]+/[a-zA-Z0-9._:-]{1,100}", returned_model
+    ):
+        returned_model = "unknown"
+    reason = choice.get("finish_reason")
+    if reason not in ("stop", "length", "tool_calls", "content_filter", "error"):
+        reason = "unknown"
+    usage = payload.get("usage")
+    completion = usage.get("completion_tokens") if isinstance(usage, dict) else None
+    if type(completion) is not int or completion < 0:
+        completion = "unknown"
+    return f"returned_model={returned_model} finish_reason={reason} completion_tokens={completion}"
 
 
 def resilient_openrouter(messages, max_tokens=1100):
@@ -194,7 +218,10 @@ def resilient_openrouter(messages, max_tokens=1100):
 
                         if not text:
                             core.b.STATS["openrouter_empty_content"] += 1
-                            errors.append(f"{model}: empty message content")
+                            detail = f"{model}: empty message content"
+                            if prod.ORDINARY_DRAFT.get():
+                                detail += " (" + _empty_draft_details(payload, first) + ")"
+                            errors.append(detail)
                         elif not _is_json_object(text):
                             core.b.STATS["openrouter_invalid_json"] += 1
                             errors.append(f"{model}: invalid JSON object")
