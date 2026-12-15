@@ -616,6 +616,37 @@ def main() -> int:
                 legacy_retry["blocked_reason"] == "generation_provider_unavailable"
             ), legacy_retry
 
+            # A previous-slot run finishing in a newer slot cannot cover it.
+            rollover_now = datetime(2026, 10, 4, 10, 7, tzinfo=sakhalin_tz)
+            rollover_required = rollover_now.replace(minute=0)
+            rollover_run = dict(
+                published_fallback, started_sakhalin="2026-10-04T09:57:00+11:00",
+                finished_sakhalin="2026-10-04T10:02:00+11:00",
+            )
+            for legacy in (False, True):
+                previous_slot = {} if legacy else {"production_slot": "2026-10-04T07:00+1100"}
+                rollover_run.update(previous_slot)
+                if legacy:
+                    rollover_run.pop("production_slot", None)
+                for attempt in ({}, dict(blocked_attempt,
+                        checked_at_utc="2026-10-03T23:02:01+00:00", **previous_slot)):
+                    schedule_guard.STATE_PATH.write_text(json.dumps({
+                        "last_run": rollover_run, "last_production_attempt": attempt,
+                    }), encoding="utf-8")
+                    assert schedule_guard.production_due(rollover_now)["due"]
+                    issue = editorial_monitor._publisher_slot_issue(
+                        rollover_run, attempt, rollover_required, rollover_now,
+                    )
+                    assert issue and issue["type"] == "publisher_slot_missed", issue
+            current = dict(rollover_run, production_slot="2026-10-04T10:00+1100")
+            schedule_guard.STATE_PATH.write_text(json.dumps({
+                "last_run": current,
+            }), encoding="utf-8")
+            assert not schedule_guard.production_due(rollover_now)["due"]
+            assert editorial_monitor._publisher_slot_issue(
+                current, {}, rollover_required, rollover_now,
+            ) is None
+
             # A genuine successful/fallback publication must still close the slot.
             schedule_guard.STATE_PATH.write_text(
                 json.dumps({

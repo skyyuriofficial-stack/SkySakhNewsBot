@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -425,6 +426,7 @@ def main() -> int:
     hardened.install_run_diversity_guard()
 
     state = hardened._load_state()
+    previous_run = copy.deepcopy(state.get("last_run"))
     queue_report = _sanitize_delivery_queue(state)
     health = telegram_health.check_telegram()
     telegram_health.write_status(health)
@@ -447,7 +449,14 @@ def main() -> int:
     postflight_queue_report = _sanitize_delivery_queue(state)
     state["telegram_health"] = health
     hardened._record_health(state, health, postflight_queue_report)
-    _record_plane_status(state, health)
+    run = state.get("last_run")
+    if isinstance(run, dict) and run != previous_run:
+        selected = os.getenv("PRODUCTION_SLOT")
+        if selected:
+            run["production_slot"] = selected
+        _record_plane_status(state, health)
+        if selected:
+            state["last_production_attempt"]["production_slot"] = selected
     _write_outbox(state, health)
     hardened._save_state(state)
 

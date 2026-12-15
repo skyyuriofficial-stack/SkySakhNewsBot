@@ -57,6 +57,42 @@ def generation_provider_unavailable(run: Dict[str, Any]) -> bool:
     )
 
 
+def logical_slot_at(when: datetime) -> datetime:
+    now = when.astimezone(TZ)
+    target_hour = max((hour for hour in PRODUCTION_HOURS if hour <= now.hour), default=None)
+    if target_hour is None:
+        target = (now - timedelta(days=1)).replace(
+            hour=PRODUCTION_HOURS[-1], minute=0, second=0, microsecond=0
+        )
+    else:
+        target = now.replace(hour=target_hour, minute=0, second=0, microsecond=0)
+    return target
+
+
+def slot_id(when: datetime) -> str:
+    return when.astimezone(TZ).strftime("%Y-%m-%dT%H:%M%z")
+
+
+def record_slot(record: Dict[str, Any], fallback: Any = None) -> Optional[str]:
+    """Prefer the selected slot; recover legacy records from start, then finish."""
+    selected = record.get("production_slot")
+    if selected:
+        return str(selected)
+    when = _parse(record.get("started_sakhalin") or fallback)
+    return slot_id(logical_slot_at(when)) if when else None
+
+
+def attempt_slot(attempt: Dict[str, Any], run: Dict[str, Any]) -> Optional[str]:
+    """Use legacy run start only when its completion matches this attempt."""
+    attempt_time = _parse(attempt.get("checked_at_utc"))
+    finish = _parse(run.get("finished_sakhalin"))
+    if attempt.get("production_slot"):
+        return record_slot(attempt)
+    if attempt_time and finish and abs((attempt_time - finish).total_seconds()) <= 120:
+        return record_slot(run, attempt.get("checked_at_utc"))
+    return record_slot(attempt, attempt.get("checked_at_utc"))
+
+
 def production_due(now: Optional[datetime] = None) -> Dict[str, Any]:
     now = (now or datetime.now(TZ)).astimezone(TZ)
     if (
@@ -65,14 +101,8 @@ def production_due(now: Optional[datetime] = None) -> Dict[str, Any]:
     ):
         return {"due": True, "slot": "manual", "reason": "forced_workflow_dispatch"}
 
-    target_hour = max((hour for hour in PRODUCTION_HOURS if hour <= now.hour), default=None)
-    if target_hour is None:
-        target = (now - timedelta(days=1)).replace(
-            hour=PRODUCTION_HOURS[-1], minute=0, second=0, microsecond=0
-        )
-    else:
-        target = now.replace(hour=target_hour, minute=0, second=0, microsecond=0)
-    slot = target.strftime("%Y-%m-%dT%H:%M%z")
+    target = logical_slot_at(now)
+    slot = slot_id(target)
     state = _load_state()
     last_run = state.get("last_run") or {}
     finished = _parse(last_run.get("finished_sakhalin"))
@@ -86,11 +116,11 @@ def production_due(now: Optional[datetime] = None) -> Dict[str, Any]:
     explicit_blocked = bool(
         attempt.get("status") == "blocked"
         and attempted_at
-        and attempted_at.astimezone(TZ) >= target
+        and attempt_slot(attempt, last_run) == slot
     )
     legacy_generation_blocked = bool(
         finished
-        and finished.astimezone(TZ) >= target
+        and record_slot(last_run, last_run.get("finished_sakhalin")) == slot
         and generation_provider_unavailable(last_run)
     )
     blocked_covers_slot = explicit_blocked or legacy_generation_blocked
@@ -119,7 +149,8 @@ def production_due(now: Optional[datetime] = None) -> Dict[str, Any]:
             "blocked_reason": blocked_reason,
         }
 
-    if finished and finished.astimezone(TZ) >= target:
+    if (finished and last_run.get("status") in (None, "ok")
+        and record_slot(last_run, last_run.get("finished_sakhalin")) == slot):
         return {
             "due": False,
             "slot": slot,

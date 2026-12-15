@@ -92,6 +92,7 @@ jobs:
         if: steps.schedule_guard.outputs.due == 'true'
         continue-on-error: true
         env:
+          PRODUCTION_SLOT: ${{ steps.schedule_guard.outputs.slot }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           # Owner-confirmed destination; channel ID is routing configuration, not a credential.
           TELEGRAM_CHANNEL_ID: "-1003918486965"

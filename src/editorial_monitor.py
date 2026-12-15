@@ -18,6 +18,7 @@ import editorial_policy as policy
 import news_director as director
 import publication_auditor
 import publisher
+import schedule_guard
 
 VERSION = "editorial-monitor-v2"
 ROOT = Path(__file__).resolve().parents[1]
@@ -111,24 +112,24 @@ def _publisher_slot_issue(
 
     finished = _parse_dt(run.get("finished_sakhalin"))
     attempted = _parse_dt(attempt.get("checked_at_utc"))
-    attempt_slot = (
-        _production_slot_for_attempt(attempted.astimezone(now_local.tzinfo))
-        if attempted
-        else None
-    )
+    required = schedule_guard.slot_id(latest_slot)
+    attempt_slot = schedule_guard.attempt_slot(attempt, run)
+    completed_slot = schedule_guard.record_slot(run, run.get("finished_sakhalin"))
+    # Within the grace window a genuine newer slot can already have finished.
+    # Do not raise a false missed alert for the older minimum required slot.
     run_covers_slot = bool(
-        finished and finished.astimezone(now_local.tzinfo) >= latest_slot
+        finished and run.get("status") in (None, "ok")
+        and completed_slot and completed_slot != "manual" and completed_slot >= required
     )
     blocked_covers_slot = bool(
-        attempt.get("status") == "blocked"
-        and attempted
-        and attempted.astimezone(now_local.tzinfo) >= latest_slot
+        attempt.get("status") == "blocked" and attempted
+        and attempt_slot == required
     )
 
     if blocked_covers_slot:
         return {
             "type": "publisher_blocked",
-            "slot_sakhalin": (attempt_slot or latest_slot).isoformat(timespec="minutes"),
+            "slot_sakhalin": latest_slot.isoformat(timespec="minutes"),
             "required_slot_sakhalin": latest_slot.isoformat(timespec="minutes"),
             "reason": attempt.get("reason"),
             "attempted_at_utc": attempt.get("checked_at_utc"),
