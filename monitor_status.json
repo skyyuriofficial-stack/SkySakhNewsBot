@@ -1,40 +1,33 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-15T05:16:07+00:00",
-  "checked_at_sakhalin": "2026-12-15T16:16:01+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-15T05:21:23+00:00",
+  "checked_at_sakhalin": "2026-12-15T16:21:20+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_blocked",
-      "slot_sakhalin": "2026-12-15T13:00+11:00",
-      "required_slot_sakhalin": "2026-12-15T13:00+11:00",
-      "reason": "generation_provider_unavailable",
-      "attempted_at_utc": "2026-12-15T05:02:01+00:00"
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-15T16:02:01+11:00",
-    "age_hours": 0.24,
-    "published": 0
+    "finished_sakhalin": "2026-12-15T16:20:56+11:00",
+    "age_hours": 0.01,
+    "published": 1
   },
   "last_production_attempt": {
-    "status": "blocked",
-    "reason": "generation_provider_unavailable",
-    "checked_at_utc": "2026-12-15T05:02:01+00:00",
+    "status": "ok",
+    "reason": null,
+    "checked_at_utc": "2026-12-15T05:20:56+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 0,
-    "director_approved": 7,
+    "published": 1,
+    "director_approved": 8,
     "ai_calls": 4,
     "ai_api_fail": 4,
     "ai_budget_exhausted": 1,
     "telegram_fail": 0,
-    "publication_contract_blocked": 0
+    "publication_contract_blocked": 0,
+    "production_slot": "2026-12-15T16:00+1100"
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
@@ -133,7 +126,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-15T05:16:05+00:00",
+    "checked_at": "2026-12-15T05:21:22+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -146,19 +139,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 788,
-      "title": "В ВТБ рассказали о настроениях бизнеса относительно перспектив экономики",
-      "category_key": "ru_eco",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "ru_eco",
-      "title_issues": []
-    },
     {
       "message_id": 789,
       "title": "Сахалинка напала с ножом на мужа и получила условный срок",
@@ -405,6 +385,19 @@
       "review_reason": "approved",
       "corrected_category": "ru_incident",
       "title_issues": []
+    },
+    {
+      "message_id": 822,
+      "title": "\"Люди задыхаются и кашляют\": жители Корсакова пожаловались на чёрный дым от котельной в центре города",
+      "category_key": "sakh_chp",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "sakh_chp",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -426,9 +419,9 @@
       "it": 5.0
     },
     "counts": {
-      "local": 7,
+      "local": 8,
       "ru_pol": 2,
-      "ru_eco": 4,
+      "ru_eco": 3,
       "ru_safety": 2,
       "world": 3,
       "it": 2
@@ -442,27 +435,27 @@
       "it": 1.0
     },
     "deficits": {
-      "local": -1.0,
+      "local": -2.0,
       "ru_pol": 2.0,
-      "ru_eco": 0.0,
+      "ru_eco": 1.0,
       "ru_safety": 1.0,
       "world": -1.0,
       "it": -1.0
     },
-    "distribution_error": 6.0,
+    "distribution_error": 8.0,
     "subtype_counts": {
-      "macro_economy": 4,
       "violent_crime": 3,
       "fatal_incident": 3,
       "major_emergency": 1,
+      "macro_economy": 3,
       "major_it": 2,
       "geopolitical_event": 2,
       "earthquake": 1,
       "political_decision": 3,
-      "military_security": 1
+      "military_security": 1,
+      "air_quality_hazard": 1
     },
     "sequence": [
-      "ru_eco",
       "local",
       "local",
       "local",
@@ -481,10 +474,10 @@
       "world",
       "local",
       "ru_eco",
-      "ru_safety"
+      "ru_safety",
+      "local"
     ],
     "category_sequence": [
-      "ru_eco",
       "sakh_chp",
       "sakh_chp",
       "sakh_chp",
@@ -503,10 +496,10 @@
       "geo",
       "sakh_chp",
       "ru_eco",
-      "ru_incident"
+      "ru_incident",
+      "sakh_chp"
     ],
     "source_sequence": [
-      "sakhalinmedia.ru",
       "astv",
       "astv",
       "sakh.online",
@@ -525,6 +518,7 @@
       "guardian world",
       "sakh.online",
       "sakhalinmedia.ru",
+      "astv",
       "astv"
     ],
     "retrospective_anomalies": [],
@@ -532,7 +526,7 @@
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-15T05:15:58+00:00",
+    "checked_at_utc": "2026-12-15T05:21:17+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -559,5 +553,35 @@
   "delivery_outbox_repaired": false,
   "hardening_actions": [],
   "hardening_failed_actions": [],
-  "warnings": []
+  "warnings": [
+    {
+      "type": "thematic_mix_drift",
+      "distribution_error": 8.0,
+      "limit": 8.0,
+      "counts": {
+        "local": 8,
+        "ru_pol": 2,
+        "ru_eco": 3,
+        "ru_safety": 2,
+        "world": 3,
+        "it": 2
+      },
+      "targets": {
+        "local": 6,
+        "ru_pol": 4,
+        "ru_eco": 4,
+        "ru_safety": 3,
+        "world": 2,
+        "it": 1
+      },
+      "deficits": {
+        "local": -2.0,
+        "ru_pol": 2.0,
+        "ru_eco": 1.0,
+        "ru_safety": 1.0,
+        "world": -1.0,
+        "it": -1.0
+      }
+    }
+  ]
 }
