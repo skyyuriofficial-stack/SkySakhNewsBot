@@ -383,7 +383,46 @@ def exact_proportion_and_selection_regression():
     assert report["selected_groups"][:2] == ["world", "world"], report
 
 
+def astv_metadata_deck_regression():
+    # Telegram #819: ASTV's standalone deck was glued to the first full
+    # source sentence, and extractive mode reproduced the malformed result.
+    url = "https://astv.ru/news/criminal/2026-12-14-example"
+    deck = "Подозреваемому оказалось 65 лет"
+    lead = (
+        "Во Владивостоке полицейские задержали мужчину, которого подозревают "
+        "в нападении на прохожего около жилого дома."
+    )
+    second = (
+        "По сообщению полиции, пострадавшего доставили в больницу, где он "
+        "позднее умер от полученной травмы."
+    )
+    page = {
+        "title": "Во Владивостоке пенсионер ударил прохожего, а тот умер",
+        "desc": deck,
+        "article": lead + " " + second,
+        "published": datetime.now(timezone.utc),
+        "images": [],
+    }
+    with (
+        patch.object(source_core.requests, "get") as get,
+        patch.object(source_core.b, "page_info", return_value=page),
+        patch.object(source_core.b, "select_image", return_value=(b"fixture", "photo", "ok")),
+        patch.object(source_core, "classify", return_value=("ru_incident", 100, "fixture")),
+    ):
+        get.return_value.text = f'<a href="{url}">article</a>'
+        items = source_core.collect_astv_html({})
+        assert len(items) == 1, items
+        assert items[0]["source_text"] == page["article"], items[0]["source_text"]
+        row = publisher.prod._extractive_fallback(items[0])
+        assert row and row["body"] == [lead, second], row
+
+        # A headline and a short deck alone cannot qualify as an article.
+        page["article"] = ""
+        assert source_core.collect_astv_html({}) == []
+
+
 def local_feed_quality_regressions():
+    astv_metadata_deck_regression()
     weak_accident = candidate(
         "На Сахалине пассажир грузовика пострадал в ДТП",
         "Водитель не справился с управлением. Один пассажир получил травмы и был госпитализирован.",
