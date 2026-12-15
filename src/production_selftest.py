@@ -421,7 +421,57 @@ def astv_metadata_deck_regression():
         assert source_core.collect_astv_html({}) == []
 
 
+def astv_visible_deck_regression():
+    # Stored captions #819 and #822 exhibited the same deck+lead shape.
+    # HTML is an offline reconstruction, not a live site snapshot.
+    cases = (
+        (
+            "Подозреваемому оказалось 65 лет",
+            "Во Владивостоке полиция задержала подозреваемого в нападении на прохожего около жилого дома.",
+            "Во Владивостоке пенсионер ударил прохожего, а тот умер",
+        ),
+        (
+            "В мэрии объяснили причину густой копоти и рассказали, когда на объекте появятся батарейные циклоны",
+            "Жители Корсакова жалуются на работу угольной котельной №3, расположенной в самом центре города.",
+            "Жители Корсакова пожаловались на чёрный дым от котельной в центре города",
+        ),
+    )
+    second = "Администрация сообщила о дополнительной проверке по обращениям местных жителей."
+    astv = "https://astv.ru/news/society/2026-12-15-example"
+    other = "https://example.org/news/society/2026-12-15-example"
+
+    def read_page(url, deck, title, paragraphs):
+        html = (
+            f'<meta property="og:description" content="{deck}">'
+            f'<meta property="og:title" content="{title}">'
+            + "".join(f"<p>{x}</p>" for x in paragraphs)
+        )
+        with patch.object(source_core.b.requests, "get") as get:
+            get.return_value.status_code = 200
+            get.return_value.text = html
+            get.return_value.url = url
+            return source_core.b.page_info(url)
+
+    for deck, lead, title in cases:
+        page = read_page(astv, deck, title, [deck, lead, second])
+        assert page["desc"] == deck, page
+        assert page["article"] == lead + " " + second, page
+        extracted = publisher.prod._extractive_fallback({
+            "title": title, "source_text": page["article"], "url": astv,
+        })
+        assert extracted and extracted["body"] == [lead, second], extracted
+
+    deck, lead, title = cases[-1]
+    unrelated = read_page(other, deck, title, [deck, lead, second])
+    assert unrelated["article"] == deck + " " + lead + " " + second, unrelated
+
+    # Without a separate body block, retain the available matching text.
+    only = read_page(astv, lead, title, [lead])
+    assert only["article"] == lead and only["desc"] == lead, only
+
+
 def local_feed_quality_regressions():
+    astv_visible_deck_regression()
     astv_metadata_deck_regression()
     weak_accident = candidate(
         "На Сахалине пассажир грузовика пострадал в ДТП",
