@@ -435,7 +435,13 @@ def _local_html_candidates(state, source_name, index_url, discover, date_from_ur
         title = b.clean(page.get("title"))
         desc = b.clean(page.get("desc"))
         article = b.clean(page.get("article"))
-        text = " ".join(x for x in (desc, article) if x).strip()[:1800]
+        if source_name == "ASTV":
+            # ASTV's metadata deck is often an unpunctuated phrase. It is
+            # not the first sentence of the article and must not prefix it.
+            # Keep either body or metadata as a separate evidence block.
+            text = (article or desc)[:1800]
+        else:
+            text = " ".join(x for x in (desc, article) if x).strip()[:1800]
 
         dt = page.get("published") or date_from_url(url)
         if not strict_fresh(dt):
