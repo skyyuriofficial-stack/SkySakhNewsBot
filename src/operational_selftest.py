@@ -16,6 +16,7 @@ import mobilization_digest_runner as mobrunner
 import mobilization_sources as mobsources
 import health_gate
 import news_director
+import publisher
 import resilient_production
 import schedule_guard
 
@@ -262,6 +263,8 @@ def main() -> int:
     assert "Publisher recovery already active/queued; no competing dispatch" in editorial_monitor_workflow
     assert "guard=schedule_guard.production_due()" in editorial_monitor_workflow
     assert "Recovery intent held by schedule guard:" in editorial_monitor_workflow
+    assert "ordinary_slot_verdicts_changed" in editorial_monitor_workflow
+    assert "git add state.json" in editorial_monitor_workflow
     status = {
         "publisher_version": "stable-v12.1",
         "checked_at_utc": now.isoformat(timespec="seconds"),
@@ -721,6 +724,165 @@ def main() -> int:
             os.environ.pop("FORCE_PRODUCTION", None)
         else:
             os.environ["FORCE_PRODUCTION"] = old_force_production
+
+    # Durable ordinary-slot ledger: the monitor must persist a missed 19:00
+    # verdict, the next monitor run must read it back, and a later successful
+    # 22:00 run must not erase the earlier miss. Legacy slots with no direct
+    # evidence are unknown rather than inferred OK from a newer run.
+    old_monitor_state_path = editorial_monitor.STATE_PATH
+    try:
+        with TemporaryDirectory() as td:
+            editorial_monitor.STATE_PATH = Path(td) / "state.json"
+            journal_19_now = datetime(2026, 12, 15, 19, 50, tzinfo=sakhalin_tz)
+            state_19 = {
+                "last_run": {
+                    "status": "ok",
+                    "published": 1,
+                    "production_slot": "2026-12-15T16:00+1100",
+                    "started_sakhalin": "2026-12-15T16:16:00+11:00",
+                    "finished_sakhalin": "2026-12-15T16:20:56+11:00",
+                    "stats": {},
+                },
+                "last_production_attempt": {
+                    "status": "ok",
+                    "production_slot": "2026-12-15T16:00+1100",
+                    "checked_at_utc": "2026-12-15T05:20:56+00:00",
+                },
+            }
+            verdicts_19, changed_19 = editorial_monitor._reconcile_slot_verdicts(
+                state_19, journal_19_now
+            )
+            assert changed_19 is True, verdicts_19
+            assert verdicts_19["2026-12-15T19:00+1100"]["status"] == "missed", verdicts_19
+            editorial_monitor._save_json(editorial_monitor.STATE_PATH, state_19)
+
+            # Simulate the next workflow checkout reading the committed state.
+            next_state = json.loads(
+                editorial_monitor.STATE_PATH.read_text(encoding="utf-8")
+            )
+            assert (
+                next_state["ordinary_slot_verdicts"]["2026-12-15T19:00+1100"]["status"]
+                == "missed"
+            ), next_state
+
+            next_state["last_run"] = {
+                "status": "ok",
+                "published": 2,
+                "production_slot": "2026-12-15T22:00+1100",
+                "started_sakhalin": "2026-12-15T23:13:05+11:00",
+                "finished_sakhalin": "2026-12-15T23:18:12+11:00",
+                "stats": {},
+            }
+            next_state["last_production_attempt"] = {
+                "status": "ok",
+                "production_slot": "2026-12-15T22:00+1100",
+                "checked_at_utc": "2026-12-15T12:18:12+00:00",
+            }
+            verdicts_22, changed_22 = editorial_monitor._reconcile_slot_verdicts(
+                next_state,
+                datetime(2026, 12, 15, 23, 20, tzinfo=sakhalin_tz),
+            )
+            assert changed_22 is True, verdicts_22
+            assert verdicts_22["2026-12-15T19:00+1100"]["status"] == "missed", verdicts_22
+            assert verdicts_22["2026-12-15T22:00+1100"]["status"] == "ok", verdicts_22
+
+            legacy = {
+                "last_run": next_state["last_run"],
+                "last_production_attempt": next_state["last_production_attempt"],
+            }
+            legacy_verdicts, legacy_changed = editorial_monitor._reconcile_slot_verdicts(
+                legacy,
+                datetime(2026, 12, 15, 23, 20, tzinfo=sakhalin_tz),
+            )
+            assert legacy_changed is True, legacy_verdicts
+            assert legacy_verdicts["2026-12-15T19:00+1100"]["status"] == "unknown", legacy_verdicts
+            assert legacy_verdicts["2026-12-15T22:00+1100"]["status"] == "ok", legacy_verdicts
+    finally:
+        editorial_monitor.STATE_PATH = old_monitor_state_path
+
+    # Editorial slot cap is not POSTS_PER_RUN. It counts unique confirmed
+    # published units plus confirmed durable queue entries assigned to the exact
+    # logical slot. Historical #815/#819/#822 have no slot attribution and must
+    # not consume the 22:00 quota. The last two confirmed records model #823/#824.
+    approved = {"approved": True}
+    slot_22 = "2026-12-15T22:00+1100"
+    cap_state = {
+        "last_posts": [
+            {
+                "telegram_message_id": 815,
+                "url": "https://example.test/815",
+                "publication_contract": approved,
+            },
+            {
+                "telegram_message_id": 819,
+                "url": "https://example.test/819",
+                "publication_contract": approved,
+            },
+            {
+                "telegram_message_id": 822,
+                "url": "https://example.test/822",
+                "publication_contract": approved,
+            },
+            {
+                "telegram_message_id": 823,
+                "url": "https://example.test/823",
+                "publication_contract": approved,
+            },
+            {
+                "telegram_message_id": 824,
+                "url": "https://example.test/824",
+                "publication_contract": approved,
+            },
+        ],
+        "last_run": {
+            "status": "ok",
+            "production_slot": slot_22,
+            "published": 2,
+        },
+        "pending_media_delivery": [],
+    }
+    confirmed = publisher._confirmed_slot_keys(cap_state, slot_22)
+    assert confirmed == {
+        "url:https://example.test/823",
+        "url:https://example.test/824",
+    }, confirmed
+    assert not publisher._slot_allows_candidate(
+        cap_state,
+        {"url": "https://example.test/825", "_production_slot": slot_22},
+    )
+    assert publisher._slot_allows_candidate(
+        cap_state,
+        {"url": "https://example.test/824", "_production_slot": slot_22},
+    )
+
+    queued_state = {
+        "last_posts": [
+            {
+                "telegram_message_id": 823,
+                "url": "https://example.test/823",
+                "production_slot": slot_22,
+                "publication_contract": approved,
+            }
+        ],
+        "last_run": {"status": "ok", "production_slot": slot_22, "published": 1},
+        "pending_media_delivery": [
+            {
+                "url": "https://example.test/queued",
+                "production_slot": slot_22,
+                "publication_contract": approved,
+                "row": {"editorial_gate": {"approved": True}},
+            }
+        ],
+    }
+    queued_confirmed = publisher._confirmed_slot_keys(queued_state, slot_22)
+    assert queued_confirmed == {
+        "url:https://example.test/823",
+        "url:https://example.test/queued",
+    }, queued_confirmed
+    assert not publisher._slot_allows_candidate(
+        queued_state,
+        {"url": "https://example.test/third", "_production_slot": slot_22},
+    )
 
     old_model = os.environ.get("OPENROUTER_MODEL")
     old_fallback = os.environ.get("OPENROUTER_FALLBACK_MODELS")
