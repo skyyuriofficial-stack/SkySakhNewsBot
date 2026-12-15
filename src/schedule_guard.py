@@ -11,6 +11,9 @@ STATE_PATH = ROOT / "state.json"
 TZ = timezone(timedelta(hours=11))
 PRODUCTION_HOURS = (7, 10, 13, 16, 19, 22)
 BLOCKED_RETRY_COOLDOWN_MINUTES = 15
+CATCHUP_HORIZON_HOURS = 12
+SLOT_VERDICTS_KEY = "ordinary_slot_verdicts"
+SLOT_VERDICT_LIMIT = 24
 
 
 def _parse(value: Any) -> Optional[datetime]:
@@ -99,6 +102,98 @@ def attempt_slot(attempt: Dict[str, Any], run: Dict[str, Any]) -> Optional[str]:
     return record_slot(attempt, attempt.get("checked_at_utc"))
 
 
+def slot_verdicts(state: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
+    raw = state.get(SLOT_VERDICTS_KEY)
+    if not isinstance(raw, dict):
+        return {}
+    return {
+        str(key): dict(value)
+        for key, value in raw.items()
+        if isinstance(value, dict)
+    }
+
+
+def record_slot_verdict(
+    state: Dict[str, Any],
+    slot: Optional[str],
+    *,
+    status: str,
+    reason: Optional[str] = None,
+    finished_sakhalin: Any = None,
+    checked_at_utc: Any = None,
+    published: Any = None,
+) -> None:
+    """Persist an exact ordinary-slot verdict without letting newer slots erase it."""
+
+    if not slot or slot == "manual":
+        return
+    when = _parse(slot)
+    if when is None:
+        return
+    normalized = slot_id(when)
+    verdicts = slot_verdicts(state)
+    verdicts[normalized] = {
+        "status": str(status or "unknown"),
+        "reason": reason,
+        "finished_sakhalin": finished_sakhalin,
+        "checked_at_utc": checked_at_utc,
+        "published": None if published is None else int(published or 0),
+    }
+    ordered = sorted(verdicts.items(), key=lambda item: item[0])[-SLOT_VERDICT_LIMIT:]
+    state[SLOT_VERDICTS_KEY] = dict(ordered)
+
+
+def _configured_slots_between(
+    after: Optional[datetime],
+    through: datetime,
+) -> list[datetime]:
+    through = through.astimezone(TZ)
+    if after is None:
+        return [through]
+    after = after.astimezone(TZ)
+    if through <= after:
+        return []
+    if (through - after).total_seconds() > CATCHUP_HORIZON_HOURS * 3600:
+        return [through]
+
+    values = []
+    day = after.date()
+    while day <= through.date():
+        for hour in PRODUCTION_HOURS:
+            candidate = datetime(day.year, day.month, day.day, hour, 0, tzinfo=TZ)
+            if after < candidate <= through:
+                values.append(candidate)
+        day += timedelta(days=1)
+    return values
+
+
+def _oldest_recoverable_slot(
+    state: Dict[str, Any],
+    latest: datetime,
+    last_run: Dict[str, Any],
+) -> datetime:
+    """Choose the oldest unresolved slot in the bounded catch-up window."""
+
+    lower_bound = latest - timedelta(hours=CATCHUP_HORIZON_HOURS)
+    unresolved = []
+    for key, verdict in slot_verdicts(state).items():
+        when = _parse(key)
+        if when is None:
+            continue
+        when = when.astimezone(TZ)
+        if not (lower_bound <= when <= latest):
+            continue
+        if str(verdict.get("status") or "") in {"missed", "blocked", "failed"}:
+            unresolved.append(when)
+    if unresolved:
+        return min(unresolved)
+
+    anchor_id = record_slot(last_run, last_run.get("finished_sakhalin"))
+    anchor = _parse(anchor_id)
+    candidates = _configured_slots_between(anchor, latest)
+    return candidates[0] if candidates else latest
+
+
 def production_due(now: Optional[datetime] = None) -> Dict[str, Any]:
     now = (now or datetime.now(TZ)).astimezone(TZ)
     if (
@@ -107,11 +202,13 @@ def production_due(now: Optional[datetime] = None) -> Dict[str, Any]:
     ):
         return {"due": True, "slot": "manual", "reason": "forced_workflow_dispatch"}
 
-    target = logical_slot_at(now)
-    slot = slot_id(target)
+    latest = logical_slot_at(now)
     state = _load_state()
     last_run = state.get("last_run") or {}
+    target = _oldest_recoverable_slot(state, latest, last_run)
+    slot = slot_id(target)
     finished = _parse(last_run.get("finished_sakhalin"))
+    verdict = slot_verdicts(state).get(slot) or {}
 
     # A blocked attempt is authoritative for the slot it serviced even when
     # publisher.main() wrote a nominally successful last_run timestamp. This is
@@ -119,6 +216,10 @@ def production_due(now: Optional[datetime] = None) -> Dict[str, Any]:
     # existed but the generation provider failed completely".
     attempt = state.get("last_production_attempt") or {}
     attempted_at = _parse(attempt.get("checked_at_utc"))
+    verdict_blocked_at = _parse(
+        verdict.get("checked_at_utc") or verdict.get("finished_sakhalin")
+    )
+    verdict_blocked = str(verdict.get("status") or "") == "blocked"
     explicit_blocked = bool(
         attempt.get("status") == "blocked"
         and attempted_at
@@ -129,12 +230,20 @@ def production_due(now: Optional[datetime] = None) -> Dict[str, Any]:
         and record_slot(last_run, last_run.get("finished_sakhalin")) == slot
         and generation_provider_unavailable(last_run)
     )
-    blocked_covers_slot = explicit_blocked or legacy_generation_blocked
-    blocked_at = attempted_at if explicit_blocked else (finished if legacy_generation_blocked else None)
+    blocked_covers_slot = verdict_blocked or explicit_blocked or legacy_generation_blocked
+    blocked_at = (
+        verdict_blocked_at
+        if verdict_blocked
+        else (attempted_at if explicit_blocked else (finished if legacy_generation_blocked else None))
+    )
     blocked_reason = (
-        attempt.get("reason")
-        if explicit_blocked
-        else ("generation_provider_unavailable" if legacy_generation_blocked else None)
+        verdict.get("reason")
+        if verdict_blocked
+        else (
+            attempt.get("reason")
+            if explicit_blocked
+            else ("generation_provider_unavailable" if legacy_generation_blocked else None)
+        )
     )
     if blocked_covers_slot and blocked_at:
         age = now - blocked_at.astimezone(TZ)
@@ -155,13 +264,22 @@ def production_due(now: Optional[datetime] = None) -> Dict[str, Any]:
             "blocked_reason": blocked_reason,
         }
 
-    if (finished and last_run.get("status") in (None, "ok")
-        and record_slot(last_run, last_run.get("finished_sakhalin")) == slot):
+    verdict_ok = str(verdict.get("status") or "") == "ok"
+    last_run_ok = bool(
+        finished
+        and last_run.get("status") in (None, "ok")
+        and record_slot(last_run, last_run.get("finished_sakhalin")) == slot
+        and not generation_provider_unavailable(last_run)
+    )
+    if verdict_ok or last_run_ok:
         return {
             "due": False,
             "slot": slot,
             "reason": "slot_already_processed",
-            "finished_sakhalin": finished.astimezone(TZ).isoformat(timespec="seconds"),
+            "finished_sakhalin": (
+                str(verdict.get("finished_sakhalin") or "")
+                or finished.astimezone(TZ).isoformat(timespec="seconds")
+            ),
         }
 
     return {"due": True, "slot": slot, "reason": "slot_missing_or_failed"}
