@@ -1,63 +1,40 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-16T09:21:32+00:00",
-  "checked_at_sakhalin": "2026-12-16T20:21:28+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-16T09:31:50+00:00",
+  "checked_at_sakhalin": "2026-12-16T20:31:47+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_stale",
-      "age_hours": 6.64,
-      "limit_hours": 4.5
-    },
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-16T19:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-16T13:42:57+11:00"
-    },
-    {
-      "type": "mobilization_digest_missing",
-      "slot": "evening",
-      "expected_by_sakhalin": "2026-12-16T19:45:00+11:00",
-      "last_attempt": {
-        "status": "ok",
-        "mode": "morning",
-        "at_utc": "2026-12-15T21:33:16+00:00",
-        "at_sakhalin": "2026-12-16T08:33:16+11:00"
-      }
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-16T13:42:57+11:00",
-    "age_hours": 6.64,
-    "published": 0
+    "finished_sakhalin": "2026-12-16T20:31:21+11:00",
+    "age_hours": 0.01,
+    "published": 1
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-16T02:42:57+00:00",
+    "checked_at_utc": "2026-12-16T09:31:21+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 0,
-    "director_approved": 6,
+    "published": 1,
+    "director_approved": 10,
     "ai_calls": 4,
-    "ai_api_fail": 4,
+    "ai_api_fail": 3,
     "ai_budget_exhausted": 1,
     "ai_draft_empty_plan": 0,
-    "ai_draft_unavailable_plan": 4,
+    "ai_draft_unavailable_plan": 3,
     "telegram_fail": 0,
-    "publication_contract_blocked": 1,
-    "production_slot": "2026-12-16T13:00+1100"
+    "publication_contract_blocked": 0,
+    "production_slot": "2026-12-16T19:00+1100"
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
     "day_sakhalin": "2026-12-16",
-    "status": "error",
+    "status": "healthy",
     "morning": {
       "due": true,
       "published": true,
@@ -146,32 +123,99 @@
     },
     "evening": {
       "due": true,
-      "published": false,
-      "record": {}
+      "published": true,
+      "record": {
+        "status": "ok",
+        "published_at_utc": "2026-12-16T09:23:41+00:00",
+        "published_at_sakhalin": "2026-12-16T20:23:41+11:00",
+        "telegram_message_id": 827,
+        "headline": "Что изменилось для запасников",
+        "evidence_count": 13,
+        "evidence_hash": "770c7da809486632108d67d1d425da8417348b886ccb67f7b16097bc6e1ececd",
+        "source_ids": [],
+        "editorial": {
+          "version": "mobilization-delta-v3",
+          "format": "analysis-v1",
+          "assessment": {
+            "level": "yellow",
+            "basis": {
+              "key": "https://t.me/iditelesom_help/8449",
+              "url": "https://t.me/iditelesom_help/8449",
+              "at": "2026-12-15T17:11:25+00:00",
+              "title": "Запасники проверили, действуют ли ограничения за неявку по электронным повесткам",
+              "kind": "reported",
+              "topic": "notice"
+            },
+            "checked_days": 0,
+            "coverage_complete": false,
+            "reason": "Есть сообщение о практике, но по нему нельзя подтвердить масштаб или новую волну.",
+            "change": "Уровень без изменений."
+          },
+          "politics_source_url": null,
+          "status": "incomplete",
+          "complete": false,
+          "checked": {
+            "official": false,
+            "practice": true
+          },
+          "prior_message_id": 825,
+          "source_urls": [
+            "https://t.me/iditelesom_help/8449",
+            "https://t.me/s/iditelesom_help"
+          ],
+          "event_urls": [],
+          "seen": {
+            "https://t.me/iditelesom_help/8428": "2026-12-12T09:29:01+00:00",
+            "https://t.me/iditelesom_help/8432": "2026-12-14T17:03:57+00:00",
+            "https://t.me/iditelesom_help/8449": "2026-12-15T17:11:25+00:00"
+          },
+          "recent": [
+            {
+              "key": "https://t.me/iditelesom_help/8449",
+              "url": "https://t.me/iditelesom_help/8449",
+              "at": "2026-12-15T17:11:25+00:00",
+              "title": "Запасники проверили, действуют ли ограничения за неявку по электронным повесткам",
+              "kind": "reported",
+              "topic": "notice"
+            },
+            {
+              "key": "https://t.me/iditelesom_help/8432",
+              "url": "https://t.me/iditelesom_help/8432",
+              "at": "2026-12-14T17:03:57+00:00",
+              "title": "У запасников массово появляются ограничения в реестре повесток.",
+              "kind": "reported",
+              "topic": "notice"
+            },
+            {
+              "key": "https://t.me/iditelesom_help/8428",
+              "url": "https://t.me/iditelesom_help/8428",
+              "at": "2026-12-12T09:29:01+00:00",
+              "title": "Призывники и запасники продолжают успешно сниматься с воинского учёта — в том числе с действующими повестками",
+              "kind": "reported",
+              "topic": "records"
+            }
+          ],
+          "dated_case_used": true,
+          "background_key": "https://t.me/iditelesom_help/8449",
+          "queued": [],
+          "diagnostics": [],
+          "body_sha256": "d0d89ac29606cd20b0a78c2469f5dd9dfa4994da85082961f41afd6b2b86ea00",
+          "telegram_text_sha256": "4ea35c9769a9db36744d9aa929dbe9ac773e7fe0dab19f014653af1c191f4412",
+          "telegram_readback_exact": true
+        }
+      }
     },
     "last_attempt": {
       "status": "ok",
-      "mode": "morning",
-      "at_utc": "2026-12-15T21:33:16+00:00",
-      "at_sakhalin": "2026-12-16T08:33:16+11:00"
+      "mode": "evening",
+      "at_utc": "2026-12-16T09:23:41+00:00",
+      "at_sakhalin": "2026-12-16T20:23:41+11:00"
     },
-    "missing": [
-      {
-        "type": "mobilization_digest_missing",
-        "slot": "evening",
-        "expected_by_sakhalin": "2026-12-16T19:45:00+11:00",
-        "last_attempt": {
-          "status": "ok",
-          "mode": "morning",
-          "at_utc": "2026-12-15T21:33:16+00:00",
-          "at_sakhalin": "2026-12-16T08:33:16+11:00"
-        }
-      }
-    ]
+    "missing": []
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-16T09:21:31+00:00",
+    "checked_at": "2026-12-16T09:31:49+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -184,19 +228,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 793,
-      "title": "Рынок труда 2026: кто станет богаче и чего ждать в 2027 году",
-      "category_key": "ru_eco",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "ru_eco",
-      "title_issues": []
-    },
     {
       "message_id": 794,
       "title": "Нейросети на службе власти: как ИИ помогает чиновникам",
@@ -443,6 +474,19 @@
       "review_reason": "approved",
       "corrected_category": "geo",
       "title_issues": []
+    },
+    {
+      "message_id": 828,
+      "title": "На Сахалине возбудили уголовное дело после смерти женщины, которую не приняли в больнице",
+      "category_key": "sakh_chp",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "sakh_chp",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -464,9 +508,9 @@
       "it": 5.0
     },
     "counts": {
-      "local": 5,
+      "local": 6,
       "ru_pol": 2,
-      "ru_eco": 4,
+      "ru_eco": 3,
       "ru_safety": 2,
       "world": 4,
       "it": 3
@@ -480,27 +524,26 @@
       "it": 1.0
     },
     "deficits": {
-      "local": 1.0,
+      "local": 0.0,
       "ru_pol": 2.0,
-      "ru_eco": 0.0,
+      "ru_eco": 1.0,
       "ru_safety": 1.0,
       "world": -2.0,
       "it": -2.0
     },
     "distribution_error": 8.0,
     "subtype_counts": {
-      "macro_economy": 4,
       "major_it": 3,
       "geopolitical_event": 3,
       "earthquake": 1,
       "political_decision": 3,
-      "fatal_incident": 2,
+      "macro_economy": 3,
+      "fatal_incident": 3,
       "violent_crime": 2,
       "military_security": 1,
       "air_quality_hazard": 1
     },
     "sequence": [
-      "ru_eco",
       "it",
       "world",
       "local",
@@ -519,10 +562,10 @@
       "local",
       "ru_eco",
       "it",
-      "world"
+      "world",
+      "local"
     ],
     "category_sequence": [
-      "ru_eco",
       "it",
       "geo",
       "sakh_quake",
@@ -541,10 +584,10 @@
       "sakh_chp",
       "ru_eco",
       "it",
-      "geo"
+      "geo",
+      "sakh_chp"
     ],
     "source_sequence": [
-      "sakh.online",
       "sakh.online",
       "rbc news rbc news",
       "astv",
@@ -563,14 +606,15 @@
       "astv",
       "rbc news rbc news",
       "techmedia techmedia",
-      "exploit exploitex"
+      "exploit exploitex",
+      "astv"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-16T09:21:26+00:00",
+    "checked_at_utc": "2026-12-16T09:31:45+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -603,9 +647,9 @@
       "distribution_error": 8.0,
       "limit": 8.0,
       "counts": {
-        "local": 5,
+        "local": 6,
         "ru_pol": 2,
-        "ru_eco": 4,
+        "ru_eco": 3,
         "ru_safety": 2,
         "world": 4,
         "it": 3
@@ -619,9 +663,9 @@
         "it": 1
       },
       "deficits": {
-        "local": 1.0,
+        "local": 0.0,
         "ru_pol": 2.0,
-        "ru_eco": 0.0,
+        "ru_eco": 1.0,
         "ru_safety": 1.0,
         "world": -2.0,
         "it": -2.0
