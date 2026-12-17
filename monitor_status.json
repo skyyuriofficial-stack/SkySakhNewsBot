@@ -1,29 +1,22 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-17T21:08:21+00:00",
-  "checked_at_sakhalin": "2026-12-18T08:08:17+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-17T21:12:06+00:00",
+  "checked_at_sakhalin": "2026-12-18T08:12:01+11:00",
+  "status": "healthy",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-18T07:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-18T04:24:46+11:00"
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-18T04:24:46+11:00",
-    "age_hours": 3.73,
+    "finished_sakhalin": "2026-12-18T08:11:28+11:00",
+    "age_hours": 0.01,
     "published": 1
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-17T17:24:46+00:00",
+    "checked_at_utc": "2026-12-17T21:11:28+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
@@ -36,7 +29,7 @@
     "ai_draft_unavailable_plan": 4,
     "telegram_fail": 0,
     "publication_contract_blocked": 0,
-    "production_slot": "2026-12-17T22:00+1100"
+    "production_slot": "2026-12-18T07:00+1100"
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
@@ -62,7 +55,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-17T21:08:20+00:00",
+    "checked_at": "2026-12-17T21:12:04+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -75,19 +68,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 800,
-      "title": "На Сахалине одобрили проект бюджета на 2027–2029 годы",
-      "category_key": "sakh",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "sakh",
-      "title_issues": []
-    },
     {
       "message_id": 801,
       "title": "Современная городская экономика формируется не только вокруг крупных предприятий, но и благодаря малому и среднему бизнесу. По данным ФНС России, в ноябре 2026 года численность раб",
@@ -334,6 +314,19 @@
       "review_reason": "approved",
       "corrected_category": "ru_eco",
       "title_issues": []
+    },
+    {
+      "message_id": 835,
+      "title": "Госдума одобрила закон об обязательном изображении многодетных семей в соцрекламе",
+      "category_key": "ru_pol",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "ru_pol",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -355,8 +348,8 @@
       "it": 5.0
     },
     "counts": {
-      "local": 7,
-      "ru_pol": 1,
+      "local": 6,
+      "ru_pol": 2,
       "ru_eco": 5,
       "ru_safety": 2,
       "world": 3,
@@ -371,18 +364,18 @@
       "it": 1.0
     },
     "deficits": {
-      "local": -1.0,
-      "ru_pol": 3.0,
+      "local": 0.0,
+      "ru_pol": 2.0,
       "ru_eco": -1.0,
       "ru_safety": 1.0,
       "world": -1.0,
       "it": -1.0
     },
-    "distribution_error": 8.0,
+    "distribution_error": 6.0,
     "subtype_counts": {
-      "political_decision": 2,
       "macro_economy": 5,
       "geopolitical_event": 2,
+      "political_decision": 2,
       "fatal_incident": 3,
       "major_it": 2,
       "violent_crime": 2,
@@ -392,7 +385,6 @@
       "severe_weather": 1
     },
     "sequence": [
-      "local",
       "ru_eco",
       "world",
       "ru_pol",
@@ -411,10 +403,10 @@
       "local",
       "local",
       "ru_eco",
-      "ru_eco"
+      "ru_eco",
+      "ru_pol"
     ],
     "category_sequence": [
-      "sakh",
       "ru_eco",
       "geo",
       "ru_pol",
@@ -433,10 +425,10 @@
       "sakh_quake",
       "sakh",
       "ru_eco",
-      "ru_eco"
+      "ru_eco",
+      "ru_pol"
     ],
     "source_sequence": [
-      "sakh.online",
       "rbc news rbc news",
       "sakh.online",
       "sakhalinmedia.ru",
@@ -455,14 +447,15 @@
       "astv",
       "sakh.online",
       "sakhalinmedia.ru",
-      "rbc news rbc news"
+      "rbc news rbc news",
+      "astv"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-17T21:08:15+00:00",
+    "checked_at_utc": "2026-12-17T21:11:59+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -489,35 +482,5 @@
   "delivery_outbox_repaired": false,
   "hardening_actions": [],
   "hardening_failed_actions": [],
-  "warnings": [
-    {
-      "type": "thematic_mix_drift",
-      "distribution_error": 8.0,
-      "limit": 8.0,
-      "counts": {
-        "local": 7,
-        "ru_pol": 1,
-        "ru_eco": 5,
-        "ru_safety": 2,
-        "world": 3,
-        "it": 2
-      },
-      "targets": {
-        "local": 6,
-        "ru_pol": 4,
-        "ru_eco": 4,
-        "ru_safety": 3,
-        "world": 2,
-        "it": 1
-      },
-      "deficits": {
-        "local": -1.0,
-        "ru_pol": 3.0,
-        "ru_eco": -1.0,
-        "ru_safety": 1.0,
-        "world": -1.0,
-        "it": -1.0
-      }
-    }
-  ]
+  "warnings": []
 }
