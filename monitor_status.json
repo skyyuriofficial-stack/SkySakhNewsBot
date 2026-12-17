@@ -1,35 +1,27 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-17T02:15:52+00:00",
-  "checked_at_sakhalin": "2026-12-17T13:15:49+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-17T02:24:56+00:00",
+  "checked_at_sakhalin": "2026-12-17T13:24:52+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_blocked",
-      "slot_sakhalin": "2026-12-17T10:00+11:00",
-      "required_slot_sakhalin": "2026-12-17T10:00+11:00",
-      "reason": "generation_provider_unavailable",
-      "attempted_at_utc": "2026-12-17T01:30:15+00:00"
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-17T12:30:15+11:00",
-    "age_hours": 0.76,
-    "published": 0
+    "finished_sakhalin": "2026-12-17T13:24:18+11:00",
+    "age_hours": 0.01,
+    "published": 1
   },
   "last_production_attempt": {
-    "status": "blocked",
-    "reason": "generation_provider_unavailable",
-    "checked_at_utc": "2026-12-17T01:30:15+00:00",
+    "status": "ok",
+    "reason": null,
+    "checked_at_utc": "2026-12-17T02:24:18+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 0,
-    "director_approved": 8,
+    "published": 1,
+    "director_approved": 9,
     "ai_calls": 4,
     "ai_api_fail": 4,
     "ai_budget_exhausted": 1,
@@ -37,7 +29,7 @@
     "ai_draft_unavailable_plan": 4,
     "telegram_fail": 0,
     "publication_contract_blocked": 0,
-    "production_slot": "2026-12-17T10:00+1100"
+    "production_slot": "2026-12-17T13:00+1100"
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
@@ -143,7 +135,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-17T02:15:51+00:00",
+    "checked_at": "2026-12-17T02:24:55+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -156,19 +148,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 795,
-      "title": "Высокопоставленные чиновники Евросоюза добиваются встречи с председателем КНР Си Цзиньпином на полях саммита «Большой двадцатки» в Майами , пишет Bloomberg со ссылкой на источники",
-      "category_key": "geo",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "geo",
-      "title_issues": []
-    },
     {
       "message_id": 798,
       "title": "На Сахалине и Курилах за год зафиксировали 32 землетрясения и два пепловых выброса",
@@ -415,6 +394,19 @@
       "review_reason": "approved",
       "corrected_category": "sakh_quake",
       "title_issues": []
+    },
+    {
+      "message_id": 831,
+      "title": "Снег и ураганный ветер прогнозируют на Сахалине и Курилах 18 декабря",
+      "category_key": "sakh",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "sakh",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -436,11 +428,11 @@
       "it": 5.0
     },
     "counts": {
-      "local": 7,
+      "local": 8,
       "ru_pol": 2,
       "ru_eco": 3,
       "ru_safety": 2,
-      "world": 4,
+      "world": 3,
       "it": 2
     },
     "scaled_targets": {
@@ -452,27 +444,27 @@
       "it": 1.0
     },
     "deficits": {
-      "local": -1.0,
+      "local": -2.0,
       "ru_pol": 2.0,
       "ru_eco": 1.0,
       "ru_safety": 1.0,
-      "world": -2.0,
+      "world": -1.0,
       "it": -1.0
     },
     "distribution_error": 8.0,
     "subtype_counts": {
-      "geopolitical_event": 3,
       "earthquake": 2,
       "political_decision": 3,
       "macro_economy": 3,
+      "geopolitical_event": 2,
       "fatal_incident": 3,
       "major_it": 2,
       "violent_crime": 2,
       "military_security": 1,
-      "air_quality_hazard": 1
+      "air_quality_hazard": 1,
+      "severe_weather": 1
     },
     "sequence": [
-      "world",
       "local",
       "ru_pol",
       "local",
@@ -490,11 +482,11 @@
       "ru_eco",
       "it",
       "world",
+      "local",
       "local",
       "local"
     ],
     "category_sequence": [
-      "geo",
       "sakh_quake",
       "ru_pol",
       "sakh",
@@ -513,10 +505,10 @@
       "it",
       "geo",
       "sakh_chp",
-      "sakh_quake"
+      "sakh_quake",
+      "sakh"
     ],
     "source_sequence": [
-      "rbc news rbc news",
       "astv",
       "sakhalinmedia.ru",
       "sakh.online",
@@ -535,14 +527,15 @@
       "techmedia techmedia",
       "exploit exploitex",
       "astv",
-      "astv"
+      "astv",
+      "sakh.online"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-17T02:15:47+00:00",
+    "checked_at_utc": "2026-12-17T02:24:49+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -575,11 +568,11 @@
       "distribution_error": 8.0,
       "limit": 8.0,
       "counts": {
-        "local": 7,
+        "local": 8,
         "ru_pol": 2,
         "ru_eco": 3,
         "ru_safety": 2,
-        "world": 4,
+        "world": 3,
         "it": 2
       },
       "targets": {
@@ -591,11 +584,11 @@
         "it": 1
       },
       "deficits": {
-        "local": -1.0,
+        "local": -2.0,
         "ru_pol": 2.0,
         "ru_eco": 1.0,
         "ru_safety": 1.0,
-        "world": -2.0,
+        "world": -1.0,
         "it": -1.0
       }
     }
