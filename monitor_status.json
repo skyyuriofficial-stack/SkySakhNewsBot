@@ -1,35 +1,27 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-17T17:20:58+00:00",
-  "checked_at_sakhalin": "2026-12-18T04:20:54+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-17T17:25:17+00:00",
+  "checked_at_sakhalin": "2026-12-18T04:25:12+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_blocked",
-      "slot_sakhalin": "2026-12-17T22:00+11:00",
-      "required_slot_sakhalin": "2026-12-17T22:00+11:00",
-      "reason": "generation_provider_unavailable",
-      "attempted_at_utc": "2026-12-17T16:55:36+00:00"
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-18T03:55:35+11:00",
-    "age_hours": 0.42,
-    "published": 0
+    "finished_sakhalin": "2026-12-18T04:24:46+11:00",
+    "age_hours": 0.01,
+    "published": 1
   },
   "last_production_attempt": {
-    "status": "blocked",
-    "reason": "generation_provider_unavailable",
-    "checked_at_utc": "2026-12-17T16:55:36+00:00",
+    "status": "ok",
+    "reason": null,
+    "checked_at_utc": "2026-12-17T17:24:46+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 0,
-    "director_approved": 6,
+    "published": 1,
+    "director_approved": 8,
     "ai_calls": 4,
     "ai_api_fail": 4,
     "ai_budget_exhausted": 1,
@@ -63,7 +55,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-17T17:20:57+00:00",
+    "checked_at": "2026-12-17T17:25:16+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -76,19 +68,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 799,
-      "title": "Госдума в первом чтении одобрила продление дальневосточной надбавки до 2035 года",
-      "category_key": "ru_pol",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "ru_pol",
-      "title_issues": []
-    },
     {
       "message_id": 800,
       "title": "На Сахалине одобрили проект бюджета на 2027–2029 годы",
@@ -335,6 +314,19 @@
       "review_reason": "approved",
       "corrected_category": "ru_eco",
       "title_issues": []
+    },
+    {
+      "message_id": 834,
+      "title": "Российский фармацевтический рынок продолжает меняться в сторону отечественного производства. По данным Росстата, объем выпуска лекарственных средств в России в 2025 году вырос на 1",
+      "category_key": "ru_eco",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "ru_eco",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -357,8 +349,8 @@
     },
     "counts": {
       "local": 7,
-      "ru_pol": 2,
-      "ru_eco": 4,
+      "ru_pol": 1,
+      "ru_eco": 5,
       "ru_safety": 2,
       "world": 3,
       "it": 2
@@ -373,16 +365,16 @@
     },
     "deficits": {
       "local": -1.0,
-      "ru_pol": 2.0,
-      "ru_eco": 0.0,
+      "ru_pol": 3.0,
+      "ru_eco": -1.0,
       "ru_safety": 1.0,
       "world": -1.0,
       "it": -1.0
     },
-    "distribution_error": 6.0,
+    "distribution_error": 8.0,
     "subtype_counts": {
-      "political_decision": 3,
-      "macro_economy": 4,
+      "political_decision": 2,
+      "macro_economy": 5,
       "geopolitical_event": 2,
       "fatal_incident": 3,
       "major_it": 2,
@@ -393,7 +385,6 @@
       "severe_weather": 1
     },
     "sequence": [
-      "ru_pol",
       "local",
       "ru_eco",
       "world",
@@ -412,10 +403,10 @@
       "local",
       "local",
       "local",
+      "ru_eco",
       "ru_eco"
     ],
     "category_sequence": [
-      "ru_pol",
       "sakh",
       "ru_eco",
       "geo",
@@ -434,10 +425,10 @@
       "sakh_chp",
       "sakh_quake",
       "sakh",
+      "ru_eco",
       "ru_eco"
     ],
     "source_sequence": [
-      "sakhalinmedia.ru",
       "sakh.online",
       "rbc news rbc news",
       "sakh.online",
@@ -456,14 +447,15 @@
       "astv",
       "astv",
       "sakh.online",
-      "sakhalinmedia.ru"
+      "sakhalinmedia.ru",
+      "rbc news rbc news"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-17T17:20:52+00:00",
+    "checked_at_utc": "2026-12-17T17:25:10+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -490,5 +482,35 @@
   "delivery_outbox_repaired": false,
   "hardening_actions": [],
   "hardening_failed_actions": [],
-  "warnings": []
+  "warnings": [
+    {
+      "type": "thematic_mix_drift",
+      "distribution_error": 8.0,
+      "limit": 8.0,
+      "counts": {
+        "local": 7,
+        "ru_pol": 1,
+        "ru_eco": 5,
+        "ru_safety": 2,
+        "world": 3,
+        "it": 2
+      },
+      "targets": {
+        "local": 6,
+        "ru_pol": 4,
+        "ru_eco": 4,
+        "ru_safety": 3,
+        "world": 2,
+        "it": 1
+      },
+      "deficits": {
+        "local": -1.0,
+        "ru_pol": 3.0,
+        "ru_eco": -1.0,
+        "ru_safety": 1.0,
+        "world": -1.0,
+        "it": -1.0
+      }
+    }
+  ]
 }
