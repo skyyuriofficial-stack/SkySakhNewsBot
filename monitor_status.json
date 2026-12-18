@@ -1,17 +1,11 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-18T08:47:05+00:00",
-  "checked_at_sakhalin": "2026-12-18T19:46:59+11:00",
+  "checked_at_utc": "2026-12-18T08:52:33+00:00",
+  "checked_at_sakhalin": "2026-12-18T19:52:29+11:00",
   "status": "error",
   "mutations_enabled": true,
   "issues": [
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-18T19:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-18T16:55:13+11:00"
-    },
     {
       "type": "mobilization_digest_missing",
       "slot": "evening",
@@ -27,27 +21,27 @@
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-18T16:55:13+11:00",
-    "age_hours": 2.86,
+    "finished_sakhalin": "2026-12-18T19:52:02+11:00",
+    "age_hours": 0.01,
     "published": 1
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-18T05:55:14+00:00",
+    "checked_at_utc": "2026-12-18T08:52:02+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
     "published": 1,
-    "director_approved": 9,
+    "director_approved": 8,
     "ai_calls": 4,
     "ai_api_fail": 4,
     "ai_budget_exhausted": 1,
     "ai_draft_empty_plan": 0,
     "ai_draft_unavailable_plan": 3,
     "telegram_fail": 0,
-    "publication_contract_blocked": 1,
-    "production_slot": "2026-12-18T16:00+1100"
+    "publication_contract_blocked": 0,
+    "production_slot": "2026-12-18T19:00+1100"
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
@@ -165,7 +159,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-18T08:47:03+00:00",
+    "checked_at": "2026-12-18T08:52:32+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -178,19 +172,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 803,
-      "title": "Путин поручил увеличить производство базовых продуктов питания и снизить их себестоимость",
-      "category_key": "ru_pol",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "ru_pol",
-      "title_issues": []
-    },
     {
       "message_id": 805,
       "title": "Пожарные час тушили крышу частного дома в Невельске",
@@ -437,6 +418,19 @@
       "review_reason": "approved",
       "corrected_category": "ru_pol",
       "title_issues": []
+    },
+    {
+      "message_id": 839,
+      "title": "Снегопады, метель и ураганный ветер обрушатся на Сахалин и Курилы 19 декабря",
+      "category_key": "sakh_chp",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "sakh_chp",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -458,8 +452,8 @@
       "it": 5.0
     },
     "counts": {
-      "local": 7,
-      "ru_pol": 3,
+      "local": 8,
+      "ru_pol": 2,
       "ru_eco": 4,
       "ru_safety": 2,
       "world": 2,
@@ -474,16 +468,15 @@
       "it": 1.0
     },
     "deficits": {
-      "local": -1.0,
-      "ru_pol": 1.0,
+      "local": -2.0,
+      "ru_pol": 2.0,
       "ru_eco": 0.0,
       "ru_safety": 1.0,
       "world": 0.0,
       "it": -1.0
     },
-    "distribution_error": 4.0,
+    "distribution_error": 6.0,
     "subtype_counts": {
-      "political_decision": 3,
       "fatal_incident": 3,
       "major_it": 2,
       "violent_crime": 2,
@@ -493,10 +486,10 @@
       "geopolitical_event": 1,
       "earthquake": 1,
       "severe_weather": 1,
-      "major_emergency": 1
+      "political_decision": 2,
+      "major_emergency": 2
     },
     "sequence": [
-      "ru_pol",
       "local",
       "it",
       "ru_safety",
@@ -515,10 +508,10 @@
       "ru_eco",
       "ru_pol",
       "local",
-      "ru_pol"
+      "ru_pol",
+      "local"
     ],
     "category_sequence": [
-      "ru_pol",
       "sakh_chp",
       "it",
       "ru_incident",
@@ -537,10 +530,10 @@
       "ru_eco",
       "ru_pol",
       "sakh_chp",
-      "ru_pol"
+      "ru_pol",
+      "sakh_chp"
     ],
     "source_sequence": [
-      "sakhalinmedia.ru",
       "sakh.online",
       "techmedia techmedia",
       "sakh.online",
@@ -559,14 +552,15 @@
       "rbc news rbc news",
       "astv",
       "astv",
-      "astv"
+      "astv",
+      "sakh.online"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-18T08:46:56+00:00",
+    "checked_at_utc": "2026-12-18T08:52:27+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
