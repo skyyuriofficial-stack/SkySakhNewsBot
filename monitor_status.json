@@ -1,35 +1,35 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-18T23:01:23+00:00",
-  "checked_at_sakhalin": "2026-12-19T10:01:19+11:00",
+  "checked_at_utc": "2026-12-18T23:40:03+00:00",
+  "checked_at_sakhalin": "2026-12-19T10:39:59+11:00",
   "status": "degraded",
   "mutations_enabled": true,
   "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-19T09:46:34+11:00",
-    "age_hours": 0.25,
+    "finished_sakhalin": "2026-12-19T10:39:07+11:00",
+    "age_hours": 0.02,
     "published": 2
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-18T22:46:35+00:00",
+    "checked_at_utc": "2026-12-18T23:39:07+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
     "published": 2,
-    "director_approved": 13,
-    "ai_calls": 0,
-    "ai_api_fail": 0,
+    "director_approved": 11,
+    "ai_calls": 1,
+    "ai_api_fail": 1,
     "ai_budget_exhausted": 0,
     "ai_draft_empty_plan": 0,
-    "ai_draft_unavailable_plan": 0,
+    "ai_draft_unavailable_plan": 1,
     "telegram_fail": 0,
     "publication_contract_blocked": 0,
-    "production_slot": "2026-12-19T07:00+1100"
+    "production_slot": "2026-12-19T10:00+1100"
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
@@ -145,7 +145,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-18T23:01:22+00:00",
+    "checked_at": "2026-12-18T23:40:02+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -158,19 +158,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 810,
-      "title": "В Ногликском районе жителя оштрафовали за нападение на полицейского",
-      "category_key": "sakh_chp",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "sakh_chp",
-      "title_issues": []
-    },
     {
       "message_id": 815,
       "title": "Неделя с SakhalinMedia: прямая линия президента, налоги и новые выплаты для мам",
@@ -417,6 +404,19 @@
       "review_reason": "approved",
       "corrected_category": "ru_eco",
       "title_issues": []
+    },
+    {
+      "message_id": 847,
+      "title": "Опрос ВТБ: дети все чаще советуются с ИИ в финансовых вопросах",
+      "category_key": "ru_eco",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "ru_eco",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -438,9 +438,9 @@
       "it": 5.0
     },
     "counts": {
-      "local": 9,
+      "local": 8,
       "ru_pol": 2,
-      "ru_eco": 5,
+      "ru_eco": 6,
       "ru_safety": 1,
       "world": 1,
       "it": 2
@@ -454,17 +454,16 @@
       "it": 1.0
     },
     "deficits": {
-      "local": -3.0,
+      "local": -2.0,
       "ru_pol": 2.0,
-      "ru_eco": -1.0,
+      "ru_eco": -2.0,
       "ru_safety": 2.0,
       "world": 1.0,
       "it": -1.0
     },
     "distribution_error": 10.0,
     "subtype_counts": {
-      "violent_crime": 1,
-      "macro_economy": 5,
+      "macro_economy": 6,
       "fatal_incident": 2,
       "air_quality_hazard": 1,
       "major_it": 2,
@@ -475,7 +474,6 @@
       "major_emergency": 2
     },
     "sequence": [
-      "local",
       "ru_eco",
       "ru_safety",
       "local",
@@ -494,10 +492,10 @@
       "local",
       "it",
       "local",
+      "ru_eco",
       "ru_eco"
     ],
     "category_sequence": [
-      "sakh_chp",
       "ru_eco",
       "ru_incident",
       "sakh_chp",
@@ -516,10 +514,10 @@
       "sakh_quake",
       "it",
       "sakh_quake",
+      "ru_eco",
       "ru_eco"
     ],
     "source_sequence": [
-      "sakh.online",
       "sakhalinmedia.ru",
       "astv",
       "astv",
@@ -538,14 +536,15 @@
       "astv",
       "exploit exploitex",
       "sakhalinmedia.ru",
-      "astv"
+      "astv",
+      "sakhalinmedia.ru"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-18T23:01:15+00:00",
+    "checked_at_utc": "2026-12-18T23:39:57+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -578,9 +577,9 @@
       "distribution_error": 10.0,
       "limit": 8.0,
       "counts": {
-        "local": 9,
+        "local": 8,
         "ru_pol": 2,
-        "ru_eco": 5,
+        "ru_eco": 6,
         "ru_safety": 1,
         "world": 1,
         "it": 2
@@ -594,9 +593,9 @@
         "it": 1
       },
       "deficits": {
-        "local": -3.0,
+        "local": -2.0,
         "ru_pol": 2.0,
-        "ru_eco": -1.0,
+        "ru_eco": -2.0,
         "ru_safety": 2.0,
         "world": 1.0,
         "it": -1.0
