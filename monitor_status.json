@@ -1,42 +1,35 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-18T13:46:00+00:00",
-  "checked_at_sakhalin": "2026-12-19T00:45:55+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-18T13:52:29+00:00",
+  "checked_at_sakhalin": "2026-12-19T00:52:23+11:00",
+  "status": "healthy",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-18T22:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-18T19:52:02+11:00"
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-18T19:52:02+11:00",
-    "age_hours": 4.9,
-    "published": 1
+    "finished_sakhalin": "2026-12-19T00:51:48+11:00",
+    "age_hours": 0.01,
+    "published": 2
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-18T08:52:02+00:00",
+    "checked_at_utc": "2026-12-18T13:51:48+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 1,
-    "director_approved": 8,
-    "ai_calls": 4,
-    "ai_api_fail": 4,
-    "ai_budget_exhausted": 1,
+    "published": 2,
+    "director_approved": 10,
+    "ai_calls": 2,
+    "ai_api_fail": 1,
+    "ai_budget_exhausted": 0,
     "ai_draft_empty_plan": 0,
-    "ai_draft_unavailable_plan": 3,
+    "ai_draft_unavailable_plan": 1,
     "telegram_fail": 0,
     "publication_contract_blocked": 0,
-    "production_slot": "2026-12-18T19:00+1100"
+    "production_slot": "2026-12-18T22:00+1100"
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
@@ -62,7 +55,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-18T13:45:58+00:00",
+    "checked_at": "2026-12-18T13:52:27+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -75,32 +68,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 805,
-      "title": "Пожарные час тушили крышу частного дома в Невельске",
-      "category_key": "sakh_chp",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "sakh_chp",
-      "title_issues": []
-    },
-    {
-      "message_id": 806,
-      "title": "ИИ может уничтожить человечество к 2030 году . Знаменитый прогноз AI 2027 от экс-исследователя OpenAI Дэниела Кокотайло во многом сбывается — пишет MIT Technology Review",
-      "category_key": "it",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "it",
-      "title_issues": []
-    },
     {
       "message_id": 808,
       "title": "Прокуратура проверит факт нападения стаи бездомных собак на ребенка в Охе",
@@ -334,6 +301,32 @@
       "review_reason": "approved",
       "corrected_category": "sakh_chp",
       "title_issues": []
+    },
+    {
+      "message_id": 841,
+      "title": "На Итурупе обследуют здания и сооружения после мощного землетрясения",
+      "category_key": "sakh_quake",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "sakh_quake",
+      "title_issues": []
+    },
+    {
+      "message_id": 842,
+      "title": "Windows 7 запустили на процессоре из 1994 года — ради этого эксперимента в эмуляторе воссоздали древний ПК с Intel DX4 на 100 МГц и 256 МБ оперативки",
+      "category_key": "it",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "it",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -380,21 +373,19 @@
     },
     "distribution_error": 6.0,
     "subtype_counts": {
-      "fatal_incident": 3,
-      "major_it": 2,
       "violent_crime": 2,
       "military_security": 1,
       "macro_economy": 4,
+      "fatal_incident": 2,
       "air_quality_hazard": 1,
+      "major_it": 2,
       "geopolitical_event": 1,
-      "earthquake": 1,
+      "earthquake": 2,
       "severe_weather": 1,
       "political_decision": 2,
       "major_emergency": 2
     },
     "sequence": [
-      "local",
-      "it",
       "ru_safety",
       "world",
       "local",
@@ -412,11 +403,11 @@
       "ru_pol",
       "local",
       "ru_pol",
-      "local"
+      "local",
+      "local",
+      "it"
     ],
     "category_sequence": [
-      "sakh_chp",
-      "it",
       "ru_incident",
       "geo",
       "sakh_chp",
@@ -434,11 +425,11 @@
       "ru_pol",
       "sakh_chp",
       "ru_pol",
-      "sakh_chp"
+      "sakh_chp",
+      "sakh_quake",
+      "it"
     ],
     "source_sequence": [
-      "sakh.online",
-      "techmedia techmedia",
       "sakh.online",
       "guardian world",
       "sakh.online",
@@ -456,14 +447,16 @@
       "astv",
       "astv",
       "astv",
-      "sakh.online"
+      "sakh.online",
+      "astv",
+      "exploit exploitex"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-18T13:45:52+00:00",
+    "checked_at_utc": "2026-12-18T13:52:21+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
