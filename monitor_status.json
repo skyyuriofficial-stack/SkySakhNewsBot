@@ -1,28 +1,23 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-18T08:53:16+00:00",
-  "checked_at_sakhalin": "2026-12-18T19:53:11+11:00",
+  "checked_at_utc": "2026-12-18T13:46:00+00:00",
+  "checked_at_sakhalin": "2026-12-19T00:45:55+11:00",
   "status": "error",
   "mutations_enabled": true,
   "issues": [
     {
-      "type": "mobilization_digest_missing",
-      "slot": "evening",
-      "expected_by_sakhalin": "2026-12-18T19:45:00+11:00",
-      "last_attempt": {
-        "status": "ok",
-        "mode": "morning",
-        "at_utc": "2026-12-17T23:23:57+00:00",
-        "at_sakhalin": "2026-12-18T10:23:57+11:00"
-      }
+      "type": "publisher_slot_missed",
+      "slot_sakhalin": "2026-12-18T22:00+11:00",
+      "grace_minutes": 45,
+      "last_finished_sakhalin": "2026-12-18T19:52:02+11:00"
     }
   ],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
     "finished_sakhalin": "2026-12-18T19:52:02+11:00",
-    "age_hours": 0.02,
+    "age_hours": 4.9,
     "published": 1
   },
   "last_production_attempt": {
@@ -45,121 +40,29 @@
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
-    "day_sakhalin": "2026-12-18",
-    "status": "error",
+    "day_sakhalin": "2026-12-19",
+    "status": "healthy",
     "morning": {
-      "due": true,
-      "published": true,
-      "record": {
-        "status": "ok",
-        "published_at_utc": "2026-12-17T23:23:57+00:00",
-        "published_at_sakhalin": "2026-12-18T10:23:57+11:00",
-        "telegram_message_id": 836,
-        "headline": "Что изменилось для запасников",
-        "evidence_count": 18,
-        "evidence_hash": "e29ee5c92baf169583656544234aa12d9b640c8adea386f74b404f702234110b",
-        "source_ids": [],
-        "editorial": {
-          "version": "mobilization-delta-v3",
-          "format": "analysis-v1",
-          "assessment": {
-            "level": "yellow",
-            "basis": {
-              "key": "https://t.me/iditelesom_help/8449",
-              "url": "https://t.me/iditelesom_help/8449",
-              "at": "2026-12-15T17:11:25+00:00",
-              "title": "Запасники проверили, действуют ли ограничения за неявку по электронным повесткам",
-              "kind": "reported",
-              "topic": "notice"
-            },
-            "checked_days": 0,
-            "coverage_complete": false,
-            "reason": "Есть сообщение о практике, но по нему нельзя подтвердить масштаб или новую волну.",
-            "change": "Уровень без изменений."
-          },
-          "politics_source_url": null,
-          "status": "incomplete",
-          "complete": false,
-          "checked": {
-            "official": false,
-            "practice": true
-          },
-          "prior_message_id": 833,
-          "source_urls": [
-            "https://t.me/iditelesom_help/8449",
-            "https://t.me/iditelesom_help/8432",
-            "https://t.me/s/iditelesom_help"
-          ],
-          "event_urls": [],
-          "seen": {
-            "https://t.me/iditelesom_help/8428": "2026-12-12T09:29:01+00:00",
-            "https://t.me/iditelesom_help/8432": "2026-12-14T17:03:57+00:00",
-            "https://t.me/iditelesom_help/8449": "2026-12-15T17:11:25+00:00"
-          },
-          "recent": [
-            {
-              "key": "https://t.me/iditelesom_help/8449",
-              "url": "https://t.me/iditelesom_help/8449",
-              "at": "2026-12-15T17:11:25+00:00",
-              "title": "Запасники проверили, действуют ли ограничения за неявку по электронным повесткам",
-              "kind": "reported",
-              "topic": "notice"
-            },
-            {
-              "key": "https://t.me/iditelesom_help/8432",
-              "url": "https://t.me/iditelesom_help/8432",
-              "at": "2026-12-14T17:03:57+00:00",
-              "title": "У запасников массово появляются ограничения в реестре повесток.",
-              "kind": "reported",
-              "topic": "notice"
-            },
-            {
-              "key": "https://t.me/iditelesom_help/8428",
-              "url": "https://t.me/iditelesom_help/8428",
-              "at": "2026-12-12T09:29:01+00:00",
-              "title": "Призывники и запасники продолжают успешно сниматься с воинского учёта — в том числе с действующими повестками",
-              "kind": "reported",
-              "topic": "records"
-            }
-          ],
-          "dated_case_used": true,
-          "background_key": "https://t.me/iditelesom_help/8432",
-          "queued": [],
-          "diagnostics": [],
-          "body_sha256": "00c632495899896202f8ed74f9a0745c98e11619f5056edf19646ca67e138b63",
-          "telegram_text_sha256": "2f622ea5ee7fd68ff9741eab38eb14264f53041cfc5ab5e4ae9685ee15b8906f",
-          "telegram_readback_exact": true
-        }
-      }
+      "due": false,
+      "published": false,
+      "record": {}
     },
     "evening": {
-      "due": true,
+      "due": false,
       "published": false,
       "record": {}
     },
     "last_attempt": {
       "status": "ok",
-      "mode": "morning",
-      "at_utc": "2026-12-17T23:23:57+00:00",
-      "at_sakhalin": "2026-12-18T10:23:57+11:00"
+      "mode": "evening",
+      "at_utc": "2026-12-18T08:54:54+00:00",
+      "at_sakhalin": "2026-12-18T19:54:54+11:00"
     },
-    "missing": [
-      {
-        "type": "mobilization_digest_missing",
-        "slot": "evening",
-        "expected_by_sakhalin": "2026-12-18T19:45:00+11:00",
-        "last_attempt": {
-          "status": "ok",
-          "mode": "morning",
-          "at_utc": "2026-12-17T23:23:57+00:00",
-          "at_sakhalin": "2026-12-18T10:23:57+11:00"
-        }
-      }
-    ]
+    "missing": []
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-18T08:53:14+00:00",
+    "checked_at": "2026-12-18T13:45:58+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -560,7 +463,7 @@
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-18T08:53:08+00:00",
+    "checked_at_utc": "2026-12-18T13:45:52+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
