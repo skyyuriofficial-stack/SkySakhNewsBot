@@ -1,39 +1,27 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-19T07:44:56+00:00",
-  "checked_at_sakhalin": "2026-12-19T18:44:51+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-19T07:51:16+00:00",
+  "checked_at_sakhalin": "2026-12-19T18:51:12+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_stale",
-      "age_hours": 5.02,
-      "limit_hours": 4.5
-    },
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-19T16:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-19T13:43:56+11:00"
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-19T13:43:56+11:00",
-    "age_hours": 5.02,
-    "published": 2
+    "finished_sakhalin": "2026-12-19T18:50:42+11:00",
+    "age_hours": 0.01,
+    "published": 1
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-19T02:43:56+00:00",
+    "checked_at_utc": "2026-12-19T07:50:43+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 2,
-    "director_approved": 12,
+    "published": 1,
+    "director_approved": 10,
     "ai_calls": 4,
     "ai_api_fail": 4,
     "ai_budget_exhausted": 1,
@@ -41,7 +29,7 @@
     "ai_draft_unavailable_plan": 4,
     "telegram_fail": 0,
     "publication_contract_blocked": 0,
-    "production_slot": "2026-12-19T13:00+1100"
+    "production_slot": "2026-12-19T16:00+1100"
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
@@ -157,7 +145,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-19T07:44:54+00:00",
+    "checked_at": "2026-12-19T07:51:15+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -170,19 +158,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 822,
-      "title": "\"Люди задыхаются и кашляют\": жители Корсакова пожаловались на чёрный дым от котельной в центре города",
-      "category_key": "sakh_chp",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "sakh_chp",
-      "title_issues": []
-    },
     {
       "message_id": 823,
       "title": "Как формируются вкус и аромат вина, чем отличаются технологии производства игристых и сладких вин и какую роль в виноделии играет процесс брожения? РБК Вино и СберПервый представля",
@@ -429,6 +404,19 @@
       "review_reason": "approved",
       "corrected_category": "sakh_quake",
       "title_issues": []
+    },
+    {
+      "message_id": 850,
+      "title": "На Курилах нет пострадавших и перебоев с ЖКУ после сильного землетрясения",
+      "category_key": "sakh_quake",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "sakh_quake",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -475,18 +463,16 @@
     },
     "distribution_error": 12.0,
     "subtype_counts": {
-      "air_quality_hazard": 1,
       "macro_economy": 5,
       "major_it": 3,
       "geopolitical_event": 1,
       "fatal_incident": 1,
-      "earthquake": 4,
+      "earthquake": 5,
       "severe_weather": 1,
       "political_decision": 2,
       "major_emergency": 2
     },
     "sequence": [
-      "local",
       "ru_eco",
       "it",
       "world",
@@ -505,10 +491,10 @@
       "ru_eco",
       "ru_eco",
       "it",
+      "local",
       "local"
     ],
     "category_sequence": [
-      "sakh_chp",
       "ru_eco",
       "it",
       "geo",
@@ -527,10 +513,10 @@
       "ru_eco",
       "ru_eco",
       "it",
+      "sakh_quake",
       "sakh_quake"
     ],
     "source_sequence": [
-      "astv",
       "rbc news rbc news",
       "techmedia techmedia",
       "exploit exploitex",
@@ -549,14 +535,15 @@
       "astv",
       "sakhalinmedia.ru",
       "techmedia techmedia",
-      "sakh.online"
+      "sakh.online",
+      "sakhalinmedia.ru"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-19T07:44:49+00:00",
+    "checked_at_utc": "2026-12-19T07:51:10+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
