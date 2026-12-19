@@ -1,35 +1,35 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-19T08:34:43+00:00",
-  "checked_at_sakhalin": "2026-12-19T19:34:40+11:00",
+  "checked_at_utc": "2026-12-19T08:44:04+00:00",
+  "checked_at_sakhalin": "2026-12-19T19:43:59+11:00",
   "status": "degraded",
   "mutations_enabled": true,
   "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-19T18:50:42+11:00",
-    "age_hours": 0.73,
-    "published": 1
+    "finished_sakhalin": "2026-12-19T19:43:27+11:00",
+    "age_hours": 0.01,
+    "published": 2
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-19T07:50:43+00:00",
+    "checked_at_utc": "2026-12-19T08:43:27+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 1,
-    "director_approved": 10,
-    "ai_calls": 4,
-    "ai_api_fail": 4,
-    "ai_budget_exhausted": 1,
+    "published": 2,
+    "director_approved": 11,
+    "ai_calls": 0,
+    "ai_api_fail": 0,
+    "ai_budget_exhausted": 0,
     "ai_draft_empty_plan": 0,
-    "ai_draft_unavailable_plan": 4,
+    "ai_draft_unavailable_plan": 0,
     "telegram_fail": 0,
     "publication_contract_blocked": 0,
-    "production_slot": "2026-12-19T16:00+1100"
+    "production_slot": "2026-12-19T19:00+1100"
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
@@ -145,7 +145,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-19T08:34:42+00:00",
+    "checked_at": "2026-12-19T08:44:02+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -158,19 +158,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 823,
-      "title": "Как формируются вкус и аромат вина, чем отличаются технологии производства игристых и сладких вин и какую роль в виноделии играет процесс брожения? РБК Вино и СберПервый представля",
-      "category_key": "ru_eco",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "ru_eco",
-      "title_issues": []
-    },
     {
       "message_id": 824,
       "title": "ИИ довел адвоката из Китая до смерти — клиент четыре месяца оспаривал её решения и рекомендации, потому что так ему говорила нейросеть",
@@ -417,6 +404,19 @@
       "review_reason": "approved",
       "corrected_category": "sakh_quake",
       "title_issues": []
+    },
+    {
+      "message_id": 852,
+      "title": "Минфин утвердил новые минимальные цены на крепкий алкоголь с 2027 года",
+      "category_key": "ru_pol",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "ru_pol",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -439,8 +439,8 @@
     },
     "counts": {
       "local": 9,
-      "ru_pol": 2,
-      "ru_eco": 5,
+      "ru_pol": 3,
+      "ru_eco": 4,
       "ru_safety": 0,
       "world": 1,
       "it": 3
@@ -455,25 +455,24 @@
     },
     "deficits": {
       "local": -3.0,
-      "ru_pol": 2.0,
-      "ru_eco": -1.0,
+      "ru_pol": 1.0,
+      "ru_eco": 0.0,
       "ru_safety": 3.0,
       "world": 1.0,
       "it": -2.0
     },
-    "distribution_error": 12.0,
+    "distribution_error": 10.0,
     "subtype_counts": {
-      "macro_economy": 5,
       "major_it": 3,
       "geopolitical_event": 1,
       "fatal_incident": 1,
       "earthquake": 5,
       "severe_weather": 1,
-      "political_decision": 2,
+      "macro_economy": 4,
+      "political_decision": 3,
       "major_emergency": 2
     },
     "sequence": [
-      "ru_eco",
       "it",
       "world",
       "local",
@@ -492,10 +491,10 @@
       "ru_eco",
       "it",
       "local",
-      "local"
+      "local",
+      "ru_pol"
     ],
     "category_sequence": [
-      "ru_eco",
       "it",
       "geo",
       "sakh_chp",
@@ -514,10 +513,10 @@
       "ru_eco",
       "it",
       "sakh_quake",
-      "sakh_quake"
+      "sakh_quake",
+      "ru_pol"
     ],
     "source_sequence": [
-      "rbc news rbc news",
       "techmedia techmedia",
       "exploit exploitex",
       "astv",
@@ -536,6 +535,7 @@
       "sakhalinmedia.ru",
       "techmedia techmedia",
       "sakh.online",
+      "sakhalinmedia.ru",
       "sakhalinmedia.ru"
     ],
     "retrospective_anomalies": [],
@@ -543,7 +543,7 @@
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-19T08:34:38+00:00",
+    "checked_at_utc": "2026-12-19T08:43:57+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -573,12 +573,12 @@
   "warnings": [
     {
       "type": "thematic_mix_drift",
-      "distribution_error": 12.0,
+      "distribution_error": 10.0,
       "limit": 8.0,
       "counts": {
         "local": 9,
-        "ru_pol": 2,
-        "ru_eco": 5,
+        "ru_pol": 3,
+        "ru_eco": 4,
         "ru_safety": 0,
         "world": 1,
         "it": 3
@@ -593,8 +593,8 @@
       },
       "deficits": {
         "local": -3.0,
-        "ru_pol": 2.0,
-        "ru_eco": -1.0,
+        "ru_pol": 1.0,
+        "ru_eco": 0.0,
         "ru_safety": 3.0,
         "world": 1.0,
         "it": -2.0
