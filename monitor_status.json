@@ -1,35 +1,35 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-19T02:32:45+00:00",
-  "checked_at_sakhalin": "2026-12-19T13:32:42+11:00",
+  "checked_at_utc": "2026-12-19T02:44:47+00:00",
+  "checked_at_sakhalin": "2026-12-19T13:44:44+11:00",
   "status": "degraded",
   "mutations_enabled": true,
   "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-19T10:39:07+11:00",
-    "age_hours": 2.89,
+    "finished_sakhalin": "2026-12-19T13:43:56+11:00",
+    "age_hours": 0.01,
     "published": 2
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-18T23:39:07+00:00",
+    "checked_at_utc": "2026-12-19T02:43:56+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
     "published": 2,
-    "director_approved": 11,
-    "ai_calls": 1,
-    "ai_api_fail": 1,
-    "ai_budget_exhausted": 0,
+    "director_approved": 12,
+    "ai_calls": 4,
+    "ai_api_fail": 4,
+    "ai_budget_exhausted": 1,
     "ai_draft_empty_plan": 0,
-    "ai_draft_unavailable_plan": 1,
+    "ai_draft_unavailable_plan": 4,
     "telegram_fail": 0,
     "publication_contract_blocked": 0,
-    "production_slot": "2026-12-19T10:00+1100"
+    "production_slot": "2026-12-19T13:00+1100"
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
@@ -145,7 +145,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-19T02:32:44+00:00",
+    "checked_at": "2026-12-19T02:44:46+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -158,32 +158,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 815,
-      "title": "Неделя с SakhalinMedia: прямая линия президента, налоги и новые выплаты для мам",
-      "category_key": "ru_eco",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "ru_eco",
-      "title_issues": []
-    },
-    {
-      "message_id": 819,
-      "title": "Во Владивостоке пенсионер ударил прохожего, а тот умер",
-      "category_key": "ru_incident",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "ru_incident",
-      "title_issues": []
-    },
     {
       "message_id": 822,
       "title": "\"Люди задыхаются и кашляют\": жители Корсакова пожаловались на чёрный дым от котельной в центре города",
@@ -417,6 +391,32 @@
       "review_reason": "approved",
       "corrected_category": "ru_eco",
       "title_issues": []
+    },
+    {
+      "message_id": 848,
+      "title": "«Если вы проконсультировались с нейросетью, то стоимость будет двойная », — адвокаты начали брать дополнительные деньги с клиентов, которые пытаются решить вопрос через ИИ, пишет B",
+      "category_key": "it",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "it",
+      "title_issues": []
+    },
+    {
+      "message_id": 849,
+      "title": "Спасатели МЧС обнаружили повреждения в одной из курильских школ после землетрясения",
+      "category_key": "sakh_quake",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "sakh_quake",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -438,12 +438,12 @@
       "it": 5.0
     },
     "counts": {
-      "local": 8,
+      "local": 9,
       "ru_pol": 2,
-      "ru_eco": 6,
-      "ru_safety": 1,
+      "ru_eco": 5,
+      "ru_safety": 0,
       "world": 1,
-      "it": 2
+      "it": 3
     },
     "scaled_targets": {
       "local": 6.0,
@@ -454,28 +454,26 @@
       "it": 1.0
     },
     "deficits": {
-      "local": -2.0,
+      "local": -3.0,
       "ru_pol": 2.0,
-      "ru_eco": -2.0,
-      "ru_safety": 2.0,
+      "ru_eco": -1.0,
+      "ru_safety": 3.0,
       "world": 1.0,
-      "it": -1.0
+      "it": -2.0
     },
-    "distribution_error": 10.0,
+    "distribution_error": 12.0,
     "subtype_counts": {
-      "macro_economy": 6,
-      "fatal_incident": 2,
       "air_quality_hazard": 1,
-      "major_it": 2,
+      "macro_economy": 5,
+      "major_it": 3,
       "geopolitical_event": 1,
-      "earthquake": 3,
+      "fatal_incident": 1,
+      "earthquake": 4,
       "severe_weather": 1,
       "political_decision": 2,
       "major_emergency": 2
     },
     "sequence": [
-      "ru_eco",
-      "ru_safety",
       "local",
       "ru_eco",
       "it",
@@ -493,11 +491,11 @@
       "it",
       "local",
       "ru_eco",
-      "ru_eco"
+      "ru_eco",
+      "it",
+      "local"
     ],
     "category_sequence": [
-      "ru_eco",
-      "ru_incident",
       "sakh_chp",
       "ru_eco",
       "it",
@@ -515,11 +513,11 @@
       "it",
       "sakh_quake",
       "ru_eco",
-      "ru_eco"
+      "ru_eco",
+      "it",
+      "sakh_quake"
     ],
     "source_sequence": [
-      "sakhalinmedia.ru",
-      "astv",
       "astv",
       "rbc news rbc news",
       "techmedia techmedia",
@@ -537,14 +535,16 @@
       "exploit exploitex",
       "sakhalinmedia.ru",
       "astv",
-      "sakhalinmedia.ru"
+      "sakhalinmedia.ru",
+      "techmedia techmedia",
+      "sakh.online"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-19T02:32:40+00:00",
+    "checked_at_utc": "2026-12-19T02:44:42+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -574,15 +574,15 @@
   "warnings": [
     {
       "type": "thematic_mix_drift",
-      "distribution_error": 10.0,
+      "distribution_error": 12.0,
       "limit": 8.0,
       "counts": {
-        "local": 8,
+        "local": 9,
         "ru_pol": 2,
-        "ru_eco": 6,
-        "ru_safety": 1,
+        "ru_eco": 5,
+        "ru_safety": 0,
         "world": 1,
-        "it": 2
+        "it": 3
       },
       "targets": {
         "local": 6,
@@ -593,12 +593,12 @@
         "it": 1
       },
       "deficits": {
-        "local": -2.0,
+        "local": -3.0,
         "ru_pol": 2.0,
-        "ru_eco": -2.0,
-        "ru_safety": 2.0,
+        "ru_eco": -1.0,
+        "ru_safety": 3.0,
         "world": 1.0,
-        "it": -1.0
+        "it": -2.0
       }
     }
   ]
