@@ -1,35 +1,27 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-20T11:00:36+00:00",
-  "checked_at_sakhalin": "2026-12-20T22:00:33+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-20T11:05:40+00:00",
+  "checked_at_sakhalin": "2026-12-20T22:05:34+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_blocked",
-      "slot_sakhalin": "2026-12-20T19:00+11:00",
-      "required_slot_sakhalin": "2026-12-20T19:00+11:00",
-      "reason": "generation_provider_unavailable",
-      "attempted_at_utc": "2026-12-20T08:49:59+00:00"
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-20T19:49:59+11:00",
-    "age_hours": 2.18,
-    "published": 0
+    "finished_sakhalin": "2026-12-20T22:04:55+11:00",
+    "age_hours": 0.01,
+    "published": 1
   },
   "last_production_attempt": {
-    "status": "blocked",
-    "reason": "generation_provider_unavailable",
-    "checked_at_utc": "2026-12-20T08:49:59+00:00",
+    "status": "ok",
+    "reason": null,
+    "checked_at_utc": "2026-12-20T11:04:55+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 0,
-    "director_approved": 3,
+    "published": 1,
+    "director_approved": 4,
     "ai_calls": 3,
     "ai_api_fail": 3,
     "ai_budget_exhausted": 0,
@@ -37,7 +29,7 @@
     "ai_draft_unavailable_plan": 3,
     "telegram_fail": 0,
     "publication_contract_blocked": 0,
-    "production_slot": "2026-12-20T19:00+1100"
+    "production_slot": "2026-12-20T22:00+1100"
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
@@ -222,7 +214,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-20T11:00:35+00:00",
+    "checked_at": "2026-12-20T11:05:38+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -235,19 +227,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 828,
-      "title": "На Сахалине возбудили уголовное дело после смерти женщины, которую не приняли в больнице",
-      "category_key": "sakh_chp",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "sakh_chp",
-      "title_issues": []
-    },
     {
       "message_id": 830,
       "title": "Землетрясение магнитудой 4,9 зафиксировали у берегов Курил",
@@ -494,6 +473,19 @@
       "review_reason": "approved",
       "corrected_category": "sakh",
       "title_issues": []
+    },
+    {
+      "message_id": 857,
+      "title": "Бюджет, землетрясение и неожиданный гость на склоне: чем запомнилась неделя на Сахалине и Курилах",
+      "category_key": "sakh_quake",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "sakh_quake",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -540,8 +532,7 @@
     },
     "distribution_error": 12.0,
     "subtype_counts": {
-      "fatal_incident": 1,
-      "earthquake": 5,
+      "earthquake": 6,
       "severe_weather": 2,
       "macro_economy": 5,
       "political_decision": 3,
@@ -551,7 +542,6 @@
     "sequence": [
       "local",
       "local",
-      "local",
       "ru_eco",
       "ru_eco",
       "ru_pol",
@@ -568,10 +558,10 @@
       "local",
       "ru_pol",
       "ru_eco",
+      "local",
       "local"
     ],
     "category_sequence": [
-      "sakh_chp",
       "sakh_quake",
       "sakh",
       "ru_eco",
@@ -590,10 +580,10 @@
       "sakh_quake",
       "ru_pol",
       "ru_eco",
-      "sakh"
+      "sakh",
+      "sakh_quake"
     ],
     "source_sequence": [
-      "astv",
       "astv",
       "sakh.online",
       "sakhalinmedia.ru",
@@ -612,14 +602,15 @@
       "sakhalinmedia.ru",
       "sakhalinmedia.ru",
       "astv",
-      "sakhalinmedia.ru"
+      "sakhalinmedia.ru",
+      "sakh.online"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-20T11:00:32+00:00",
+    "checked_at_utc": "2026-12-20T11:05:28+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
