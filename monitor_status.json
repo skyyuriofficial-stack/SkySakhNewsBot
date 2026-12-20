@@ -1,23 +1,16 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-20T13:24:38+00:00",
-  "checked_at_sakhalin": "2026-12-21T00:24:34+11:00",
-  "status": "error",
-  "mutations_enabled": false,
-  "issues": [
-    {
-      "type": "telegram_delivery_unhealthy",
-      "reason": "transport",
-      "http_status": 200,
-      "description": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
-    }
-  ],
+  "checked_at_utc": "2026-12-20T13:42:06+00:00",
+  "checked_at_sakhalin": "2026-12-21T00:42:02+11:00",
+  "status": "degraded",
+  "mutations_enabled": true,
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
     "finished_sakhalin": "2026-12-20T22:04:55+11:00",
-    "age_hours": 2.33,
+    "age_hours": 2.62,
     "published": 1
   },
   "last_production_attempt": {
@@ -62,7 +55,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-20T13:24:37+00:00",
+    "checked_at": "2026-12-20T13:42:05+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -71,7 +64,7 @@
     "failed_actions": [],
     "unresolved": 0,
     "unresolved_items": [],
-    "mutations_enabled": false,
+    "mutations_enabled": true,
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
@@ -458,15 +451,20 @@
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-20T13:24:32+00:00",
-    "status": "error",
+    "checked_at_utc": "2026-12-20T13:42:01+00:00",
+    "status": "healthy",
     "auth_ok": true,
-    "chat_ok": false,
-    "error_kind": "transport",
+    "chat_ok": true,
+    "error_kind": null,
     "http_status": 200,
-    "description": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+    "description": null,
     "bot_username": "SkySakhNewsPublisher_bot",
-    "permissions": {}
+    "permissions": {
+      "status": "administrator",
+      "can_post_messages": true,
+      "can_edit_messages": true,
+      "can_delete_messages": true
+    }
   },
   "delivery_queue_hardening": {
     "before": 0,
