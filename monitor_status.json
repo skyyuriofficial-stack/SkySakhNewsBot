@@ -1,42 +1,35 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-21T06:05:51+00:00",
-  "checked_at_sakhalin": "2026-12-21T17:05:46+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-21T06:09:54+00:00",
+  "checked_at_sakhalin": "2026-12-21T17:09:50+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-21T16:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-21T13:36:04+11:00"
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-21T13:36:04+11:00",
-    "age_hours": 3.5,
-    "published": 0
+    "finished_sakhalin": "2026-12-21T17:09:16+11:00",
+    "age_hours": 0.01,
+    "published": 1
   },
   "last_production_attempt": {
-    "status": "blocked",
-    "reason": "generation_provider_unavailable",
-    "checked_at_utc": "2026-12-21T02:36:04+00:00",
+    "status": "ok",
+    "reason": null,
+    "checked_at_utc": "2026-12-21T06:09:16+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 0,
-    "director_approved": 4,
-    "ai_calls": 4,
-    "ai_api_fail": 4,
-    "ai_budget_exhausted": 1,
+    "published": 1,
+    "director_approved": 5,
+    "ai_calls": 2,
+    "ai_api_fail": 2,
+    "ai_budget_exhausted": 0,
     "ai_draft_empty_plan": 0,
-    "ai_draft_unavailable_plan": 4,
+    "ai_draft_unavailable_plan": 2,
     "telegram_fail": 0,
     "publication_contract_blocked": 0,
-    "production_slot": "2026-12-21T13:00+1100"
+    "production_slot": "2026-12-21T16:00+1100"
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
@@ -141,7 +134,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-21T06:05:49+00:00",
+    "checked_at": "2026-12-21T06:09:53+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -154,19 +147,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 831,
-      "title": "Снег и ураганный ветер прогнозируют на Сахалине и Курилах 18 декабря",
-      "category_key": "sakh",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "sakh",
-      "title_issues": []
-    },
     {
       "message_id": 832,
       "title": "Беру бикини - и на бюджетные Сейшелы: 3 курорта к Новому году, где пляжи - мечта, бирюза и скалы",
@@ -413,6 +393,19 @@
       "review_reason": "approved",
       "corrected_category": "sakh_chp",
       "title_issues": []
+    },
+    {
+      "message_id": 860,
+      "title": "Hа Курилax ликвидиpуют пoслeдcтвия зeмлeтрясения магнитудοй 7,‭0 и циклoна",
+      "category_key": "sakh_quake",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "sakh_quake",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -459,15 +452,14 @@
     },
     "distribution_error": 12.0,
     "subtype_counts": {
-      "severe_weather": 2,
       "macro_economy": 5,
       "political_decision": 3,
       "major_emergency": 3,
-      "earthquake": 5,
-      "major_it": 2
+      "earthquake": 6,
+      "major_it": 2,
+      "severe_weather": 1
     },
     "sequence": [
-      "local",
       "ru_eco",
       "ru_eco",
       "ru_pol",
@@ -484,12 +476,12 @@
       "local",
       "ru_pol",
       "ru_eco",
+      "local",
       "local",
       "local",
       "local"
     ],
     "category_sequence": [
-      "sakh",
       "ru_eco",
       "ru_eco",
       "ru_pol",
@@ -508,10 +500,10 @@
       "ru_eco",
       "sakh",
       "sakh_quake",
-      "sakh_chp"
+      "sakh_chp",
+      "sakh_quake"
     ],
     "source_sequence": [
-      "sakh.online",
       "sakhalinmedia.ru",
       "rbc news rbc news",
       "astv",
@@ -530,14 +522,15 @@
       "astv",
       "sakhalinmedia.ru",
       "sakh.online",
-      "sakh.online"
+      "sakh.online",
+      "sakhalinmedia.ru"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-21T06:05:44+00:00",
+    "checked_at_utc": "2026-12-21T06:09:48+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
