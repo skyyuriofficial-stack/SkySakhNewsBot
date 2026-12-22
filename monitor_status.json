@@ -1,52 +1,52 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-22T08:43:56+00:00",
-  "checked_at_sakhalin": "2026-12-22T19:43:53+11:00",
+  "checked_at_utc": "2026-12-22T08:52:30+00:00",
+  "checked_at_sakhalin": "2026-12-22T19:52:26+11:00",
   "status": "error",
   "mutations_enabled": true,
   "issues": [
     {
-      "type": "publisher_stale",
-      "age_hours": 6.54,
-      "limit_hours": 4.5
-    },
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-22T16:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-22T13:11:48+11:00"
+      "type": "mobilization_digest_missing",
+      "slot": "evening",
+      "expected_by_sakhalin": "2026-12-22T19:45:00+11:00",
+      "last_attempt": {
+        "status": "ok",
+        "mode": "morning",
+        "at_utc": "2026-12-21T23:59:25+00:00",
+        "at_sakhalin": "2026-12-22T10:59:25+11:00"
+      }
     }
   ],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-22T13:11:48+11:00",
-    "age_hours": 6.54,
-    "published": 1
+    "finished_sakhalin": "2026-12-22T19:51:54+11:00",
+    "age_hours": 0.01,
+    "published": 2
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-22T02:11:48+00:00",
+    "checked_at_utc": "2026-12-22T08:51:54+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 1,
-    "director_approved": 9,
+    "published": 2,
+    "director_approved": 8,
     "ai_calls": 4,
     "ai_api_fail": 4,
     "ai_budget_exhausted": 1,
     "ai_draft_empty_plan": 0,
-    "ai_draft_unavailable_plan": 4,
+    "ai_draft_unavailable_plan": 3,
     "telegram_fail": 0,
     "publication_contract_blocked": 0,
-    "production_slot": "2026-12-22T13:00+1100"
+    "production_slot": "2026-12-22T19:00+1100"
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
     "day_sakhalin": "2026-12-22",
-    "status": "healthy",
+    "status": "error",
     "morning": {
       "due": true,
       "published": true,
@@ -123,7 +123,7 @@
       }
     },
     "evening": {
-      "due": false,
+      "due": true,
       "published": false,
       "record": {}
     },
@@ -133,11 +133,23 @@
       "at_utc": "2026-12-21T23:59:25+00:00",
       "at_sakhalin": "2026-12-22T10:59:25+11:00"
     },
-    "missing": []
+    "missing": [
+      {
+        "type": "mobilization_digest_missing",
+        "slot": "evening",
+        "expected_by_sakhalin": "2026-12-22T19:45:00+11:00",
+        "last_attempt": {
+          "status": "ok",
+          "mode": "morning",
+          "at_utc": "2026-12-21T23:59:25+00:00",
+          "at_sakhalin": "2026-12-22T10:59:25+11:00"
+        }
+      }
+    ]
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-22T08:43:55+00:00",
+    "checked_at": "2026-12-22T08:52:29+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -150,32 +162,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 842,
-      "title": "Windows 7 запустили на процессоре из 1994 года — ради этого эксперимента в эмуляторе воссоздали древний ПК с Intel DX4 на 100 МГц и 256 МБ оперативки",
-      "category_key": "it",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "it",
-      "title_issues": []
-    },
-    {
-      "message_id": 844,
-      "title": "На Курилах объявляли угрозу цунами из-за землетрясения магнитудой 7",
-      "category_key": "sakh_quake",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "sakh_quake",
-      "title_issues": []
-    },
     {
       "message_id": 845,
       "title": "Россия встретит 2027 год с ключевой ставкой в 14%",
@@ -409,6 +395,32 @@
       "review_reason": "approved",
       "corrected_category": "sakh_chp",
       "title_issues": []
+    },
+    {
+      "message_id": 870,
+      "title": "🧱 🧱 🧱 🧱 Ассоциация «Российские автомобильные дилеры» (РОАД) обратилась в Минпромторг и ФНС по поводу изменений в порядках уплаты НДС и утилизационного сбора, запланированных на 202",
+      "category_key": "ru_eco",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "ru_eco",
+      "title_issues": []
+    },
+    {
+      "message_id": 871,
+      "title": "Комиссия приступает к обследованию пострадавшего от пожара дома в Ново-Александровске: все о ходе работ",
+      "category_key": "sakh_chp",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "sakh_chp",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -432,10 +444,10 @@
     "counts": {
       "local": 10,
       "ru_pol": 1,
-      "ru_eco": 4,
+      "ru_eco": 5,
       "ru_safety": 3,
       "world": 0,
-      "it": 2
+      "it": 1
     },
     "scaled_targets": {
       "local": 6.0,
@@ -448,24 +460,22 @@
     "deficits": {
       "local": -4.0,
       "ru_pol": 3.0,
-      "ru_eco": 0.0,
+      "ru_eco": -1.0,
       "ru_safety": 0.0,
       "world": 2.0,
-      "it": -1.0
+      "it": 0.0
     },
     "distribution_error": 10.0,
     "subtype_counts": {
-      "major_it": 2,
-      "earthquake": 5,
-      "macro_economy": 4,
+      "macro_economy": 5,
+      "major_it": 1,
+      "earthquake": 4,
       "political_decision": 1,
       "severe_weather": 1,
-      "major_emergency": 6,
+      "major_emergency": 7,
       "fatal_incident": 1
     },
     "sequence": [
-      "it",
-      "local",
       "ru_eco",
       "ru_eco",
       "it",
@@ -483,11 +493,11 @@
       "local",
       "ru_eco",
       "ru_safety",
+      "local",
+      "ru_eco",
       "local"
     ],
     "category_sequence": [
-      "it",
-      "sakh_quake",
       "ru_eco",
       "ru_eco",
       "it",
@@ -505,11 +515,11 @@
       "sakh_chp",
       "ru_eco",
       "ru_incident",
+      "sakh_chp",
+      "ru_eco",
       "sakh_chp"
     ],
     "source_sequence": [
-      "exploit exploitex",
-      "sakhalinmedia.ru",
       "astv",
       "sakhalinmedia.ru",
       "techmedia techmedia",
@@ -527,14 +537,16 @@
       "astv",
       "sakh.online",
       "sakh.online",
-      "sakhalinmedia.ru"
+      "sakhalinmedia.ru",
+      "rbc news rbc news",
+      "astv"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-22T08:43:50+00:00",
+    "checked_at_utc": "2026-12-22T08:52:24+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -569,10 +581,10 @@
       "counts": {
         "local": 10,
         "ru_pol": 1,
-        "ru_eco": 4,
+        "ru_eco": 5,
         "ru_safety": 3,
         "world": 0,
-        "it": 2
+        "it": 1
       },
       "targets": {
         "local": 6,
@@ -585,10 +597,10 @@
       "deficits": {
         "local": -4.0,
         "ru_pol": 3.0,
-        "ru_eco": 0.0,
+        "ru_eco": -1.0,
         "ru_safety": 0.0,
         "world": 2.0,
-        "it": -1.0
+        "it": 0.0
       }
     }
   ]
