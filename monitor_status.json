@@ -1,28 +1,16 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-22T08:52:30+00:00",
-  "checked_at_sakhalin": "2026-12-22T19:52:26+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-22T09:27:40+00:00",
+  "checked_at_sakhalin": "2026-12-22T20:27:35+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "mobilization_digest_missing",
-      "slot": "evening",
-      "expected_by_sakhalin": "2026-12-22T19:45:00+11:00",
-      "last_attempt": {
-        "status": "ok",
-        "mode": "morning",
-        "at_utc": "2026-12-21T23:59:25+00:00",
-        "at_sakhalin": "2026-12-22T10:59:25+11:00"
-      }
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
     "finished_sakhalin": "2026-12-22T19:51:54+11:00",
-    "age_hours": 0.01,
+    "age_hours": 0.6,
     "published": 2
   },
   "last_production_attempt": {
@@ -46,7 +34,7 @@
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
     "day_sakhalin": "2026-12-22",
-    "status": "error",
+    "status": "healthy",
     "morning": {
       "due": true,
       "published": true,
@@ -124,32 +112,91 @@
     },
     "evening": {
       "due": true,
-      "published": false,
-      "record": {}
+      "published": true,
+      "record": {
+        "status": "ok",
+        "published_at_utc": "2026-12-22T08:54:47+00:00",
+        "published_at_sakhalin": "2026-12-22T19:54:47+11:00",
+        "telegram_message_id": 872,
+        "headline": "Что изменилось для запасников",
+        "evidence_count": 13,
+        "evidence_hash": "925099bf254e9edd0b1baf3340dd8e903cab5958bfed695e8cd2f3851f56b950",
+        "source_ids": [],
+        "editorial": {
+          "version": "mobilization-delta-v3",
+          "format": "analysis-v1",
+          "assessment": {
+            "level": "yellow",
+            "basis": {
+              "key": "https://t.me/iditelesom_help/8463",
+              "url": "https://t.me/iditelesom_help/8463",
+              "at": "2026-12-18T15:02:16+00:00",
+              "title": "В реестре повесток у запасников указаны ограничения, но военкоматы отвечают, что их не вводили",
+              "kind": "reported",
+              "topic": "notice"
+            },
+            "checked_days": 0,
+            "coverage_complete": false,
+            "reason": "Есть сообщение о практике, но по нему нельзя подтвердить масштаб или новую волну.",
+            "change": "Уровень без изменений."
+          },
+          "politics_source_url": null,
+          "status": "incomplete",
+          "complete": false,
+          "checked": {
+            "official": false,
+            "practice": true
+          },
+          "prior_message_id": 866,
+          "source_urls": [
+            "https://t.me/iditelesom_help/8463",
+            "https://t.me/iditelesom_help/8449",
+            "https://t.me/s/iditelesom_help"
+          ],
+          "event_urls": [],
+          "seen": {
+            "https://t.me/iditelesom_help/8449": "2026-12-15T17:11:25+00:00",
+            "https://t.me/iditelesom_help/8463": "2026-12-18T15:02:16+00:00"
+          },
+          "recent": [
+            {
+              "key": "https://t.me/iditelesom_help/8463",
+              "url": "https://t.me/iditelesom_help/8463",
+              "at": "2026-12-18T15:02:16+00:00",
+              "title": "В реестре повесток у запасников указаны ограничения, но военкоматы отвечают, что их не вводили",
+              "kind": "reported",
+              "topic": "notice"
+            },
+            {
+              "key": "https://t.me/iditelesom_help/8449",
+              "url": "https://t.me/iditelesom_help/8449",
+              "at": "2026-12-15T17:11:25+00:00",
+              "title": "Запасники проверили, действуют ли ограничения за неявку по электронным повесткам",
+              "kind": "reported",
+              "topic": "notice"
+            }
+          ],
+          "dated_case_used": true,
+          "background_key": "https://t.me/iditelesom_help/8449",
+          "queued": [],
+          "diagnostics": [],
+          "body_sha256": "9842817396aa5b208c7af0431568feddba805fadabcf088ec4c0c1b26ee23815",
+          "telegram_text_sha256": "08e05beaaf97a99d536788352f70131b29652707d00b8df0a61f7a9d7da73796",
+          "telegram_readback_exact": true
+        }
+      }
     },
     "last_attempt": {
       "status": "ok",
-      "mode": "morning",
-      "at_utc": "2026-12-21T23:59:25+00:00",
-      "at_sakhalin": "2026-12-22T10:59:25+11:00"
+      "mode": "evening",
+      "at_utc": "2026-12-22T08:54:47+00:00",
+      "at_sakhalin": "2026-12-22T19:54:47+11:00"
     },
-    "missing": [
-      {
-        "type": "mobilization_digest_missing",
-        "slot": "evening",
-        "expected_by_sakhalin": "2026-12-22T19:45:00+11:00",
-        "last_attempt": {
-          "status": "ok",
-          "mode": "morning",
-          "at_utc": "2026-12-21T23:59:25+00:00",
-          "at_sakhalin": "2026-12-22T10:59:25+11:00"
-        }
-      }
-    ]
+    "missing": []
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-22T08:52:29+00:00",
+    "checked_at": "2026-12-22T09:27:39+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -546,7 +593,7 @@
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-22T08:52:24+00:00",
+    "checked_at_utc": "2026-12-22T09:27:32+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
