@@ -1,67 +1,114 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-21T23:57:15+00:00",
-  "checked_at_sakhalin": "2026-12-22T10:57:10+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-22T00:05:21+00:00",
+  "checked_at_sakhalin": "2026-12-22T11:05:17+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_stale",
-      "age_hours": 6.05,
-      "limit_hours": 4.5
-    },
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-22T10:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-22T04:54:00+11:00"
-    },
-    {
-      "type": "mobilization_digest_missing",
-      "slot": "morning",
-      "expected_by_sakhalin": "2026-12-22T08:45:00+11:00",
-      "last_attempt": {
-        "status": "ok",
-        "mode": "evening",
-        "at_utc": "2026-12-21T08:47:18+00:00",
-        "at_sakhalin": "2026-12-21T19:47:18+11:00"
-      }
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-22T04:54:00+11:00",
-    "age_hours": 6.05,
+    "finished_sakhalin": "2026-12-22T11:04:27+11:00",
+    "age_hours": 0.02,
     "published": 2
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-21T17:54:00+00:00",
+    "checked_at_utc": "2026-12-22T00:04:27+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
     "published": 2,
-    "director_approved": 15,
-    "ai_calls": 4,
-    "ai_api_fail": 4,
-    "ai_budget_exhausted": 1,
+    "director_approved": 13,
+    "ai_calls": 1,
+    "ai_api_fail": 1,
+    "ai_budget_exhausted": 0,
     "ai_draft_empty_plan": 0,
-    "ai_draft_unavailable_plan": 4,
+    "ai_draft_unavailable_plan": 1,
     "telegram_fail": 0,
-    "publication_contract_blocked": 2,
-    "production_slot": "2026-12-21T22:00+1100"
+    "publication_contract_blocked": 1,
+    "production_slot": "2026-12-22T10:00+1100"
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
     "day_sakhalin": "2026-12-22",
-    "status": "error",
+    "status": "healthy",
     "morning": {
       "due": true,
-      "published": false,
-      "record": {}
+      "published": true,
+      "record": {
+        "status": "ok",
+        "published_at_utc": "2026-12-21T23:59:25+00:00",
+        "published_at_sakhalin": "2026-12-22T10:59:25+11:00",
+        "telegram_message_id": 866,
+        "headline": "Что изменилось для запасников",
+        "evidence_count": 13,
+        "evidence_hash": "751ddee41a3405fd02e148d9c6f9c68121bc93d1b8c84ffd7c9101f20d822f89",
+        "source_ids": [],
+        "editorial": {
+          "version": "mobilization-delta-v3",
+          "format": "analysis-v1",
+          "assessment": {
+            "level": "yellow",
+            "basis": {
+              "key": "https://t.me/iditelesom_help/8463",
+              "url": "https://t.me/iditelesom_help/8463",
+              "at": "2026-12-18T15:02:16+00:00",
+              "title": "В реестре повесток у запасников указаны ограничения, но военкоматы отвечают, что их не вводили",
+              "kind": "reported",
+              "topic": "notice"
+            },
+            "checked_days": 0,
+            "coverage_complete": false,
+            "reason": "Есть сообщение о практике, но по нему нельзя подтвердить масштаб или новую волну.",
+            "change": "Уровень без изменений."
+          },
+          "politics_source_url": null,
+          "status": "incomplete",
+          "complete": false,
+          "checked": {
+            "official": false,
+            "practice": true
+          },
+          "prior_message_id": 861,
+          "source_urls": [
+            "https://t.me/iditelesom_help/8463",
+            "https://t.me/s/iditelesom_help"
+          ],
+          "event_urls": [],
+          "seen": {
+            "https://t.me/iditelesom_help/8449": "2026-12-15T17:11:25+00:00",
+            "https://t.me/iditelesom_help/8463": "2026-12-18T15:02:16+00:00"
+          },
+          "recent": [
+            {
+              "key": "https://t.me/iditelesom_help/8463",
+              "url": "https://t.me/iditelesom_help/8463",
+              "at": "2026-12-18T15:02:16+00:00",
+              "title": "В реестре повесток у запасников указаны ограничения, но военкоматы отвечают, что их не вводили",
+              "kind": "reported",
+              "topic": "notice"
+            },
+            {
+              "key": "https://t.me/iditelesom_help/8449",
+              "url": "https://t.me/iditelesom_help/8449",
+              "at": "2026-12-15T17:11:25+00:00",
+              "title": "Запасники проверили, действуют ли ограничения за неявку по электронным повесткам",
+              "kind": "reported",
+              "topic": "notice"
+            }
+          ],
+          "dated_case_used": true,
+          "background_key": "https://t.me/iditelesom_help/8463",
+          "queued": [],
+          "diagnostics": [],
+          "body_sha256": "e7c4e1ccf39f8c550e340597f30ddcd052ca661aa0b2c4970cb0c5dcc187f567",
+          "telegram_text_sha256": "d82ce76abdecb27eb6a4e2c88e181bfbc6c657fec701a1f16d940f399c1e1bed",
+          "telegram_readback_exact": true
+        }
+      }
     },
     "evening": {
       "due": false,
@@ -70,27 +117,15 @@
     },
     "last_attempt": {
       "status": "ok",
-      "mode": "evening",
-      "at_utc": "2026-12-21T08:47:18+00:00",
-      "at_sakhalin": "2026-12-21T19:47:18+11:00"
+      "mode": "morning",
+      "at_utc": "2026-12-21T23:59:25+00:00",
+      "at_sakhalin": "2026-12-22T10:59:25+11:00"
     },
-    "missing": [
-      {
-        "type": "mobilization_digest_missing",
-        "slot": "morning",
-        "expected_by_sakhalin": "2026-12-22T08:45:00+11:00",
-        "last_attempt": {
-          "status": "ok",
-          "mode": "evening",
-          "at_utc": "2026-12-21T08:47:18+00:00",
-          "at_sakhalin": "2026-12-21T19:47:18+11:00"
-        }
-      }
-    ]
+    "missing": []
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-21T23:57:14+00:00",
+    "checked_at": "2026-12-22T00:05:20+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -103,32 +138,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 838,
-      "title": "В России официально утвердили расписание ЕГЭ и ОГЭ на 2027 год",
-      "category_key": "ru_pol",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "ru_pol",
-      "title_issues": []
-    },
-    {
-      "message_id": 839,
-      "title": "Снегопады, метель и ураганный ветер обрушатся на Сахалин и Курилы 19 декабря",
-      "category_key": "sakh_chp",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "sakh_chp",
-      "title_issues": []
-    },
     {
       "message_id": 841,
       "title": "На Итурупе обследуют здания и сооружения после мощного землетрясения",
@@ -362,6 +371,32 @@
       "review_reason": "approved",
       "corrected_category": "sakh_chp",
       "title_issues": []
+    },
+    {
+      "message_id": 867,
+      "title": "Прибавка к зарплате в 2027 году: сколько получат бюджетники",
+      "category_key": "ru_eco",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "ru_eco",
+      "title_issues": []
+    },
+    {
+      "message_id": 868,
+      "title": "Неравнодушные жители пришли на помощь соседям после пожара в Ново-Александровске",
+      "category_key": "ru_incident",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "ru_incident",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -383,10 +418,10 @@
       "it": 5.0
     },
     "counts": {
-      "local": 11,
-      "ru_pol": 2,
-      "ru_eco": 3,
-      "ru_safety": 2,
+      "local": 10,
+      "ru_pol": 1,
+      "ru_eco": 4,
+      "ru_safety": 3,
       "world": 0,
       "it": 2
     },
@@ -399,25 +434,24 @@
       "it": 1.0
     },
     "deficits": {
-      "local": -5.0,
-      "ru_pol": 2.0,
-      "ru_eco": 1.0,
-      "ru_safety": 1.0,
+      "local": -4.0,
+      "ru_pol": 3.0,
+      "ru_eco": 0.0,
+      "ru_safety": 0.0,
       "world": 2.0,
       "it": -1.0
     },
-    "distribution_error": 12.0,
+    "distribution_error": 10.0,
     "subtype_counts": {
-      "political_decision": 2,
-      "major_emergency": 6,
       "earthquake": 6,
       "major_it": 2,
-      "macro_economy": 3,
-      "severe_weather": 1
+      "macro_economy": 4,
+      "political_decision": 1,
+      "severe_weather": 1,
+      "major_emergency": 5,
+      "fatal_incident": 1
     },
     "sequence": [
-      "ru_pol",
-      "local",
       "local",
       "it",
       "local",
@@ -435,11 +469,11 @@
       "local",
       "ru_safety",
       "ru_safety",
-      "local"
+      "local",
+      "ru_eco",
+      "ru_safety"
     ],
     "category_sequence": [
-      "ru_pol",
-      "sakh_chp",
       "sakh_quake",
       "it",
       "sakh_quake",
@@ -457,11 +491,11 @@
       "sakh_chp",
       "ru_incident",
       "ru_incident",
-      "sakh_chp"
+      "sakh_chp",
+      "ru_eco",
+      "ru_incident"
     ],
     "source_sequence": [
-      "astv",
-      "sakh.online",
       "astv",
       "exploit exploitex",
       "sakhalinmedia.ru",
@@ -479,14 +513,16 @@
       "sakh.online",
       "sakh.online",
       "sakh.online",
-      "astv"
+      "astv",
+      "sakh.online",
+      "sakh.online"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-21T23:57:08+00:00",
+    "checked_at_utc": "2026-12-22T00:05:15+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -516,13 +552,13 @@
   "warnings": [
     {
       "type": "thematic_mix_drift",
-      "distribution_error": 12.0,
+      "distribution_error": 10.0,
       "limit": 8.0,
       "counts": {
-        "local": 11,
-        "ru_pol": 2,
-        "ru_eco": 3,
-        "ru_safety": 2,
+        "local": 10,
+        "ru_pol": 1,
+        "ru_eco": 4,
+        "ru_safety": 3,
         "world": 0,
         "it": 2
       },
@@ -535,10 +571,10 @@
         "it": 1
       },
       "deficits": {
-        "local": -5.0,
-        "ru_pol": 2.0,
-        "ru_eco": 1.0,
-        "ru_safety": 1.0,
+        "local": -4.0,
+        "ru_pol": 3.0,
+        "ru_eco": 0.0,
+        "ru_safety": 0.0,
         "world": 2.0,
         "it": -1.0
       }
