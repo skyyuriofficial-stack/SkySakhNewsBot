@@ -1,42 +1,35 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-23T00:05:32+00:00",
-  "checked_at_sakhalin": "2026-12-23T11:05:26+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-23T00:17:36+00:00",
+  "checked_at_sakhalin": "2026-12-23T11:17:30+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-23T10:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-23T09:01:30+11:00"
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-23T09:01:30+11:00",
-    "age_hours": 2.07,
-    "published": 0
+    "finished_sakhalin": "2026-12-23T11:16:57+11:00",
+    "age_hours": 0.01,
+    "published": 2
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-22T22:01:30+00:00",
+    "checked_at_utc": "2026-12-23T00:16:57+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 0,
-    "director_approved": 7,
+    "published": 2,
+    "director_approved": 14,
     "ai_calls": 4,
-    "ai_api_fail": 3,
+    "ai_api_fail": 4,
     "ai_budget_exhausted": 1,
     "ai_draft_empty_plan": 0,
-    "ai_draft_unavailable_plan": 3,
+    "ai_draft_unavailable_plan": 4,
     "telegram_fail": 0,
-    "publication_contract_blocked": 1,
-    "production_slot": "2026-12-23T07:00+1100"
+    "publication_contract_blocked": 3,
+    "production_slot": "2026-12-23T10:00+1100"
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
@@ -124,7 +117,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-23T00:05:30+00:00",
+    "checked_at": "2026-12-23T00:17:34+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -137,32 +130,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 847,
-      "title": "Опрос ВТБ: дети все чаще советуются с ИИ в финансовых вопросах",
-      "category_key": "ru_eco",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "ru_eco",
-      "title_issues": []
-    },
-    {
-      "message_id": 848,
-      "title": "«Если вы проконсультировались с нейросетью, то стоимость будет двойная », — адвокаты начали брать дополнительные деньги с клиентов, которые пытаются решить вопрос через ИИ, пишет B",
-      "category_key": "it",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "it",
-      "title_issues": []
-    },
     {
       "message_id": 849,
       "title": "Спасатели МЧС обнаружили повреждения в одной из курильских школ после землетрясения",
@@ -396,6 +363,32 @@
       "review_reason": "approved",
       "corrected_category": "sakh_chp",
       "title_issues": []
+    },
+    {
+      "message_id": 875,
+      "title": "Вайбкодеров призвали помочь в разработке Telegram — команда мессенджера предлагает подключить ИИ-агентов с Claude Opus 5.6 и портировать клиент для macOS на другие платформы 👍",
+      "category_key": "it",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "it",
+      "title_issues": []
+    },
+    {
+      "message_id": 876,
+      "title": "В Углегорске работает штаб комиссии по ЧС в связи с пожаром в жилом доме",
+      "category_key": "sakh_chp",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "sakh_chp",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -417,9 +410,9 @@
       "it": 5.0
     },
     "counts": {
-      "local": 11,
+      "local": 12,
       "ru_pol": 1,
-      "ru_eco": 4,
+      "ru_eco": 3,
       "ru_safety": 3,
       "world": 0,
       "it": 1
@@ -433,26 +426,24 @@
       "it": 1.0
     },
     "deficits": {
-      "local": -5.0,
+      "local": -6.0,
       "ru_pol": 3.0,
-      "ru_eco": 0.0,
+      "ru_eco": 1.0,
       "ru_safety": 0.0,
       "world": 2.0,
       "it": 0.0
     },
-    "distribution_error": 10.0,
+    "distribution_error": 12.0,
     "subtype_counts": {
-      "macro_economy": 4,
-      "major_it": 1,
       "earthquake": 4,
       "political_decision": 1,
+      "macro_economy": 3,
       "severe_weather": 1,
-      "major_emergency": 8,
-      "fatal_incident": 1
+      "major_emergency": 9,
+      "fatal_incident": 1,
+      "major_it": 1
     },
     "sequence": [
-      "ru_eco",
-      "it",
       "local",
       "local",
       "ru_pol",
@@ -470,11 +461,11 @@
       "local",
       "ru_eco",
       "local",
+      "local",
+      "it",
       "local"
     ],
     "category_sequence": [
-      "ru_eco",
-      "it",
       "sakh_quake",
       "sakh_quake",
       "ru_pol",
@@ -492,11 +483,11 @@
       "sakh_chp",
       "ru_eco",
       "sakh_chp",
+      "sakh_chp",
+      "it",
       "sakh_chp"
     ],
     "source_sequence": [
-      "sakhalinmedia.ru",
-      "techmedia techmedia",
       "sakh.online",
       "sakhalinmedia.ru",
       "sakhalinmedia.ru",
@@ -514,14 +505,16 @@
       "sakhalinmedia.ru",
       "rbc news rbc news",
       "astv",
-      "sakhalinmedia.ru"
+      "sakhalinmedia.ru",
+      "techmedia techmedia",
+      "sakh.online"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-23T00:05:23+00:00",
+    "checked_at_utc": "2026-12-23T00:17:28+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -551,12 +544,12 @@
   "warnings": [
     {
       "type": "thematic_mix_drift",
-      "distribution_error": 10.0,
+      "distribution_error": 12.0,
       "limit": 8.0,
       "counts": {
-        "local": 11,
+        "local": 12,
         "ru_pol": 1,
-        "ru_eco": 4,
+        "ru_eco": 3,
         "ru_safety": 3,
         "world": 0,
         "it": 1
@@ -570,9 +563,9 @@
         "it": 1
       },
       "deficits": {
-        "local": -5.0,
+        "local": -6.0,
         "ru_pol": 3.0,
-        "ru_eco": 0.0,
+        "ru_eco": 1.0,
         "ru_safety": 0.0,
         "world": 2.0,
         "it": 0.0
