@@ -1,42 +1,35 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-24T11:48:30+00:00",
-  "checked_at_sakhalin": "2026-12-24T22:48:25+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-24T11:56:07+00:00",
+  "checked_at_sakhalin": "2026-12-24T22:56:04+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-24T22:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-24T20:38:54+11:00"
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-24T20:38:54+11:00",
-    "age_hours": 2.16,
-    "published": 1
+    "finished_sakhalin": "2026-12-24T22:55:37+11:00",
+    "age_hours": 0.01,
+    "published": 2
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-24T09:38:54+00:00",
+    "checked_at_utc": "2026-12-24T11:55:37+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 1,
-    "director_approved": 7,
-    "ai_calls": 4,
-    "ai_api_fail": 4,
-    "ai_budget_exhausted": 1,
+    "published": 2,
+    "director_approved": 8,
+    "ai_calls": 3,
+    "ai_api_fail": 3,
+    "ai_budget_exhausted": 0,
     "ai_draft_empty_plan": 0,
-    "ai_draft_unavailable_plan": 4,
+    "ai_draft_unavailable_plan": 3,
     "telegram_fail": 0,
-    "publication_contract_blocked": 0,
-    "production_slot": "2026-12-24T19:00+1100"
+    "publication_contract_blocked": 1,
+    "production_slot": "2026-12-24T22:00+1100"
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
@@ -186,7 +179,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-24T11:48:28+00:00",
+    "checked_at": "2026-12-24T11:56:06+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -199,19 +192,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 862,
-      "title": "Жильцов пятиэтажки эвакуировали из-за пожара в Ново-Александровске",
-      "category_key": "sakh_chp",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "sakh_chp",
-      "title_issues": []
-    },
     {
       "message_id": 863,
       "title": "В сети появилось видео страшного пожара в жилом доме в Ново-Александровске",
@@ -458,6 +438,19 @@
       "review_reason": "approved",
       "corrected_category": "sakh_chp",
       "title_issues": []
+    },
+    {
+      "message_id": 888,
+      "title": "Бюрократию теперь можно поручить нейросети — в Яндекс Браузере появился ИИ-агент «Действуй на сайтах»",
+      "category_key": "it",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "it",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -479,12 +472,12 @@
       "it": 5.0
     },
     "counts": {
-      "local": 11,
+      "local": 10,
       "ru_pol": 2,
       "ru_eco": 2,
       "ru_safety": 3,
       "world": 1,
-      "it": 1
+      "it": 2
     },
     "scaled_targets": {
       "local": 6.0,
@@ -495,24 +488,23 @@
       "it": 1.0
     },
     "deficits": {
-      "local": -5.0,
+      "local": -4.0,
       "ru_pol": 2.0,
       "ru_eco": 2.0,
       "ru_safety": 0.0,
       "world": 1.0,
-      "it": 0.0
+      "it": -1.0
     },
     "distribution_error": 10.0,
     "subtype_counts": {
-      "major_emergency": 12,
+      "major_emergency": 11,
       "macro_economy": 2,
       "fatal_incident": 2,
-      "major_it": 1,
+      "major_it": 2,
       "political_decision": 2,
       "earthquake": 1
     },
     "sequence": [
-      "local",
       "ru_safety",
       "ru_safety",
       "local",
@@ -531,10 +523,10 @@
       "local",
       "ru_pol",
       "local",
-      "local"
+      "local",
+      "it"
     ],
     "category_sequence": [
-      "sakh_chp",
       "ru_incident",
       "ru_incident",
       "sakh_chp",
@@ -553,10 +545,10 @@
       "sakh_chp",
       "ru_pol",
       "sakh_chp",
-      "sakh_chp"
+      "sakh_chp",
+      "it"
     ],
     "source_sequence": [
-      "sakh.online",
       "sakh.online",
       "sakh.online",
       "astv",
@@ -575,14 +567,15 @@
       "astv",
       "sakhalinmedia.ru",
       "sakhalinmedia.ru",
-      "astv"
+      "astv",
+      "exploit exploitex"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-24T11:48:23+00:00",
+    "checked_at_utc": "2026-12-24T11:56:02+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -615,12 +608,12 @@
       "distribution_error": 10.0,
       "limit": 8.0,
       "counts": {
-        "local": 11,
+        "local": 10,
         "ru_pol": 2,
         "ru_eco": 2,
         "ru_safety": 3,
         "world": 1,
-        "it": 1
+        "it": 2
       },
       "targets": {
         "local": 6,
@@ -631,12 +624,12 @@
         "it": 1
       },
       "deficits": {
-        "local": -5.0,
+        "local": -4.0,
         "ru_pol": 2.0,
         "ru_eco": 2.0,
         "ru_safety": 0.0,
         "world": 1.0,
-        "it": 0.0
+        "it": -1.0
       }
     }
   ]
