@@ -1,45 +1,27 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-24T09:29:23+00:00",
-  "checked_at_sakhalin": "2026-12-24T20:29:20+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-24T09:39:34+00:00",
+  "checked_at_sakhalin": "2026-12-24T20:39:30+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-24T19:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-24T17:20:24+11:00"
-    },
-    {
-      "type": "mobilization_digest_missing",
-      "slot": "evening",
-      "expected_by_sakhalin": "2026-12-24T19:45:00+11:00",
-      "last_attempt": {
-        "status": "ok",
-        "mode": "morning",
-        "at_utc": "2026-12-23T22:51:50+00:00",
-        "at_sakhalin": "2026-12-24T09:51:50+11:00"
-      }
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-24T17:20:24+11:00",
-    "age_hours": 3.15,
-    "published": 2
+    "finished_sakhalin": "2026-12-24T20:38:54+11:00",
+    "age_hours": 0.01,
+    "published": 1
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-24T06:20:24+00:00",
+    "checked_at_utc": "2026-12-24T09:38:54+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 2,
-    "director_approved": 8,
+    "published": 1,
+    "director_approved": 7,
     "ai_calls": 4,
     "ai_api_fail": 4,
     "ai_budget_exhausted": 1,
@@ -47,12 +29,12 @@
     "ai_draft_unavailable_plan": 4,
     "telegram_fail": 0,
     "publication_contract_blocked": 0,
-    "production_slot": "2026-12-24T16:00+1100"
+    "production_slot": "2026-12-24T19:00+1100"
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
     "day_sakhalin": "2026-12-24",
-    "status": "error",
+    "status": "healthy",
     "morning": {
       "due": true,
       "published": true,
@@ -122,32 +104,82 @@
     },
     "evening": {
       "due": true,
-      "published": false,
-      "record": {}
+      "published": true,
+      "record": {
+        "status": "ok",
+        "published_at_utc": "2026-12-24T09:31:42+00:00",
+        "published_at_sakhalin": "2026-12-24T20:31:42+11:00",
+        "telegram_message_id": 886,
+        "headline": "Что изменилось для запасников",
+        "evidence_count": 15,
+        "evidence_hash": "7bd3255aaac84b9662c37e2f8de4a1df407970d2804bef528fd926ecfca9f979",
+        "source_ids": [],
+        "editorial": {
+          "version": "mobilization-delta-v3",
+          "format": "analysis-v1",
+          "assessment": {
+            "level": "yellow",
+            "basis": {
+              "key": "https://t.me/iditelesom_help/8463",
+              "url": "https://t.me/iditelesom_help/8463",
+              "at": "2026-12-18T15:02:16+00:00",
+              "title": "В реестре повесток у запасников указаны ограничения, но военкоматы отвечают, что их не вводили",
+              "kind": "reported",
+              "topic": "notice"
+            },
+            "checked_days": 0,
+            "coverage_complete": false,
+            "reason": "Есть сообщение о практике, но по нему нельзя подтвердить масштаб или новую волну.",
+            "change": "Уровень без изменений."
+          },
+          "politics_source_url": "https://interfax.ru/russia/1138677",
+          "status": "incomplete",
+          "complete": false,
+          "checked": {
+            "official": false,
+            "practice": true
+          },
+          "prior_message_id": 880,
+          "source_urls": [
+            "https://t.me/iditelesom_help/8463",
+            "https://interfax.ru/russia/1138677",
+            "https://t.me/s/iditelesom_help"
+          ],
+          "event_urls": [],
+          "seen": {
+            "https://t.me/iditelesom_help/8463": "2026-12-18T15:02:16+00:00"
+          },
+          "recent": [
+            {
+              "key": "https://t.me/iditelesom_help/8463",
+              "url": "https://t.me/iditelesom_help/8463",
+              "at": "2026-12-18T15:02:16+00:00",
+              "title": "В реестре повесток у запасников указаны ограничения, но военкоматы отвечают, что их не вводили",
+              "kind": "reported",
+              "topic": "notice"
+            }
+          ],
+          "dated_case_used": true,
+          "background_key": "https://t.me/iditelesom_help/8463",
+          "queued": [],
+          "diagnostics": [],
+          "body_sha256": "224e828363a1040f42e0ff6e045a6ee06a80872f25bf87f1d13246ab419766be",
+          "telegram_text_sha256": "f4d228159557eabd257cd9e2e86b595f17f830b7b4e697c27f5f1e09c5f519c2",
+          "telegram_readback_exact": true
+        }
+      }
     },
     "last_attempt": {
       "status": "ok",
-      "mode": "morning",
-      "at_utc": "2026-12-23T22:51:50+00:00",
-      "at_sakhalin": "2026-12-24T09:51:50+11:00"
+      "mode": "evening",
+      "at_utc": "2026-12-24T09:31:42+00:00",
+      "at_sakhalin": "2026-12-24T20:31:42+11:00"
     },
-    "missing": [
-      {
-        "type": "mobilization_digest_missing",
-        "slot": "evening",
-        "expected_by_sakhalin": "2026-12-24T19:45:00+11:00",
-        "last_attempt": {
-          "status": "ok",
-          "mode": "morning",
-          "at_utc": "2026-12-23T22:51:50+00:00",
-          "at_sakhalin": "2026-12-24T09:51:50+11:00"
-        }
-      }
-    ]
+    "missing": []
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-24T09:29:22+00:00",
+    "checked_at": "2026-12-24T09:39:33+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -160,19 +192,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 860,
-      "title": "Hа Курилax ликвидиpуют пoслeдcтвия зeмлeтрясения магнитудοй 7,‭0 и циклoна",
-      "category_key": "sakh_quake",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "sakh_quake",
-      "title_issues": []
-    },
     {
       "message_id": 862,
       "title": "Жильцов пятиэтажки эвакуировали из-за пожара в Ново-Александровске",
@@ -419,6 +438,19 @@
       "review_reason": "approved",
       "corrected_category": "sakh_chp",
       "title_issues": []
+    },
+    {
+      "message_id": 887,
+      "title": "Крышу пострадавшей от пожара многоэтажки в Углегорске восстановят за два месяца",
+      "category_key": "sakh_chp",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "sakh_chp",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -465,15 +497,14 @@
     },
     "distribution_error": 10.0,
     "subtype_counts": {
-      "earthquake": 2,
-      "major_emergency": 11,
+      "major_emergency": 12,
       "macro_economy": 2,
       "fatal_incident": 2,
       "major_it": 1,
-      "political_decision": 2
+      "political_decision": 2,
+      "earthquake": 1
     },
     "sequence": [
-      "local",
       "local",
       "ru_safety",
       "ru_safety",
@@ -492,10 +523,10 @@
       "local",
       "local",
       "ru_pol",
+      "local",
       "local"
     ],
     "category_sequence": [
-      "sakh_quake",
       "sakh_chp",
       "ru_incident",
       "ru_incident",
@@ -514,10 +545,10 @@
       "sakh_chp",
       "sakh_chp",
       "ru_pol",
+      "sakh_chp",
       "sakh_chp"
     ],
     "source_sequence": [
-      "sakhalinmedia.ru",
       "sakh.online",
       "sakh.online",
       "sakh.online",
@@ -536,14 +567,15 @@
       "astv",
       "astv",
       "sakhalinmedia.ru",
-      "sakhalinmedia.ru"
+      "sakhalinmedia.ru",
+      "astv"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-24T09:29:18+00:00",
+    "checked_at_utc": "2026-12-24T09:39:28+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
