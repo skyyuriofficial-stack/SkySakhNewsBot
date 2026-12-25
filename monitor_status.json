@@ -1,8 +1,8 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-25T12:57:43+00:00",
-  "checked_at_sakhalin": "2026-12-25T23:57:39+11:00",
+  "checked_at_utc": "2026-12-25T13:32:52+00:00",
+  "checked_at_sakhalin": "2026-12-26T00:32:48+11:00",
   "status": "error",
   "mutations_enabled": true,
   "issues": [
@@ -18,7 +18,7 @@
     "version": "stable-v12.1",
     "status": "ok",
     "finished_sakhalin": "2026-12-25T23:57:07+11:00",
-    "age_hours": 0.01,
+    "age_hours": 0.6,
     "published": 0
   },
   "last_production_attempt": {
@@ -41,141 +41,17 @@
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
-    "day_sakhalin": "2026-12-25",
+    "day_sakhalin": "2026-12-26",
     "status": "healthy",
     "morning": {
-      "due": true,
-      "published": true,
-      "record": {
-        "status": "ok",
-        "published_at_utc": "2026-12-24T22:50:33+00:00",
-        "published_at_sakhalin": "2026-12-25T09:50:33+11:00",
-        "telegram_message_id": 890,
-        "headline": "Что изменилось для запасников",
-        "evidence_count": 15,
-        "evidence_hash": "68d74cacf0258d33b19bd743556f6cd5277ae728a222e657014654bef1b83d04",
-        "source_ids": [],
-        "editorial": {
-          "version": "mobilization-delta-v3",
-          "format": "analysis-v1",
-          "assessment": {
-            "level": "yellow",
-            "basis": {
-              "key": "https://t.me/iditelesom_help/8463",
-              "url": "https://t.me/iditelesom_help/8463",
-              "at": "2026-12-18T15:02:16+00:00",
-              "title": "В реестре повесток у запасников указаны ограничения, но военкоматы отвечают, что их не вводили",
-              "kind": "reported",
-              "topic": "notice"
-            },
-            "checked_days": 0,
-            "coverage_complete": false,
-            "reason": "Есть сообщение о практике, но по нему нельзя подтвердить масштаб или новую волну.",
-            "change": "Уровень без изменений."
-          },
-          "politics_source_url": "https://bbc.co.uk/news/articles/cmd77n2q87qno",
-          "status": "incomplete",
-          "complete": false,
-          "checked": {
-            "official": false,
-            "practice": true
-          },
-          "prior_message_id": 886,
-          "source_urls": [
-            "https://t.me/iditelesom_help/8463",
-            "https://bbc.co.uk/news/articles/cmd77n2q87qno",
-            "https://t.me/s/iditelesom_help"
-          ],
-          "event_urls": [],
-          "seen": {
-            "https://t.me/iditelesom_help/8463": "2026-12-18T15:02:16+00:00"
-          },
-          "recent": [
-            {
-              "key": "https://t.me/iditelesom_help/8463",
-              "url": "https://t.me/iditelesom_help/8463",
-              "at": "2026-12-18T15:02:16+00:00",
-              "title": "В реестре повесток у запасников указаны ограничения, но военкоматы отвечают, что их не вводили",
-              "kind": "reported",
-              "topic": "notice"
-            }
-          ],
-          "dated_case_used": true,
-          "background_key": "https://t.me/iditelesom_help/8463",
-          "queued": [],
-          "diagnostics": [],
-          "body_sha256": "69533cf3b2915d60edda0cfe5b567d822b141a70887f791996be177204fde4a6",
-          "telegram_text_sha256": "8bc23aced31518eff82f4904c8d536d21dc493f757a2f67e736d2fc7ea5d2fa2",
-          "telegram_readback_exact": true
-        }
-      }
+      "due": false,
+      "published": false,
+      "record": {}
     },
     "evening": {
-      "due": true,
-      "published": true,
-      "record": {
-        "status": "ok",
-        "published_at_utc": "2026-12-25T08:55:29+00:00",
-        "published_at_sakhalin": "2026-12-25T19:55:29+11:00",
-        "telegram_message_id": 894,
-        "headline": "Что изменилось для запасников",
-        "evidence_count": 17,
-        "evidence_hash": "18b4316dfb3b41079ebc647b99258932f1005ff019ae3ac95b6690690bf4e1c3",
-        "source_ids": [],
-        "editorial": {
-          "version": "mobilization-delta-v3",
-          "format": "analysis-v1",
-          "assessment": {
-            "level": "yellow",
-            "basis": {
-              "key": "https://t.me/iditelesom_help/8463",
-              "url": "https://t.me/iditelesom_help/8463",
-              "at": "2026-12-18T15:02:16+00:00",
-              "title": "В реестре повесток у запасников указаны ограничения, но военкоматы отвечают, что их не вводили",
-              "kind": "reported",
-              "topic": "notice"
-            },
-            "checked_days": 0,
-            "coverage_complete": false,
-            "reason": "Есть сообщение о практике, но по нему нельзя подтвердить масштаб или новую волну.",
-            "change": "Уровень без изменений."
-          },
-          "politics_source_url": "https://interfax.ru/russia/1138859",
-          "status": "incomplete",
-          "complete": false,
-          "checked": {
-            "official": false,
-            "practice": true
-          },
-          "prior_message_id": 890,
-          "source_urls": [
-            "https://t.me/iditelesom_help/8463",
-            "https://interfax.ru/russia/1138859",
-            "https://t.me/s/iditelesom_help"
-          ],
-          "event_urls": [],
-          "seen": {
-            "https://t.me/iditelesom_help/8463": "2026-12-18T15:02:16+00:00"
-          },
-          "recent": [
-            {
-              "key": "https://t.me/iditelesom_help/8463",
-              "url": "https://t.me/iditelesom_help/8463",
-              "at": "2026-12-18T15:02:16+00:00",
-              "title": "В реестре повесток у запасников указаны ограничения, но военкоматы отвечают, что их не вводили",
-              "kind": "reported",
-              "topic": "notice"
-            }
-          ],
-          "dated_case_used": true,
-          "background_key": "https://t.me/iditelesom_help/8463",
-          "queued": [],
-          "diagnostics": [],
-          "body_sha256": "38ab179028e1e8ab8bbac0b76cf0eefd499b2c761fc9e0cd6362c7c41d26338e",
-          "telegram_text_sha256": "b776eea595de1284240b80dd0404fb926d01597fdf57d66e403027d4379eb261",
-          "telegram_readback_exact": true
-        }
-      }
+      "due": false,
+      "published": false,
+      "record": {}
     },
     "last_attempt": {
       "status": "ok",
@@ -187,7 +63,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-25T12:57:42+00:00",
+    "checked_at": "2026-12-25T13:32:51+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -583,7 +459,7 @@
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-25T12:57:37+00:00",
+    "checked_at_utc": "2026-12-25T13:32:45+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
