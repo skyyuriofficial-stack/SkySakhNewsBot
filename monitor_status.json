@@ -1,42 +1,35 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-25T05:46:32+00:00",
-  "checked_at_sakhalin": "2026-12-25T16:46:29+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-25T05:53:34+00:00",
+  "checked_at_sakhalin": "2026-12-25T16:53:31+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-25T16:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-25T13:57:41+11:00"
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-25T13:57:41+11:00",
-    "age_hours": 2.81,
-    "published": 0
+    "finished_sakhalin": "2026-12-25T16:52:40+11:00",
+    "age_hours": 0.02,
+    "published": 1
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-25T02:57:41+00:00",
+    "checked_at_utc": "2026-12-25T05:52:40+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 0,
+    "published": 1,
     "director_approved": 4,
-    "ai_calls": 3,
-    "ai_api_fail": 3,
+    "ai_calls": 2,
+    "ai_api_fail": 1,
     "ai_budget_exhausted": 0,
     "ai_draft_empty_plan": 0,
-    "ai_draft_unavailable_plan": 3,
+    "ai_draft_unavailable_plan": 1,
     "telegram_fail": 0,
-    "publication_contract_blocked": 1,
-    "production_slot": "2026-12-25T13:00+1100"
+    "publication_contract_blocked": 0,
+    "production_slot": "2026-12-25T16:00+1100"
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
@@ -124,7 +117,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-25T05:46:31+00:00",
+    "checked_at": "2026-12-25T05:53:33+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -137,19 +130,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 865,
-      "title": "Пожар в пятиэтажке Ново-Александровска локализовали",
-      "category_key": "sakh_chp",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "sakh_chp",
-      "title_issues": []
-    },
     {
       "message_id": 867,
       "title": "Прибавка к зарплате в 2027 году: сколько получат бюджетники",
@@ -396,6 +376,19 @@
       "review_reason": "approved",
       "corrected_category": "sakh_chp",
       "title_issues": []
+    },
+    {
+      "message_id": 893,
+      "title": "В Углегорске почти полностью восстановили коммуникации в доме после пожара",
+      "category_key": "sakh_chp",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "sakh_chp",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -442,15 +435,14 @@
     },
     "distribution_error": 14.0,
     "subtype_counts": {
-      "major_emergency": 10,
       "macro_economy": 2,
       "fatal_incident": 2,
+      "major_emergency": 10,
       "major_it": 3,
       "political_decision": 2,
       "earthquake": 1
     },
     "sequence": [
-      "local",
       "ru_eco",
       "ru_safety",
       "local",
@@ -469,10 +461,10 @@
       "local",
       "it",
       "it",
+      "local",
       "local"
     ],
     "category_sequence": [
-      "sakh_chp",
       "ru_eco",
       "ru_incident",
       "sakh_chp",
@@ -491,10 +483,10 @@
       "sakh_chp",
       "it",
       "it",
+      "sakh_chp",
       "sakh_chp"
     ],
     "source_sequence": [
-      "astv",
       "sakh.online",
       "sakh.online",
       "sakhalinmedia.ru",
@@ -513,14 +505,15 @@
       "astv",
       "exploit exploitex",
       "exploit exploitex",
-      "astv"
+      "astv",
+      "sakhalinmedia.ru"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-25T05:46:27+00:00",
+    "checked_at_utc": "2026-12-25T05:53:28+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
