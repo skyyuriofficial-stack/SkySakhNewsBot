@@ -1,29 +1,22 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-26T12:51:09+00:00",
-  "checked_at_sakhalin": "2026-12-26T23:51:05+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-26T12:56:23+00:00",
+  "checked_at_sakhalin": "2026-12-26T23:56:20+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-26T22:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-26T21:59:09+11:00"
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-26T21:59:09+11:00",
-    "age_hours": 1.87,
+    "finished_sakhalin": "2026-12-26T23:55:55+11:00",
+    "age_hours": 0.01,
     "published": 0
   },
   "last_production_attempt": {
-    "status": "blocked",
-    "reason": "generation_provider_unavailable",
-    "checked_at_utc": "2026-12-26T10:59:09+00:00",
+    "status": "ok",
+    "reason": null,
+    "checked_at_utc": "2026-12-26T12:55:55+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
@@ -33,10 +26,10 @@
     "ai_api_fail": 3,
     "ai_budget_exhausted": 0,
     "ai_draft_empty_plan": 0,
-    "ai_draft_unavailable_plan": 3,
+    "ai_draft_unavailable_plan": 1,
     "telegram_fail": 0,
     "publication_contract_blocked": 0,
-    "production_slot": "2026-12-26T19:00+1100"
+    "production_slot": "2026-12-26T22:00+1100"
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
@@ -148,7 +141,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-26T12:51:07+00:00",
+    "checked_at": "2026-12-26T12:56:22+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -544,7 +537,7 @@
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-26T12:51:03+00:00",
+    "checked_at_utc": "2026-12-26T12:56:18+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
