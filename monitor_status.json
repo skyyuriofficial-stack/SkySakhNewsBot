@@ -1,28 +1,16 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-26T21:49:33+00:00",
-  "checked_at_sakhalin": "2026-12-27T08:49:29+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-26T22:48:59+00:00",
+  "checked_at_sakhalin": "2026-12-27T09:48:56+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "mobilization_digest_missing",
-      "slot": "morning",
-      "expected_by_sakhalin": "2026-12-27T08:45:00+11:00",
-      "last_attempt": {
-        "status": "ok",
-        "mode": "evening",
-        "at_utc": "2026-12-26T09:10:21+00:00",
-        "at_sakhalin": "2026-12-26T20:10:21+11:00"
-      }
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
     "finished_sakhalin": "2026-12-27T08:48:36+11:00",
-    "age_hours": 0.02,
+    "age_hours": 1.01,
     "published": 1
   },
   "last_production_attempt": {
@@ -46,11 +34,54 @@
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
     "day_sakhalin": "2026-12-27",
-    "status": "error",
+    "status": "healthy",
     "morning": {
       "due": true,
-      "published": false,
-      "record": {}
+      "published": true,
+      "record": {
+        "status": "ok",
+        "published_at_utc": "2026-12-26T21:51:37+00:00",
+        "published_at_sakhalin": "2026-12-27T08:51:37+11:00",
+        "telegram_message_id": 900,
+        "headline": "Что изменилось для запасников",
+        "evidence_count": 11,
+        "evidence_hash": "ecd1cc8515866fa14bf59738917724bd1d8680dccba8d029ae97e8cb77403cd0",
+        "source_ids": [],
+        "editorial": {
+          "version": "mobilization-delta-v3",
+          "format": "analysis-v1",
+          "assessment": {
+            "level": "gray",
+            "basis": null,
+            "checked_days": 0,
+            "coverage_complete": false,
+            "reason": "Нет достаточного охвата или независимой опоры для оценки. Отсутствие свежего подтверждения не означает снижения риска.",
+            "change": ""
+          },
+          "politics_source_url": "https://bbc.co.uk/news/videos/c37004k7zk2ro",
+          "status": "incomplete",
+          "complete": false,
+          "checked": {
+            "official": false,
+            "practice": true
+          },
+          "prior_message_id": 898,
+          "source_urls": [
+            "https://bbc.co.uk/news/videos/c37004k7zk2ro",
+            "https://t.me/s/iditelesom_help"
+          ],
+          "event_urls": [],
+          "seen": {},
+          "recent": [],
+          "dated_case_used": true,
+          "background_key": "https://t.me/iditelesom_help/8463",
+          "queued": [],
+          "diagnostics": [],
+          "body_sha256": "a356900325558bd7e2e1bd262bc1f6863c83ccfb2df0a6787ee633b21d47fd9d",
+          "telegram_text_sha256": "1c07cf8796ef152a5b4ba4fe5effa8a238ef8db0b686e9b3c836c1ef92087e72",
+          "telegram_readback_exact": true
+        }
+      }
     },
     "evening": {
       "due": false,
@@ -59,27 +90,15 @@
     },
     "last_attempt": {
       "status": "ok",
-      "mode": "evening",
-      "at_utc": "2026-12-26T09:10:21+00:00",
-      "at_sakhalin": "2026-12-26T20:10:21+11:00"
+      "mode": "morning",
+      "at_utc": "2026-12-26T21:51:37+00:00",
+      "at_sakhalin": "2026-12-27T08:51:37+11:00"
     },
-    "missing": [
-      {
-        "type": "mobilization_digest_missing",
-        "slot": "morning",
-        "expected_by_sakhalin": "2026-12-27T08:45:00+11:00",
-        "last_attempt": {
-          "status": "ok",
-          "mode": "evening",
-          "at_utc": "2026-12-26T09:10:21+00:00",
-          "at_sakhalin": "2026-12-26T20:10:21+11:00"
-        }
-      }
-    ]
+    "missing": []
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-26T21:49:32+00:00",
+    "checked_at": "2026-12-26T22:48:58+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -475,7 +494,7 @@
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-26T21:49:26+00:00",
+    "checked_at_utc": "2026-12-26T22:48:54+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
