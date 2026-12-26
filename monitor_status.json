@@ -1,54 +1,54 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-26T21:41:18+00:00",
-  "checked_at_sakhalin": "2026-12-27T08:41:14+11:00",
+  "checked_at_utc": "2026-12-26T21:49:33+00:00",
+  "checked_at_sakhalin": "2026-12-27T08:49:29+11:00",
   "status": "error",
   "mutations_enabled": true,
   "issues": [
     {
-      "type": "publisher_stale",
-      "age_hours": 8.76,
-      "limit_hours": 4.5
-    },
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-27T07:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-26T23:55:55+11:00"
+      "type": "mobilization_digest_missing",
+      "slot": "morning",
+      "expected_by_sakhalin": "2026-12-27T08:45:00+11:00",
+      "last_attempt": {
+        "status": "ok",
+        "mode": "evening",
+        "at_utc": "2026-12-26T09:10:21+00:00",
+        "at_sakhalin": "2026-12-26T20:10:21+11:00"
+      }
     }
   ],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-26T23:55:55+11:00",
-    "age_hours": 8.76,
-    "published": 0
+    "finished_sakhalin": "2026-12-27T08:48:36+11:00",
+    "age_hours": 0.02,
+    "published": 1
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-26T12:55:55+00:00",
+    "checked_at_utc": "2026-12-26T21:48:36+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 0,
-    "director_approved": 3,
-    "ai_calls": 3,
+    "published": 1,
+    "director_approved": 4,
+    "ai_calls": 4,
     "ai_api_fail": 3,
-    "ai_budget_exhausted": 0,
+    "ai_budget_exhausted": 1,
     "ai_draft_empty_plan": 0,
-    "ai_draft_unavailable_plan": 1,
+    "ai_draft_unavailable_plan": 3,
     "telegram_fail": 0,
     "publication_contract_blocked": 0,
-    "production_slot": "2026-12-26T22:00+1100"
+    "production_slot": "2026-12-27T07:00+1100"
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
     "day_sakhalin": "2026-12-27",
-    "status": "healthy",
+    "status": "error",
     "morning": {
-      "due": false,
+      "due": true,
       "published": false,
       "record": {}
     },
@@ -63,11 +63,23 @@
       "at_utc": "2026-12-26T09:10:21+00:00",
       "at_sakhalin": "2026-12-26T20:10:21+11:00"
     },
-    "missing": []
+    "missing": [
+      {
+        "type": "mobilization_digest_missing",
+        "slot": "morning",
+        "expected_by_sakhalin": "2026-12-27T08:45:00+11:00",
+        "last_attempt": {
+          "status": "ok",
+          "mode": "evening",
+          "at_utc": "2026-12-26T09:10:21+00:00",
+          "at_sakhalin": "2026-12-26T20:10:21+11:00"
+        }
+      }
+    ]
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-26T21:41:17+00:00",
+    "checked_at": "2026-12-26T21:49:32+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -80,19 +92,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 868,
-      "title": "Неравнодушные жители пришли на помощь соседям после пожара в Ново-Александровске",
-      "category_key": "ru_incident",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "ru_incident",
-      "title_issues": []
-    },
     {
       "message_id": 869,
       "title": "В Южно-Сахалинске приступили к ликвидации последствий пожара в доме в Ново-Александровске",
@@ -339,6 +338,19 @@
       "review_reason": "approved",
       "corrected_category": "it",
       "title_issues": []
+    },
+    {
+      "message_id": 899,
+      "title": "Пьяный студент уснул на кровати в общаге и пнул клавиатуру ноутбука — в итоге Claude решил, что у него случился приступ, написал скрипт с сиреной и включил на полную громкость",
+      "category_key": "it",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "it",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -363,9 +375,9 @@
       "local": 11,
       "ru_pol": 2,
       "ru_eco": 1,
-      "ru_safety": 1,
+      "ru_safety": 0,
       "world": 1,
-      "it": 4
+      "it": 5
     },
     "scaled_targets": {
       "local": 6.0,
@@ -379,21 +391,20 @@
       "local": -5.0,
       "ru_pol": 2.0,
       "ru_eco": 3.0,
-      "ru_safety": 2.0,
+      "ru_safety": 3.0,
       "world": 1.0,
-      "it": -3.0
+      "it": -4.0
     },
-    "distribution_error": 16.0,
+    "distribution_error": 18.0,
     "subtype_counts": {
-      "fatal_incident": 2,
       "major_emergency": 10,
       "macro_economy": 1,
-      "major_it": 4,
+      "major_it": 5,
       "political_decision": 2,
-      "earthquake": 1
+      "earthquake": 1,
+      "fatal_incident": 1
     },
     "sequence": [
-      "ru_safety",
       "local",
       "ru_eco",
       "local",
@@ -412,10 +423,10 @@
       "it",
       "local",
       "local",
+      "it",
       "it"
     ],
     "category_sequence": [
-      "ru_incident",
       "sakh_chp",
       "ru_eco",
       "sakh_chp",
@@ -434,10 +445,10 @@
       "it",
       "sakh_chp",
       "sakh_chp",
+      "it",
       "it"
     ],
     "source_sequence": [
-      "sakh.online",
       "sakhalinmedia.ru",
       "rbc news rbc news",
       "astv",
@@ -456,6 +467,7 @@
       "exploit exploitex",
       "astv",
       "sakhalinmedia.ru",
+      "techmedia techmedia",
       "techmedia techmedia"
     ],
     "retrospective_anomalies": [],
@@ -463,7 +475,7 @@
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-26T21:41:12+00:00",
+    "checked_at_utc": "2026-12-26T21:49:26+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -493,15 +505,15 @@
   "warnings": [
     {
       "type": "thematic_mix_drift",
-      "distribution_error": 16.0,
+      "distribution_error": 18.0,
       "limit": 8.0,
       "counts": {
         "local": 11,
         "ru_pol": 2,
         "ru_eco": 1,
-        "ru_safety": 1,
+        "ru_safety": 0,
         "world": 1,
-        "it": 4
+        "it": 5
       },
       "targets": {
         "local": 6,
@@ -515,9 +527,9 @@
         "local": -5.0,
         "ru_pol": 2.0,
         "ru_eco": 3.0,
-        "ru_safety": 2.0,
+        "ru_safety": 3.0,
         "world": 1.0,
-        "it": -3.0
+        "it": -4.0
       }
     }
   ]
