@@ -1,13 +1,13 @@
 {
   "version": "mobilization-digest-v1.3",
-  "last_run_utc": "2026-12-25T21:49:42+00:00",
-  "last_run_sakhalin": "2026-12-26T08:49:42+11:00",
-  "mode": "morning",
+  "last_run_utc": "2026-12-26T09:10:21+00:00",
+  "last_run_sakhalin": "2026-12-26T20:10:21+11:00",
+  "mode": "evening",
   "status": "ok",
   "dry_run": false,
-  "telegram_message_id": 897,
-  "evidence_count": 10,
-  "evidence_hash": "7366620952ab9abb5ae53bcd0ef78195d3cd2058e2f163071cd104e2c831a538",
+  "telegram_message_id": 898,
+  "evidence_count": 11,
+  "evidence_hash": "be63f548fda3aa3bcf0a0be394cfbb6a1c372c826ed1c09161ee87cff8585eeb",
   "headline": "Что изменилось для запасников",
   "source_ids": [],
   "slots": {
@@ -2391,14 +2391,58 @@
           "telegram_text_sha256": "ba4c68e3c72a3f88a177dcac38272f3deaee2da8ab9add502397fb2e978de2ed",
           "telegram_readback_exact": true
         }
+      },
+      "evening": {
+        "status": "ok",
+        "published_at_utc": "2026-12-26T09:10:21+00:00",
+        "published_at_sakhalin": "2026-12-26T20:10:21+11:00",
+        "telegram_message_id": 898,
+        "headline": "Что изменилось для запасников",
+        "evidence_count": 11,
+        "evidence_hash": "be63f548fda3aa3bcf0a0be394cfbb6a1c372c826ed1c09161ee87cff8585eeb",
+        "source_ids": [],
+        "editorial": {
+          "version": "mobilization-delta-v3",
+          "format": "analysis-v1",
+          "assessment": {
+            "level": "gray",
+            "basis": null,
+            "checked_days": 0,
+            "coverage_complete": false,
+            "reason": "Нет достаточного охвата или независимой опоры для оценки. Отсутствие свежего подтверждения не означает снижения риска.",
+            "change": ""
+          },
+          "politics_source_url": "https://theguardian.com/world/2026/dec/26/kyiv-hit-missiles-after-christmas-ceasefire-ends-russia",
+          "status": "incomplete",
+          "complete": false,
+          "checked": {
+            "official": false,
+            "practice": true
+          },
+          "prior_message_id": 897,
+          "source_urls": [
+            "https://theguardian.com/world/2026/dec/26/kyiv-hit-missiles-after-christmas-ceasefire-ends-russia",
+            "https://t.me/s/iditelesom_help"
+          ],
+          "event_urls": [],
+          "seen": {},
+          "recent": [],
+          "dated_case_used": true,
+          "background_key": "https://t.me/iditelesom_help/8463",
+          "queued": [],
+          "diagnostics": [],
+          "body_sha256": "1cc77cb28cc0532e490ee0e9653957e55939619ef7338fd56a8f5e894b139678",
+          "telegram_text_sha256": "be6467e1a7a433ba8f0b47bb0060dedbc4a4ad9f2e33cd748a952f943c47cfc3",
+          "telegram_readback_exact": true
+        }
       }
     }
   },
   "last_attempt": {
     "status": "ok",
-    "mode": "morning",
-    "at_utc": "2026-12-25T21:49:42+00:00",
-    "at_sakhalin": "2026-12-26T08:49:42+11:00"
+    "mode": "evening",
+    "at_utc": "2026-12-26T09:10:21+00:00",
+    "at_sakhalin": "2026-12-26T20:10:21+11:00"
   },
   "telegram_health": {
     "checked_at_utc": "2026-11-14T01:21:35+00:00",
