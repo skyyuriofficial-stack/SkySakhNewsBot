@@ -1,121 +1,16 @@
 {
   "version": "mobilization-digest-v1.3",
-  "last_run_utc": "2026-12-27T08:47:22+00:00",
-  "last_run_sakhalin": "2026-12-27T19:47:22+11:00",
-  "mode": "evening",
+  "last_run_utc": "2026-12-27T23:13:21+00:00",
+  "last_run_sakhalin": "2026-12-28T10:13:21+11:00",
+  "mode": "morning",
   "status": "ok",
   "dry_run": false,
-  "telegram_message_id": 903,
-  "evidence_count": 11,
-  "evidence_hash": "3bd9073e1ace4211c5c31390999adef48cad1dd208ce83444388660a85d44fc6",
+  "telegram_message_id": 905,
+  "evidence_count": 9,
+  "evidence_hash": "abd4908c0bae1d7f274447acf868094dbe96a2f167ad1e3e670a1d7a7ae53d9f",
   "headline": "Что изменилось для запасников",
   "source_ids": [],
   "slots": {
-    "2026-12-07": {
-      "morning": {
-        "status": "ok",
-        "published_at_utc": "2026-12-06T23:17:33+00:00",
-        "published_at_sakhalin": "2026-12-07T10:17:33+11:00",
-        "telegram_message_id": 774,
-        "headline": "Что изменилось для запасников",
-        "evidence_count": 15,
-        "evidence_hash": "66d57bc2f4cd939358eef4deec186e31023bba2e3980fb641e937cdd8b4dff9f",
-        "source_ids": [],
-        "editorial": {
-          "version": "mobilization-delta-v3",
-          "format": "analysis-v1",
-          "assessment": {
-            "level": "yellow",
-            "basis": {
-              "key": "https://t.me/iditelesom_help/8373",
-              "url": "https://t.me/iditelesom_help/8373",
-              "at": "2026-11-30T00:00:00+11:00",
-              "title": "Сообщение о том, что уведомление об ограничениях не совпало с их исполнением",
-              "kind": "reported",
-              "topic": "notice"
-            },
-            "checked_days": 0,
-            "coverage_complete": false,
-            "reason": "Есть сообщение о практике, но по нему нельзя подтвердить масштаб или новую волну.",
-            "change": ""
-          },
-          "politics_source_url": "https://theguardian.com/world/2026/dec/06/putin-unlikely-to-consider-ukraine-peace-deal-until-at-least-end-of-winter-says-cia-chief",
-          "status": "incomplete",
-          "complete": false,
-          "checked": {
-            "official": false,
-            "practice": true
-          },
-          "prior_message_id": 771,
-          "source_urls": [
-            "https://t.me/iditelesom_help/8373",
-            "https://theguardian.com/world/2026/dec/06/putin-unlikely-to-consider-ukraine-peace-deal-until-at-least-end-of-winter-says-cia-chief"
-          ],
-          "event_urls": [],
-          "seen": {},
-          "recent": [],
-          "dated_case_used": true,
-          "background_key": null,
-          "queued": [],
-          "diagnostics": [],
-          "body_sha256": "0cdc274b1e250cfbc9308ebbb869e37bc38f3727e206704e9ad1b6b93e81ec2a",
-          "telegram_text_sha256": "08f2305d0c13bb1470dbc052057764e08e4b0bdd021e4eac679bce814c97aaf6",
-          "telegram_readback_exact": true
-        }
-      },
-      "evening": {
-        "status": "ok",
-        "published_at_utc": "2026-12-07T08:53:57+00:00",
-        "published_at_sakhalin": "2026-12-07T19:53:57+11:00",
-        "telegram_message_id": 778,
-        "headline": "Что изменилось для запасников",
-        "evidence_count": 14,
-        "evidence_hash": "3c5ca2c77953356e33869872ebb273f78e77292b0c93debec239d82c93896323",
-        "source_ids": [],
-        "editorial": {
-          "version": "mobilization-delta-v3",
-          "format": "analysis-v1",
-          "assessment": {
-            "level": "yellow",
-            "basis": {
-              "key": "https://t.me/iditelesom_help/8373",
-              "url": "https://t.me/iditelesom_help/8373",
-              "at": "2026-11-30T00:00:00+11:00",
-              "title": "Сообщение о том, что уведомление об ограничениях не совпало с их исполнением",
-              "kind": "reported",
-              "topic": "notice"
-            },
-            "checked_days": 0,
-            "coverage_complete": false,
-            "reason": "Есть сообщение о практике, но по нему нельзя подтвердить масштаб или новую волну.",
-            "change": "Уровень без изменений."
-          },
-          "politics_source_url": "https://theguardian.com/world/2026/dec/06/putin-unlikely-to-consider-ukraine-peace-deal-until-at-least-end-of-winter-says-cia-chief",
-          "status": "incomplete",
-          "complete": false,
-          "checked": {
-            "official": false,
-            "practice": true
-          },
-          "prior_message_id": 774,
-          "source_urls": [
-            "https://t.me/iditelesom_help/8373",
-            "https://sozd.duma.gov.ru/bill/1322096-8",
-            "https://theguardian.com/world/2026/dec/06/putin-unlikely-to-consider-ukraine-peace-deal-until-at-least-end-of-winter-says-cia-chief"
-          ],
-          "event_urls": [],
-          "seen": {},
-          "recent": [],
-          "dated_case_used": true,
-          "background_key": null,
-          "queued": [],
-          "diagnostics": [],
-          "body_sha256": "c8788f9030d729a03ff2eb099a1d054ca9a7f2554c73377ab8e7b0b417251edc",
-          "telegram_text_sha256": "a3bc045a778fdc7fe440a4da2b657ed168f650c437d5b0b9327f87daea87c2c3",
-          "telegram_readback_exact": true
-        }
-      }
-    },
     "2026-12-08": {
       "evening": {
         "status": "ok",
@@ -2485,13 +2380,58 @@
           "telegram_readback_exact": true
         }
       }
+    },
+    "2026-12-28": {
+      "morning": {
+        "status": "ok",
+        "published_at_utc": "2026-12-27T23:13:21+00:00",
+        "published_at_sakhalin": "2026-12-28T10:13:21+11:00",
+        "telegram_message_id": 905,
+        "headline": "Что изменилось для запасников",
+        "evidence_count": 9,
+        "evidence_hash": "abd4908c0bae1d7f274447acf868094dbe96a2f167ad1e3e670a1d7a7ae53d9f",
+        "source_ids": [],
+        "editorial": {
+          "version": "mobilization-delta-v3",
+          "format": "analysis-v1",
+          "assessment": {
+            "level": "gray",
+            "basis": null,
+            "checked_days": 0,
+            "coverage_complete": false,
+            "reason": "Нет достаточного охвата или независимой опоры для оценки. Отсутствие свежего подтверждения не означает снижения риска.",
+            "change": ""
+          },
+          "politics_source_url": null,
+          "status": "incomplete",
+          "complete": false,
+          "checked": {
+            "official": false,
+            "practice": true
+          },
+          "prior_message_id": 903,
+          "source_urls": [
+            "https://t.me/s/iditelesom_help"
+          ],
+          "event_urls": [],
+          "seen": {},
+          "recent": [],
+          "dated_case_used": true,
+          "background_key": "https://t.me/iditelesom_help/8463",
+          "queued": [],
+          "diagnostics": [],
+          "body_sha256": "e6b6e88088bf06fd428b179dd5c22f14b0f73e93fa61dcad9892645d0580b4c4",
+          "telegram_text_sha256": "4d023e7ab227c42a2fcb253fbb65d5a7d2c1366f2ba8e89218c2ccd779dd4c77",
+          "telegram_readback_exact": true
+        }
+      }
     }
   },
   "last_attempt": {
     "status": "ok",
-    "mode": "evening",
-    "at_utc": "2026-12-27T08:47:22+00:00",
-    "at_sakhalin": "2026-12-27T19:47:22+11:00"
+    "mode": "morning",
+    "at_utc": "2026-12-27T23:13:21+00:00",
+    "at_sakhalin": "2026-12-28T10:13:21+11:00"
   },
   "telegram_health": {
     "checked_at_utc": "2026-11-14T01:21:35+00:00",
