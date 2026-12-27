@@ -1,58 +1,40 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-27T08:45:19+00:00",
-  "checked_at_sakhalin": "2026-12-27T19:45:14+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-27T08:54:09+00:00",
+  "checked_at_sakhalin": "2026-12-27T19:54:06+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-27T19:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-27T17:29:45+11:00"
-    },
-    {
-      "type": "mobilization_digest_missing",
-      "slot": "evening",
-      "expected_by_sakhalin": "2026-12-27T19:45:00+11:00",
-      "last_attempt": {
-        "status": "ok",
-        "mode": "morning",
-        "at_utc": "2026-12-26T21:51:37+00:00",
-        "at_sakhalin": "2026-12-27T08:51:37+11:00"
-      }
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-27T17:29:45+11:00",
-    "age_hours": 2.26,
+    "finished_sakhalin": "2026-12-27T19:53:36+11:00",
+    "age_hours": 0.01,
     "published": 1
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-27T06:29:45+00:00",
+    "checked_at_utc": "2026-12-27T08:53:36+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
     "published": 1,
     "director_approved": 6,
-    "ai_calls": 4,
-    "ai_api_fail": 3,
-    "ai_budget_exhausted": 1,
+    "ai_calls": 3,
+    "ai_api_fail": 2,
+    "ai_budget_exhausted": 0,
     "ai_draft_empty_plan": 0,
-    "ai_draft_unavailable_plan": 3,
+    "ai_draft_unavailable_plan": 2,
     "telegram_fail": 0,
     "publication_contract_blocked": 1,
-    "production_slot": "2026-12-27T16:00+1100"
+    "production_slot": "2026-12-27T19:00+1100"
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
     "day_sakhalin": "2026-12-27",
-    "status": "error",
+    "status": "healthy",
     "morning": {
       "due": true,
       "published": true,
@@ -103,32 +85,62 @@
     },
     "evening": {
       "due": true,
-      "published": false,
-      "record": {}
+      "published": true,
+      "record": {
+        "status": "ok",
+        "published_at_utc": "2026-12-27T08:47:22+00:00",
+        "published_at_sakhalin": "2026-12-27T19:47:22+11:00",
+        "telegram_message_id": 903,
+        "headline": "Что изменилось для запасников",
+        "evidence_count": 11,
+        "evidence_hash": "3bd9073e1ace4211c5c31390999adef48cad1dd208ce83444388660a85d44fc6",
+        "source_ids": [],
+        "editorial": {
+          "version": "mobilization-delta-v3",
+          "format": "analysis-v1",
+          "assessment": {
+            "level": "gray",
+            "basis": null,
+            "checked_days": 0,
+            "coverage_complete": false,
+            "reason": "Нет достаточного охвата или независимой опоры для оценки. Отсутствие свежего подтверждения не означает снижения риска.",
+            "change": ""
+          },
+          "politics_source_url": null,
+          "status": "incomplete",
+          "complete": false,
+          "checked": {
+            "official": false,
+            "practice": true
+          },
+          "prior_message_id": 900,
+          "source_urls": [
+            "https://t.me/s/iditelesom_help"
+          ],
+          "event_urls": [],
+          "seen": {},
+          "recent": [],
+          "dated_case_used": true,
+          "background_key": "https://t.me/iditelesom_help/8463",
+          "queued": [],
+          "diagnostics": [],
+          "body_sha256": "679f50eed8ffe74b441b629a5885d38e1188f0f537332500793cf4a4cb0fd437",
+          "telegram_text_sha256": "8e84f60c26e001b216163c491eab1917c6e6f401ba3a4b9a34ce698cb819f093",
+          "telegram_readback_exact": true
+        }
+      }
     },
     "last_attempt": {
       "status": "ok",
-      "mode": "morning",
-      "at_utc": "2026-12-26T21:51:37+00:00",
-      "at_sakhalin": "2026-12-27T08:51:37+11:00"
+      "mode": "evening",
+      "at_utc": "2026-12-27T08:47:22+00:00",
+      "at_sakhalin": "2026-12-27T19:47:22+11:00"
     },
-    "missing": [
-      {
-        "type": "mobilization_digest_missing",
-        "slot": "evening",
-        "expected_by_sakhalin": "2026-12-27T19:45:00+11:00",
-        "last_attempt": {
-          "status": "ok",
-          "mode": "morning",
-          "at_utc": "2026-12-26T21:51:37+00:00",
-          "at_sakhalin": "2026-12-27T08:51:37+11:00"
-        }
-      }
-    ]
+    "missing": []
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-27T08:45:17+00:00",
+    "checked_at": "2026-12-27T08:54:08+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -141,19 +153,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 870,
-      "title": "🧱 🧱 🧱 🧱 Ассоциация «Российские автомобильные дилеры» (РОАД) обратилась в Минпромторг и ФНС по поводу изменений в порядках уплаты НДС и утилизационного сбора, запланированных на 202",
-      "category_key": "ru_eco",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "ru_eco",
-      "title_issues": []
-    },
     {
       "message_id": 871,
       "title": "Комиссия приступает к обследованию пострадавшего от пожара дома в Ново-Александровске: все о ходе работ",
@@ -400,6 +399,19 @@
       "review_reason": "approved",
       "corrected_category": "sakh_chp",
       "title_issues": []
+    },
+    {
+      "message_id": 904,
+      "title": "Без прямых переговоров с Владимиром Путиным конфликт на Украине не завершится , заявил президент Финляндии Александр Стубб в интервью The Telegraph",
+      "category_key": "geo",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "geo",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -423,9 +435,9 @@
     "counts": {
       "local": 11,
       "ru_pol": 2,
-      "ru_eco": 1,
+      "ru_eco": 0,
       "ru_safety": 0,
-      "world": 1,
+      "world": 2,
       "it": 5
     },
     "scaled_targets": {
@@ -439,22 +451,21 @@
     "deficits": {
       "local": -5.0,
       "ru_pol": 2.0,
-      "ru_eco": 3.0,
+      "ru_eco": 4.0,
       "ru_safety": 3.0,
-      "world": 1.0,
+      "world": 0.0,
       "it": -4.0
     },
     "distribution_error": 18.0,
     "subtype_counts": {
-      "macro_economy": 1,
       "major_emergency": 10,
       "major_it": 5,
       "political_decision": 2,
       "earthquake": 1,
-      "fatal_incident": 1
+      "fatal_incident": 1,
+      "geopolitical_event": 1
     },
     "sequence": [
-      "ru_eco",
       "local",
       "local",
       "it",
@@ -473,10 +484,10 @@
       "local",
       "it",
       "it",
-      "local"
+      "local",
+      "world"
     ],
     "category_sequence": [
-      "ru_eco",
       "sakh_chp",
       "sakh_chp",
       "it",
@@ -495,10 +506,10 @@
       "sakh_chp",
       "it",
       "it",
-      "sakh_chp"
+      "sakh_chp",
+      "geo"
     ],
     "source_sequence": [
-      "rbc news rbc news",
       "astv",
       "sakhalinmedia.ru",
       "techmedia techmedia",
@@ -517,14 +528,15 @@
       "sakhalinmedia.ru",
       "techmedia techmedia",
       "techmedia techmedia",
-      "sakh.online"
+      "sakh.online",
+      "rbc news rbc news"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-27T08:45:11+00:00",
+    "checked_at_utc": "2026-12-27T08:54:05+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -559,9 +571,9 @@
       "counts": {
         "local": 11,
         "ru_pol": 2,
-        "ru_eco": 1,
+        "ru_eco": 0,
         "ru_safety": 0,
-        "world": 1,
+        "world": 2,
         "it": 5
       },
       "targets": {
@@ -575,9 +587,9 @@
       "deficits": {
         "local": -5.0,
         "ru_pol": 2.0,
-        "ru_eco": 3.0,
+        "ru_eco": 4.0,
         "ru_safety": 3.0,
-        "world": 1.0,
+        "world": 0.0,
         "it": -4.0
       }
     }
