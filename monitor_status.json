@@ -1,42 +1,35 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-28T07:54:05+00:00",
-  "checked_at_sakhalin": "2026-12-28T18:54:00+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-28T07:59:10+00:00",
+  "checked_at_sakhalin": "2026-12-28T18:59:05+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-28T16:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-28T15:08:46+11:00"
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-28T15:08:46+11:00",
-    "age_hours": 3.76,
-    "published": 0
+    "finished_sakhalin": "2026-12-28T18:58:29+11:00",
+    "age_hours": 0.01,
+    "published": 1
   },
   "last_production_attempt": {
-    "status": "blocked",
-    "reason": "generation_provider_unavailable",
-    "checked_at_utc": "2026-12-28T04:08:46+00:00",
+    "status": "ok",
+    "reason": null,
+    "checked_at_utc": "2026-12-28T07:58:29+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 0,
-    "director_approved": 3,
-    "ai_calls": 3,
-    "ai_api_fail": 3,
+    "published": 1,
+    "director_approved": 2,
+    "ai_calls": 2,
+    "ai_api_fail": 1,
     "ai_budget_exhausted": 0,
     "ai_draft_empty_plan": 0,
-    "ai_draft_unavailable_plan": 3,
+    "ai_draft_unavailable_plan": 1,
     "telegram_fail": 0,
     "publication_contract_blocked": 0,
-    "production_slot": "2026-12-28T13:00+1100"
+    "production_slot": "2026-12-28T16:00+1100"
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
@@ -104,7 +97,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-28T07:54:03+00:00",
+    "checked_at": "2026-12-28T07:59:09+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -117,19 +110,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 871,
-      "title": "Комиссия приступает к обследованию пострадавшего от пожара дома в Ново-Александровске: все о ходе работ",
-      "category_key": "sakh_chp",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "sakh_chp",
-      "title_issues": []
-    },
     {
       "message_id": 873,
       "title": "Причину масштабного пожара в МКД устанавливают в Южно-Сахалинске",
@@ -376,6 +356,19 @@
       "review_reason": "approved",
       "corrected_category": "geo",
       "title_issues": []
+    },
+    {
+      "message_id": 906,
+      "title": "Зеленский приветствует удар по России с использованием только украинских баллистических и крылатых ракет",
+      "category_key": "world_ru",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "world_ru",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -397,11 +390,11 @@
       "it": 5.0
     },
     "counts": {
-      "local": 11,
+      "local": 10,
       "ru_pol": 2,
       "ru_eco": 0,
       "ru_safety": 0,
-      "world": 2,
+      "world": 3,
       "it": 5
     },
     "scaled_targets": {
@@ -413,24 +406,24 @@
       "it": 1.0
     },
     "deficits": {
-      "local": -5.0,
+      "local": -4.0,
       "ru_pol": 2.0,
       "ru_eco": 4.0,
       "ru_safety": 3.0,
-      "world": 0.0,
+      "world": -1.0,
       "it": -4.0
     },
     "distribution_error": 18.0,
     "subtype_counts": {
-      "major_emergency": 10,
+      "major_emergency": 9,
       "major_it": 5,
       "political_decision": 2,
       "earthquake": 1,
       "fatal_incident": 1,
-      "geopolitical_event": 1
+      "geopolitical_event": 1,
+      "military_security": 1
     },
     "sequence": [
-      "local",
       "local",
       "it",
       "local",
@@ -449,10 +442,10 @@
       "it",
       "it",
       "local",
+      "world",
       "world"
     ],
     "category_sequence": [
-      "sakh_chp",
       "sakh_chp",
       "it",
       "sakh_chp",
@@ -471,10 +464,10 @@
       "it",
       "it",
       "sakh_chp",
-      "geo"
+      "geo",
+      "world_ru"
     ],
     "source_sequence": [
-      "astv",
       "sakhalinmedia.ru",
       "techmedia techmedia",
       "sakh.online",
@@ -493,14 +486,15 @@
       "techmedia techmedia",
       "techmedia techmedia",
       "sakh.online",
-      "rbc news rbc news"
+      "rbc news rbc news",
+      "bbc world"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-28T07:53:58+00:00",
+    "checked_at_utc": "2026-12-28T07:59:03+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -533,11 +527,11 @@
       "distribution_error": 18.0,
       "limit": 8.0,
       "counts": {
-        "local": 11,
+        "local": 10,
         "ru_pol": 2,
         "ru_eco": 0,
         "ru_safety": 0,
-        "world": 2,
+        "world": 3,
         "it": 5
       },
       "targets": {
@@ -549,11 +543,11 @@
         "it": 1
       },
       "deficits": {
-        "local": -5.0,
+        "local": -4.0,
         "ru_pol": 2.0,
         "ru_eco": 4.0,
         "ru_safety": 3.0,
-        "world": 0.0,
+        "world": -1.0,
         "it": -4.0
       }
     }
