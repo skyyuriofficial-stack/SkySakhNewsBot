@@ -1,54 +1,54 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-28T21:42:33+00:00",
-  "checked_at_sakhalin": "2026-12-29T08:42:30+11:00",
+  "checked_at_utc": "2026-12-28T21:48:28+00:00",
+  "checked_at_sakhalin": "2026-12-29T08:48:22+11:00",
   "status": "error",
   "mutations_enabled": true,
   "issues": [
     {
-      "type": "publisher_stale",
-      "age_hours": 9.54,
-      "limit_hours": 4.5
-    },
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-29T07:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-28T23:10:15+11:00"
+      "type": "mobilization_digest_missing",
+      "slot": "morning",
+      "expected_by_sakhalin": "2026-12-29T08:45:00+11:00",
+      "last_attempt": {
+        "status": "ok",
+        "mode": "evening",
+        "at_utc": "2026-12-28T09:42:53+00:00",
+        "at_sakhalin": "2026-12-28T20:42:53+11:00"
+      }
     }
   ],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-28T23:10:15+11:00",
-    "age_hours": 9.54,
-    "published": 1
+    "finished_sakhalin": "2026-12-29T08:47:51+11:00",
+    "age_hours": 0.01,
+    "published": 2
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-28T12:10:15+00:00",
+    "checked_at_utc": "2026-12-28T21:47:51+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 1,
-    "director_approved": 3,
-    "ai_calls": 2,
-    "ai_api_fail": 2,
+    "published": 2,
+    "director_approved": 6,
+    "ai_calls": 4,
+    "ai_api_fail": 0,
     "ai_budget_exhausted": 0,
     "ai_draft_empty_plan": 0,
-    "ai_draft_unavailable_plan": 2,
+    "ai_draft_unavailable_plan": 0,
     "telegram_fail": 0,
     "publication_contract_blocked": 0,
-    "production_slot": "2026-12-28T22:00+1100"
+    "production_slot": "2026-12-29T07:00+1100"
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
     "day_sakhalin": "2026-12-29",
-    "status": "healthy",
+    "status": "error",
     "morning": {
-      "due": false,
+      "due": true,
       "published": false,
       "record": {}
     },
@@ -63,11 +63,23 @@
       "at_utc": "2026-12-28T09:42:53+00:00",
       "at_sakhalin": "2026-12-28T20:42:53+11:00"
     },
-    "missing": []
+    "missing": [
+      {
+        "type": "mobilization_digest_missing",
+        "slot": "morning",
+        "expected_by_sakhalin": "2026-12-29T08:45:00+11:00",
+        "last_attempt": {
+          "status": "ok",
+          "mode": "evening",
+          "at_utc": "2026-12-28T09:42:53+00:00",
+          "at_sakhalin": "2026-12-28T20:42:53+11:00"
+        }
+      }
+    ]
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-28T21:42:32+00:00",
+    "checked_at": "2026-12-28T21:48:26+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -80,32 +92,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 875,
-      "title": "Вайбкодеров призвали помочь в разработке Telegram — команда мессенджера предлагает подключить ИИ-агентов с Claude Opus 5.6 и портировать клиент для macOS на другие платформы 👍",
-      "category_key": "it",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "it",
-      "title_issues": []
-    },
-    {
-      "message_id": 876,
-      "title": "В Углегорске работает штаб комиссии по ЧС в связи с пожаром в жилом доме",
-      "category_key": "sakh_chp",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "sakh_chp",
-      "title_issues": []
-    },
     {
       "message_id": 877,
       "title": "Единая Россия утвердила координаторов направлений Народной программы",
@@ -339,6 +325,32 @@
       "review_reason": "approved",
       "corrected_category": "it",
       "title_issues": []
+    },
+    {
+      "message_id": 909,
+      "title": "Повышение МРОТ, новые налоги и штрафы: что изменится с 1 января",
+      "category_key": "ru_eco",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "ru_eco",
+      "title_issues": []
+    },
+    {
+      "message_id": 910,
+      "title": "Сингапур первым в мире предъявил обвинения Megaspeed в скандале вокруг Nvidia",
+      "category_key": "it",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "it",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -360,9 +372,9 @@
       "it": 5.0
     },
     "counts": {
-      "local": 9,
+      "local": 8,
       "ru_pol": 2,
-      "ru_eco": 0,
+      "ru_eco": 1,
       "ru_safety": 0,
       "world": 3,
       "it": 6
@@ -376,26 +388,25 @@
       "it": 1.0
     },
     "deficits": {
-      "local": -3.0,
+      "local": -2.0,
       "ru_pol": 2.0,
-      "ru_eco": 4.0,
+      "ru_eco": 3.0,
       "ru_safety": 3.0,
       "world": -1.0,
       "it": -5.0
     },
-    "distribution_error": 18.0,
+    "distribution_error": 16.0,
     "subtype_counts": {
-      "major_it": 6,
-      "major_emergency": 8,
       "political_decision": 2,
       "earthquake": 1,
       "fatal_incident": 1,
+      "major_emergency": 7,
+      "major_it": 6,
       "geopolitical_event": 1,
-      "military_security": 1
+      "military_security": 1,
+      "macro_economy": 1
     },
     "sequence": [
-      "it",
-      "local",
       "ru_pol",
       "local",
       "world",
@@ -413,11 +424,11 @@
       "local",
       "world",
       "world",
+      "it",
+      "ru_eco",
       "it"
     ],
     "category_sequence": [
-      "it",
-      "sakh_chp",
       "ru_pol",
       "sakh_quake",
       "world_ru",
@@ -435,11 +446,11 @@
       "sakh_chp",
       "geo",
       "world_ru",
+      "it",
+      "ru_eco",
       "it"
     ],
     "source_sequence": [
-      "techmedia techmedia",
-      "sakh.online",
       "sakh.online",
       "astv",
       "bbc world",
@@ -457,14 +468,16 @@
       "sakh.online",
       "rbc news rbc news",
       "bbc world",
-      "exploit exploitex"
+      "exploit exploitex",
+      "astv",
+      "bbc technology"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-28T21:42:28+00:00",
+    "checked_at_utc": "2026-12-28T21:48:20+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -494,12 +507,12 @@
   "warnings": [
     {
       "type": "thematic_mix_drift",
-      "distribution_error": 18.0,
+      "distribution_error": 16.0,
       "limit": 8.0,
       "counts": {
-        "local": 9,
+        "local": 8,
         "ru_pol": 2,
-        "ru_eco": 0,
+        "ru_eco": 1,
         "ru_safety": 0,
         "world": 3,
         "it": 6
@@ -513,9 +526,9 @@
         "it": 1
       },
       "deficits": {
-        "local": -3.0,
+        "local": -2.0,
         "ru_pol": 2.0,
-        "ru_eco": 4.0,
+        "ru_eco": 3.0,
         "ru_safety": 3.0,
         "world": -1.0,
         "it": -5.0
