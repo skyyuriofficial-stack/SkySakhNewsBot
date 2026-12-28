@@ -1,8 +1,8 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-28T12:59:39+00:00",
-  "checked_at_sakhalin": "2026-12-28T23:59:33+11:00",
+  "checked_at_utc": "2026-12-28T18:53:30+00:00",
+  "checked_at_sakhalin": "2026-12-29T05:53:25+11:00",
   "status": "degraded",
   "mutations_enabled": true,
   "issues": [],
@@ -10,7 +10,7 @@
     "version": "stable-v12.1",
     "status": "ok",
     "finished_sakhalin": "2026-12-28T23:10:15+11:00",
-    "age_hours": 0.82,
+    "age_hours": 6.72,
     "published": 1
   },
   "last_production_attempt": {
@@ -33,101 +33,17 @@
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
-    "day_sakhalin": "2026-12-28",
+    "day_sakhalin": "2026-12-29",
     "status": "healthy",
     "morning": {
-      "due": true,
-      "published": true,
-      "record": {
-        "status": "ok",
-        "published_at_utc": "2026-12-27T23:13:21+00:00",
-        "published_at_sakhalin": "2026-12-28T10:13:21+11:00",
-        "telegram_message_id": 905,
-        "headline": "Что изменилось для запасников",
-        "evidence_count": 9,
-        "evidence_hash": "abd4908c0bae1d7f274447acf868094dbe96a2f167ad1e3e670a1d7a7ae53d9f",
-        "source_ids": [],
-        "editorial": {
-          "version": "mobilization-delta-v3",
-          "format": "analysis-v1",
-          "assessment": {
-            "level": "gray",
-            "basis": null,
-            "checked_days": 0,
-            "coverage_complete": false,
-            "reason": "Нет достаточного охвата или независимой опоры для оценки. Отсутствие свежего подтверждения не означает снижения риска.",
-            "change": ""
-          },
-          "politics_source_url": null,
-          "status": "incomplete",
-          "complete": false,
-          "checked": {
-            "official": false,
-            "practice": true
-          },
-          "prior_message_id": 903,
-          "source_urls": [
-            "https://t.me/s/iditelesom_help"
-          ],
-          "event_urls": [],
-          "seen": {},
-          "recent": [],
-          "dated_case_used": true,
-          "background_key": "https://t.me/iditelesom_help/8463",
-          "queued": [],
-          "diagnostics": [],
-          "body_sha256": "e6b6e88088bf06fd428b179dd5c22f14b0f73e93fa61dcad9892645d0580b4c4",
-          "telegram_text_sha256": "4d023e7ab227c42a2fcb253fbb65d5a7d2c1366f2ba8e89218c2ccd779dd4c77",
-          "telegram_readback_exact": true
-        }
-      }
+      "due": false,
+      "published": false,
+      "record": {}
     },
     "evening": {
-      "due": true,
-      "published": true,
-      "record": {
-        "status": "ok",
-        "published_at_utc": "2026-12-28T09:42:53+00:00",
-        "published_at_sakhalin": "2026-12-28T20:42:53+11:00",
-        "telegram_message_id": 907,
-        "headline": "Что изменилось для запасников",
-        "evidence_count": 10,
-        "evidence_hash": "cbc855b2e0ff3688e81ac663bd062b43223718a608a8b687f54f1a3d7e7bb17e",
-        "source_ids": [],
-        "editorial": {
-          "version": "mobilization-delta-v3",
-          "format": "analysis-v1",
-          "assessment": {
-            "level": "gray",
-            "basis": null,
-            "checked_days": 0,
-            "coverage_complete": false,
-            "reason": "Нет достаточного охвата или независимой опоры для оценки. Отсутствие свежего подтверждения не означает снижения риска.",
-            "change": ""
-          },
-          "politics_source_url": null,
-          "status": "incomplete",
-          "complete": false,
-          "checked": {
-            "official": false,
-            "practice": true
-          },
-          "prior_message_id": 905,
-          "source_urls": [
-            "https://t.me/s/iditelesom_help"
-          ],
-          "event_urls": [],
-          "seen": {},
-          "recent": [],
-          "dated_case_used": true,
-          "background_key": "https://t.me/iditelesom_help/8463",
-          "queued": [],
-          "diagnostics": [],
-          "body_sha256": "0948f66362830bb66f21b04b44e0884f1021e3c546bb60b6247b20ae82acbe4b",
-          "telegram_text_sha256": "71d339275844207c0d6b3ddbc8c5bfe367f4d49c714f9476f2a14445686b3ba5",
-          "telegram_readback_exact": true
-        }
-      }
+      "due": false,
+      "published": false,
+      "record": {}
     },
     "last_attempt": {
       "status": "ok",
@@ -139,7 +55,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-28T12:59:37+00:00",
+    "checked_at": "2026-12-28T18:53:28+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -536,7 +452,7 @@
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-28T12:59:31+00:00",
+    "checked_at_utc": "2026-12-28T18:53:22+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
