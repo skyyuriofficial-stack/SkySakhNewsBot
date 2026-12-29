@@ -525,6 +525,74 @@ class EditorialDeltaTests(unittest.TestCase):
         self.assertEqual(retained["assessment"]["level"], "red")
         self.assertIn(red["url"], retained["source_urls"])
 
+    def test_dec29_regional_and_legal_context_survives_kremlin_outage(self):
+        from datetime import datetime
+        self.now = datetime.fromisoformat("2026-12-29T12:30:00+00:00")
+        self.local = self.now.astimezone(self.local.tzinfo)
+        self.old.update(published_at_utc="2026-12-29T00:00:00+00:00", editorial={
+            "checked":{"official":False,"practice":True}, "assessment":{"level":"gray"}})
+        coverage = {k:{"state":"reachable","sampled":10,"checked_at_utc":self.now.isoformat()}
+                    for k in ("practice","regional","regional_reports","legal")}
+        region = {"group":"civil_society","evidence_kind":"verified_regional_media",
+                  "url":"https://ysia.ru/v-ryady-rezervistov-priglashayut-vstupit-yakutyan-dlya-sozdaniya-mobilnyh-ognevyh-grupp/",
+                  "title":"В ряды резервистов приглашают вступить якутян", "published_utc":"2026-12-28T02:26:20+00:00"}
+        case = {"group":"civil_society","evidence_kind":"verified_regional_report",
+                "url":"https://nevod.info/event/7317","date_precision":"day",
+                "title":"Хабаровский край: получена повестка для уточнения данных и мобилизационное предписание",
+                "published_utc":"2026-12-29T00:00:00+00:00"}
+        law = {"group":"law","evidence_kind":"verified_effective_context",
+               "url":"https://www.garant.ru/products/ipo/prime/doc/415381811/",
+               "title":"Федеральный закон №399-ФЗ от 16.12.2026", "summary":"С 1 января 2027 года изменяется предельный возраст пребывания в запасе женщин.",
+               "published_utc":"2026-12-16T00:00:00+00:00","effective_date":"2027-01-01"}
+        case["origin_url"] = "https://t.me/iditelesom_help/999999"
+        other = {**case,"url":"https://nevod.info/event/7316", "title":"Татарстан: сообщается об уточнении данных воинского учета"}
+        body, rec = self.render([region,case,other,law],coverage=coverage)
+        self.assertEqual(rec["assessment"]["level"],"yellow")
+        self.assertFalse(rec["complete"])
+        self.assertEqual(set(rec["event_urls"]), {case["url"],region["url"].rstrip("/")})
+        self.assertIn("Дата публикации не обязательно дата события",body)
+        self.assertIn("Мобилизационное предписание и повестка",body)
+        self.assertIn(other["url"],rec["queued"])
+        self.assertIn("399-ФЗ",body)
+        self.assertIn("Проверка неполная: лента Кремля",body)
+        self.assertNotIn("не нашли нового случая",body)
+        self.assertNotIn("29.12.2026 11:00", body)
+        self.old["editorial"] = rec
+        self.old["published_at_utc"] = "2026-12-29T12:00:00+00:00"
+        new = {**case,"url":"https://nevod.info/event/7319"}
+        body, second = self.render([region,case,law,new],coverage=coverage)
+        self.assertEqual(second["event_urls"],[new["url"]])
+        self.assertNotIn("399-ФЗ",body)
+        self.assertNotIn("Ранее опубликовано, найдено при этой проверке. Публикация 29",body)
+
+    def test_only_context_not_mobilization_and_unverified_domains(self):
+        from datetime import timedelta
+        self.now += timedelta(days=5)
+        self.local += timedelta(days=5)
+        row = {"group":"civil_society","evidence_kind":"verified_regional_report",
+               "url":"https://nevod.info/event/999991", "title":"В ходе проверки воинского учета новым гражданам вручили повестки",
+               "date_precision":"day","published_utc":self.now.isoformat()}
+        body,rec = self.render([row],coverage={})
+        self.assertEqual(rec["assessment"]["level"],"gray")
+        self.assertIn(row["url"],rec["event_urls"])
+        self.assertFalse(self.e.classify({**row,"url":"https://nevod.info.attacker.test/event/1"},self.now))
+        self.assertFalse(self.e.classify({**row,"evidence_kind":"news_report"},self.now))
+        self.assertFalse(self.e.classify({**row,"evidence_kind":"verified_regional_media", "url":"https://ysia.ru/example", "title":"Призывнику вручили повестку на срочную службу"},self.now))
+
+    def test_nevod_collector_verifies_article_and_uses_report_date(self):
+        import mobilization_context_sources as context
+        from unittest.mock import Mock
+        from datetime import datetime
+        now = datetime.fromisoformat("2026-12-29T12:00:00+00:00")
+        url="https://nevod.info/event/999999"
+        page='<script type="application/ld+json">{"@type":"Article","mainEntityOfPage":"'+url+'","datePublished":"2026-12-29"}</script><p class="nw-text">Житель получил мобилизационное предписание при визите для уточнения данных.</p>'
+        with patch.object(context,"_get",return_value=Mock(text=page)):
+            row=context._nevod_article(url,now)
+            self.assertEqual(row["date_role"],"report")
+            self.assertEqual(row["date_precision"],"day")
+        with patch.object(context,"_get",return_value=Mock(text=page.replace(url,"https://nevod.info/event/2"))):
+            self.assertIsNone(context._nevod_article(url,now))
+
     def test_primary_article_read_conflicting_date_rejected(self):
         import mobilization_sources as sources
         from unittest.mock import Mock
@@ -592,7 +660,7 @@ class EditorialDeltaTests(unittest.TestCase):
              patch.object(sources, "IDITELESOM_STATUS", self.checked["practice"]), \
              patch.object(digest, "load_state", return_value=self.state), \
              patch.object(digest, "save_state") as save, \
-             patch.object(digest, "collect_evidence", return_value=[self.doc]), \
+             patch.object(sources, "collect_editorial_evidence", return_value=[self.doc]), \
              patch.object(digest, "send_telegram", side_effect=send) as sender, \
              patch.object(digest, "openrouter", side_effect=AssertionError("not a publication dependency")), \
              patch.object(telegram_health, "check_telegram", return_value={"status": "healthy"}), \

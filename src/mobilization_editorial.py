@@ -28,7 +28,7 @@ WINDOW = timedelta(hours=72)
 CIVIL_LINK = "https://t.me/s/iditelesom_help"
 OFFICIAL_LINK = "https://kremlin.ru/events/president/news"
 RESERVE = re.compile(
-    r"запасник|резервист|граждан\w*,?\s+(?:пребывающ\w*|находящ\w*)\s+в\s+запасе|"
+    r"запасник|резервист|мобилизационн\w*\s+(?:предписан|людск\w*\s+резерв)|(?:в|из)\s+запас[ае]|граждан\w*,?\s+(?:пребывающ\w*|находящ\w*)\s+в\s+запасе|"
     r"частичн\w*\s+мобилизац|массов\w*\s+мобилизац|об\s+объявлении\s+мобилизации|"
     r"(?:о|на)\s+военн\w*\s+сбор", re.I
 )
@@ -67,7 +67,7 @@ def canonical_url(value):
         if url.scheme != "https" or not url.hostname or url.username or url.password or url.port is not None:
             return ""
         host = url.hostname.lower()
-        if host not in {"kremlin.ru", "www.kremlin.ru", "publication.pravo.gov.ru", "sozd.duma.gov.ru", "t.me"} | POL_MEDIA_HOSTS:
+        if host not in {"kremlin.ru", "www.kremlin.ru", "publication.pravo.gov.ru", "sozd.duma.gov.ru", "t.me", "nevod.info", "ysia.ru", "consultant.ru", "www.consultant.ru", "garant.ru", "www.garant.ru"} | POL_MEDIA_HOSTS:
             return ""
         return urlunsplit(("https", host.removeprefix("www."), url.path.rstrip("/"), "", ""))
     except ValueError:
@@ -84,6 +84,8 @@ def article_title(value, limit=240):
 
 
 def topic_for(text):
+    if re.search(r"мобилизационн\w*\s+предписан", text, re.I):
+        return "mobilization_notice"
     if re.search(r"ограничен|временн\w+\s+мер|реестр.*уведомлен", text, re.I):
         return "notice"
     if re.search(r"об\s+объявлении\s+мобилизации|призыв\w*\s+по\s+мобилизации", text, re.I):
@@ -104,6 +106,37 @@ def classify(row, now):
     timestamp = instant(row.get("event_at_utc") or row.get("published_utc"))
     if not title or timestamp is None or timestamp > now or now - timestamp > COLLECTION_LOOKBACK:
         return None
+    kind = row.get("evidence_kind")
+    host = urlsplit(url).hostname
+    if kind in {"verified_regional_report", "verified_regional_media", "verified_legal_review"}:
+        raw = clean(row.get("summary"))
+        evidence_text = title + " " + raw
+        if QUESTION.search(title) or PROPOSAL.search(title) or NEGATED.search(title):
+            return None
+        topic = topic_for(evidence_text)
+        context_only = False
+        if kind == "verified_regional_report" and host == "nevod.info" and re.fullmatch(r"/event/\d+", urlsplit(url).path):
+            if not (ACTION.search(evidence_text) and (RESERVE.search(evidence_text) or topic in {"records", "notice"})):
+                return None
+            # No reserve inference from the age of a person or the word "повестка".
+            context_only = not bool(RESERVE.search(evidence_text))
+            label = "Невод (сообщение, не официальный акт)"
+            source_axis = "regional_reports"
+        elif kind == "verified_regional_media" and host == "ysia.ru" and RESERVE.search(evidence_text):
+            label = "ЯСИА (региональная публикация)"
+            topic, source_axis = "recruitment", "regional"
+        elif kind == "verified_legal_review" and host == "consultant.ru" and re.fullmatch(r"/law/hotdocs/\d+\.html",urlsplit(url).path):
+            if not RESERVE.search(evidence_text):
+                return None  # ordinary conscription or active service alone is not reserve policy
+            label, topic, source_axis = "КонсультантПлюс (обзор, не официальная публикация)", "legal_review", "legal"
+        else:
+            return None
+        origin = canonical_url(row.get("origin_url"))
+        # One Telegram roundup can contain several distinct cases. Keep the
+        # article identity; an origin URL is provenance, not a case identifier.
+        return {"key":url,"origin_url":origin,"url":url,"at":timestamp.isoformat(),"title":title,"kind":"reported",
+                "topic":topic,"label":label,"axis":source_axis,"date_precision":row.get("date_precision"),
+                "date_role":"report","context_only":context_only}
     if row.get("group") == "civil_society" and re.fullmatch(r"https://t\.me/iditelesom_help/\d+", url):
         raw = clean(row.get("summary"))[:650]
         # An observation can have a question as its second sentence. Never
@@ -150,6 +183,15 @@ def analysis(topic, has_event, local, allow_case):
         )
     if not has_event:
         return "", "", ()
+    if topic == "mobilization_notice":
+        return ("Мобилизационное предписание и повестка с конкретной целью вызова — разные документы. Сообщение о предписании важно для запаса, но не подтверждает объявление мобилизации или уже состоявшийся призыв.",
+                "Оценку изменят проверенный текст решения и подтверждённые случаи вызова именно по мобилизации, а не для уточнения данных.", ())
+    if topic == "recruitment":
+        return ("Региональный набор в резерв и обязательный призыв по мобилизации — разные механизмы. Публикация о наборе не подтверждает принудительный вызов.",
+                "Изменение оценки требует подтверждённого решения о мобилизации или документированной практики именно обязательного вызова.", ())
+    if topic == "legal_review":
+        return ("Правовой обзор указывает на изменение правил отдельных категорий. Необходимо отличать дату акта, вступление в силу и реальное применение; обзор сам по себе не объявляет мобилизацию.",
+                "Важны опубликованный текст акта, конкретные адресаты и дата его действия.", ())
     if topic == "notice":
         return (
             "Уведомление, решение об ограничении и его фактическое исполнение — разные вещи. "
@@ -274,6 +316,8 @@ def politics_item(row, now):
 
 def signal_grade(event):
     title = event["title"]
+    if event.get("context_only"):
+        return None
     if event["kind"] == "official":
         if DIRECT_DECLARATION.search(title):
             return "red"
@@ -321,7 +365,7 @@ def assessed_state(events, complete, state, previous, now, local):
         elif level == "orange":
             reason = "Опубликован документ о новых мерах для запаса. Это существенное изменение, но не само объявление мобилизации."
         elif basis["kind"] == "reported":
-            reason = "Есть сообщение о практике, но по нему нельзя подтвердить масштаб или новую волну."
+            reason = "Есть отдельные сообщения, но они не подтверждают масштаб или начало новой волны."
         else:
             reason = "Есть отдельный официальный факт. Он не подтверждает ни новую волну, ни массовое усиление."
     elif complete and len(days) >= 3 and last.get("level") not in {"red", "orange"}:
@@ -352,7 +396,9 @@ def build(evidence, coverage, state, mode, now, local):
     seen = {key: when for key, when in seen.items()
             if isinstance(key, str) and (ts := instant(when)) and now - REPORT_LOOKBACK <= ts <= now}
     queued = set(previous.get("queued") or ())
+    extra_axes = ("regional", "regional_reports", "legal")
     checked = {k: sampled(coverage.get(k) or {}, now) for k in REQUIRED}
+    extra_checked = {k: sampled(coverage.get(k) or {}, now) for k in extra_axes if k in coverage}
     # "Confirmed change" describes the finding, not the reach of every feed.
     # Reopen only the unavailable source's bounded window when it recovers.
     previous_checked = previous.get("checked")
@@ -362,7 +408,8 @@ def build(evidence, coverage, state, mode, now, local):
             or (not isinstance(previous_checked, dict) and previous.get("status") == "incomplete")
         )
     }
-    complete = bool(cutoff and all(checked.values()))
+    recovered.update(k for k, ok in extra_checked.items() if ok and not (previous.get("extra_checked") or {}).get(k))
+    complete = bool(cutoff and all(checked.values()) and all(extra_checked.values()))
     unique, recent = {}, {}
     pending = False
     for event in previous.get("recent") or ():
@@ -374,16 +421,17 @@ def build(evidence, coverage, state, mode, now, local):
             recent[event["key"]] = event
             at = instant(event["at"])
             still_fresh = now - at <= WINDOW
-            axis = "official" if event["kind"] == "official" else "practice"
+            axis = event.get("axis") or ("official" if event["kind"] == "official" else "practice")
             if event["key"] not in seen and still_fresh and (
                 cutoff is None or at > cutoff or axis in recovered or event["key"] in queued
+                or (event.get("date_precision") == "day" and at.date() >= cutoff.astimezone(local.tzinfo).date())
             ):
                 unique[event["key"]] = event
         elif (row.get("group") == "official" and row.get("evidence_kind") == "candidate_primary_document"
               and RESERVE.search(clean(row.get("title")))):
             pending = True
     complete = complete and not pending
-    ranked = sorted(unique.values(), key=lambda e: (e["kind"] == "official", e["at"], e["key"]), reverse=True)
+    ranked = sorted(unique.values(), key=lambda e: (e["kind"] == "official", not e.get("context_only"), e.get("topic") == "mobilization_notice", e["at"], e["key"]), reverse=True)
     history = sorted(recent.values(), key=lambda e: (e["at"], e["key"]), reverse=True)[:12]
     assessment = assessed_state(recent.values(), complete, state, previous, now, local)
     politics_candidates = [item for row in evidence if (item := politics_item(row, now))]
@@ -400,6 +448,12 @@ def build(evidence, coverage, state, mode, now, local):
                    key=lambda x: instant(x["at"]), default=None)
     official = next((e for e in ranked if e["kind"] == "official"), None)
     report = next((e for e in ranked if e["kind"] == "reported"), None)
+    # Distinct regional and legal indicators need not wait for the next edition.
+    # Still bound the length, and never mark undisplayed events as published.
+    additional = next((e for e in ranked if e is not report and e["kind"] == "reported"
+                       and e.get("axis") and (report is None or (e.get("axis") != report.get("axis")
+                           and e.get("origin_url") != report.get("url")
+                           and report.get("origin_url") != e.get("url")))), None)
     if official:
         status = "confirmed_change"
     elif complete:
@@ -429,13 +483,19 @@ def build(evidence, coverage, state, mode, now, local):
         at = instant(event["at"])
         local_at = at.astimezone(local.tzinfo)
         late = "Ранее опубликовано, найдено при этой проверке. " if not background and cutoff and at <= cutoff else ""
+        if event.get("date_role") == "report":
+            day = at.strftime("%d.%m.%Y") if event.get("date_precision") == "day" else local_at.strftime("%d.%m.%Y")
+            if event.get("date_precision") == "day" and cutoff and at.date() == cutoff.astimezone(local.tzinfo).date():
+                late = ""  # unknown ordering within that publication date
+            title = escape(event["title"].rstrip(" ."))
+            return f"{late}Публикация {day}: {title}. {source_link(event['url'],label)}. Дата публикации не обязательно дата события."
         return f"{late}{local_at:%d.%m.%Y %H:%M}: «{escape(event['title'])}». {source_link(event['url'], label)}"
 
     if official:
         parts.append(observation(official, "Официальная публикация"))
         published.append(official)
     elif report:
-        parts.append("В этом выпуске есть сообщение о практике, но не подтверждённое решение.")
+        parts.append("Есть сообщения о практике; решения о призыве запасников по мобилизации они не подтверждают.")
     elif status == "no_confirmed_change":
         parts.append("С прошлого выпуска в проверенных источниках не нашли подтверждённых изменений для запасников.")
     else:
@@ -445,14 +505,17 @@ def build(evidence, coverage, state, mode, now, local):
         else:
             parts.append("Этот выпуск не установил, были ли новые решения или случаи вызова запасников.")
     if report:
-        parts += ["<b>Сигнал с места, независимо не подтверждён</b>",
-                  observation(report, "Сообщение проекта «Идите лесом»")]
+        parts += ["<b>Сообщения о практике</b>" if report.get("axis") else "<b>Сигнал с места, независимо не подтверждён</b>",
+                  observation(report, report.get("label") or "Сообщение проекта «Идите лесом»")]
         published.append(report)
+    if additional:
+        parts.append(observation(additional, additional.get("label") or "Сообщение источника"))
+        published.append(additional)
     perspective = official or report
     if not perspective:
         background = next((e for e in history if e["key"] != previous.get("background_key")), None)
         if background:
-            background_label = "Официальная публикация" if background["kind"] == "official" else "Сообщение проекта, независимо не подтверждено"
+            background_label = background.get("label") or ("Официальная публикация" if background["kind"] == "official" else "Сообщение проекта, независимо не подтверждено")
             parts += ["<b>За неделю · не новое событие</b>", observation(background, background_label, background=True)]
             perspective = background
     else:
@@ -474,8 +537,27 @@ def build(evidence, coverage, state, mode, now, local):
         text += " " + " · ".join(source_link(url, label) for url, label in references)
         source_urls.extend(url for url, _ in references)
     if report and not official:
-        text += " По одному источнику масштаб не определить."
+        text += " По этой выборке общероссийский масштаб не определить."
     parts += ["<b>Что это значит</b>", text, "<b>Что изменит оценку</b>", watch]
+    effective_seen = set(previous.get("effective_seen") or ())
+    for row in evidence:
+        if row.get("evidence_kind") != "verified_effective_context":
+            continue
+        url = canonical_url(row.get("url"))
+        try:
+            effective = date.fromisoformat(row.get("effective_date") or "")
+        except ValueError:
+            continue
+        if url != "https://garant.ru/products/ipo/prime/doc/415381811" or not -7 <= (effective-local.date()).days <= 7:
+            continue
+        key = url + (":upcoming" if effective > local.date() else ":effective")
+        if key in effective_seen:
+            continue
+        parts += ["<b>Изменения правил запаса · дата вступления в силу</b>",
+                  escape(clean(row.get("title"))) + ". " + escape(clean(row.get("summary"))) + " " + source_link(url,"Текст закона (ГАРАНТ)")]
+        source_urls.append(url)
+        effective_seen.add(key)
+        break
     if politics:
         at = instant(politics["at"]).astimezone(local.tzinfo)
         older = "Ранее опубликовано, найдено при этой проверке. " if cutoff and instant(politics["at"]) <= cutoff else ""
@@ -493,7 +575,8 @@ def build(evidence, coverage, state, mode, now, local):
         if not checked["official"]:
             gaps.append("лента Кремля")
         if not checked["practice"]:
-            gaps.append("лента сообщений о практике")
+            gaps.append("лента сообщений проекта «Идите лесом»" if extra_checked else "лента сообщений о практике")
+        gaps.extend(label for axis,label in (("regional","ЯСИА"),("regional_reports","Невод"),("legal","правовые обзоры")) if axis in extra_checked and not extra_checked[axis])
         if pending:
             gaps.append("есть официальный материал с неясной датой или статусом")
         if cutoff is None:
@@ -507,6 +590,12 @@ def build(evidence, coverage, state, mode, now, local):
     if checked["practice"]:
         links.append(source_link(CIVIL_LINK, "Открытые сообщения проекта «Идите лесом»"))
         source_urls.append(CIVIL_LINK)
+    for axis, url, label in (("regional", "https://ysia.ru", "ЯСИА (поиск по резерву)"),
+                             ("regional_reports", "https://nevod.info/news", "Невод (региональные сообщения)"),
+                             ("legal", "https://consultant.ru/law/hotdocs", "КонсультантПлюс (правовые обзоры)")):
+        if extra_checked.get(axis):
+            links.append(source_link(url,label))
+            source_urls.append(url)
     if links:
         parts.append("Проверено: " + " · ".join(links))
     if not source_urls:
@@ -517,7 +606,7 @@ def build(evidence, coverage, state, mode, now, local):
     seen.update({e["key"]: e["at"] for e in published})
     body = "\n\n".join(parts)
     record = {"version": VERSION, "format": FORMAT, "assessment": assessment,
-              "politics_source_url": politics["url"] if politics else None, "status": status, "complete": complete, "checked": checked,
+              "politics_source_url": politics["url"] if politics else None, "status": status, "complete": complete, "checked": checked, "extra_checked": extra_checked, "effective_seen": sorted(effective_seen),
               "prior_message_id": prior.get("telegram_message_id"),
               "source_urls": list(dict.fromkeys(source_urls)), "event_urls": [e["url"] for e in published],
               "seen": seen, "recent": history,

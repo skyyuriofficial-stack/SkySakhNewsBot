@@ -472,3 +472,23 @@ def collect_fallback() -> List[Dict[str, Any]]:
         unique.append(row)
     unique.sort(key=lambda x: (int(x.get("trust") or 0), str(x.get("published_utc") or "")), reverse=True)
     return unique[:50]
+
+
+def collect_editorial_evidence():
+    """The delta renderer consumes dated primary, reported and political facts.
+
+    Do not make its publication depend on legacy search snippets, ISW bulk
+    downloads, old bill snapshots or the LLM's unrelated evidence budget.
+    Each independent source runs in parallel and records its own reachability.
+    """
+    import mobilization_context_sources
+    def isolated(fn):
+        try:
+            return list(fn())
+        except Exception as exc:
+            print(f"Editorial source {fn.__name__} failed: {type(exc).__name__}", flush=True)
+            return []
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        batches = pool.map(isolated, (fetch_kremlin_index, fetch_iditelesom_recent,
+                                      fetch_direct_feeds, mobilization_context_sources.collect))
+        return [row for batch in batches for row in batch]
