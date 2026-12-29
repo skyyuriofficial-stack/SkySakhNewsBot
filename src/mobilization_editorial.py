@@ -487,7 +487,8 @@ def build(evidence, coverage, state, mode, now, local):
             day = at.strftime("%d.%m.%Y") if event.get("date_precision") == "day" else local_at.strftime("%d.%m.%Y")
             if event.get("date_precision") == "day" and cutoff and at.date() == cutoff.astimezone(local.tzinfo).date():
                 late = ""  # unknown ordering within that publication date
-            return f"{late}Публикация {day}: {escape(event['title'].rstrip(" ."))}. {source_link(event['url'],label)}. Дата публикации не обязательно дата события."
+            title = escape(event["title"].rstrip(" ."))
+            return f"{late}Публикация {day}: {title}. {source_link(event['url'],label)}. Дата публикации не обязательно дата события."
         return f"{late}{local_at:%d.%m.%Y %H:%M}: «{escape(event['title'])}». {source_link(event['url'], label)}"
 
     if official:
