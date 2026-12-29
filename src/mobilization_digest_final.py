@@ -826,11 +826,14 @@ runner.conservative_draft = safe_fallback_draft
 def _publish_editorial_delta(mode):
     import mobilization_editorial
 
-    evidence = digest.collect_evidence()
+    import mobilization_context_sources
+    # Dedicated collector for the delta renderer, without blocking on legacy
+    # broad queries and their unrelated evidence cap.
+    evidence = mobilization_sources.collect_editorial_evidence()
     utc = datetime.now(timezone.utc)
     local = utc.astimezone(digest.TZ)
     state = digest.load_state()
-    coverage = {
+    coverage = {**mobilization_context_sources.STATUS,
         "official": mobilization_sources.KREMLIN_STATUS,
         "practice": mobilization_sources.IDITELESOM_STATUS,
     }
