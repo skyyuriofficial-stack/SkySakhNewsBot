@@ -1,63 +1,40 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-29T09:23:40+00:00",
-  "checked_at_sakhalin": "2026-12-29T20:23:34+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-29T09:28:38+00:00",
+  "checked_at_sakhalin": "2026-12-29T20:28:34+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_stale",
-      "age_hours": 6.95,
-      "limit_hours": 4.5
-    },
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-29T19:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-29T13:26:38+11:00"
-    },
-    {
-      "type": "mobilization_digest_missing",
-      "slot": "evening",
-      "expected_by_sakhalin": "2026-12-29T19:45:00+11:00",
-      "last_attempt": {
-        "status": "ok",
-        "mode": "morning",
-        "at_utc": "2026-12-28T21:50:36+00:00",
-        "at_sakhalin": "2026-12-29T08:50:36+11:00"
-      }
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-29T13:26:38+11:00",
-    "age_hours": 6.95,
-    "published": 1
+    "finished_sakhalin": "2026-12-29T20:28:07+11:00",
+    "age_hours": 0.01,
+    "published": 2
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-29T02:26:38+00:00",
+    "checked_at_utc": "2026-12-29T09:28:07+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 1,
+    "published": 2,
     "director_approved": 6,
-    "ai_calls": 3,
-    "ai_api_fail": 2,
+    "ai_calls": 1,
+    "ai_api_fail": 0,
     "ai_budget_exhausted": 0,
     "ai_draft_empty_plan": 0,
-    "ai_draft_unavailable_plan": 2,
+    "ai_draft_unavailable_plan": 0,
     "telegram_fail": 0,
     "publication_contract_blocked": 0,
-    "production_slot": "2026-12-29T13:00+1100"
+    "production_slot": "2026-12-29T19:00+1100"
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
     "day_sakhalin": "2026-12-29",
-    "status": "error",
+    "status": "healthy",
     "morning": {
       "due": true,
       "published": true,
@@ -107,32 +84,63 @@
     },
     "evening": {
       "due": true,
-      "published": false,
-      "record": {}
+      "published": true,
+      "record": {
+        "status": "ok",
+        "published_at_utc": "2026-12-29T09:26:02+00:00",
+        "published_at_sakhalin": "2026-12-29T20:26:02+11:00",
+        "telegram_message_id": 913,
+        "headline": "Что изменилось для запасников",
+        "evidence_count": 14,
+        "evidence_hash": "cf033387b073acb14f3fa4f3505396e719412c5f7b3b1bd308466d4d33e635e1",
+        "source_ids": [],
+        "editorial": {
+          "version": "mobilization-delta-v3",
+          "format": "analysis-v1",
+          "assessment": {
+            "level": "gray",
+            "basis": null,
+            "checked_days": 0,
+            "coverage_complete": false,
+            "reason": "Нет достаточного охвата или независимой опоры для оценки. Отсутствие свежего подтверждения не означает снижения риска.",
+            "change": ""
+          },
+          "politics_source_url": "https://interfax.ru/russia/1139558",
+          "status": "incomplete",
+          "complete": false,
+          "checked": {
+            "official": false,
+            "practice": true
+          },
+          "prior_message_id": 911,
+          "source_urls": [
+            "https://interfax.ru/russia/1139558",
+            "https://t.me/s/iditelesom_help"
+          ],
+          "event_urls": [],
+          "seen": {},
+          "recent": [],
+          "dated_case_used": true,
+          "background_key": "https://t.me/iditelesom_help/8463",
+          "queued": [],
+          "diagnostics": [],
+          "body_sha256": "c5aa9f934cb02d5695eac79340336228c8f06b874606948b04f4b6ea299f9cf8",
+          "telegram_text_sha256": "a1a3c5ea1a627725fc767f789e1fc3e0d27063754f2ffff9dd5cc43e6ad86f28",
+          "telegram_readback_exact": true
+        }
+      }
     },
     "last_attempt": {
       "status": "ok",
-      "mode": "morning",
-      "at_utc": "2026-12-28T21:50:36+00:00",
-      "at_sakhalin": "2026-12-29T08:50:36+11:00"
+      "mode": "evening",
+      "at_utc": "2026-12-29T09:26:02+00:00",
+      "at_sakhalin": "2026-12-29T20:26:02+11:00"
     },
-    "missing": [
-      {
-        "type": "mobilization_digest_missing",
-        "slot": "evening",
-        "expected_by_sakhalin": "2026-12-29T19:45:00+11:00",
-        "last_attempt": {
-          "status": "ok",
-          "mode": "morning",
-          "at_utc": "2026-12-28T21:50:36+00:00",
-          "at_sakhalin": "2026-12-29T08:50:36+11:00"
-        }
-      }
-    ]
+    "missing": []
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-29T09:23:38+00:00",
+    "checked_at": "2026-12-29T09:28:37+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -145,32 +153,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 879,
-      "title": "Прокурор проверил пострадавшие от землетрясения дома и соцобъекты на Шикотане",
-      "category_key": "sakh_quake",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "sakh_quake",
-      "title_issues": []
-    },
-    {
-      "message_id": 881,
-      "title": "Российские удары убили не менее 14 человек на Украине на фоне приближения рождественского перемирия",
-      "category_key": "world_ru",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "world_ru",
-      "title_issues": []
-    },
     {
       "message_id": 882,
       "title": "Вывели пенсионеров и двоих детей: как полицейские и таксист спасали людей при пожаре на Сахалине",
@@ -404,6 +386,32 @@
       "review_reason": "approved",
       "corrected_category": "it",
       "title_issues": []
+    },
+    {
+      "message_id": 914,
+      "title": "Путин признал, что российская крылатая ракета вошла в воздушное пространство Финляндии",
+      "category_key": "world_ru",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "world_ru",
+      "title_issues": []
+    },
+    {
+      "message_id": 915,
+      "title": "Роман Губанов, Авито Работа: Рынок труда остыл, но кадров не прибавилось",
+      "category_key": "ru_eco",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "ru_eco",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -425,9 +433,9 @@
       "it": 5.0
     },
     "counts": {
-      "local": 8,
+      "local": 7,
       "ru_pol": 1,
-      "ru_eco": 1,
+      "ru_eco": 2,
       "ru_safety": 0,
       "world": 3,
       "it": 7
@@ -441,27 +449,23 @@
       "it": 1.0
     },
     "deficits": {
-      "local": -2.0,
+      "local": -1.0,
       "ru_pol": 3.0,
-      "ru_eco": 3.0,
+      "ru_eco": 2.0,
       "ru_safety": 3.0,
       "world": -1.0,
       "it": -6.0
     },
-    "distribution_error": 18.0,
+    "distribution_error": 16.0,
     "subtype_counts": {
-      "earthquake": 1,
-      "fatal_incident": 1,
       "major_emergency": 7,
       "political_decision": 1,
       "major_it": 7,
       "geopolitical_event": 1,
-      "military_security": 1,
-      "macro_economy": 1
+      "military_security": 2,
+      "macro_economy": 2
     },
     "sequence": [
-      "local",
-      "world",
       "local",
       "local",
       "ru_pol",
@@ -479,11 +483,11 @@
       "it",
       "ru_eco",
       "it",
-      "it"
+      "it",
+      "world",
+      "ru_eco"
     ],
     "category_sequence": [
-      "sakh_quake",
-      "world_ru",
       "sakh_chp",
       "sakh_chp",
       "ru_pol",
@@ -501,11 +505,11 @@
       "it",
       "ru_eco",
       "it",
-      "it"
+      "it",
+      "world_ru",
+      "ru_eco"
     ],
     "source_sequence": [
-      "astv",
-      "bbc world",
       "astv",
       "astv",
       "sakhalinmedia.ru",
@@ -523,14 +527,16 @@
       "exploit exploitex",
       "astv",
       "bbc technology",
-      "exploit exploitex"
+      "exploit exploitex",
+      "bbc world",
+      "sakhalinmedia.ru"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-29T09:23:31+00:00",
+    "checked_at_utc": "2026-12-29T09:28:32+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -560,12 +566,12 @@
   "warnings": [
     {
       "type": "thematic_mix_drift",
-      "distribution_error": 18.0,
+      "distribution_error": 16.0,
       "limit": 8.0,
       "counts": {
-        "local": 8,
+        "local": 7,
         "ru_pol": 1,
-        "ru_eco": 1,
+        "ru_eco": 2,
         "ru_safety": 0,
         "world": 3,
         "it": 7
@@ -579,9 +585,9 @@
         "it": 1
       },
       "deficits": {
-        "local": -2.0,
+        "local": -1.0,
         "ru_pol": 3.0,
-        "ru_eco": 3.0,
+        "ru_eco": 2.0,
         "ru_safety": 3.0,
         "world": -1.0,
         "it": -6.0
