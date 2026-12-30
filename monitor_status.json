@@ -1,67 +1,285 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-30T21:59:19+00:00",
-  "checked_at_sakhalin": "2026-12-31T08:59:12+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-30T22:04:47+00:00",
+  "checked_at_sakhalin": "2026-12-31T09:04:42+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_stale",
-      "age_hours": 5.3,
-      "limit_hours": 4.5
-    },
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-31T07:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-31T03:41:10+11:00"
-    },
-    {
-      "type": "mobilization_digest_missing",
-      "slot": "morning",
-      "expected_by_sakhalin": "2026-12-31T08:45:00+11:00",
-      "last_attempt": {
-        "status": "ok",
-        "mode": "evening",
-        "at_utc": "2026-12-30T09:14:59+00:00",
-        "at_sakhalin": "2026-12-30T20:14:59+11:00"
-      }
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-31T03:41:10+11:00",
-    "age_hours": 5.3,
-    "published": 0
+    "finished_sakhalin": "2026-12-31T09:04:11+11:00",
+    "age_hours": 0.01,
+    "published": 2
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-30T16:41:10+00:00",
+    "checked_at_utc": "2026-12-30T22:04:11+00:00",
     "publisher_version": "stable-v12.1",
-    "queue_preserved": 1,
+    "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 0,
-    "director_approved": 1,
-    "ai_calls": 1,
-    "ai_api_fail": 0,
+    "published": 2,
+    "director_approved": 4,
+    "ai_calls": 3,
+    "ai_api_fail": 1,
     "ai_budget_exhausted": 0,
     "ai_draft_empty_plan": 0,
-    "ai_draft_unavailable_plan": 0,
-    "telegram_fail": 1,
-    "publication_contract_blocked": 0,
-    "production_slot": "2026-12-30T22:00+1100"
+    "ai_draft_unavailable_plan": 1,
+    "telegram_fail": 0,
+    "publication_contract_blocked": 1,
+    "production_slot": "2026-12-31T07:00+1100"
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
     "day_sakhalin": "2026-12-31",
-    "status": "error",
+    "status": "healthy",
     "morning": {
       "due": true,
-      "published": false,
-      "record": {}
+      "published": true,
+      "record": {
+        "status": "ok",
+        "published_at_utc": "2026-12-30T22:00:43+00:00",
+        "published_at_sakhalin": "2026-12-31T09:00:43+11:00",
+        "telegram_message_id": 926,
+        "headline": "Что изменилось для запасников",
+        "evidence_count": 16,
+        "evidence_hash": "f7bcbe1f44cddef164070e156061ad448913705d43354ad59eced6585813c528",
+        "source_ids": [],
+        "editorial": {
+          "version": "mobilization-delta-v3",
+          "format": "analysis-v1",
+          "assessment": {
+            "level": "yellow",
+            "basis": {
+              "key": "https://t.me/iditelesom_help/8537",
+              "url": "https://t.me/iditelesom_help/8537",
+              "at": "2026-12-30T00:19:01+00:00",
+              "title": "Запасники сталкиваются с ограничениями при замене водительских прав, сдаче экзаменов в ГИБДД и сделках с недвижимостью",
+              "kind": "reported",
+              "topic": "notice"
+            },
+            "checked_days": 0,
+            "coverage_complete": false,
+            "reason": "Есть отдельные сообщения, но они не подтверждают масштаб или начало новой волны.",
+            "change": "Уровень без изменений."
+          },
+          "politics_source_url": "https://bbc.co.uk/news/articles/ckz66dxqwvqyo",
+          "status": "incomplete",
+          "complete": false,
+          "checked": {
+            "official": false,
+            "practice": true
+          },
+          "extra_checked": {
+            "regional": true,
+            "regional_reports": true,
+            "legal": true
+          },
+          "effective_seen": [
+            "https://garant.ru/products/ipo/prime/doc/415381811:upcoming"
+          ],
+          "prior_message_id": 922,
+          "source_urls": [
+            "https://t.me/iditelesom_help/8537",
+            "https://nevod.info/event/7322",
+            "https://bbc.co.uk/news/articles/ckz66dxqwvqyo",
+            "https://t.me/s/iditelesom_help",
+            "https://ysia.ru",
+            "https://nevod.info/news",
+            "https://consultant.ru/law/hotdocs"
+          ],
+          "event_urls": [
+            "https://nevod.info/event/7322"
+          ],
+          "seen": {
+            "https://nevod.info/event/7317": "2026-12-29T00:00:00+00:00",
+            "https://ysia.ru/v-ryady-rezervistov-priglashayut-vstupit-yakutyan-dlya-sozdaniya-mobilnyh-ognevyh-grupp": "2026-12-28T02:26:20+00:00",
+            "https://t.me/iditelesom_help/8537": "2026-12-30T00:19:01+00:00",
+            "https://nevod.info/event/7328": "2026-12-30T00:00:00+00:00",
+            "https://nevod.info/event/7322": "2026-12-30T00:00:00+00:00"
+          },
+          "recent": [
+            {
+              "key": "https://t.me/iditelesom_help/8537",
+              "url": "https://t.me/iditelesom_help/8537",
+              "at": "2026-12-30T00:19:01+00:00",
+              "title": "Запасники сталкиваются с ограничениями при замене водительских прав, сдаче экзаменов в ГИБДД и сделках с недвижимостью",
+              "kind": "reported",
+              "topic": "notice"
+            },
+            {
+              "key": "https://nevod.info/event/7347",
+              "origin_url": "",
+              "url": "https://nevod.info/event/7347",
+              "at": "2026-12-30T00:00:00+00:00",
+              "title": "Рязанская область: Военные следователи СК по Рязанскому гарнизону вместе с инспекторами ГАИ провели рейд и проверили 12 человек, получивших российское гражданство и не вставших на воинский учёт.",
+              "kind": "reported",
+              "topic": "records",
+              "label": "Невод (сообщение, не официальный акт)",
+              "axis": "regional_reports",
+              "date_precision": "day",
+              "date_role": "report",
+              "context_only": true
+            },
+            {
+              "key": "https://nevod.info/event/7331",
+              "origin_url": "",
+              "url": "https://nevod.info/event/7331",
+              "at": "2026-12-30T00:00:00+00:00",
+              "title": "Москва: Во время проверки иностранцев в хостеле на северо-западе Москвы 11 человек, получивших российское гражданство и не вставших на воинский учёт, доставили в военкомат. Всего полиция проверила более 1800 иностранцев.",
+              "kind": "reported",
+              "topic": "records",
+              "label": "Невод (сообщение, не официальный акт)",
+              "axis": "regional_reports",
+              "date_precision": "day",
+              "date_role": "report",
+              "context_only": true
+            },
+            {
+              "key": "https://nevod.info/event/7328",
+              "origin_url": "",
+              "url": "https://nevod.info/event/7328",
+              "at": "2026-12-30T00:00:00+00:00",
+              "title": "Приморский край: Сообщается о создании на предприятиях Приморья мобильных огневых групп (МОГ) для защиты объектов критической инфраструктуры от атак БПЛА и наборе в мобилизационный резерв.",
+              "kind": "reported",
+              "topic": "scope",
+              "label": "Невод (сообщение, не официальный акт)",
+              "axis": "regional_reports",
+              "date_precision": "day",
+              "date_role": "report",
+              "context_only": false
+            },
+            {
+              "key": "https://nevod.info/event/7322",
+              "origin_url": "https://t.me/iditelesom_help/8537",
+              "url": "https://nevod.info/event/7322",
+              "at": "2026-12-30T00:00:00+00:00",
+              "title": "Татарстан: 31-летнему запаснику в Казани не удалось зарегистрировать договор долевого участия из-за ограничений за неявку по электронной повестке; об ограничениях ему сообщили из Росреестра.",
+              "kind": "reported",
+              "topic": "notice",
+              "label": "Невод (сообщение, не официальный акт)",
+              "axis": "regional_reports",
+              "date_precision": "day",
+              "date_role": "report",
+              "context_only": false
+            },
+            {
+              "key": "https://nevod.info/event/7317",
+              "origin_url": "https://t.me/iditelesom_help/8529",
+              "url": "https://nevod.info/event/7317",
+              "at": "2026-12-29T00:00:00+00:00",
+              "title": "Хабаровский край: 40-летняя женщина получила повестку для уточнения данных. Когда она пришла в военкомат, ей вклеили в военный билет мобилизационное предписание.",
+              "kind": "reported",
+              "topic": "mobilization_notice",
+              "label": "Невод (сообщение, не официальный акт)",
+              "axis": "regional_reports",
+              "date_precision": "day",
+              "date_role": "report",
+              "context_only": false
+            },
+            {
+              "key": "https://nevod.info/event/7316",
+              "origin_url": "https://t.me/iditelesom_help/8529",
+              "url": "https://nevod.info/event/7316",
+              "at": "2026-12-29T00:00:00+00:00",
+              "title": "Татарстан: 47-летнюю медсестру поставили на воинский учёт в 45 лет после смены паспорта и переезда в сельскую местность. В военкомате ответили, что снятие с учёта по возрасту сейчас не проводится.",
+              "kind": "reported",
+              "topic": "records",
+              "label": "Невод (сообщение, не официальный акт)",
+              "axis": "regional_reports",
+              "date_precision": "day",
+              "date_role": "report",
+              "context_only": true
+            },
+            {
+              "key": "https://nevod.info/event/7304",
+              "origin_url": "",
+              "url": "https://nevod.info/event/7304",
+              "at": "2026-12-29T00:00:00+00:00",
+              "title": "Забайкальский край: Сотрудники военного следственного отдела СК России по Читинскому гарнизону провели рейд по выявлению лиц, уклоняющихся от постановки на воинский учёт. Выявлено 14 нарушителей, их доставили в военный комиссариат.",
+              "kind": "reported",
+              "topic": "records",
+              "label": "Невод (сообщение, не официальный акт)",
+              "axis": "regional_reports",
+              "date_precision": "day",
+              "date_role": "report",
+              "context_only": true
+            },
+            {
+              "key": "https://nevod.info/event/7303",
+              "origin_url": "",
+              "url": "https://nevod.info/event/7303",
+              "at": "2026-12-29T00:00:00+00:00",
+              "title": "Республика Карелия: Военные следователи СК России по Петрозаводскому гарнизону провели рейд по выявлению натурализованных лиц, уклонившихся от постановки на воинский учёт.",
+              "kind": "reported",
+              "topic": "records",
+              "label": "Невод (сообщение, не официальный акт)",
+              "axis": "regional_reports",
+              "date_precision": "day",
+              "date_role": "report",
+              "context_only": true
+            },
+            {
+              "key": "https://nevod.info/event/7265",
+              "origin_url": "",
+              "url": "https://nevod.info/event/7265",
+              "at": "2026-12-29T00:00:00+00:00",
+              "title": "Амурская область: Сотрудники военного следственного отдела СК по Благовещенскому гарнизону вместе с полицией и военкоматом провели рейд на торговых объектах и в местах проживания иностранных граждан.",
+              "kind": "reported",
+              "topic": "records",
+              "label": "Невод (сообщение, не официальный акт)",
+              "axis": "regional_reports",
+              "date_precision": "day",
+              "date_role": "report",
+              "context_only": true
+            },
+            {
+              "key": "https://ysia.ru/v-ryady-rezervistov-priglashayut-vstupit-yakutyan-dlya-sozdaniya-mobilnyh-ognevyh-grupp",
+              "origin_url": "",
+              "url": "https://ysia.ru/v-ryady-rezervistov-priglashayut-vstupit-yakutyan-dlya-sozdaniya-mobilnyh-ognevyh-grupp",
+              "at": "2026-12-28T02:26:20+00:00",
+              "title": "В ряды резервистов приглашают вступить якутян для создания мобильных огневых групп",
+              "kind": "reported",
+              "topic": "recruitment",
+              "label": "ЯСИА (региональная публикация)",
+              "axis": "regional",
+              "date_precision": null,
+              "date_role": "report",
+              "context_only": false
+            },
+            {
+              "key": "https://ysia.ru/dlya-rezervistov-nabiraemyh-v-mobilnye-ognevye-gruppy-predusmotreny-polnye-sotsialnye-garantii",
+              "origin_url": "",
+              "url": "https://ysia.ru/dlya-rezervistov-nabiraemyh-v-mobilnye-ognevye-gruppy-predusmotreny-polnye-sotsialnye-garantii",
+              "at": "2026-12-24T06:00:26+00:00",
+              "title": "Для резервистов, набираемых в мобильные огневые группы, предусмотрены полные социальные гарантии",
+              "kind": "reported",
+              "topic": "recruitment",
+              "label": "ЯСИА (региональная публикация)",
+              "axis": "regional",
+              "date_precision": null,
+              "date_role": "report",
+              "context_only": false
+            }
+          ],
+          "dated_case_used": true,
+          "background_key": "https://t.me/iditelesom_help/8463",
+          "queued": [
+            "https://nevod.info/event/7347",
+            "https://nevod.info/event/7331",
+            "https://nevod.info/event/7316",
+            "https://nevod.info/event/7304"
+          ],
+          "diagnostics": [
+            "additional_candidates"
+          ],
+          "body_sha256": "90bf2027a7bbca760e45b423814a50a71c3f9ae9d941d9c3eb4352842e871b41",
+          "telegram_text_sha256": "d345b4a09f5bd0d44a2aa52ce3e82f76242de86aac86e4f5ec93b7259d93a710",
+          "telegram_readback_exact": true
+        }
+      }
     },
     "evening": {
       "due": false,
@@ -70,27 +288,15 @@
     },
     "last_attempt": {
       "status": "ok",
-      "mode": "evening",
-      "at_utc": "2026-12-30T09:14:59+00:00",
-      "at_sakhalin": "2026-12-30T20:14:59+11:00"
+      "mode": "morning",
+      "at_utc": "2026-12-30T22:00:43+00:00",
+      "at_sakhalin": "2026-12-31T09:00:43+11:00"
     },
-    "missing": [
-      {
-        "type": "mobilization_digest_missing",
-        "slot": "morning",
-        "expected_by_sakhalin": "2026-12-31T08:45:00+11:00",
-        "last_attempt": {
-          "status": "ok",
-          "mode": "evening",
-          "at_utc": "2026-12-30T09:14:59+00:00",
-          "at_sakhalin": "2026-12-30T20:14:59+11:00"
-        }
-      }
-    ]
+    "missing": []
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-30T21:59:17+00:00",
+    "checked_at": "2026-12-30T22:04:46+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -103,32 +309,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 893,
-      "title": "В Углегорске почти полностью восстановили коммуникации в доме после пожара",
-      "category_key": "sakh_chp",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "sakh_chp",
-      "title_issues": []
-    },
-    {
-      "message_id": 895,
-      "title": "Фильм «Искусственный интеллект» с Юрой Борисовым и Эндрю Гарфилдом ГОДНОТА — картина набрала 89% на Rotten Tomatoes после первых рецензий",
-      "category_key": "it",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "it",
-      "title_issues": []
-    },
     {
       "message_id": 899,
       "title": "Пьяный студент уснул на кровати в общаге и пнул клавиатуру ноутбука — в итоге Claude решил, что у него случился приступ, написал скрипт с сиреной и включил на полную громкость",
@@ -362,6 +542,32 @@
       "review_reason": "approved",
       "corrected_category": "world_ru",
       "title_issues": []
+    },
+    {
+      "message_id": 927,
+      "title": "Google сообщила о краже передового ИИ-кода в рождественском взломе",
+      "category_key": "it",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "it",
+      "title_issues": []
+    },
+    {
+      "message_id": 928,
+      "title": "Новый раунд переговоров по Украине пройдет в Абу-Даби в январе",
+      "category_key": "geo",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "geo",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -383,11 +589,11 @@
       "it": 5.0
     },
     "counts": {
-      "local": 5,
+      "local": 4,
       "ru_pol": 1,
       "ru_eco": 2,
       "ru_safety": 1,
-      "world": 4,
+      "world": 5,
       "it": 7
     },
     "scaled_targets": {
@@ -399,18 +605,18 @@
       "it": 1.0
     },
     "deficits": {
-      "local": 1.0,
+      "local": 2.0,
       "ru_pol": 3.0,
       "ru_eco": 2.0,
       "ru_safety": 2.0,
-      "world": -2.0,
+      "world": -3.0,
       "it": -6.0
     },
-    "distribution_error": 16.0,
+    "distribution_error": 18.0,
     "subtype_counts": {
-      "major_emergency": 4,
       "major_it": 7,
-      "geopolitical_event": 2,
+      "major_emergency": 3,
+      "geopolitical_event": 3,
       "military_security": 2,
       "macro_economy": 2,
       "political_decision": 1,
@@ -418,8 +624,6 @@
       "earthquake": 1
     },
     "sequence": [
-      "local",
-      "it",
       "it",
       "local",
       "world",
@@ -437,11 +641,11 @@
       "local",
       "local",
       "it",
+      "world",
+      "it",
       "world"
     ],
     "category_sequence": [
-      "sakh_chp",
-      "it",
       "it",
       "sakh_chp",
       "geo",
@@ -459,11 +663,11 @@
       "sakh_quake",
       "sakh_chp",
       "it",
-      "world_ru"
+      "world_ru",
+      "it",
+      "geo"
     ],
     "source_sequence": [
-      "sakhalinmedia.ru",
-      "techmedia techmedia",
       "techmedia techmedia",
       "sakh.online",
       "rbc news rbc news",
@@ -481,14 +685,16 @@
       "astv",
       "astv",
       "exploit exploitex",
-      "bbc world"
+      "bbc world",
+      "bbc technology",
+      "tass"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-30T21:59:09+00:00",
+    "checked_at_utc": "2026-12-30T22:04:40+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -504,11 +710,9 @@
     }
   },
   "delivery_queue_hardening": {
-    "before": 1,
-    "after": 1,
+    "before": 0,
+    "after": 0,
     "retired": 0,
-    "stale_retired": 0,
-    "capacity_retired": 0,
     "duplicates": 0,
     "repaired": 0,
     "insufficient_source_retired": 0,
@@ -520,14 +724,14 @@
   "warnings": [
     {
       "type": "thematic_mix_drift",
-      "distribution_error": 16.0,
+      "distribution_error": 18.0,
       "limit": 8.0,
       "counts": {
-        "local": 5,
+        "local": 4,
         "ru_pol": 1,
         "ru_eco": 2,
         "ru_safety": 1,
-        "world": 4,
+        "world": 5,
         "it": 7
       },
       "targets": {
@@ -539,11 +743,11 @@
         "it": 1
       },
       "deficits": {
-        "local": 1.0,
+        "local": 2.0,
         "ru_pol": 3.0,
         "ru_eco": 2.0,
         "ru_safety": 2.0,
-        "world": -2.0,
+        "world": -3.0,
         "it": -6.0
       }
     }
