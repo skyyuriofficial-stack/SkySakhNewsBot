@@ -1,35 +1,42 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-30T16:03:41+00:00",
-  "checked_at_sakhalin": "2026-12-31T03:03:35+11:00",
-  "status": "degraded",
+  "checked_at_utc": "2026-12-30T16:37:00+00:00",
+  "checked_at_sakhalin": "2026-12-31T03:36:54+11:00",
+  "status": "error",
   "mutations_enabled": true,
-  "issues": [],
+  "issues": [
+    {
+      "type": "publisher_slot_missed",
+      "slot_sakhalin": "2026-12-30T22:00+11:00",
+      "grace_minutes": 45,
+      "last_finished_sakhalin": "2026-12-31T03:36:19+11:00"
+    }
+  ],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-31T03:03:01+11:00",
+    "finished_sakhalin": "2026-12-31T03:36:19+11:00",
     "age_hours": 0.01,
-    "published": 2
+    "published": 1
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-30T16:03:01+00:00",
+    "checked_at_utc": "2026-12-30T16:36:19+00:00",
     "publisher_version": "stable-v12.1",
-    "queue_preserved": 1,
+    "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 2,
-    "director_approved": 5,
-    "ai_calls": 2,
-    "ai_api_fail": 2,
+    "published": 1,
+    "director_approved": 2,
+    "ai_calls": 1,
+    "ai_api_fail": 0,
     "ai_budget_exhausted": 0,
     "ai_draft_empty_plan": 0,
-    "ai_draft_unavailable_plan": 2,
+    "ai_draft_unavailable_plan": 0,
     "telegram_fail": 0,
     "publication_contract_blocked": 0,
-    "production_slot": "2026-12-30T22:00+1100"
+    "production_slot": "manual"
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
@@ -55,7 +62,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-30T16:03:39+00:00",
+    "checked_at": "2026-12-30T16:36:58+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -68,19 +75,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 892,
-      "title": "Массовое ДТП на выезде из Южно-Сахалинска: к месту происшествия съехались экстренные службы",
-      "category_key": "sakh_chp",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "sakh_chp",
-      "title_issues": []
-    },
     {
       "message_id": 893,
       "title": "В Углегорске почти полностью восстановили коммуникации в доме после пожара",
@@ -327,6 +321,19 @@
       "review_reason": "approved",
       "corrected_category": "it",
       "title_issues": []
+    },
+    {
+      "message_id": 925,
+      "title": "Россия и Украина нанесли смертоносные удары перед новогодним перемирием",
+      "category_key": "world_ru",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "world_ru",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -348,11 +355,11 @@
       "it": 5.0
     },
     "counts": {
-      "local": 6,
+      "local": 5,
       "ru_pol": 1,
       "ru_eco": 2,
       "ru_safety": 1,
-      "world": 3,
+      "world": 4,
       "it": 7
     },
     "scaled_targets": {
@@ -364,18 +371,18 @@
       "it": 1.0
     },
     "deficits": {
-      "local": 0.0,
+      "local": 1.0,
       "ru_pol": 3.0,
       "ru_eco": 2.0,
       "ru_safety": 2.0,
-      "world": -1.0,
+      "world": -2.0,
       "it": -6.0
     },
-    "distribution_error": 14.0,
+    "distribution_error": 16.0,
     "subtype_counts": {
-      "major_emergency": 5,
+      "major_emergency": 4,
       "major_it": 7,
-      "geopolitical_event": 1,
+      "geopolitical_event": 2,
       "military_security": 2,
       "macro_economy": 2,
       "political_decision": 1,
@@ -383,7 +390,6 @@
       "earthquake": 1
     },
     "sequence": [
-      "local",
       "local",
       "it",
       "it",
@@ -402,10 +408,10 @@
       "it",
       "local",
       "local",
-      "it"
+      "it",
+      "world"
     ],
     "category_sequence": [
-      "sakh_chp",
       "sakh_chp",
       "it",
       "it",
@@ -424,10 +430,10 @@
       "it",
       "sakh_quake",
       "sakh_chp",
-      "it"
+      "it",
+      "world_ru"
     ],
     "source_sequence": [
-      "astv",
       "sakhalinmedia.ru",
       "techmedia techmedia",
       "techmedia techmedia",
@@ -446,14 +452,15 @@
       "sakhalinmedia.ru",
       "astv",
       "astv",
-      "exploit exploitex"
+      "exploit exploitex",
+      "bbc world"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-30T16:03:32+00:00",
+    "checked_at_utc": "2026-12-30T16:36:52+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -469,11 +476,9 @@
     }
   },
   "delivery_queue_hardening": {
-    "before": 1,
-    "after": 1,
+    "before": 0,
+    "after": 0,
     "retired": 0,
-    "stale_retired": 0,
-    "capacity_retired": 0,
     "duplicates": 0,
     "repaired": 0,
     "insufficient_source_retired": 0,
@@ -485,14 +490,14 @@
   "warnings": [
     {
       "type": "thematic_mix_drift",
-      "distribution_error": 14.0,
+      "distribution_error": 16.0,
       "limit": 8.0,
       "counts": {
-        "local": 6,
+        "local": 5,
         "ru_pol": 1,
         "ru_eco": 2,
         "ru_safety": 1,
-        "world": 3,
+        "world": 4,
         "it": 7
       },
       "targets": {
@@ -504,11 +509,11 @@
         "it": 1
       },
       "deficits": {
-        "local": 0.0,
+        "local": 1.0,
         "ru_pol": 3.0,
         "ru_eco": 2.0,
         "ru_safety": 2.0,
-        "world": -1.0,
+        "world": -2.0,
         "it": -6.0
       }
     }
