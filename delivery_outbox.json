@@ -1,68 +1,12 @@
 {
   "version": "delivery-outbox-v1",
-  "generated_at_utc": "2026-12-30T15:58:29+00:00",
+  "generated_at_utc": "2026-12-30T16:03:01+00:00",
   "source_of_truth": "github_repository",
   "live_delivery_adapter": "telegram",
   "delivery_adapter_status": "healthy",
   "delivery_adapter_error": null,
-  "count": 2,
+  "count": 1,
   "items": [
-    {
-      "queued_at": "2026-12-30T08:42:28+00:00",
-      "last_attempt_at": "2026-12-30T08:42:28+00:00",
-      "delivery_attempts": 1,
-      "delivery_status": "queued",
-      "source": "Exploit (@exploitex)",
-      "source_url": "https://t.me/exploitex/39064",
-      "category_key": "it",
-      "category": "💻 IT / технологии",
-      "title": "За продукты OpenAI платят почти в ПЯТЬ раз больше людей, чем за Claude — финтех-сервис «Плати по всему миру» поделился декабрьской статистикой по своим клиентам",
-      "body": [
-        "Теперь на них приходится 73,4% и 15% аудитории платных ИИ-сервисов соответственно.",
-        "Всего на нейронки пришлось больше четверти всех покупок по картам сервиса."
-      ],
-      "image_url": "https://cdn4.telesco.pe/file/sq5uuH5HNIqKdbnqEBJpkeYrHwLlYG3-ZLtPwP2JACsJ7nmgmhAnHexvxUdV2J_NryFtT7vTf_J8usCiHmeYXienehZ6GLFM8Oypbq-MicHzNFLf28bQ5iUWMCx9riU6Smg3XcpeNMp7NKFOCEF-Vt0yuM9x6CLJnmRGwKrcto5C4Bj45KWcKOsbBRE3-IyPGQOq3uSId8d1SRb3LB1DKpQG-s6popDaTU4u3OA1yu3xyqlNpF6qQ6PmWR3-Sx2HnmSLS-_WeY5bmu181hn4zBR0hbLD_80VAY-sVfOCZcRRx9ebRO3prukrPSkWaAv2ogd5Ffh50ZCENVnDWEs81Q.jpg",
-      "image_hash": "29a00b62f8e27653f5a11a225a88fbf21b506daa",
-      "published_at": "2026-12-30T08:30:38+00:00",
-      "publication_contract": {
-        "approved": true,
-        "expected_category": "it",
-        "final_category": "it",
-        "event_type": "major_it",
-        "title_score": 100,
-        "title_precision": 100,
-        "title_coverage": 100,
-        "source_is_russian": true,
-        "foreign_evidence_ok": false,
-        "issues": [],
-        "policy_version": "policy-v2.8",
-        "hardening_version": "editorial-hardening-v1.7",
-        "source_warnings": [],
-        "director_review": {
-          "version": "director-v2.4",
-          "approved": true,
-          "reason": "approved",
-          "original_category": "it",
-          "corrected_category": "it",
-          "group": "it",
-          "event_type": "major_it",
-          "subtype": "major_it",
-          "seriousness": 82,
-          "threshold": 78,
-          "selection_utility": null,
-          "slot": null,
-          "risks": [
-            "near_threshold"
-          ],
-          "title_original": "За продукты OpenAI платят почти в ПЯТЬ раз больше людей, чем за Claude — финтех-сервис «Плати по всему миру» поделился декабрьской статистикой по своим клиентам",
-          "title_corrected": "За продукты OpenAI платят почти в ПЯТЬ раз больше людей, чем за Claude — финтех-сервис «Плати по всему миру» поделился декабрьской статистикой по своим клиентам",
-          "title_corrections": [],
-          "title_changed": false,
-          "ai_review": null
-        }
-      },
-      "last_error": "delivery_adapter_unavailable:telegram_transport"
-    },
     {
       "queued_at": "2026-12-30T08:41:29+00:00",
       "last_attempt_at": "2026-12-30T08:41:29+00:00",
