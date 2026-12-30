@@ -1,68 +1,10 @@
 {
   "version": "delivery-outbox-v1",
-  "generated_at_utc": "2026-12-30T16:03:01+00:00",
+  "generated_at_utc": "2026-12-30T16:36:19+00:00",
   "source_of_truth": "github_repository",
   "live_delivery_adapter": "telegram",
   "delivery_adapter_status": "healthy",
   "delivery_adapter_error": null,
-  "count": 1,
-  "items": [
-    {
-      "queued_at": "2026-12-30T08:41:29+00:00",
-      "last_attempt_at": "2026-12-30T08:41:29+00:00",
-      "delivery_attempts": 1,
-      "delivery_status": "queued",
-      "source": "SakhalinMedia.ru",
-      "source_url": "https://sakhalinmedia.ru/news/2727885/",
-      "category_key": "sakh_chp",
-      "category": "📍 Сахалин",
-      "title": "Новосибирца задержали за серию мошенничеств с продажей спецтехники сахалинцам",
-      "body": [
-        "Сотрудники уголовного розыска УМВД по Сахалинской области задержали 50-летнего ранее судимого жителя Новосибирска.",
-        "Он подозревается в серии дистанционных мошенничеств в отношении жителей региона, пишет МВД МЕДИА (16+)."
-      ],
-      "image_url": "https://sakhalinmedia.ru/f/big/6590/6589961.jpg.webp?v=1798592652",
-      "image_hash": "88a5697cfb0930b683e2ed45dec97d1bacbd83b2",
-      "published_at": "2026-12-30T05:10:00+00:00",
-      "publication_contract": {
-        "approved": true,
-        "expected_category": "sakh_chp",
-        "final_category": "sakh_chp",
-        "event_type": "fraud",
-        "title_score": 100,
-        "title_precision": 100,
-        "title_coverage": 100,
-        "source_is_russian": true,
-        "foreign_evidence_ok": false,
-        "issues": [],
-        "policy_version": "policy-v2.8",
-        "hardening_version": "editorial-hardening-v1.7",
-        "source_warnings": [],
-        "director_review": {
-          "version": "director-v2.4",
-          "approved": true,
-          "reason": "approved",
-          "original_category": "sakh_chp",
-          "corrected_category": "sakh_chp",
-          "group": "local",
-          "event_type": "fraud",
-          "subtype": "fraud",
-          "seriousness": 72,
-          "threshold": 70,
-          "selection_utility": null,
-          "slot": null,
-          "risks": [
-            "low_value_or_repetitive_event_type",
-            "near_threshold"
-          ],
-          "title_original": "Новосибирца задержали за серию мошенничеств с продажей спецтехники сахалинцам",
-          "title_corrected": "Новосибирца задержали за серию мошенничеств с продажей спецтехники сахалинцам",
-          "title_corrections": [],
-          "title_changed": false,
-          "ai_review": null
-        }
-      },
-      "last_error": "delivery_adapter_unavailable:telegram_transport"
-    }
-  ]
+  "count": 0,
+  "items": []
 }
