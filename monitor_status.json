@@ -1,28 +1,23 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-29T22:15:04+00:00",
-  "checked_at_sakhalin": "2026-12-30T09:15:01+11:00",
+  "checked_at_utc": "2026-12-30T00:25:56+00:00",
+  "checked_at_sakhalin": "2026-12-30T11:25:53+11:00",
   "status": "error",
   "mutations_enabled": true,
   "issues": [
     {
-      "type": "mobilization_digest_missing",
-      "slot": "morning",
-      "expected_by_sakhalin": "2026-12-30T08:45:00+11:00",
-      "last_attempt": {
-        "status": "ok",
-        "mode": "evening",
-        "at_utc": "2026-12-29T09:26:02+00:00",
-        "at_sakhalin": "2026-12-29T20:26:02+11:00"
-      }
+      "type": "publisher_slot_missed",
+      "slot_sakhalin": "2026-12-30T10:00+11:00",
+      "grace_minutes": 45,
+      "last_finished_sakhalin": "2026-12-30T07:41:16+11:00"
     }
   ],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
     "finished_sakhalin": "2026-12-30T07:41:16+11:00",
-    "age_hours": 1.56,
+    "age_hours": 3.74,
     "published": 1
   },
   "last_production_attempt": {
@@ -46,11 +41,192 @@
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
     "day_sakhalin": "2026-12-30",
-    "status": "error",
+    "status": "healthy",
     "morning": {
       "due": true,
-      "published": false,
-      "record": {}
+      "published": true,
+      "record": {
+        "status": "ok",
+        "published_at_utc": "2026-12-29T22:16:31+00:00",
+        "published_at_sakhalin": "2026-12-30T09:16:31+11:00",
+        "telegram_message_id": 918,
+        "headline": "Что изменилось для запасников",
+        "evidence_count": 13,
+        "evidence_hash": "457c76b41e4add15144f0917d9a00d2876085806f9634a2e9d9638b894a544dc",
+        "source_ids": [],
+        "editorial": {
+          "version": "mobilization-delta-v3",
+          "format": "analysis-v1",
+          "assessment": {
+            "level": "yellow",
+            "basis": {
+              "key": "https://nevod.info/event/7317",
+              "origin_url": "https://t.me/iditelesom_help/8529",
+              "url": "https://nevod.info/event/7317",
+              "at": "2026-12-29T00:00:00+00:00",
+              "title": "Хабаровский край: 40-летняя женщина получила повестку для уточнения данных. Когда она пришла в военкомат, ей вклеили в военный билет мобилизационное предписание.",
+              "kind": "reported",
+              "topic": "mobilization_notice",
+              "label": "Невод (сообщение, не официальный акт)",
+              "axis": "regional_reports",
+              "date_precision": "day",
+              "date_role": "report",
+              "context_only": false
+            },
+            "checked_days": 0,
+            "coverage_complete": false,
+            "reason": "Есть отдельные сообщения, но они не подтверждают масштаб или начало новой волны.",
+            "change": ""
+          },
+          "politics_source_url": null,
+          "status": "incomplete",
+          "complete": false,
+          "checked": {
+            "official": false,
+            "practice": true
+          },
+          "extra_checked": {
+            "regional": true,
+            "regional_reports": true,
+            "legal": true
+          },
+          "effective_seen": [
+            "https://garant.ru/products/ipo/prime/doc/415381811:upcoming"
+          ],
+          "prior_message_id": 913,
+          "source_urls": [
+            "https://nevod.info/event/7317",
+            "https://ysia.ru/v-ryady-rezervistov-priglashayut-vstupit-yakutyan-dlya-sozdaniya-mobilnyh-ognevyh-grupp",
+            "https://garant.ru/products/ipo/prime/doc/415381811",
+            "https://t.me/s/iditelesom_help",
+            "https://ysia.ru",
+            "https://nevod.info/news",
+            "https://consultant.ru/law/hotdocs"
+          ],
+          "event_urls": [
+            "https://nevod.info/event/7317",
+            "https://ysia.ru/v-ryady-rezervistov-priglashayut-vstupit-yakutyan-dlya-sozdaniya-mobilnyh-ognevyh-grupp"
+          ],
+          "seen": {
+            "https://nevod.info/event/7317": "2026-12-29T00:00:00+00:00",
+            "https://ysia.ru/v-ryady-rezervistov-priglashayut-vstupit-yakutyan-dlya-sozdaniya-mobilnyh-ognevyh-grupp": "2026-12-28T02:26:20+00:00"
+          },
+          "recent": [
+            {
+              "key": "https://nevod.info/event/7317",
+              "origin_url": "https://t.me/iditelesom_help/8529",
+              "url": "https://nevod.info/event/7317",
+              "at": "2026-12-29T00:00:00+00:00",
+              "title": "Хабаровский край: 40-летняя женщина получила повестку для уточнения данных. Когда она пришла в военкомат, ей вклеили в военный билет мобилизационное предписание.",
+              "kind": "reported",
+              "topic": "mobilization_notice",
+              "label": "Невод (сообщение, не официальный акт)",
+              "axis": "regional_reports",
+              "date_precision": "day",
+              "date_role": "report",
+              "context_only": false
+            },
+            {
+              "key": "https://nevod.info/event/7316",
+              "origin_url": "https://t.me/iditelesom_help/8529",
+              "url": "https://nevod.info/event/7316",
+              "at": "2026-12-29T00:00:00+00:00",
+              "title": "Татарстан: 47-летнюю медсестру поставили на воинский учёт в 45 лет после смены паспорта и переезда в сельскую местность. В военкомате ответили, что снятие с учёта по возрасту сейчас не проводится.",
+              "kind": "reported",
+              "topic": "records",
+              "label": "Невод (сообщение, не официальный акт)",
+              "axis": "regional_reports",
+              "date_precision": "day",
+              "date_role": "report",
+              "context_only": true
+            },
+            {
+              "key": "https://nevod.info/event/7304",
+              "origin_url": "",
+              "url": "https://nevod.info/event/7304",
+              "at": "2026-12-29T00:00:00+00:00",
+              "title": "Забайкальский край: Сотрудники военного следственного отдела СК России по Читинскому гарнизону провели рейд по выявлению лиц, уклоняющихся от постановки на воинский учёт. Выявлено 14 нарушителей, их доставили в военный комиссариат.",
+              "kind": "reported",
+              "topic": "records",
+              "label": "Невод (сообщение, не официальный акт)",
+              "axis": "regional_reports",
+              "date_precision": "day",
+              "date_role": "report",
+              "context_only": true
+            },
+            {
+              "key": "https://nevod.info/event/7303",
+              "origin_url": "",
+              "url": "https://nevod.info/event/7303",
+              "at": "2026-12-29T00:00:00+00:00",
+              "title": "Республика Карелия: Военные следователи СК России по Петрозаводскому гарнизону провели рейд по выявлению натурализованных лиц, уклонившихся от постановки на воинский учёт.",
+              "kind": "reported",
+              "topic": "records",
+              "label": "Невод (сообщение, не официальный акт)",
+              "axis": "regional_reports",
+              "date_precision": "day",
+              "date_role": "report",
+              "context_only": true
+            },
+            {
+              "key": "https://nevod.info/event/7265",
+              "origin_url": "",
+              "url": "https://nevod.info/event/7265",
+              "at": "2026-12-29T00:00:00+00:00",
+              "title": "Амурская область: Сотрудники военного следственного отдела СК по Благовещенскому гарнизону вместе с полицией и военкоматом провели рейд на торговых объектах и в местах проживания иностранных граждан.",
+              "kind": "reported",
+              "topic": "records",
+              "label": "Невод (сообщение, не официальный акт)",
+              "axis": "regional_reports",
+              "date_precision": "day",
+              "date_role": "report",
+              "context_only": true
+            },
+            {
+              "key": "https://ysia.ru/v-ryady-rezervistov-priglashayut-vstupit-yakutyan-dlya-sozdaniya-mobilnyh-ognevyh-grupp",
+              "origin_url": "",
+              "url": "https://ysia.ru/v-ryady-rezervistov-priglashayut-vstupit-yakutyan-dlya-sozdaniya-mobilnyh-ognevyh-grupp",
+              "at": "2026-12-28T02:26:20+00:00",
+              "title": "В ряды резервистов приглашают вступить якутян для создания мобильных огневых групп",
+              "kind": "reported",
+              "topic": "recruitment",
+              "label": "ЯСИА (региональная публикация)",
+              "axis": "regional",
+              "date_precision": null,
+              "date_role": "report",
+              "context_only": false
+            },
+            {
+              "key": "https://ysia.ru/dlya-rezervistov-nabiraemyh-v-mobilnye-ognevye-gruppy-predusmotreny-polnye-sotsialnye-garantii",
+              "origin_url": "",
+              "url": "https://ysia.ru/dlya-rezervistov-nabiraemyh-v-mobilnye-ognevye-gruppy-predusmotreny-polnye-sotsialnye-garantii",
+              "at": "2026-12-24T06:00:26+00:00",
+              "title": "Для резервистов, набираемых в мобильные огневые группы, предусмотрены полные социальные гарантии",
+              "kind": "reported",
+              "topic": "recruitment",
+              "label": "ЯСИА (региональная публикация)",
+              "axis": "regional",
+              "date_precision": null,
+              "date_role": "report",
+              "context_only": false
+            }
+          ],
+          "dated_case_used": true,
+          "background_key": "https://t.me/iditelesom_help/8463",
+          "queued": [
+            "https://nevod.info/event/7316",
+            "https://nevod.info/event/7304",
+            "https://nevod.info/event/7303",
+            "https://nevod.info/event/7265"
+          ],
+          "diagnostics": [
+            "additional_candidates"
+          ],
+          "body_sha256": "e82ab79cfa3d5ed2951e8966f31542c2887b9979eb62b1eb5705bcc2b43cbbf4",
+          "telegram_text_sha256": "bf4c0cef2d241e6188629f1855faedc5c36d3fed025a6cc4c0b7d87a7f01da00",
+          "telegram_readback_exact": true
+        }
+      }
     },
     "evening": {
       "due": false,
@@ -59,27 +235,15 @@
     },
     "last_attempt": {
       "status": "ok",
-      "mode": "evening",
-      "at_utc": "2026-12-29T09:26:02+00:00",
-      "at_sakhalin": "2026-12-29T20:26:02+11:00"
+      "mode": "morning",
+      "at_utc": "2026-12-29T22:16:31+00:00",
+      "at_sakhalin": "2026-12-30T09:16:31+11:00"
     },
-    "missing": [
-      {
-        "type": "mobilization_digest_missing",
-        "slot": "morning",
-        "expected_by_sakhalin": "2026-12-30T08:45:00+11:00",
-        "last_attempt": {
-          "status": "ok",
-          "mode": "evening",
-          "at_utc": "2026-12-29T09:26:02+00:00",
-          "at_sakhalin": "2026-12-29T20:26:02+11:00"
-        }
-      }
-    ]
+    "missing": []
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-29T22:15:03+00:00",
+    "checked_at": "2026-12-30T00:25:55+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -475,7 +639,7 @@
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-29T22:14:59+00:00",
+    "checked_at_utc": "2026-12-30T00:25:51+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
