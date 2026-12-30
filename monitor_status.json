@@ -1,16 +1,39 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-30T18:45:04+00:00",
-  "checked_at_sakhalin": "2026-12-31T05:45:01+11:00",
-  "status": "degraded",
+  "checked_at_utc": "2026-12-30T21:59:19+00:00",
+  "checked_at_sakhalin": "2026-12-31T08:59:12+11:00",
+  "status": "error",
   "mutations_enabled": true,
-  "issues": [],
+  "issues": [
+    {
+      "type": "publisher_stale",
+      "age_hours": 5.3,
+      "limit_hours": 4.5
+    },
+    {
+      "type": "publisher_slot_missed",
+      "slot_sakhalin": "2026-12-31T07:00+11:00",
+      "grace_minutes": 45,
+      "last_finished_sakhalin": "2026-12-31T03:41:10+11:00"
+    },
+    {
+      "type": "mobilization_digest_missing",
+      "slot": "morning",
+      "expected_by_sakhalin": "2026-12-31T08:45:00+11:00",
+      "last_attempt": {
+        "status": "ok",
+        "mode": "evening",
+        "at_utc": "2026-12-30T09:14:59+00:00",
+        "at_sakhalin": "2026-12-30T20:14:59+11:00"
+      }
+    }
+  ],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
     "finished_sakhalin": "2026-12-31T03:41:10+11:00",
-    "age_hours": 2.07,
+    "age_hours": 5.3,
     "published": 0
   },
   "last_production_attempt": {
@@ -34,9 +57,9 @@
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
     "day_sakhalin": "2026-12-31",
-    "status": "healthy",
+    "status": "error",
     "morning": {
-      "due": false,
+      "due": true,
       "published": false,
       "record": {}
     },
@@ -51,11 +74,23 @@
       "at_utc": "2026-12-30T09:14:59+00:00",
       "at_sakhalin": "2026-12-30T20:14:59+11:00"
     },
-    "missing": []
+    "missing": [
+      {
+        "type": "mobilization_digest_missing",
+        "slot": "morning",
+        "expected_by_sakhalin": "2026-12-31T08:45:00+11:00",
+        "last_attempt": {
+          "status": "ok",
+          "mode": "evening",
+          "at_utc": "2026-12-30T09:14:59+00:00",
+          "at_sakhalin": "2026-12-30T20:14:59+11:00"
+        }
+      }
+    ]
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-30T18:45:03+00:00",
+    "checked_at": "2026-12-30T21:59:17+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -453,7 +488,7 @@
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-30T18:44:58+00:00",
+    "checked_at_utc": "2026-12-30T21:59:09+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
