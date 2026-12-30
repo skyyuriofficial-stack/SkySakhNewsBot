@@ -1,10 +1,65 @@
 {
   "version": "delivery-outbox-v1",
-  "generated_at_utc": "2026-12-30T16:36:19+00:00",
+  "generated_at_utc": "2026-12-30T16:41:10+00:00",
   "source_of_truth": "github_repository",
   "live_delivery_adapter": "telegram",
   "delivery_adapter_status": "healthy",
   "delivery_adapter_error": null,
-  "count": 0,
-  "items": []
+  "count": 1,
+  "items": [
+    {
+      "queued_at": "2026-12-30T16:41:10+00:00",
+      "last_attempt_at": "2026-12-30T16:41:10+00:00",
+      "delivery_attempts": 1,
+      "delivery_status": "queued",
+      "source": "TASS",
+      "source_url": "https://tass.ru/politika/28468331",
+      "category_key": "geo",
+      "category": "🧭 Геополитика",
+      "title": "Новый раунд переговоров по Украине пройдет в Абу-Даби в январе",
+      "body": [
+        "Американские представители поддерживают тесные контакты с европейскими и украинскими сторонами для достижения соглашений, которые обеспечат безопасность Москвы и Киева в будущем.",
+        "Помощник президента РФ Юрий Ушаков сообщил, что обсуждаются договоренности, гарантирующие безопасность для обеих сторон."
+      ],
+      "image_url": "https://cdn-media.tass.ru/fit/400x300_b2b00b17/tass/m2/uploads/i/20261230/9694887.jpg",
+      "image_hash": "57b1227272d35f5208a3033daf804668e19ccf27",
+      "published_at": "2026-12-30T15:14:52+00:00",
+      "publication_contract": {
+        "approved": true,
+        "expected_category": "geo",
+        "final_category": "geo",
+        "event_type": "geopolitical_event",
+        "title_score": 100,
+        "title_precision": 100,
+        "title_coverage": 100,
+        "source_is_russian": true,
+        "foreign_evidence_ok": false,
+        "issues": [],
+        "policy_version": "policy-v2.8",
+        "hardening_version": "editorial-hardening-v1.7",
+        "source_warnings": [],
+        "director_review": {
+          "version": "director-v2.4",
+          "approved": true,
+          "reason": "approved",
+          "original_category": "geo",
+          "corrected_category": "geo",
+          "group": "world",
+          "event_type": "geopolitical_event",
+          "subtype": "geopolitical_event",
+          "seriousness": 87,
+          "threshold": 78,
+          "selection_utility": null,
+          "slot": null,
+          "risks": [],
+          "title_original": "Новый раунд переговоров по Украине пройдет в Абу-Даби в январе",
+          "title_corrected": "Новый раунд переговоров по Украине пройдет в Абу-Даби в январе",
+          "title_corrections": [],
+          "title_changed": false,
+          "ai_review": null
+        }
+      },
+      "last_error": "Telegram transport error: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
+    }
+  ]
 }
