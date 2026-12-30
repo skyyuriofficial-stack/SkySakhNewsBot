@@ -1,47 +1,35 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-30T07:49:46+00:00",
-  "checked_at_sakhalin": "2026-12-30T18:49:42+11:00",
-  "status": "error",
+  "checked_at_utc": "2026-12-30T07:56:36+00:00",
+  "checked_at_sakhalin": "2026-12-30T18:56:32+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_stale",
-      "age_hours": 7.26,
-      "limit_hours": 4.5
-    },
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2026-12-30T16:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2026-12-30T11:34:24+11:00"
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2026-12-30T11:34:24+11:00",
-    "age_hours": 7.26,
-    "published": 2
+    "finished_sakhalin": "2026-12-30T18:56:04+11:00",
+    "age_hours": 0.01,
+    "published": 1
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2026-12-30T00:34:24+00:00",
+    "checked_at_utc": "2026-12-30T07:56:04+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 2,
-    "director_approved": 7,
-    "ai_calls": 2,
+    "published": 1,
+    "director_approved": 5,
+    "ai_calls": 4,
     "ai_api_fail": 2,
-    "ai_budget_exhausted": 0,
+    "ai_budget_exhausted": 1,
     "ai_draft_empty_plan": 0,
     "ai_draft_unavailable_plan": 2,
     "telegram_fail": 0,
     "publication_contract_blocked": 0,
-    "production_slot": "2026-12-30T10:00+1100"
+    "production_slot": "2026-12-30T16:00+1100"
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
@@ -248,7 +236,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-30T07:49:45+00:00",
+    "checked_at": "2026-12-30T07:56:35+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -261,19 +249,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 887,
-      "title": "Крышу пострадавшей от пожара многоэтажки в Углегорске восстановят за два месяца",
-      "category_key": "sakh_chp",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "sakh_chp",
-      "title_issues": []
-    },
     {
       "message_id": 888,
       "title": "Бюрократию теперь можно поручить нейросети — в Яндекс Браузере появился ИИ-агент «Действуй на сайтах»",
@@ -520,6 +495,19 @@
       "review_reason": "approved",
       "corrected_category": "it",
       "title_issues": []
+    },
+    {
+      "message_id": 921,
+      "title": "Жители Шикотана ощутили землетрясение магнитудой 4,2",
+      "category_key": "sakh_quake",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "sakh_quake",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -566,16 +554,16 @@
     },
     "distribution_error": 16.0,
     "subtype_counts": {
-      "major_emergency": 5,
       "major_it": 8,
+      "major_emergency": 4,
       "geopolitical_event": 1,
       "military_security": 2,
       "macro_economy": 2,
       "political_decision": 1,
-      "fatal_incident": 1
+      "fatal_incident": 1,
+      "earthquake": 1
     },
     "sequence": [
-      "local",
       "it",
       "it",
       "local",
@@ -594,10 +582,10 @@
       "ru_safety",
       "ru_pol",
       "local",
-      "it"
+      "it",
+      "local"
     ],
     "category_sequence": [
-      "sakh_chp",
       "it",
       "it",
       "sakh_chp",
@@ -616,10 +604,10 @@
       "ru_incident",
       "ru_pol",
       "sakh_chp",
-      "it"
+      "it",
+      "sakh_quake"
     ],
     "source_sequence": [
-      "astv",
       "exploit exploitex",
       "exploit exploitex",
       "astv",
@@ -638,14 +626,15 @@
       "astv",
       "astv",
       "sakhalinmedia.ru",
-      "sakhalinmedia.ru"
+      "sakhalinmedia.ru",
+      "astv"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-30T07:49:40+00:00",
+    "checked_at_utc": "2026-12-30T07:56:30+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
