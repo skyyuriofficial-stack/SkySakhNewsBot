@@ -1,8 +1,8 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2026-12-31T22:10:20+00:00",
-  "checked_at_sakhalin": "2027-01-01T09:10:14+11:00",
+  "checked_at_utc": "2026-12-31T23:00:03+00:00",
+  "checked_at_sakhalin": "2027-01-01T09:59:58+11:00",
   "status": "degraded",
   "mutations_enabled": true,
   "issues": [],
@@ -10,7 +10,7 @@
     "version": "stable-v12.1",
     "status": "ok",
     "finished_sakhalin": "2027-01-01T09:09:40+11:00",
-    "age_hours": 0.01,
+    "age_hours": 0.84,
     "published": 0
   },
   "last_production_attempt": {
@@ -300,7 +300,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-31T22:10:18+00:00",
+    "checked_at": "2026-12-31T23:00:01+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -699,7 +699,7 @@
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2026-12-31T22:10:11+00:00",
+    "checked_at_utc": "2026-12-31T22:59:56+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
