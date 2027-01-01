@@ -1,47 +1,35 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2027-01-01T08:04:48+00:00",
-  "checked_at_sakhalin": "2027-01-01T19:04:42+11:00",
-  "status": "error",
+  "checked_at_utc": "2027-01-01T08:08:37+00:00",
+  "checked_at_sakhalin": "2027-01-01T19:08:32+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_stale",
-      "age_hours": 4.87,
-      "limit_hours": 4.5
-    },
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2027-01-01T16:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2027-01-01T14:12:53+11:00"
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2027-01-01T14:12:53+11:00",
-    "age_hours": 4.87,
-    "published": 0
+    "finished_sakhalin": "2027-01-01T19:08:07+11:00",
+    "age_hours": 0.01,
+    "published": 1
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2027-01-01T03:12:53+00:00",
+    "checked_at_utc": "2027-01-01T08:08:07+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 0,
-    "director_approved": 4,
-    "ai_calls": 4,
+    "published": 1,
+    "director_approved": 5,
+    "ai_calls": 3,
     "ai_api_fail": 3,
-    "ai_budget_exhausted": 1,
+    "ai_budget_exhausted": 0,
     "ai_draft_empty_plan": 0,
     "ai_draft_unavailable_plan": 3,
     "telegram_fail": 0,
     "publication_contract_blocked": 1,
-    "production_slot": "2027-01-01T13:00+1100"
+    "production_slot": "2027-01-01T19:00+1100"
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
@@ -312,7 +300,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2027-01-01T08:04:46+00:00",
+    "checked_at": "2027-01-01T08:08:36+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -325,19 +313,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 904,
-      "title": "Без прямых переговоров с Владимиром Путиным конфликт на Украине не завершится , заявил президент Финляндии Александр Стубб в интервью The Telegraph",
-      "category_key": "geo",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "geo",
-      "title_issues": []
-    },
     {
       "message_id": 906,
       "title": "Зеленский приветствует удар по России с использованием только украинских баллистических и крылатых ракет",
@@ -584,6 +559,19 @@
       "review_reason": "approved",
       "corrected_category": "sakh_chp",
       "title_issues": []
+    },
+    {
+      "message_id": 934,
+      "title": "Днем 2 января ураганная метель на Сахалине и Курилах усилится и достигнет апогея",
+      "category_key": "sakh",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "sakh",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -605,11 +593,11 @@
       "it": 5.0
     },
     "counts": {
-      "local": 5,
+      "local": 6,
       "ru_pol": 1,
       "ru_eco": 2,
       "ru_safety": 1,
-      "world": 5,
+      "world": 4,
       "it": 6
     },
     "scaled_targets": {
@@ -621,16 +609,15 @@
       "it": 1.0
     },
     "deficits": {
-      "local": 1.0,
+      "local": 0.0,
       "ru_pol": 3.0,
       "ru_eco": 2.0,
       "ru_safety": 2.0,
-      "world": -3.0,
+      "world": -2.0,
       "it": -5.0
     },
-    "distribution_error": 16.0,
+    "distribution_error": 14.0,
     "subtype_counts": {
-      "geopolitical_event": 3,
       "military_security": 2,
       "major_it": 6,
       "macro_economy": 2,
@@ -638,10 +625,11 @@
       "political_decision": 1,
       "fatal_incident": 1,
       "earthquake": 1,
-      "air_quality_hazard": 1
+      "geopolitical_event": 2,
+      "air_quality_hazard": 1,
+      "severe_weather": 1
     },
     "sequence": [
-      "world",
       "world",
       "it",
       "ru_eco",
@@ -660,10 +648,10 @@
       "it",
       "world",
       "local",
+      "local",
       "local"
     ],
     "category_sequence": [
-      "geo",
       "world_ru",
       "it",
       "ru_eco",
@@ -682,10 +670,10 @@
       "it",
       "geo",
       "sakh_chp",
-      "sakh_chp"
+      "sakh_chp",
+      "sakh"
     ],
     "source_sequence": [
-      "rbc news rbc news",
       "bbc world",
       "exploit exploitex",
       "astv",
@@ -704,6 +692,7 @@
       "bbc technology",
       "tass",
       "sakh.online",
+      "sakh.online",
       "sakh.online"
     ],
     "retrospective_anomalies": [],
@@ -711,7 +700,7 @@
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2027-01-01T08:04:39+00:00",
+    "checked_at_utc": "2027-01-01T08:08:30+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -741,14 +730,14 @@
   "warnings": [
     {
       "type": "thematic_mix_drift",
-      "distribution_error": 16.0,
+      "distribution_error": 14.0,
       "limit": 8.0,
       "counts": {
-        "local": 5,
+        "local": 6,
         "ru_pol": 1,
         "ru_eco": 2,
         "ru_safety": 1,
-        "world": 5,
+        "world": 4,
         "it": 6
       },
       "targets": {
@@ -760,11 +749,11 @@
         "it": 1
       },
       "deficits": {
-        "local": 1.0,
+        "local": 0.0,
         "ru_pol": 3.0,
         "ru_eco": 2.0,
         "ru_safety": 2.0,
-        "world": -3.0,
+        "world": -2.0,
         "it": -5.0
       }
     }
