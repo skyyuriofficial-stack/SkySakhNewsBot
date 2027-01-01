@@ -1,127 +1,16 @@
 {
   "version": "mobilization-digest-v1.3",
-  "last_run_utc": "2027-01-01T09:39:47+00:00",
-  "last_run_sakhalin": "2027-01-01T20:39:47+11:00",
-  "mode": "evening",
+  "last_run_utc": "2027-01-01T22:41:32+00:00",
+  "last_run_sakhalin": "2027-01-02T09:41:32+11:00",
+  "mode": "morning",
   "status": "ok",
   "dry_run": false,
-  "telegram_message_id": 935,
-  "evidence_count": 20,
-  "evidence_hash": "7f56ba045518a0b49469d51a92c00f6d12b2d595d3475dba6d14e94e4e067edc",
+  "telegram_message_id": 936,
+  "evidence_count": 21,
+  "evidence_hash": "929152565f572d5ab65202d1a3ce9ca6e4c8d598316220d3c55353540626438f",
   "headline": "Что изменилось для запасников",
   "source_ids": [],
   "slots": {
-    "2026-12-12": {
-      "morning": {
-        "status": "ok",
-        "published_at_utc": "2026-12-11T22:30:14+00:00",
-        "published_at_sakhalin": "2026-12-12T09:30:14+11:00",
-        "telegram_message_id": 811,
-        "headline": "Что изменилось для запасников",
-        "evidence_count": 20,
-        "evidence_hash": "1bed451f01f0f70f76c609b64280e75e8499874dd57ee494432d99ef4dfb28f5",
-        "source_ids": [],
-        "editorial": {
-          "version": "mobilization-delta-v3",
-          "format": "analysis-v1",
-          "assessment": {
-            "level": "gray",
-            "basis": null,
-            "checked_days": 0,
-            "coverage_complete": false,
-            "reason": "Нет достаточного охвата или независимой опоры для оценки. Отсутствие свежего подтверждения не означает снижения риска.",
-            "change": ""
-          },
-          "politics_source_url": "https://theguardian.com/us-news/live/2026/dec/11/senate-shutdown-bill-funding-donald-trump-latest-news-updates",
-          "status": "incomplete",
-          "complete": false,
-          "checked": {
-            "official": false,
-            "practice": true
-          },
-          "prior_message_id": 807,
-          "source_urls": [
-            "https://theguardian.com/us-news/live/2026/dec/11/senate-shutdown-bill-funding-donald-trump-latest-news-updates",
-            "https://t.me/s/iditelesom_help"
-          ],
-          "event_urls": [],
-          "seen": {},
-          "recent": [],
-          "dated_case_used": true,
-          "background_key": null,
-          "queued": [],
-          "diagnostics": [],
-          "body_sha256": "d0cfad6b0eec72a73f018c38da6a9c240642875271df025257d71e79bc6ec73e",
-          "telegram_text_sha256": "192244f10020cd4d7fa2948738ad40aad46cf98a0402edc3f2ccc5c50a5dc063",
-          "telegram_readback_exact": true
-        }
-      },
-      "evening": {
-        "status": "ok",
-        "published_at_utc": "2026-12-12T10:44:44+00:00",
-        "published_at_sakhalin": "2026-12-12T21:44:44+11:00",
-        "telegram_message_id": 812,
-        "headline": "Что изменилось для запасников",
-        "evidence_count": 19,
-        "evidence_hash": "6f0136b63f02671f9225b8c5acc6be020d30029c28054104cea54aad5b397906",
-        "source_ids": [],
-        "editorial": {
-          "version": "mobilization-delta-v3",
-          "format": "analysis-v1",
-          "assessment": {
-            "level": "yellow",
-            "basis": {
-              "key": "https://t.me/iditelesom_help/8428",
-              "url": "https://t.me/iditelesom_help/8428",
-              "at": "2026-12-12T09:29:01+00:00",
-              "title": "Призывники и запасники продолжают успешно сниматься с воинского учёта — в том числе с действующими повестками",
-              "kind": "reported",
-              "topic": "records"
-            },
-            "checked_days": 0,
-            "coverage_complete": false,
-            "reason": "Есть сообщение о практике, но по нему нельзя подтвердить масштаб или новую волну.",
-            "change": ""
-          },
-          "politics_source_url": "https://bbc.co.uk/news/articles/c6y80m73jd1go",
-          "status": "incomplete",
-          "complete": false,
-          "checked": {
-            "official": false,
-            "practice": true
-          },
-          "prior_message_id": 811,
-          "source_urls": [
-            "https://t.me/iditelesom_help/8428",
-            "https://bbc.co.uk/news/articles/c6y80m73jd1go",
-            "https://t.me/s/iditelesom_help"
-          ],
-          "event_urls": [
-            "https://t.me/iditelesom_help/8428"
-          ],
-          "seen": {
-            "https://t.me/iditelesom_help/8428": "2026-12-12T09:29:01+00:00"
-          },
-          "recent": [
-            {
-              "key": "https://t.me/iditelesom_help/8428",
-              "url": "https://t.me/iditelesom_help/8428",
-              "at": "2026-12-12T09:29:01+00:00",
-              "title": "Призывники и запасники продолжают успешно сниматься с воинского учёта — в том числе с действующими повестками",
-              "kind": "reported",
-              "topic": "records"
-            }
-          ],
-          "dated_case_used": true,
-          "background_key": null,
-          "queued": [],
-          "diagnostics": [],
-          "body_sha256": "c0b4f672d17549f6824814b3332e7f51b034d6d1876945e1afaafc54e99aada7",
-          "telegram_text_sha256": "776e19d2d087ddc256ae720b36017427fa94983fa7f351b8e67b440b0a92fb73",
-          "telegram_readback_exact": true
-        }
-      }
-    },
     "2026-12-13": {
       "morning": {
         "status": "ok",
@@ -3637,13 +3526,260 @@
           "telegram_readback_exact": true
         }
       }
+    },
+    "2027-01-02": {
+      "morning": {
+        "status": "ok",
+        "published_at_utc": "2027-01-01T22:41:32+00:00",
+        "published_at_sakhalin": "2027-01-02T09:41:32+11:00",
+        "telegram_message_id": 936,
+        "headline": "Что изменилось для запасников",
+        "evidence_count": 21,
+        "evidence_hash": "929152565f572d5ab65202d1a3ce9ca6e4c8d598316220d3c55353540626438f",
+        "source_ids": [],
+        "editorial": {
+          "version": "mobilization-delta-v3",
+          "format": "analysis-v1",
+          "assessment": {
+            "level": "yellow",
+            "basis": {
+              "key": "https://t.me/iditelesom_help/8537",
+              "url": "https://t.me/iditelesom_help/8537",
+              "at": "2026-12-30T00:19:01+00:00",
+              "title": "Запасники сталкиваются с ограничениями при замене водительских прав, сдаче экзаменов в ГИБДД и сделках с недвижимостью",
+              "kind": "reported",
+              "topic": "notice"
+            },
+            "checked_days": 0,
+            "coverage_complete": false,
+            "reason": "Есть отдельные сообщения, но они не подтверждают масштаб или начало новой волны.",
+            "change": "Уровень без изменений."
+          },
+          "politics_source_url": "https://interfax.ru/russia/1140075",
+          "status": "incomplete",
+          "complete": false,
+          "checked": {
+            "official": false,
+            "practice": true
+          },
+          "extra_checked": {
+            "regional": true,
+            "regional_reports": true,
+            "legal": true
+          },
+          "effective_seen": [
+            "https://garant.ru/products/ipo/prime/doc/415381811:effective",
+            "https://garant.ru/products/ipo/prime/doc/415381811:upcoming"
+          ],
+          "prior_message_id": 935,
+          "source_urls": [
+            "https://t.me/iditelesom_help/8537",
+            "https://nevod.info/event/7378",
+            "https://interfax.ru/russia/1140075",
+            "https://t.me/s/iditelesom_help",
+            "https://ysia.ru",
+            "https://nevod.info/news",
+            "https://consultant.ru/law/hotdocs"
+          ],
+          "event_urls": [
+            "https://nevod.info/event/7378"
+          ],
+          "seen": {
+            "https://nevod.info/event/7317": "2026-12-29T00:00:00+00:00",
+            "https://ysia.ru/v-ryady-rezervistov-priglashayut-vstupit-yakutyan-dlya-sozdaniya-mobilnyh-ognevyh-grupp": "2026-12-28T02:26:20+00:00",
+            "https://t.me/iditelesom_help/8537": "2026-12-30T00:19:01+00:00",
+            "https://nevod.info/event/7328": "2026-12-30T00:00:00+00:00",
+            "https://nevod.info/event/7322": "2026-12-30T00:00:00+00:00",
+            "https://nevod.info/event/7384": "2026-12-31T00:00:00+00:00",
+            "https://nevod.info/event/7386": "2026-12-31T00:00:00+00:00",
+            "https://nevod.info/event/7394": "2027-01-01T00:00:00+00:00",
+            "https://nevod.info/event/7378": "2026-12-31T00:00:00+00:00"
+          },
+          "recent": [
+            {
+              "key": "https://nevod.info/event/7394",
+              "origin_url": "",
+              "url": "https://nevod.info/event/7394",
+              "at": "2027-01-01T00:00:00+00:00",
+              "title": "Мурманская область: Военные следователи СК России провели межведомственный рейд на строительных площадках. Проверяли граждан, получивших российское гражданство, но не вставших на воинский учёт. Выявленных доставили в военкомат.",
+              "kind": "reported",
+              "topic": "records",
+              "label": "Невод (сообщение, не официальный акт)",
+              "axis": "regional_reports",
+              "date_precision": "day",
+              "date_role": "report",
+              "context_only": true
+            },
+            {
+              "key": "https://nevod.info/event/7386",
+              "origin_url": "",
+              "url": "https://nevod.info/event/7386",
+              "at": "2026-12-31T00:00:00+00:00",
+              "title": "Санкт-Петербург: Сотрудники военного следственного отдела СК России по Краснознаменскому гарнизону провели в Санкт-Петербурге рейд по соблюдению миграционного законодательства и требований воинского учёта.",
+              "kind": "reported",
+              "topic": "records",
+              "label": "Невод (сообщение, не официальный акт)",
+              "axis": "regional_reports",
+              "date_precision": "day",
+              "date_role": "report",
+              "context_only": true
+            },
+            {
+              "key": "https://nevod.info/event/7384",
+              "origin_url": "",
+              "url": "https://nevod.info/event/7384",
+              "at": "2026-12-31T00:00:00+00:00",
+              "title": "Мурманская область: Военные следователи Северного флота сообщили о рейде по проверке соблюдения законодательства о воинском учёте в Кольском районе Мурманской области.",
+              "kind": "reported",
+              "topic": "records",
+              "label": "Невод (сообщение, не официальный акт)",
+              "axis": "regional_reports",
+              "date_precision": "day",
+              "date_role": "report",
+              "context_only": true
+            },
+            {
+              "key": "https://nevod.info/event/7378",
+              "origin_url": "",
+              "url": "https://nevod.info/event/7378",
+              "at": "2026-12-31T00:00:00+00:00",
+              "title": "Забайкальский край: Военные следователи СК России провели рейд по торговым точкам в Забайкальском крае, выявляя граждан, принявших гражданство и не вставших на воинский учёт. Выявленных доставили в военкомат.",
+              "kind": "reported",
+              "topic": "records",
+              "label": "Невод (сообщение, не официальный акт)",
+              "axis": "regional_reports",
+              "date_precision": "day",
+              "date_role": "report",
+              "context_only": true
+            },
+            {
+              "key": "https://t.me/iditelesom_help/8537",
+              "url": "https://t.me/iditelesom_help/8537",
+              "at": "2026-12-30T00:19:01+00:00",
+              "title": "Запасники сталкиваются с ограничениями при замене водительских прав, сдаче экзаменов в ГИБДД и сделках с недвижимостью",
+              "kind": "reported",
+              "topic": "notice"
+            },
+            {
+              "key": "https://nevod.info/event/7367",
+              "origin_url": "",
+              "url": "https://nevod.info/event/7367",
+              "at": "2026-12-30T00:00:00+00:00",
+              "title": "Орловская область: Губернатор Орловской области распорядился создать комиссии по постановке части юношей на воинский учёт. Первоначальная постановка пройдёт с 1 января по 31 марта 2027 года.",
+              "kind": "reported",
+              "topic": "records",
+              "label": "Невод (сообщение, не официальный акт)",
+              "axis": "regional_reports",
+              "date_precision": "day",
+              "date_role": "report",
+              "context_only": true
+            },
+            {
+              "key": "https://nevod.info/event/7362",
+              "origin_url": "",
+              "url": "https://nevod.info/event/7362",
+              "at": "2026-12-30T00:00:00+00:00",
+              "title": "Новости мобилизации: Председатель СК заявил, что около 30 тысяч выходцев из Средней Азии, получивших гражданство РФ и не вставших на воинский учёт, выявлены в ходе проверок и отправлены на СВО.",
+              "kind": "reported",
+              "topic": "records",
+              "label": "Невод (сообщение, не официальный акт)",
+              "axis": "regional_reports",
+              "date_precision": "day",
+              "date_role": "report",
+              "context_only": true
+            },
+            {
+              "key": "https://nevod.info/event/7347",
+              "origin_url": "",
+              "url": "https://nevod.info/event/7347",
+              "at": "2026-12-30T00:00:00+00:00",
+              "title": "Рязанская область: Военные следователи СК по Рязанскому гарнизону вместе с инспекторами ГАИ провели рейд и проверили 12 человек, получивших российское гражданство и не вставших на воинский учёт.",
+              "kind": "reported",
+              "topic": "records",
+              "label": "Невод (сообщение, не официальный акт)",
+              "axis": "regional_reports",
+              "date_precision": "day",
+              "date_role": "report",
+              "context_only": true
+            },
+            {
+              "key": "https://nevod.info/event/7331",
+              "origin_url": "",
+              "url": "https://nevod.info/event/7331",
+              "at": "2026-12-30T00:00:00+00:00",
+              "title": "Москва: Во время проверки иностранцев в хостеле на северо-западе Москвы 11 человек, получивших российское гражданство и не вставших на воинский учёт, доставили в военкомат. Всего полиция проверила более 1800 иностранцев.",
+              "kind": "reported",
+              "topic": "records",
+              "label": "Невод (сообщение, не официальный акт)",
+              "axis": "regional_reports",
+              "date_precision": "day",
+              "date_role": "report",
+              "context_only": true
+            },
+            {
+              "key": "https://nevod.info/event/7328",
+              "origin_url": "",
+              "url": "https://nevod.info/event/7328",
+              "at": "2026-12-30T00:00:00+00:00",
+              "title": "Приморский край: Сообщается о создании на предприятиях Приморья мобильных огневых групп (МОГ) для защиты объектов критической инфраструктуры от атак БПЛА и наборе в мобилизационный резерв.",
+              "kind": "reported",
+              "topic": "scope",
+              "label": "Невод (сообщение, не официальный акт)",
+              "axis": "regional_reports",
+              "date_precision": "day",
+              "date_role": "report",
+              "context_only": false
+            },
+            {
+              "key": "https://nevod.info/event/7322",
+              "origin_url": "https://t.me/iditelesom_help/8537",
+              "url": "https://nevod.info/event/7322",
+              "at": "2026-12-30T00:00:00+00:00",
+              "title": "Татарстан: 31-летнему запаснику в Казани не удалось зарегистрировать договор долевого участия из-за ограничений за неявку по электронной повестке; об ограничениях ему сообщили из Росреестра.",
+              "kind": "reported",
+              "topic": "notice",
+              "label": "Невод (сообщение, не официальный акт)",
+              "axis": "regional_reports",
+              "date_precision": "day",
+              "date_role": "report",
+              "context_only": false
+            },
+            {
+              "key": "https://nevod.info/event/7317",
+              "origin_url": "https://t.me/iditelesom_help/8529",
+              "url": "https://nevod.info/event/7317",
+              "at": "2026-12-29T00:00:00+00:00",
+              "title": "Хабаровский край: 40-летняя женщина получила повестку для уточнения данных. Когда она пришла в военкомат, ей вклеили в военный билет мобилизационное предписание.",
+              "kind": "reported",
+              "topic": "mobilization_notice",
+              "label": "Невод (сообщение, не официальный акт)",
+              "axis": "regional_reports",
+              "date_precision": "day",
+              "date_role": "report",
+              "context_only": false
+            }
+          ],
+          "dated_case_used": true,
+          "background_key": "https://t.me/iditelesom_help/8463",
+          "queued": [
+            "https://nevod.info/event/7347",
+            "https://nevod.info/event/7331"
+          ],
+          "diagnostics": [
+            "additional_candidates"
+          ],
+          "body_sha256": "ce1621cfdf7f9380bbe597118181671f1a0f1fad711c75ec750b2dbacbef21f7",
+          "telegram_text_sha256": "6b3b5769561d01ce3fda709bd39baa22c00fe3d71bdc86c956093fd651bc3d20",
+          "telegram_readback_exact": true
+        }
+      }
     }
   },
   "last_attempt": {
     "status": "ok",
-    "mode": "evening",
-    "at_utc": "2027-01-01T09:39:47+00:00",
-    "at_sakhalin": "2027-01-01T20:39:47+11:00"
+    "mode": "morning",
+    "at_utc": "2027-01-01T22:41:32+00:00",
+    "at_sakhalin": "2027-01-02T09:41:32+11:00"
   },
   "telegram_health": {
     "checked_at_utc": "2026-11-14T01:21:35+00:00",
