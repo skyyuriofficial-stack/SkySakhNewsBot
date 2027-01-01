@@ -709,7 +709,8 @@
     "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
     "https://tass.ru/politika/28468331",
     "https://sakhalinmedia.ru/news/2728813/",
-    "https://sakh.online/news/18/2026-12-31/vosem-chelovek-spasli-iz-zadymlennoy-pyatietazhki-v-yuzhno-sahalinske-536042"
+    "https://sakh.online/news/18/2026-12-31/vosem-chelovek-spasli-iz-zadymlennoy-pyatietazhki-v-yuzhno-sahalinske-536042",
+    "https://sakh.online/news/18/2027-01-01/sinoptiki-na-yuzhnye-rayony-sahalina-1-yanvarya-obrushitsya-metel-s-poryvami-vetra-26-m-s-536056"
   ],
   "published_title_hashes": [
     "21a88722913b65f109ff323df10d29555d715a68",
@@ -1422,192 +1423,11 @@
     "320969564566a7dc0df3078779adb1a1d336bc71",
     "e27e8104de43190976bdd8da135fe277265a89ea",
     "a7399e4be52a1cfdd6c2e895f7fc78471580a958",
-    "88f03d5446fd0a223b01d0d5e5c29a5ce5fa0b69"
+    "88f03d5446fd0a223b01d0d5e5c29a5ce5fa0b69",
+    "97a51cf8b0f411b9a93bea6c8fb2ff04f6940331"
   ],
-  "last_run_sakhalin": "2027-01-01T09:09:40+11:00",
+  "last_run_sakhalin": "2027-01-01T11:25:24+11:00",
   "last_posts": [
-    {
-      "time_sakhalin": "2026-12-14T19:14:43+11:00",
-      "source": "ASTV",
-      "category": "🇷🇺 Россия / происшествия",
-      "category_key": "ru_incident",
-      "title": "Во Владивостоке пенсионер ударил прохожего, а тот умер",
-      "url": "https://astv.ru/news/criminal/2026-12-14-vo-vladivostoke-pensioner-udaril-prohozhego-a-tot-umer",
-      "image_url": "https://astv.ru/content/NewsImage/35/d8/35d84a85-41b3-4d9b-9a7d-934b13a128ca_3.jpg",
-      "image_hash": "889f9ab7d2c4c5f927e0e1edc377434105390cd8",
-      "topic_cluster": "ru_incident:владивостоке_пенсионер_ударил_прохожего",
-      "published_at": "2026-12-13T13:00:00+00:00",
-      "with_image": true,
-      "publish_method": "sendPhoto/upload_original_html",
-      "grounded_evidence": true,
-      "news_director": {
-        "version": "director-v2.4",
-        "approved": true,
-        "reason": "approved",
-        "original_category": "ru_incident",
-        "corrected_category": "ru_incident",
-        "group": "ru_safety",
-        "event_type": "fatal_incident",
-        "subtype": "fatal_incident",
-        "seriousness": 99,
-        "threshold": 76,
-        "selection_utility": 127.0,
-        "slot": 1,
-        "risks": [],
-        "title_original": "Во Владивостоке пенсионер ударил прохожего, а тот умер",
-        "title_corrected": "Во Владивостоке пенсионер ударил прохожего, а тот умер",
-        "title_corrections": [],
-        "title_changed": false,
-        "ai_review": null,
-        "final_title_checked": true,
-        "final_category_checked": true,
-        "final_autocorrection": null
-      },
-      "source_title": "Во Владивостоке пенсионер ударил прохожего, а тот умер",
-      "source_text_excerpt": "Подозреваемому оказалось 65 лет Во Владивостоке сотрудники отдела полиции № 5 УМВД задержали 65-летнего мужчину, которого подозревают в причинении тяжкого вреда здоровью местному жителю, повлекшем его смерть, передает РИА VladNews со ссылкой на пресс-службу УМВД России по Владивостоку. Поводом для проверки стало сообщение из больницы: на улице Давыдова был обнаружен 48-летний мужчина с тяжелой черепно-мозговой травмой. Пострадавшего экстренно доставили в реанимацию. По данным полиции, к нему внезапно подбежал неизвестный, нанес удар и скрылся. В ходе оперативно-розыскных мероприятий правоохранители установили личность предполагаемого нападавшего и задержали его. Следователем возбуждено уголовное дело по ч. 4 ст. 111 УК РФ. Подозреваемый помещен в порядке ст. 91 УПК РФ. Позже пострадавший скончался в больнице.",
-      "title_original": null,
-      "footer": "РОССИЯ | ПРОИСШЕСТВИЯ",
-      "published_row": {
-        "reject": false,
-        "title_ru": "Во Владивостоке пенсионер ударил прохожего, а тот умер",
-        "body": [
-          "Подозреваемому оказалось 65 лет Во Владивостоке сотрудники отдела полиции № 5 УМВД задержали 65-летнего мужчину, которого подозревают в причинении тяжкого вреда здоровью местному жителю, повлекшем его смерть, передает РИА VladNews со ссылкой на пресс-службу УМВД России по Владивостоку.",
-          "Поводом для проверки стало сообщение из больницы: на улице Давыдова был обнаружен 48-летний мужчина с тяжелой черепно-мозговой травмой."
-        ],
-        "footer": "РОССИЯ | ПРОИСШЕСТВИЯ",
-        "editorial_mode": "extractive_fallback",
-        "editorial_gate": {
-          "approved": true,
-          "title_matches_source": 100,
-          "category_matches_story": 100,
-          "facts_supported": true,
-          "meaning_changed": false,
-          "mode": "deterministic+extractive",
-          "issues": [],
-          "reclassified_from": "sakh_chp",
-          "reclassified_to": "ru_incident"
-        },
-        "news_director": {
-          "version": "director-v2.4",
-          "approved": true,
-          "reason": "approved",
-          "original_category": "ru_incident",
-          "corrected_category": "ru_incident",
-          "group": "ru_safety",
-          "event_type": "fatal_incident",
-          "subtype": "fatal_incident",
-          "seriousness": 99,
-          "threshold": 76,
-          "selection_utility": 127.0,
-          "slot": 1,
-          "risks": [],
-          "title_original": "Во Владивостоке пенсионер ударил прохожего, а тот умер",
-          "title_corrected": "Во Владивостоке пенсионер ударил прохожего, а тот умер",
-          "title_corrections": [],
-          "title_changed": false,
-          "ai_review": null,
-          "final_title_checked": true,
-          "final_category_checked": true,
-          "final_autocorrection": null
-        },
-        "publication_contract": {
-          "approved": true,
-          "expected_category": "ru_incident",
-          "final_category": "ru_incident",
-          "event_type": "fatal_incident",
-          "title_score": 100,
-          "title_precision": 100,
-          "title_coverage": 100,
-          "source_is_russian": true,
-          "foreign_evidence_ok": false,
-          "issues": [],
-          "policy_version": "policy-v2.8",
-          "hardening_version": "editorial-hardening-v1.7",
-          "source_warnings": [],
-          "director_review": {
-            "version": "director-v2.4",
-            "approved": true,
-            "reason": "approved",
-            "original_category": "ru_incident",
-            "corrected_category": "ru_incident",
-            "group": "ru_safety",
-            "event_type": "fatal_incident",
-            "subtype": "fatal_incident",
-            "seriousness": 98,
-            "threshold": 76,
-            "selection_utility": null,
-            "slot": null,
-            "risks": [],
-            "title_original": "Во Владивостоке пенсионер ударил прохожего, а тот умер",
-            "title_corrected": "Во Владивостоке пенсионер ударил прохожего, а тот умер",
-            "title_corrections": [],
-            "title_changed": false,
-            "ai_review": null
-          }
-        }
-      },
-      "published_caption": "🇷🇺 Россия / происшествия\n\n<b>Во Владивостоке пенсионер ударил прохожего, а тот умер</b>\n\nПодозреваемому оказалось 65 лет Во Владивостоке сотрудники отдела полиции № 5 УМВД задержали 65-летнего мужчину, которого подозревают в причинении тяжкого вреда здоровью местному жителю, повлекшем его смерть, передает РИА VladNews со ссылкой на пресс-службу УМВД России по Владивостоку.\n\nПоводом для проверки стало сообщение из больницы: на улице Давыдова был обнаружен 48-летний мужчина с тяжелой черепно-мозговой травмой.\n\nРОССИЯ | ПРОИСШЕСТВИЯ · <a href=\"https://astv.ru/news/criminal/2026-12-14-vo-vladivostoke-pensioner-udaril-prohozhego-a-tot-umer\">ASTV</a>",
-      "publication_contract": {
-        "approved": true,
-        "expected_category": "ru_incident",
-        "final_category": "ru_incident",
-        "event_type": "fatal_incident",
-        "title_score": 100,
-        "title_precision": 100,
-        "title_coverage": 100,
-        "source_is_russian": true,
-        "foreign_evidence_ok": false,
-        "issues": [],
-        "policy_version": "policy-v2.8",
-        "hardening_version": "editorial-hardening-v1.7",
-        "source_warnings": [],
-        "director_review": {
-          "version": "director-v2.4",
-          "approved": true,
-          "reason": "approved",
-          "original_category": "ru_incident",
-          "corrected_category": "ru_incident",
-          "group": "ru_safety",
-          "event_type": "fatal_incident",
-          "subtype": "fatal_incident",
-          "seriousness": 98,
-          "threshold": 76,
-          "selection_utility": null,
-          "slot": null,
-          "risks": [],
-          "title_original": "Во Владивостоке пенсионер ударил прохожего, а тот умер",
-          "title_corrected": "Во Владивостоке пенсионер ударил прохожего, а тот умер",
-          "title_corrections": [],
-          "title_changed": false,
-          "ai_review": null
-        }
-      },
-      "publisher_version": "stable-v12.1",
-      "telegram_message_id": 819,
-      "telegram_chat_id": -1003918486965,
-      "media_required": true,
-      "media_type": "photo",
-      "media_origin": "source_article_or_feed",
-      "media_delivery_mode": "upload_original_html",
-      "media_delivery_recovered": false,
-      "media_delivery_attempts": 1,
-      "editorial_gate": {
-        "approved": true,
-        "title_matches_source": 100,
-        "category_matches_story": 100,
-        "facts_supported": true,
-        "meaning_changed": false,
-        "mode": "deterministic+extractive",
-        "issues": [],
-        "reclassified_from": "sakh_chp",
-        "reclassified_to": "ru_incident"
-      },
-      "post_audit": {
-        "version": "post-audit-v1.1",
-        "approved": true,
-        "checked_at": "2026-12-19T02:38:12+00:00"
-      }
-    },
     {
       "time_sakhalin": "2026-12-15T16:20:05+11:00",
       "source": "ASTV",
@@ -12309,7 +12129,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-31T22:07:22+00:00"
+        "checked_at": "2027-01-01T00:19:28+00:00"
       }
     },
     {
@@ -12499,7 +12319,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-31T22:07:23+00:00"
+        "checked_at": "2027-01-01T00:19:28+00:00"
       }
     },
     {
@@ -12688,7 +12508,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-31T22:07:23+00:00"
+        "checked_at": "2027-01-01T00:19:28+00:00"
       }
     },
     {
@@ -12866,7 +12686,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-31T22:07:23+00:00"
+        "checked_at": "2027-01-01T00:19:28+00:00"
       }
     },
     {
@@ -13052,7 +12872,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-31T22:07:23+00:00"
+        "checked_at": "2027-01-01T00:19:28+00:00"
       }
     },
     {
@@ -13241,7 +13061,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-31T22:07:23+00:00"
+        "checked_at": "2027-01-01T00:19:28+00:00"
       }
     },
     {
@@ -13423,7 +13243,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-31T22:07:23+00:00"
+        "checked_at": "2027-01-01T00:19:28+00:00"
       }
     },
     {
@@ -13610,7 +13430,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-31T22:07:24+00:00"
+        "checked_at": "2027-01-01T00:19:29+00:00"
       }
     },
     {
@@ -13796,7 +13616,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-31T22:07:24+00:00"
+        "checked_at": "2027-01-01T00:19:29+00:00"
       }
     },
     {
@@ -13978,7 +13798,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-31T22:07:24+00:00"
+        "checked_at": "2027-01-01T00:19:29+00:00"
       }
     },
     {
@@ -14160,7 +13980,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-31T22:07:24+00:00"
+        "checked_at": "2027-01-01T00:19:29+00:00"
       }
     },
     {
@@ -14338,7 +14158,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-31T22:07:24+00:00"
+        "checked_at": "2027-01-01T00:19:29+00:00"
       }
     },
     {
@@ -14520,7 +14340,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-31T22:07:24+00:00"
+        "checked_at": "2027-01-01T00:19:29+00:00"
       }
     },
     {
@@ -14703,7 +14523,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-31T22:07:24+00:00"
+        "checked_at": "2027-01-01T00:19:29+00:00"
       }
     },
     {
@@ -14881,7 +14701,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-31T22:07:25+00:00"
+        "checked_at": "2027-01-01T00:19:29+00:00"
       }
     },
     {
@@ -15067,7 +14887,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-31T22:07:25+00:00"
+        "checked_at": "2027-01-01T00:19:30+00:00"
       }
     },
     {
@@ -15254,7 +15074,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-31T22:07:25+00:00"
+        "checked_at": "2027-01-01T00:19:30+00:00"
       }
     },
     {
@@ -15443,7 +15263,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-31T22:07:25+00:00"
+        "checked_at": "2027-01-01T00:19:30+00:00"
       }
     },
     {
@@ -15629,7 +15449,7 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-31T22:07:25+00:00"
+        "checked_at": "2027-01-01T00:19:30+00:00"
       }
     },
     {
@@ -15993,7 +15813,184 @@
       "post_audit": {
         "version": "post-audit-v1.1",
         "approved": true,
-        "checked_at": "2026-12-31T22:07:25+00:00"
+        "checked_at": "2027-01-01T00:19:30+00:00"
+      }
+    },
+    {
+      "time_sakhalin": "2027-01-01T11:24:32+11:00",
+      "source": "Sakh.online",
+      "category": "📍 Сахалин",
+      "category_key": "sakh_chp",
+      "title": "Синоптики: на южные районы Сахалина 1 января обрушится метель с порывами ветра 26 м/с",
+      "url": "https://sakh.online/news/18/2027-01-01/sinoptiki-na-yuzhnye-rayony-sahalina-1-yanvarya-obrushitsya-metel-s-poryvami-vetra-26-m-s-536056",
+      "image_url": "https://sakh.online/attachments/1259198552372cf3fef0ab4911b8d5b5c315c8d6/store/crop/0/39/800/451/800/0/0/0/1ffc2ae906b4a7584f9ab6fc303914ae82d58e03df60c01713d388b6912c/1ffc2ae906b4a7584f9ab6fc303914ae82d58e03df60c01713d388b6912c.webp",
+      "image_hash": "8d3bd0d74991d240fb6fd40d4f51e3e634ec1150",
+      "topic_cluster": "sakh_chp:синоптики_южные_районы_сахалина_января_обрушится",
+      "published_at": "2026-12-31T13:00:00+00:00",
+      "with_image": true,
+      "publish_method": "sendPhoto/upload_original_html",
+      "grounded_evidence": true,
+      "news_director": {
+        "version": "director-v2.4",
+        "approved": true,
+        "reason": "approved",
+        "original_category": "sakh_chp",
+        "corrected_category": "sakh_chp",
+        "group": "local",
+        "event_type": "major_emergency",
+        "subtype": "major_emergency",
+        "seriousness": 93,
+        "threshold": 70,
+        "selection_utility": 120.0,
+        "slot": 2,
+        "risks": [],
+        "title_original": "Синоптики: на южные районы Сахалина 1 января обрушится метель с порывами ветра 26 м/с",
+        "title_corrected": "Синоптики: на южные районы Сахалина 1 января обрушится метель с порывами ветра 26 м/с",
+        "title_corrections": [],
+        "title_changed": false,
+        "ai_review": null,
+        "final_title_checked": true,
+        "final_category_checked": true,
+        "final_autocorrection": null
+      },
+      "source_title": "Синоптики: на южные районы Сахалина 1 января обрушится метель с порывами ветра 26 м/с",
+      "source_text_excerpt": "Синоптики: на южные районы Сахалина 1 января обрушится метель с порывами ветра 26 м/с «В Южно-Сахалинске — очень сильный снег. Ветер северо-восточный, северный 10-15 м/с. Максимальная температура -1…-3 градуса», — сообщили в источнике. При этом в южных районах Сахалина также пройдет сильный, а местами — очень сильный снег. Здесь будет метель. «На побережьях — сильная», — добавили островные синоптики. Над юге Сахалина подует северо-восточный ветер со скоростью 10-15 м/с, на побережьях — 21-26 м/с. Температура воздуха составит от 1 до 6 градусов мороза.",
+      "title_original": null,
+      "footer": "ЧП | САХАЛИН",
+      "published_row": {
+        "reject": false,
+        "title_ru": "Синоптики: на южные районы Сахалина 1 января обрушится метель с порывами ветра 26 м/с",
+        "body": [
+          "При этом в южных районах Сахалина также пройдет сильный, а местами — очень сильный снег. Здесь будет метель.",
+          "Над юге Сахалина подует северо-восточный ветер со скоростью 10-15 м/с, на побережьях — 21-26 м/с."
+        ],
+        "footer": "ЧП | САХАЛИН",
+        "editorial_mode": "extractive_fallback",
+        "editorial_gate": {
+          "approved": true,
+          "title_matches_source": 100,
+          "category_matches_story": 100,
+          "facts_supported": true,
+          "meaning_changed": false,
+          "mode": "deterministic+extractive",
+          "issues": [],
+          "reclassified_from": "sakh",
+          "reclassified_to": "sakh_chp"
+        },
+        "news_director": {
+          "version": "director-v2.4",
+          "approved": true,
+          "reason": "approved",
+          "original_category": "sakh_chp",
+          "corrected_category": "sakh_chp",
+          "group": "local",
+          "event_type": "major_emergency",
+          "subtype": "major_emergency",
+          "seriousness": 93,
+          "threshold": 70,
+          "selection_utility": 120.0,
+          "slot": 2,
+          "risks": [],
+          "title_original": "Синоптики: на южные районы Сахалина 1 января обрушится метель с порывами ветра 26 м/с",
+          "title_corrected": "Синоптики: на южные районы Сахалина 1 января обрушится метель с порывами ветра 26 м/с",
+          "title_corrections": [],
+          "title_changed": false,
+          "ai_review": null,
+          "final_title_checked": true,
+          "final_category_checked": true,
+          "final_autocorrection": null
+        },
+        "publication_contract": {
+          "approved": true,
+          "expected_category": "sakh_chp",
+          "final_category": "sakh_chp",
+          "event_type": "major_emergency",
+          "title_score": 100,
+          "title_precision": 100,
+          "title_coverage": 100,
+          "source_is_russian": true,
+          "foreign_evidence_ok": false,
+          "issues": [],
+          "policy_version": "policy-v2.8",
+          "hardening_version": "editorial-hardening-v1.7",
+          "source_warnings": [],
+          "director_review": {
+            "version": "director-v2.4",
+            "approved": true,
+            "reason": "approved",
+            "original_category": "sakh_chp",
+            "corrected_category": "sakh_chp",
+            "group": "local",
+            "event_type": "major_emergency",
+            "subtype": "major_emergency",
+            "seriousness": 93,
+            "threshold": 70,
+            "selection_utility": null,
+            "slot": null,
+            "risks": [],
+            "title_original": "Синоптики: на южные районы Сахалина 1 января обрушится метель с порывами ветра 26 м/с",
+            "title_corrected": "Синоптики: на южные районы Сахалина 1 января обрушится метель с порывами ветра 26 м/с",
+            "title_corrections": [],
+            "title_changed": false,
+            "ai_review": null
+          }
+        }
+      },
+      "published_caption": "📍 Сахалин\n\n<b>Синоптики: на южные районы Сахалина 1 января обрушится метель с порывами ветра 26 м/с</b>\n\nПри этом в южных районах Сахалина также пройдет сильный, а местами — очень сильный снег. Здесь будет метель.\n\nНад юге Сахалина подует северо-восточный ветер со скоростью 10-15 м/с, на побережьях — 21-26 м/с.\n\nЧП | САХАЛИН · <a href=\"https://sakh.online/news/18/2027-01-01/sinoptiki-na-yuzhnye-rayony-sahalina-1-yanvarya-obrushitsya-metel-s-poryvami-vetra-26-m-s-536056\">Sakh.online</a>",
+      "publication_contract": {
+        "approved": true,
+        "expected_category": "sakh_chp",
+        "final_category": "sakh_chp",
+        "event_type": "major_emergency",
+        "title_score": 100,
+        "title_precision": 100,
+        "title_coverage": 100,
+        "source_is_russian": true,
+        "foreign_evidence_ok": false,
+        "issues": [],
+        "policy_version": "policy-v2.8",
+        "hardening_version": "editorial-hardening-v1.7",
+        "source_warnings": [],
+        "director_review": {
+          "version": "director-v2.4",
+          "approved": true,
+          "reason": "approved",
+          "original_category": "sakh_chp",
+          "corrected_category": "sakh_chp",
+          "group": "local",
+          "event_type": "major_emergency",
+          "subtype": "major_emergency",
+          "seriousness": 93,
+          "threshold": 70,
+          "selection_utility": null,
+          "slot": null,
+          "risks": [],
+          "title_original": "Синоптики: на южные районы Сахалина 1 января обрушится метель с порывами ветра 26 м/с",
+          "title_corrected": "Синоптики: на южные районы Сахалина 1 января обрушится метель с порывами ветра 26 м/с",
+          "title_corrections": [],
+          "title_changed": false,
+          "ai_review": null
+        }
+      },
+      "publisher_version": "stable-v12.1",
+      "telegram_message_id": 933,
+      "telegram_chat_id": -1003918486965,
+      "media_required": true,
+      "media_type": "photo",
+      "media_origin": "source_article_or_feed",
+      "media_delivery_mode": "upload_original_html",
+      "media_delivery_recovered": false,
+      "media_delivery_attempts": 1,
+      "editorial_gate": {
+        "approved": true,
+        "title_matches_source": 100,
+        "category_matches_story": 100,
+        "facts_supported": true,
+        "meaning_changed": false,
+        "mode": "deterministic+extractive",
+        "issues": [],
+        "reclassified_from": "sakh",
+        "reclassified_to": "sakh_chp"
       }
     }
   ],
@@ -16222,11 +16219,11 @@
   },
   "last_run": {
     "version": "stable-v12.1",
-    "started_sakhalin": "2027-01-01T09:07:19+11:00",
+    "started_sakhalin": "2027-01-01T11:19:23+11:00",
     "status": "ok",
-    "candidates": 2,
-    "published": 0,
-    "local_candidates": 0,
+    "candidates": 3,
+    "published": 1,
+    "local_candidates": 1,
     "local_stream": {
       "status": "healthy",
       "ok_sources": 4,
@@ -16235,7 +16232,7 @@
           "source": "Sakhalin Google",
           "status": "ok",
           "entries": 20,
-          "recent": 8
+          "recent": 7
         },
         {
           "source": "SakhalinMedia",
@@ -16246,73 +16243,73 @@
         {
           "source": "ASTV HTML",
           "status": "ok",
-          "entries": 21,
+          "entries": 22,
           "recent": 7
         },
         {
           "source": "Sakh.online HTML",
           "status": "ok",
           "entries": 20,
-          "recent": 10
+          "recent": 13
         }
       ]
     },
-    "finished_sakhalin": "2027-01-01T09:09:40+11:00",
+    "finished_sakhalin": "2027-01-01T11:25:24+11:00",
     "stats": {
-      "rss_seen": 131,
-      "old_skip": 55,
+      "rss_seen": 147,
+      "old_skip": 57,
       "google_skip": 7,
-      "duplicate_skip": 2,
-      "low_info_skip": 13,
-      "category_skip": 32,
+      "duplicate_skip": 1,
+      "low_info_skip": 18,
+      "category_skip": 31,
       "no_image_skip": 0,
-      "bad_image_skip": 11,
-      "logo_image_skip": 3,
+      "bad_image_skip": 10,
+      "logo_image_skip": 5,
       "text_card_image_skip": 4,
-      "candidates": 7,
+      "candidates": 13,
       "rewrite_retry": 0,
       "editorial_skip": 2,
       "telegram_fail": 0,
-      "published": 0,
+      "published": 1,
       "telegram_source_attempt": 4,
       "telegram_source_fail": 0,
       "telegram_source_seen": 61,
-      "telegram_source_candidates": 20,
+      "telegram_source_candidates": 17,
       "ai_calls": 2,
       "ai_budget_exhausted": 0,
       "ai_api_fail": 1,
       "evidence_reject": 0,
       "validation_reject": 0,
-      "extractive_fallback": 0,
-      "extractive_first": 0,
-      "editorial_prechecked": 39,
-      "editorial_gate_checked": 2,
-      "editorial_gate_pass": 0,
+      "extractive_fallback": 1,
+      "extractive_first": 1,
+      "editorial_prechecked": 51,
+      "editorial_gate_checked": 3,
+      "editorial_gate_pass": 1,
       "editorial_gate_reject": 1,
       "editorial_gate_fallback": 0,
       "editorial_gate_ai_calls": 0,
       "editorial_gate_ai_fail": 0,
       "editorial_title_reject": 1,
-      "editorial_category_reject": 1,
+      "editorial_category_reject": 0,
       "editorial_meaning_reject": 0,
-      "editorial_reclassified": 4,
-      "editorial_offtopic_reject": 21,
-      "openrouter_empty_content": 3,
+      "editorial_reclassified": 5,
+      "editorial_offtopic_reject": 30,
+      "openrouter_empty_content": 2,
       "ai_draft_empty_plan": 0,
       "ai_draft_unavailable_plan": 1,
-      "openrouter_model_fallback": 1,
-      "openrouter_attempts": 6,
-      "openrouter_retries": 4,
+      "openrouter_model_fallback": 0,
+      "openrouter_attempts": 4,
+      "openrouter_retries": 2,
       "openrouter_invalid_json": 0,
       "openrouter_success": 1,
       "openrouter_circuit_open": 0,
       "editorial_grounded_translation_fallback": 0,
-      "media_required_skip": 11,
+      "media_required_skip": 8,
       "media_generic_skip": 0,
-      "media_ready_candidates": 7,
+      "media_ready_candidates": 13,
       "photo_retry": 0,
-      "photo_publish": 0,
-      "photo_upload_original": 0,
+      "photo_publish": 1,
+      "photo_upload_original": 1,
       "photo_upload_reencoded": 0,
       "photo_upload_plain_caption": 0,
       "photo_remote_url": 0,
@@ -16323,14 +16320,14 @@
       "media_queue_recovered": 0,
       "media_queue_expired": 0,
       "text_publish_blocked": 0,
-      "director_seen": 7,
-      "director_approved": 2,
-      "director_rejected": 5,
+      "director_seen": 13,
+      "director_approved": 3,
+      "director_rejected": 10,
       "director_reclassified": 0,
       "director_title_corrected": 0,
       "director_ai_calls": 0,
       "director_ai_fail": 0,
-      "director_final_checked": 0,
+      "director_final_checked": 1,
       "director_final_autocorrected": 0,
       "director_final_reject": 0,
       "director_pending_retired": 0,
@@ -16339,8 +16336,8 @@
       "post_audit_anomalies": 0,
       "post_audit_corrected": 0,
       "post_audit_deleted": 0,
-      "tass_world_scanned": 84,
-      "tass_world_screened": 3,
+      "tass_world_scanned": 54,
+      "tass_world_screened": 4,
       "tass_world_candidates": 2
     },
     "news_director": {
@@ -16470,27 +16467,29 @@
         "retrospective_anomalies": [],
         "valid_posts_counted": 20
       },
-      "candidate_count": 7,
-      "approved_count": 2,
-      "rejected_count": 5,
+      "candidate_count": 13,
+      "approved_count": 3,
+      "rejected_count": 10,
       "rejected_by_reason": {
-        "ordinary_weather_not_release_worthy": 2,
-        "importance_below_threshold": 3
+        "low_scale_incident_not_release_worthy": 2,
+        "weather_without_public_safety_impact": 1,
+        "ordinary_weather_not_release_worthy": 3,
+        "importance_below_threshold": 4
       },
       "ai_review_requested": 0,
       "ai_review_received": 0,
       "selected_groups": [
         "world",
-        "world"
+        "local"
       ],
-      "projected_distribution_error": 18.0,
+      "projected_distribution_error": 16.0,
       "projected_counts": {
-        "world": 6,
+        "world": 5,
         "it": 6,
         "ru_eco": 2,
         "ru_safety": 1,
         "ru_pol": 1,
-        "local": 4
+        "local": 5
       },
       "projected_length": 20,
       "selected_preview": [
@@ -16505,6 +16504,15 @@
         },
         {
           "slot": 2,
+          "title": "Синоптики: на южные районы Сахалина 1 января обрушится метель с порывами ветра 26 м/с",
+          "category_key": "sakh_chp",
+          "group": "local",
+          "event_type": "major_emergency",
+          "seriousness": 93,
+          "utility": 120.0
+        },
+        {
+          "slot": "backup",
           "title": "Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes",
           "category_key": "geo",
           "group": "world",
@@ -16557,18 +16565,17 @@
         },
         "distribution_error": 16.0,
         "subtype_counts": {
-          "major_emergency": 3,
           "geopolitical_event": 3,
           "military_security": 2,
           "major_it": 6,
           "macro_economy": 2,
+          "major_emergency": 3,
           "political_decision": 1,
           "fatal_incident": 1,
           "earthquake": 1,
           "air_quality_hazard": 1
         },
         "sequence": [
-          "local",
           "world",
           "world",
           "it",
@@ -16587,10 +16594,10 @@
           "world",
           "it",
           "world",
+          "local",
           "local"
         ],
         "category_sequence": [
-          "sakh_chp",
           "geo",
           "world_ru",
           "it",
@@ -16609,10 +16616,10 @@
           "world_ru",
           "it",
           "geo",
+          "sakh_chp",
           "sakh_chp"
         ],
         "source_sequence": [
-          "sakh.online",
           "rbc news rbc news",
           "bbc world",
           "exploit exploitex",
@@ -16631,6 +16638,7 @@
           "bbc world",
           "bbc technology",
           "tass",
+          "sakh.online",
           "sakh.online"
         ],
         "retrospective_anomalies": [],
@@ -16639,7 +16647,7 @@
     },
     "post_publication_audit": {
       "version": "post-audit-v1.1",
-      "checked_at": "2026-12-31T22:07:25+00:00",
+      "checked_at": "2027-01-01T00:19:30+00:00",
       "checked": 20,
       "passed": 20,
       "anomalies": [],
@@ -16648,7 +16656,7 @@
       "failed_actions": [],
       "unresolved": 0,
       "unresolved_items": [],
-      "mutations_enabled": false,
+      "mutations_enabled": true,
       "legacy_posts_mutated": false
     },
     "media_policy": {
@@ -16660,11 +16668,11 @@
       "implemented_publish_mode": "source_photo",
       "text_only_allowed": false,
       "delivery_failure_policy": "retry_transports_then_persistent_queue",
-      "ready_candidates": 7,
-      "missing_media_rejected": 11,
+      "ready_candidates": 13,
+      "missing_media_rejected": 8,
       "generic_media_rejected": 0,
       "photo_retries": 0,
-      "photo_published": 0,
+      "photo_published": 1,
       "deferred_this_run": 0,
       "pending_queue_size": 0,
       "pending_ready": 0,
@@ -16674,18 +16682,18 @@
       "text_publication_blocked": 0
     },
     "editorial_gate": {
-      "prechecked": 39,
-      "checked": 2,
-      "passed": 0,
+      "prechecked": 51,
+      "checked": 3,
+      "passed": 1,
       "rejected": 1,
-      "reclassified": 4,
-      "offtopic_reject": 21,
+      "reclassified": 5,
+      "offtopic_reject": 30,
       "fallback": 0,
       "ai_calls": 0,
       "ai_fail": 0,
-      "audited_urls": 1
+      "audited_urls": 2
     },
-    "production_slot": "2027-01-01T07:00+1100"
+    "production_slot": "2027-01-01T10:00+1100"
   },
   "pending_media_delivery": [],
   "news_director_policy": {
@@ -16754,18 +16762,17 @@
     },
     "distribution_error": 16.0,
     "subtype_counts": {
-      "major_emergency": 3,
       "geopolitical_event": 3,
       "military_security": 2,
       "major_it": 6,
       "macro_economy": 2,
+      "major_emergency": 3,
       "political_decision": 1,
       "fatal_incident": 1,
       "earthquake": 1,
       "air_quality_hazard": 1
     },
     "sequence": [
-      "local",
       "world",
       "world",
       "it",
@@ -16784,10 +16791,10 @@
       "world",
       "it",
       "world",
+      "local",
       "local"
     ],
     "category_sequence": [
-      "sakh_chp",
       "geo",
       "world_ru",
       "it",
@@ -16806,10 +16813,10 @@
       "world_ru",
       "it",
       "geo",
+      "sakh_chp",
       "sakh_chp"
     ],
     "source_sequence": [
-      "sakh.online",
       "rbc news rbc news",
       "bbc world",
       "exploit exploitex",
@@ -16828,6 +16835,7 @@
       "bbc world",
       "bbc technology",
       "tass",
+      "sakh.online",
       "sakh.online"
     ],
     "retrospective_anomalies": [],
@@ -19723,7 +19731,7 @@
   },
   "post_publication_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2026-12-31T22:07:25+00:00",
+    "checked_at": "2027-01-01T00:19:30+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -19732,7 +19740,7 @@
     "failed_actions": [],
     "unresolved": 0,
     "unresolved_items": [],
-    "mutations_enabled": false,
+    "mutations_enabled": true,
     "legacy_posts_mutated": false
   },
   "legacy_feed_cleanup_v3": {
@@ -20671,15 +20679,20 @@
     "failed": []
   },
   "telegram_health": {
-    "checked_at_utc": "2026-12-31T22:07:16+00:00",
-    "status": "error",
+    "checked_at_utc": "2027-01-01T00:19:22+00:00",
+    "status": "healthy",
     "auth_ok": true,
-    "chat_ok": false,
-    "error_kind": "transport",
+    "chat_ok": true,
+    "error_kind": null,
     "http_status": 200,
-    "description": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+    "description": null,
     "bot_username": "SkySakhNewsPublisher_bot",
-    "permissions": {}
+    "permissions": {
+      "status": "administrator",
+      "can_post_messages": true,
+      "can_edit_messages": true,
+      "can_delete_messages": true
+    }
   },
   "pending_queue_hardening": {
     "before": 0,
@@ -20689,18 +20702,18 @@
     "repaired": 0,
     "insufficient_source_retired": 0,
     "time_sensitive_retired": 0,
-    "checked_at_utc": "2026-12-31T22:09:40+00:00",
+    "checked_at_utc": "2027-01-01T00:25:24+00:00",
     "version": "pending-hardening-v1.1"
   },
   "last_production_attempt": {
-    "status": "editorial_ok_delivery_blocked",
-    "reason": "telegram_transport",
-    "checked_at_utc": "2026-12-31T22:09:40+00:00",
+    "status": "ok",
+    "reason": null,
+    "checked_at_utc": "2027-01-01T00:25:24+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 0,
-    "director_approved": 2,
+    "published": 1,
+    "director_approved": 3,
     "ai_calls": 2,
     "ai_api_fail": 1,
     "ai_budget_exhausted": 0,
@@ -20708,15 +20721,15 @@
     "ai_draft_unavailable_plan": 1,
     "telegram_fail": 0,
     "publication_contract_blocked": 0,
-    "production_slot": "2027-01-01T07:00+1100"
+    "production_slot": "2027-01-01T10:00+1100"
   },
   "service_planes": {
     "version": "split-plane-v1",
-    "checked_at_utc": "2026-12-31T22:09:40+00:00",
+    "checked_at_utc": "2027-01-01T00:25:24+00:00",
     "editorial": {
       "status": "healthy",
-      "finished_sakhalin": "2027-01-01T09:09:40+11:00",
-      "candidates": 2,
+      "finished_sakhalin": "2027-01-01T11:25:24+11:00",
+      "candidates": 3,
       "queued_for_delivery": 0
     },
     "generation": {
@@ -20724,9 +20737,9 @@
       "reason": null
     },
     "delivery": {
-      "status": "blocked",
+      "status": "healthy",
       "adapter": "telegram",
-      "reason": "telegram_transport",
+      "reason": null,
       "http_status": 200,
       "queue_size": 0
     }
