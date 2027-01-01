@@ -1,34 +1,27 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2027-01-01T00:18:44+00:00",
-  "checked_at_sakhalin": "2027-01-01T11:18:39+11:00",
-  "status": "error",
+  "checked_at_utc": "2027-01-01T00:26:02+00:00",
+  "checked_at_sakhalin": "2027-01-01T11:25:55+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2027-01-01T10:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2027-01-01T09:09:40+11:00"
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2027-01-01T09:09:40+11:00",
-    "age_hours": 2.15,
-    "published": 0
+    "finished_sakhalin": "2027-01-01T11:25:24+11:00",
+    "age_hours": 0.01,
+    "published": 1
   },
   "last_production_attempt": {
-    "status": "editorial_ok_delivery_blocked",
-    "reason": "telegram_transport",
-    "checked_at_utc": "2026-12-31T22:09:40+00:00",
+    "status": "ok",
+    "reason": null,
+    "checked_at_utc": "2027-01-01T00:25:24+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 0,
-    "director_approved": 2,
+    "published": 1,
+    "director_approved": 3,
     "ai_calls": 2,
     "ai_api_fail": 1,
     "ai_budget_exhausted": 0,
@@ -36,7 +29,7 @@
     "ai_draft_unavailable_plan": 1,
     "telegram_fail": 0,
     "publication_contract_blocked": 0,
-    "production_slot": "2027-01-01T07:00+1100"
+    "production_slot": "2027-01-01T10:00+1100"
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
@@ -307,7 +300,7 @@
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2027-01-01T00:18:42+00:00",
+    "checked_at": "2027-01-01T00:26:00+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -320,19 +313,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 902,
-      "title": "Когда прогресс идет рядом с риском: жилищные успехи и рост числа пожаров на Сахалине",
-      "category_key": "sakh_chp",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "sakh_chp",
-      "title_issues": []
-    },
     {
       "message_id": 904,
       "title": "Без прямых переговоров с Владимиром Путиным конфликт на Украине не завершится , заявил президент Финляндии Александр Стубб в интервью The Telegraph",
@@ -579,6 +559,19 @@
       "review_reason": "approved",
       "corrected_category": "sakh_chp",
       "title_issues": []
+    },
+    {
+      "message_id": 933,
+      "title": "Синоптики: на южные районы Сахалина 1 января обрушится метель с порывами ветра 26 м/с",
+      "category_key": "sakh_chp",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "sakh_chp",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -625,18 +618,17 @@
     },
     "distribution_error": 16.0,
     "subtype_counts": {
-      "major_emergency": 3,
       "geopolitical_event": 3,
       "military_security": 2,
       "major_it": 6,
       "macro_economy": 2,
+      "major_emergency": 3,
       "political_decision": 1,
       "fatal_incident": 1,
       "earthquake": 1,
       "air_quality_hazard": 1
     },
     "sequence": [
-      "local",
       "world",
       "world",
       "it",
@@ -655,10 +647,10 @@
       "world",
       "it",
       "world",
+      "local",
       "local"
     ],
     "category_sequence": [
-      "sakh_chp",
       "geo",
       "world_ru",
       "it",
@@ -677,10 +669,10 @@
       "world_ru",
       "it",
       "geo",
+      "sakh_chp",
       "sakh_chp"
     ],
     "source_sequence": [
-      "sakh.online",
       "rbc news rbc news",
       "bbc world",
       "exploit exploitex",
@@ -699,6 +691,7 @@
       "bbc world",
       "bbc technology",
       "tass",
+      "sakh.online",
       "sakh.online"
     ],
     "retrospective_anomalies": [],
@@ -706,7 +699,7 @@
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2027-01-01T00:18:36+00:00",
+    "checked_at_utc": "2027-01-01T00:25:53+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
