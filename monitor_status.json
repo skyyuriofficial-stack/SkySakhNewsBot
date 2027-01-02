@@ -1,58 +1,40 @@
 {
   "version": "editorial-monitor-v2",
   "publisher_version": "stable-v12.1",
-  "checked_at_utc": "2027-01-02T08:59:44+00:00",
-  "checked_at_sakhalin": "2027-01-02T19:59:38+11:00",
-  "status": "error",
+  "checked_at_utc": "2027-01-02T09:04:31+00:00",
+  "checked_at_sakhalin": "2027-01-02T20:04:26+11:00",
+  "status": "degraded",
   "mutations_enabled": true,
-  "issues": [
-    {
-      "type": "publisher_slot_missed",
-      "slot_sakhalin": "2027-01-02T19:00+11:00",
-      "grace_minutes": 45,
-      "last_finished_sakhalin": "2027-01-02T18:29:33+11:00"
-    },
-    {
-      "type": "mobilization_digest_missing",
-      "slot": "evening",
-      "expected_by_sakhalin": "2027-01-02T19:45:00+11:00",
-      "last_attempt": {
-        "status": "ok",
-        "mode": "morning",
-        "at_utc": "2027-01-01T22:41:32+00:00",
-        "at_sakhalin": "2027-01-02T09:41:32+11:00"
-      }
-    }
-  ],
+  "issues": [],
   "last_run": {
     "version": "stable-v12.1",
     "status": "ok",
-    "finished_sakhalin": "2027-01-02T18:29:33+11:00",
-    "age_hours": 1.5,
-    "published": 1
+    "finished_sakhalin": "2027-01-02T20:03:59+11:00",
+    "age_hours": 0.01,
+    "published": 2
   },
   "last_production_attempt": {
     "status": "ok",
     "reason": null,
-    "checked_at_utc": "2027-01-02T07:29:33+00:00",
+    "checked_at_utc": "2027-01-02T09:03:59+00:00",
     "publisher_version": "stable-v12.1",
     "queue_preserved": 0,
     "editorial_run_status": "ok",
-    "published": 1,
-    "director_approved": 7,
-    "ai_calls": 4,
-    "ai_api_fail": 4,
-    "ai_budget_exhausted": 1,
+    "published": 2,
+    "director_approved": 6,
+    "ai_calls": 2,
+    "ai_api_fail": 1,
+    "ai_budget_exhausted": 0,
     "ai_draft_empty_plan": 0,
-    "ai_draft_unavailable_plan": 4,
+    "ai_draft_unavailable_plan": 1,
     "telegram_fail": 0,
     "publication_contract_blocked": 0,
-    "production_slot": "2027-01-02T16:00+1100"
+    "production_slot": "2027-01-02T19:00+1100"
   },
   "mobilization_digest": {
     "version": "mobilization-digest-v1.3",
     "day_sakhalin": "2027-01-02",
-    "status": "error",
+    "status": "healthy",
     "morning": {
       "due": true,
       "published": true,
@@ -304,32 +286,263 @@
     },
     "evening": {
       "due": true,
-      "published": false,
-      "record": {}
+      "published": true,
+      "record": {
+        "status": "ok",
+        "published_at_utc": "2027-01-02T09:01:26+00:00",
+        "published_at_sakhalin": "2027-01-02T20:01:26+11:00",
+        "telegram_message_id": 938,
+        "headline": "Что изменилось для запасников",
+        "evidence_count": 22,
+        "evidence_hash": "5a4ae2bf4b21cd49e66517ac9d3ef91570630ae2a966fbd3bcee4d9c61726ab3",
+        "source_ids": [],
+        "editorial": {
+          "version": "mobilization-delta-v3",
+          "format": "analysis-v1",
+          "assessment": {
+            "level": "yellow",
+            "basis": {
+              "key": "https://t.me/iditelesom_help/8537",
+              "url": "https://t.me/iditelesom_help/8537",
+              "at": "2026-12-30T00:19:01+00:00",
+              "title": "Запасники сталкиваются с ограничениями при замене водительских прав, сдаче экзаменов в ГИБДД и сделках с недвижимостью",
+              "kind": "reported",
+              "topic": "notice"
+            },
+            "checked_days": 0,
+            "coverage_complete": false,
+            "reason": "Есть отдельные сообщения, но они не подтверждают масштаб или начало новой волны.",
+            "change": "Уровень без изменений."
+          },
+          "politics_source_url": "https://interfax.ru/russia/1140146",
+          "status": "incomplete",
+          "complete": false,
+          "checked": {
+            "official": false,
+            "practice": true
+          },
+          "extra_checked": {
+            "regional": true,
+            "regional_reports": true,
+            "legal": false
+          },
+          "effective_seen": [
+            "https://garant.ru/products/ipo/prime/doc/415381811:effective",
+            "https://garant.ru/products/ipo/prime/doc/415381811:upcoming"
+          ],
+          "prior_message_id": 936,
+          "source_urls": [
+            "https://t.me/iditelesom_help/8537",
+            "https://nevod.info/event/7407",
+            "https://interfax.ru/russia/1140146",
+            "https://t.me/s/iditelesom_help",
+            "https://ysia.ru",
+            "https://nevod.info/news"
+          ],
+          "event_urls": [
+            "https://nevod.info/event/7407"
+          ],
+          "seen": {
+            "https://nevod.info/event/7317": "2026-12-29T00:00:00+00:00",
+            "https://ysia.ru/v-ryady-rezervistov-priglashayut-vstupit-yakutyan-dlya-sozdaniya-mobilnyh-ognevyh-grupp": "2026-12-28T02:26:20+00:00",
+            "https://t.me/iditelesom_help/8537": "2026-12-30T00:19:01+00:00",
+            "https://nevod.info/event/7328": "2026-12-30T00:00:00+00:00",
+            "https://nevod.info/event/7322": "2026-12-30T00:00:00+00:00",
+            "https://nevod.info/event/7384": "2026-12-31T00:00:00+00:00",
+            "https://nevod.info/event/7386": "2026-12-31T00:00:00+00:00",
+            "https://nevod.info/event/7394": "2027-01-01T00:00:00+00:00",
+            "https://nevod.info/event/7378": "2026-12-31T00:00:00+00:00",
+            "https://nevod.info/event/7407": "2027-01-02T00:00:00+00:00"
+          },
+          "recent": [
+            {
+              "key": "https://nevod.info/event/7407",
+              "origin_url": "",
+              "url": "https://nevod.info/event/7407",
+              "at": "2027-01-02T00:00:00+00:00",
+              "title": "Республика Карелия: Военные следователи СК провели рейд в Петрозаводске: искали получивших гражданство РФ и не вставших на воинский учёт. Выявленных нарушителей доставили в военкомат.",
+              "kind": "reported",
+              "topic": "records",
+              "label": "Невод (сообщение, не официальный акт)",
+              "axis": "regional_reports",
+              "date_precision": "day",
+              "date_role": "report",
+              "context_only": true
+            },
+            {
+              "key": "https://nevod.info/event/7406",
+              "origin_url": "",
+              "url": "https://nevod.info/event/7406",
+              "at": "2027-01-02T00:00:00+00:00",
+              "title": "Камчатский край: В ЗАТО Вилючинск офицеры военного следственного отдела СК России по Петропавловск-Камчатскому гарнизону провели проверку документов у натурализованных граждан.",
+              "kind": "reported",
+              "topic": "records",
+              "label": "Невод (сообщение, не официальный акт)",
+              "axis": "regional_reports",
+              "date_precision": "day",
+              "date_role": "report",
+              "context_only": true
+            },
+            {
+              "key": "https://nevod.info/event/7394",
+              "origin_url": "",
+              "url": "https://nevod.info/event/7394",
+              "at": "2027-01-01T00:00:00+00:00",
+              "title": "Мурманская область: Военные следователи СК России провели межведомственный рейд на строительных площадках. Проверяли граждан, получивших российское гражданство, но не вставших на воинский учёт. Выявленных доставили в военкомат.",
+              "kind": "reported",
+              "topic": "records",
+              "label": "Невод (сообщение, не официальный акт)",
+              "axis": "regional_reports",
+              "date_precision": "day",
+              "date_role": "report",
+              "context_only": true
+            },
+            {
+              "key": "https://nevod.info/event/7386",
+              "origin_url": "",
+              "url": "https://nevod.info/event/7386",
+              "at": "2026-12-31T00:00:00+00:00",
+              "title": "Санкт-Петербург: Сотрудники военного следственного отдела СК России по Краснознаменскому гарнизону провели в Санкт-Петербурге рейд по соблюдению миграционного законодательства и требований воинского учёта.",
+              "kind": "reported",
+              "topic": "records",
+              "label": "Невод (сообщение, не официальный акт)",
+              "axis": "regional_reports",
+              "date_precision": "day",
+              "date_role": "report",
+              "context_only": true
+            },
+            {
+              "key": "https://nevod.info/event/7384",
+              "origin_url": "",
+              "url": "https://nevod.info/event/7384",
+              "at": "2026-12-31T00:00:00+00:00",
+              "title": "Мурманская область: Военные следователи Северного флота сообщили о рейде по проверке соблюдения законодательства о воинском учёте в Кольском районе Мурманской области.",
+              "kind": "reported",
+              "topic": "records",
+              "label": "Невод (сообщение, не официальный акт)",
+              "axis": "regional_reports",
+              "date_precision": "day",
+              "date_role": "report",
+              "context_only": true
+            },
+            {
+              "key": "https://nevod.info/event/7378",
+              "origin_url": "",
+              "url": "https://nevod.info/event/7378",
+              "at": "2026-12-31T00:00:00+00:00",
+              "title": "Забайкальский край: Военные следователи СК России провели рейд по торговым точкам в Забайкальском крае, выявляя граждан, принявших гражданство и не вставших на воинский учёт. Выявленных доставили в военкомат.",
+              "kind": "reported",
+              "topic": "records",
+              "label": "Невод (сообщение, не официальный акт)",
+              "axis": "regional_reports",
+              "date_precision": "day",
+              "date_role": "report",
+              "context_only": true
+            },
+            {
+              "key": "https://t.me/iditelesom_help/8537",
+              "url": "https://t.me/iditelesom_help/8537",
+              "at": "2026-12-30T00:19:01+00:00",
+              "title": "Запасники сталкиваются с ограничениями при замене водительских прав, сдаче экзаменов в ГИБДД и сделках с недвижимостью",
+              "kind": "reported",
+              "topic": "notice"
+            },
+            {
+              "key": "https://nevod.info/event/7367",
+              "origin_url": "",
+              "url": "https://nevod.info/event/7367",
+              "at": "2026-12-30T00:00:00+00:00",
+              "title": "Орловская область: Губернатор Орловской области распорядился создать комиссии по постановке части юношей на воинский учёт. Первоначальная постановка пройдёт с 1 января по 31 марта 2027 года.",
+              "kind": "reported",
+              "topic": "records",
+              "label": "Невод (сообщение, не официальный акт)",
+              "axis": "regional_reports",
+              "date_precision": "day",
+              "date_role": "report",
+              "context_only": true
+            },
+            {
+              "key": "https://nevod.info/event/7362",
+              "origin_url": "",
+              "url": "https://nevod.info/event/7362",
+              "at": "2026-12-30T00:00:00+00:00",
+              "title": "Новости мобилизации: Председатель СК заявил, что около 30 тысяч выходцев из Средней Азии, получивших гражданство РФ и не вставших на воинский учёт, выявлены в ходе проверок и отправлены на СВО.",
+              "kind": "reported",
+              "topic": "records",
+              "label": "Невод (сообщение, не официальный акт)",
+              "axis": "regional_reports",
+              "date_precision": "day",
+              "date_role": "report",
+              "context_only": true
+            },
+            {
+              "key": "https://nevod.info/event/7347",
+              "origin_url": "",
+              "url": "https://nevod.info/event/7347",
+              "at": "2026-12-30T00:00:00+00:00",
+              "title": "Рязанская область: Военные следователи СК по Рязанскому гарнизону вместе с инспекторами ГАИ провели рейд и проверили 12 человек, получивших российское гражданство и не вставших на воинский учёт.",
+              "kind": "reported",
+              "topic": "records",
+              "label": "Невод (сообщение, не официальный акт)",
+              "axis": "regional_reports",
+              "date_precision": "day",
+              "date_role": "report",
+              "context_only": true
+            },
+            {
+              "key": "https://nevod.info/event/7331",
+              "origin_url": "",
+              "url": "https://nevod.info/event/7331",
+              "at": "2026-12-30T00:00:00+00:00",
+              "title": "Москва: Во время проверки иностранцев в хостеле на северо-западе Москвы 11 человек, получивших российское гражданство и не вставших на воинский учёт, доставили в военкомат. Всего полиция проверила более 1800 иностранцев.",
+              "kind": "reported",
+              "topic": "records",
+              "label": "Невод (сообщение, не официальный акт)",
+              "axis": "regional_reports",
+              "date_precision": "day",
+              "date_role": "report",
+              "context_only": true
+            },
+            {
+              "key": "https://nevod.info/event/7328",
+              "origin_url": "",
+              "url": "https://nevod.info/event/7328",
+              "at": "2026-12-30T00:00:00+00:00",
+              "title": "Приморский край: Сообщается о создании на предприятиях Приморья мобильных огневых групп (МОГ) для защиты объектов критической инфраструктуры от атак БПЛА и наборе в мобилизационный резерв.",
+              "kind": "reported",
+              "topic": "scope",
+              "label": "Невод (сообщение, не официальный акт)",
+              "axis": "regional_reports",
+              "date_precision": "day",
+              "date_role": "report",
+              "context_only": false
+            }
+          ],
+          "dated_case_used": true,
+          "background_key": "https://t.me/iditelesom_help/8463",
+          "queued": [
+            "https://nevod.info/event/7406"
+          ],
+          "diagnostics": [
+            "additional_candidates"
+          ],
+          "body_sha256": "30318013604f449ae4ba8058c4967021709c86813e8937872edc68c5c791bd0e",
+          "telegram_text_sha256": "b227558876278d00eeb17b40c686e08745d6ab54152b85f80dbb222caade9902",
+          "telegram_readback_exact": true
+        }
+      }
     },
     "last_attempt": {
       "status": "ok",
-      "mode": "morning",
-      "at_utc": "2027-01-01T22:41:32+00:00",
-      "at_sakhalin": "2027-01-02T09:41:32+11:00"
+      "mode": "evening",
+      "at_utc": "2027-01-02T09:01:26+00:00",
+      "at_sakhalin": "2027-01-02T20:01:26+11:00"
     },
-    "missing": [
-      {
-        "type": "mobilization_digest_missing",
-        "slot": "evening",
-        "expected_by_sakhalin": "2027-01-02T19:45:00+11:00",
-        "last_attempt": {
-          "status": "ok",
-          "mode": "morning",
-          "at_utc": "2027-01-01T22:41:32+00:00",
-          "at_sakhalin": "2027-01-02T09:41:32+11:00"
-        }
-      }
-    ]
+    "missing": []
   },
   "post_audit": {
     "version": "post-audit-v1.1",
-    "checked_at": "2027-01-02T08:59:42+00:00",
+    "checked_at": "2027-01-02T09:04:29+00:00",
     "checked": 20,
     "passed": 20,
     "anomalies": [],
@@ -342,32 +555,6 @@
     "legacy_posts_mutated": false
   },
   "recent_active_posts": [
-    {
-      "message_id": 908,
-      "title": "Отдаём всю рабочую рутину под конец года нейросетям — ГигаАгент может взять на себя подготовку годовых отчётов и анализ бизнес-показателей",
-      "category_key": "it",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "it",
-      "title_issues": []
-    },
-    {
-      "message_id": 909,
-      "title": "Повышение МРОТ, новые налоги и штрафы: что изменится с 1 января",
-      "category_key": "ru_eco",
-      "publisher_version": "stable-v12.1",
-      "category_ok": true,
-      "title_ok": true,
-      "media_ok": true,
-      "contract_ok": true,
-      "review_reason": "approved",
-      "corrected_category": "ru_eco",
-      "title_issues": []
-    },
     {
       "message_id": 910,
       "title": "Сингапур первым в мире предъявил обвинения Megaspeed в скандале вокруг Nvidia",
@@ -601,6 +788,32 @@
       "review_reason": "approved",
       "corrected_category": "sakh_chp",
       "title_issues": []
+    },
+    {
+      "message_id": 939,
+      "title": "Сальдо: у ВС РФ есть чем ответить на новинки в системах дронов ВСУ",
+      "category_key": "ru_security",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "ru_security",
+      "title_issues": []
+    },
+    {
+      "message_id": 940,
+      "title": "В МЧС предупредили о сильном снеге и метели 3 января в 18 районах Сахалинской области",
+      "category_key": "sakh",
+      "publisher_version": "stable-v12.1",
+      "category_ok": true,
+      "title_ok": true,
+      "media_ok": true,
+      "contract_ok": true,
+      "review_reason": "approved",
+      "corrected_category": "sakh",
+      "title_issues": []
     }
   ],
   "balance": {
@@ -622,12 +835,12 @@
       "it": 5.0
     },
     "counts": {
-      "local": 7,
+      "local": 8,
       "ru_pol": 1,
-      "ru_eco": 2,
-      "ru_safety": 1,
+      "ru_eco": 1,
+      "ru_safety": 2,
       "world": 3,
-      "it": 6
+      "it": 5
     },
     "scaled_targets": {
       "local": 6.0,
@@ -638,29 +851,27 @@
       "it": 1.0
     },
     "deficits": {
-      "local": -1.0,
+      "local": -2.0,
       "ru_pol": 3.0,
-      "ru_eco": 2.0,
-      "ru_safety": 2.0,
+      "ru_eco": 3.0,
+      "ru_safety": 1.0,
       "world": -1.0,
-      "it": -5.0
+      "it": -4.0
     },
     "distribution_error": 14.0,
     "subtype_counts": {
-      "major_it": 6,
-      "macro_economy": 2,
-      "military_security": 1,
+      "major_it": 5,
+      "military_security": 2,
+      "macro_economy": 1,
       "major_emergency": 4,
       "political_decision": 1,
       "fatal_incident": 1,
       "earthquake": 1,
       "geopolitical_event": 2,
       "air_quality_hazard": 1,
-      "severe_weather": 1
+      "severe_weather": 2
     },
     "sequence": [
-      "it",
-      "ru_eco",
       "it",
       "it",
       "world",
@@ -678,11 +889,11 @@
       "local",
       "local",
       "local",
+      "local",
+      "ru_safety",
       "local"
     ],
     "category_sequence": [
-      "it",
-      "ru_eco",
       "it",
       "it",
       "world_ru",
@@ -700,11 +911,11 @@
       "sakh_chp",
       "sakh_chp",
       "sakh",
-      "sakh_chp"
+      "sakh_chp",
+      "ru_security",
+      "sakh"
     ],
     "source_sequence": [
-      "exploit exploitex",
-      "astv",
       "bbc technology",
       "exploit exploitex",
       "bbc world",
@@ -722,14 +933,16 @@
       "sakh.online",
       "sakh.online",
       "sakh.online",
-      "sakhalinmedia.ru"
+      "sakhalinmedia.ru",
+      "tass",
+      "sakh.online"
     ],
     "retrospective_anomalies": [],
     "valid_posts_counted": 20
   },
   "legacy_or_derivative_warnings": [],
   "telegram_health": {
-    "checked_at_utc": "2027-01-02T08:59:35+00:00",
+    "checked_at_utc": "2027-01-02T09:04:23+00:00",
     "status": "healthy",
     "auth_ok": true,
     "chat_ok": true,
@@ -762,12 +975,12 @@
       "distribution_error": 14.0,
       "limit": 8.0,
       "counts": {
-        "local": 7,
+        "local": 8,
         "ru_pol": 1,
-        "ru_eco": 2,
-        "ru_safety": 1,
+        "ru_eco": 1,
+        "ru_safety": 2,
         "world": 3,
-        "it": 6
+        "it": 5
       },
       "targets": {
         "local": 6,
@@ -778,12 +991,12 @@
         "it": 1
       },
       "deficits": {
-        "local": -1.0,
+        "local": -2.0,
         "ru_pol": 3.0,
-        "ru_eco": 2.0,
-        "ru_safety": 2.0,
+        "ru_eco": 3.0,
+        "ru_safety": 1.0,
         "world": -1.0,
-        "it": -5.0
+        "it": -4.0
       }
     }
   ]
