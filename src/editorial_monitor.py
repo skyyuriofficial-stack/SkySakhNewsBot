@@ -27,6 +27,8 @@ STATUS_PATH = ROOT / "monitor_status.json"
 DIGEST_STATE_PATH = ROOT / "mobilization_digest_state.json"
 PRODUCTION_HOURS = (7, 10, 13, 16, 19, 22)
 PRODUCTION_SLOT_GRACE_MINUTES = 45
+SLOT_VERDICTS_KEY = "ordinary_slot_verdicts"
+SLOT_VERDICT_LIMIT = 24
 
 
 def _parse_dt(value: Any) -> Optional[datetime]:
@@ -82,6 +84,174 @@ def _latest_required_production_slot(now_local: datetime) -> Optional[datetime]:
     return max(candidates) if candidates else None
 
 
+def _recent_required_slots(now_local: datetime) -> list[datetime]:
+    """Return only the current overdue slot and its immediate predecessor.
+
+    The ledger is evidence/reporting only. It never grants publication rights;
+    schedule_guard.production_due remains authoritative for the current slot.
+    """
+    latest = _latest_required_production_slot(now_local)
+    if latest is None:
+        return []
+    values = [latest]
+    previous_candidates = []
+    for day_offset in (0, -1):
+        day = latest.date() + timedelta(days=day_offset)
+        for hour in PRODUCTION_HOURS:
+            slot = datetime(day.year, day.month, day.day, hour, 0, tzinfo=latest.tzinfo)
+            if slot < latest:
+                previous_candidates.append(slot)
+    if previous_candidates:
+        values.insert(0, max(previous_candidates))
+    return values
+
+
+def _slot_verdicts(state: Mapping[str, Any]) -> Dict[str, Dict[str, Any]]:
+    raw = state.get(SLOT_VERDICTS_KEY)
+    if not isinstance(raw, Mapping):
+        return {}
+    return {
+        str(key): dict(value)
+        for key, value in raw.items()
+        if isinstance(value, Mapping)
+    }
+
+
+def _write_slot_verdict(
+    state: Dict[str, Any],
+    slot: datetime,
+    *,
+    status: str,
+    reason: Optional[str] = None,
+    finished_sakhalin: Any = None,
+    checked_at_utc: Any = None,
+    published: Any = None,
+) -> None:
+    key = schedule_guard.slot_id(slot)
+    verdicts = _slot_verdicts(state)
+    verdicts[key] = {
+        "status": str(status or "unknown"),
+        "reason": reason,
+        "finished_sakhalin": finished_sakhalin,
+        "checked_at_utc": checked_at_utc,
+        "published": None if published is None else int(published or 0),
+    }
+    state[SLOT_VERDICTS_KEY] = dict(sorted(verdicts.items())[-SLOT_VERDICT_LIMIT:])
+
+
+def _reconcile_slot_verdicts(
+    state: Dict[str, Any],
+    now_local: datetime,
+) -> tuple[Dict[str, Dict[str, Any]], bool]:
+    """Update durable per-slot evidence without inferring old success from a newer run."""
+
+    before = _slot_verdicts(state)
+    run = state.get("last_run") if isinstance(state.get("last_run"), dict) else {}
+    attempt = (
+        state.get("last_production_attempt")
+        if isinstance(state.get("last_production_attempt"), dict)
+        else {}
+    )
+    run_slot_id = schedule_guard.record_slot(run, run.get("finished_sakhalin"))
+    attempt_slot_id = schedule_guard.attempt_slot(attempt, run)
+    run_blocked = schedule_guard.generation_provider_unavailable(run)
+
+    for slot in _recent_required_slots(now_local):
+        key = schedule_guard.slot_id(slot)
+        existing = before.get(key)
+        direct_run = bool(
+            run_slot_id == key and run.get("status") in (None, "ok")
+        )
+        direct_block = bool(
+            attempt.get("status") == "blocked" and attempt_slot_id == key
+        )
+
+        # Direct evidence for this exact slot may resolve an older
+        # missed/blocked/unknown verdict. A different, newer slot may not.
+        if direct_run:
+            _write_slot_verdict(
+                state,
+                slot,
+                status="blocked" if run_blocked else "ok",
+                reason="generation_provider_unavailable" if run_blocked else None,
+                finished_sakhalin=run.get("finished_sakhalin"),
+                checked_at_utc=attempt.get("checked_at_utc"),
+                published=run.get("published"),
+            )
+            continue
+
+        if direct_block:
+            _write_slot_verdict(
+                state,
+                slot,
+                status="blocked",
+                reason=attempt.get("reason"),
+                finished_sakhalin=run.get("finished_sakhalin"),
+                checked_at_utc=attempt.get("checked_at_utc"),
+                published=run.get("published"),
+            )
+            continue
+
+        if existing is not None:
+            continue
+
+        run_slot = _parse_dt(run_slot_id)
+        if run_slot and run_slot.astimezone(now_local.tzinfo) < slot:
+            _write_slot_verdict(
+                state,
+                slot,
+                status="missed",
+                reason="no_completed_attempt_for_slot",
+            )
+            continue
+
+        # A newer run does not prove that this older legacy slot was processed.
+        _write_slot_verdict(
+            state,
+            slot,
+            status="unknown",
+            reason="legacy_slot_without_direct_evidence",
+        )
+
+    after = _slot_verdicts(state)
+    return after, after != before
+
+
+def _slot_issues(
+    verdicts: Mapping[str, Mapping[str, Any]],
+    active_slots: Optional[list[datetime]] = None,
+) -> list[Dict[str, Any]]:
+    active_keys = (
+        {schedule_guard.slot_id(slot) for slot in active_slots}
+        if active_slots is not None
+        else set(verdicts)
+    )
+    issues = []
+    for key in sorted(verdicts):
+        if key not in active_keys:
+            continue
+        verdict = verdicts[key]
+        status = str(verdict.get("status") or "")
+        if status == "missed":
+            issues.append({
+                "type": "publisher_slot_missed",
+                "slot_sakhalin": key,
+                "grace_minutes": PRODUCTION_SLOT_GRACE_MINUTES,
+                "reason": verdict.get("reason"),
+            })
+        elif status == "blocked":
+            issues.append({
+                "type": "publisher_blocked",
+                "slot_sakhalin": key,
+                "required_slot_sakhalin": key,
+                "reason": verdict.get("reason"),
+                "attempted_at_utc": verdict.get("checked_at_utc"),
+            })
+        # unknown is retained in the durable ledger but is intentionally not an
+        # actionable recovery issue: absence of legacy evidence is not a miss.
+    return issues
+
+
 def _production_slot_for_attempt(attempted_local: datetime) -> Optional[datetime]:
     """Map an attempt timestamp to the logical production slot it was servicing.
 
@@ -115,11 +285,10 @@ def _publisher_slot_issue(
     required = schedule_guard.slot_id(latest_slot)
     attempt_slot = schedule_guard.attempt_slot(attempt, run)
     completed_slot = schedule_guard.record_slot(run, run.get("finished_sakhalin"))
-    # Within the grace window a genuine newer slot can already have finished.
-    # Do not raise a false missed alert for the older minimum required slot.
+    # Coverage is exact: a newer slot cannot prove an older slot was processed.
     run_covers_slot = bool(
         finished and run.get("status") in (None, "ok")
-        and completed_slot and completed_slot != "manual" and completed_slot >= required
+        and completed_slot and completed_slot != "manual" and completed_slot == required
     )
     blocked_covers_slot = bool(
         attempt.get("status") == "blocked" and attempted
@@ -252,6 +421,23 @@ def digest_recovery_mode(
     return None
 
 
+def _persist_monitor_state(
+    state: Dict[str, Any],
+    report: Dict[str, Any],
+    *,
+    persist_state: bool,
+    mutated_state: bool,
+    slot_verdicts_changed: bool,
+) -> None:
+    """Persist durable state changes even under hardened_monitor's report-only mode."""
+
+    if persist_state:
+        state["continuous_editorial_monitor"] = report
+        _save_json(STATE_PATH, state)
+    elif mutated_state or slot_verdicts_changed:
+        _save_json(STATE_PATH, state)
+
+
 def run_monitor(*, mutate: bool = True, persist_state: bool = True) -> Dict[str, Any]:
     state = _load_state()
     now_local = datetime.now(publisher.core.b.TZ)
@@ -348,11 +534,9 @@ def run_monitor(*, mutate: bool = True, persist_state: bool = True) -> Dict[str,
             "limit_hours": freshness_limit,
         })
 
-    latest_slot = _latest_required_production_slot(now_local)
-    attempt = state.get("last_production_attempt") or {}
-    slot_issue = _publisher_slot_issue(run, attempt, latest_slot, now_local)
-    if slot_issue:
-        issues.append(slot_issue)
+    active_slots = _recent_required_slots(now_local)
+    slot_verdicts, slot_verdicts_changed = _reconcile_slot_verdicts(state, now_local)
+    issues.extend(_slot_issues(slot_verdicts, active_slots))
 
     unresolved = int(audit.get("unresolved") or 0)
     failed_actions = list(audit.get("failed_actions") or [])
@@ -390,6 +574,8 @@ def run_monitor(*, mutate: bool = True, persist_state: bool = True) -> Dict[str,
             "published": run.get("published"),
         },
         "last_production_attempt": state.get("last_production_attempt") or {},
+        "ordinary_slot_verdicts": slot_verdicts,
+        "ordinary_slot_verdicts_changed": slot_verdicts_changed,
         "mobilization_digest": digest_health,
         "post_audit": audit,
         "recent_active_posts": checked_posts,
@@ -397,11 +583,13 @@ def run_monitor(*, mutate: bool = True, persist_state: bool = True) -> Dict[str,
     }
 
     mutated_state = bool((audit.get("corrected") or []) or (audit.get("deleted") or []))
-    if persist_state:
-        state["continuous_editorial_monitor"] = report
-        _save_json(STATE_PATH, state)
-    elif mutated_state:
-        _save_json(STATE_PATH, state)
+    _persist_monitor_state(
+        state,
+        report,
+        persist_state=persist_state,
+        mutated_state=mutated_state,
+        slot_verdicts_changed=slot_verdicts_changed,
+    )
     _save_json(STATUS_PATH, report)
     return report
 

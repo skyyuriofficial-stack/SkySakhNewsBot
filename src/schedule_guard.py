@@ -79,11 +79,25 @@ def slot_id(when: datetime) -> str:
     return when.astimezone(TZ).strftime("%Y-%m-%dT%H:%M%z")
 
 
+def normalize_slot_id(value: Any) -> Optional[str]:
+    """Normalize +11:00/+1100 slot strings to one canonical Sakhalin id."""
+
+    if value is None:
+        return None
+    raw = str(value).strip()
+    if not raw:
+        return None
+    if raw == "manual":
+        return "manual"
+    parsed = _parse(raw)
+    return slot_id(parsed) if parsed else None
+
+
 def record_slot(record: Dict[str, Any], fallback: Any = None) -> Optional[str]:
     """Prefer the selected slot; recover legacy records from start, then finish."""
     selected = record.get("production_slot")
     if selected:
-        return str(selected)
+        return normalize_slot_id(selected)
     when = _parse(record.get("started_sakhalin") or fallback)
     return slot_id(logical_slot_at(when)) if when else None
 
@@ -165,6 +179,65 @@ def production_due(now: Optional[datetime] = None) -> Dict[str, Any]:
         }
 
     return {"due": True, "slot": slot, "reason": "slot_missing_or_failed"}
+
+
+def monitor_recovery_decision(
+    status: Dict[str, Any],
+    telegram: Dict[str, Any],
+    state: Dict[str, Any],
+    *,
+    now: Optional[datetime] = None,
+) -> Dict[str, Any]:
+    """Decide whether the monitor may dispatch the publisher for this exact slot.
+
+    Historical ledger issues remain reportable but cannot authorize a different
+    current slot. The publisher guard remains authoritative for due/cooldown.
+    """
+
+    guard = production_due(now)
+    guard_slot = normalize_slot_id(guard.get("slot"))
+    telegram_healthy = telegram.get("status") == "healthy"
+
+    matching_missed = False
+    matching_blocked = False
+    for item in (status.get("issues") or []):
+        if not isinstance(item, dict):
+            continue
+        issue_slot = normalize_slot_id(
+            item.get("slot_sakhalin") or item.get("required_slot_sakhalin")
+        )
+        if not guard_slot or issue_slot != guard_slot:
+            continue
+        issue_type = str(item.get("type") or "")
+        if issue_type == "publisher_slot_missed":
+            matching_missed = True
+        elif issue_type == "publisher_blocked":
+            matching_blocked = True
+
+    run = state.get("last_run") if isinstance(state.get("last_run"), dict) else {}
+    legacy_generation_blocked = bool(
+        telegram_healthy
+        and generation_provider_unavailable(run)
+        and normalize_slot_id(record_slot(run, run.get("finished_sakhalin")))
+        == guard_slot
+    )
+
+    recovery_intent = bool(
+        matching_missed
+        or (matching_blocked and telegram_healthy)
+        or legacy_generation_blocked
+    )
+    recoverable = bool(recovery_intent and guard.get("due"))
+    return {
+        "recoverable": recoverable,
+        "recovery_intent": recovery_intent,
+        "guard": guard,
+        "guard_slot": guard_slot,
+        "matching_missed": matching_missed,
+        "matching_blocked": matching_blocked,
+        "legacy_generation_blocked": legacy_generation_blocked,
+        "telegram_healthy": telegram_healthy,
+    }
 
 
 def _write_output(result: Dict[str, Any]) -> None:

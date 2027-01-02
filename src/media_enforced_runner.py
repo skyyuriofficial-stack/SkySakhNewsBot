@@ -537,6 +537,12 @@ def _pending_payload(
         "media_origin": str(
             candidate.get("media_origin") or "source_article_or_feed"
         ),
+        "production_slot": str(
+            candidate.get("_production_slot") or os.getenv("PRODUCTION_SLOT", "")
+        ).strip(),
+        "publication_contract": copy.deepcopy(
+            candidate.get("_publication_contract") or row.get("publication_contract") or {}
+        ),
         "row": _row_for_storage(row),
     }
 
@@ -666,6 +672,8 @@ def _pending_to_candidate(
         ),
         "_pending_delivery": True,
         "_pending_row": row,
+        "_production_slot": str(item.get("production_slot") or ""),
+        "_publication_contract": copy.deepcopy(item.get("publication_contract") or {}),
         "_media_delivery_attempts": int(item.get("delivery_attempts") or 0),
     }
 
